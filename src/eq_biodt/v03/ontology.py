@@ -1031,8 +1031,8 @@ def load_classification(data: Path) -> dict:
     of the checked files (an unchanged file is not re-hashed on every evaluation; a changed one is)."""
     data = Path(data)
     files = [data / "manifest.json", data / "entailed_memberships.json", data / "ontology_report.json",
-             data / "mag_evidence.tsv", ontology_path(data)]
-    key = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in files)
+             data / "mag_evidence.tsv", data.parent / "ontology" / OFN_NAME, data / OFN_NAME]
+    key = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) if f.exists() else (str(f), None, None) for f in files)
     if key not in _CLASSIFICATION_CACHE:
         _CLASSIFICATION_CACHE.clear()
         _CLASSIFICATION_CACHE[key] = _load_classification_checked(data)
