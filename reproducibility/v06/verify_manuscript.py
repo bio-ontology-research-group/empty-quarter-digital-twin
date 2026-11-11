@@ -1269,7 +1269,10 @@ def table_checks(d):
 
     for r in rows("v04_contrasts.tex"):
         ep = {"CBB": "cbb_all_steps_detected_share_mapped"}.get(r[0], None) or "h2_cbb_all_steps_share_mapped"
-        c = d.aud_contrast(ep, r[1].replace("Root", "PlantRoot"))
+        code = {"surface": "Surface", "shallow subsurface": "Deep", "root-adjacent": "PlantRoot"}   # v0.9 display names
+        a_, b_ = r[1].split(" minus ")
+        c = d.aud_contrast(ep, f"{code.get(a_.lower(), a_)} minus {code.get(b_.lower(), b_)}".replace(" minus Root", " minus PlantRoot")
+                           if a_.lower() in code or b_.lower() in code else r[1].replace("Root", "PlantRoot"))
         cmp(f"contrast {r[0]} {r[1]} pairs", r[2], c["matched_site_campaigns"])
         cmp(f"contrast {r[0]} {r[1]} mean", r[3], c["mean_difference_percentage_points"])
         lo, hi = re.findall(NUMP, r[4])
@@ -1372,10 +1375,17 @@ def table_checks(d):
         ranked = sorted(u["ST"].items(), key=lambda kv: (-kv[1][0], kv[0]))[:2]
         for (pname, st), lit in zip(ranked, re.findall(r"\((\d\.\d+)\)", r[5])):
             cmp(f"answers {slug} ST {pname}", lit, st[0])
+    # v0.8 table: registry entries of release 0.8; v0.9 table (if generated): every entry
+    v08_entries = [e for e in d.v8_params_list if e.get("since", "0.8") == "0.8"]
     v8p_rows = [r for r in rows("v08_parameters.tex") if r[0].isdigit()]
     out += 1
-    if len(v8p_rows) != len(d.v8_params_list):
-        bad.append(f"v08_parameters.tex has {len(v8p_rows)} rows, twin_parameter_ranges.json has {len(d.v8_params_list)}")
+    if len(v8p_rows) != len(v08_entries):
+        bad.append(f"v08_parameters.tex has {len(v8p_rows)} rows, twin_parameter_ranges.json has {len(v08_entries)} v0.8 entries")
+    if (PAPER / "tables" / "v09_parameters.tex").exists():
+        v9p_rows = [r for r in rows("v09_parameters.tex") if r[0].isdigit()]
+        out += 1
+        if len(v9p_rows) != len(d.v8_params_list):
+            bad.append(f"v09_parameters.tex has {len(v9p_rows)} rows, twin_parameter_ranges.json has {len(d.v8_params_list)}")
     for idx, (r, p) in enumerate(zip(v8p_rows, d.v8_params_list), start=1):
         cmp(f"v08_parameters row {p['id']} n", r[0], idx)
         for tag, lit, val in zip(("value", "low", "high"), r[3].replace("[", ",").replace("]", "").split(","), (p["value"], p["low"], p["high"])):
