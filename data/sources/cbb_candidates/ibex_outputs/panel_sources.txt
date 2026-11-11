@@ -1,0 +1,20 @@
+formI 659 vary: accept,accept-encoding,x-uniprot-release,x-api-deployment-date, User-Agent
+access-control-expose-headers: Link, X-Total-Results, X-UniProt-Release, X-UniProt-Release-Date, X-API-Deployment-Date
+x-uniprot-release: 2026_04
+x-uniprot-release-date: 04-November-2026 (protein_name:"ribulose bisphosphate carboxylase large chain") AND (reviewed:true) AND (NOT taxonomy_id:2157)
+formII 24 vary: accept,accept-encoding,x-uniprot-release,x-api-deployment-date, User-Agent
+access-control-expose-headers: Link, X-Total-Results, X-UniProt-Release, X-UniProt-Release-Date, X-API-Deployment-Date
+x-uniprot-release: 2026_04
+x-uniprot-release-date: 04-November-2026 (gene:cbbM) AND (reviewed:true)
+formIII 10 vary: accept,accept-encoding,x-uniprot-release,x-api-deployment-date, User-Agent
+access-control-expose-headers: Link, X-Total-Results, X-UniProt-Release, X-UniProt-Release-Date, X-API-Deployment-Date
+x-uniprot-release: 2026_04
+x-uniprot-release-date: 04-November-2026 (gene:rbcL) AND (taxonomy_id:2157) AND (reviewed:true)
+formIV 8 vary: accept,accept-encoding,x-uniprot-release,x-api-deployment-date, User-Agent
+access-control-expose-headers: Link, X-Total-Results, X-UniProt-Release, X-UniProt-Release-Date, X-API-Deployment-Date
+x-uniprot-release: 2026_04
+x-uniprot-release-date: 04-November-2026 (protein_name:"ribulose bisphosphate carboxylase-like protein") AND (reviewed:true)
+formIV 27 vary: accept,accept-encoding,x-uniprot-release,x-api-deployment-date, User-Agent
+access-control-expose-headers: Link, X-Total-Results, X-UniProt-Release, X-UniProt-Release-Date, X-API-Deployment-Date
+x-uniprot-release: 2026_04
+x-uniprot-release-date: 04-November-2026 (protein_name:"2,3-diketo-5-methylthiopentyl-1-phosphate enolase") AND (reviewed:true)

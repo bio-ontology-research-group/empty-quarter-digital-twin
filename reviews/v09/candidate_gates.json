@@ -1,0 +1,242 @@
+{
+  "carbon_bound_note": "Under gate coupling the knallgas carbon bound of a sample depends on its H2 uptake, not on the candidate share; a gate changes the bound of a sample only by moving its candidate class from open to unresolved, which turns the bound into the interval [0, bound].",
+  "default_definition": "KEGG M00165 (11 steps) entailed by the reasoner; unchanged",
+  "gates": {
+    "bona_fide_rubisco": {
+      "counts_lower": {
+        "100": 89,
+        "136": 110,
+        "232": 187,
+        "34": 30
+      },
+      "counts_upper": {
+        "100": 97,
+        "136": 133,
+        "232": 225,
+        "34": 33
+      },
+      "downstream_lower": {
+        "contrast_candidate_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            3.31361,
+            6.2255
+          ],
+          "mean_pp": 4.71521,
+          "sites": 48,
+          "visits": 107
+        },
+        "contrast_cbb_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            2.18556,
+            5.15008
+          ],
+          "mean_pp": 3.5767,
+          "sites": 48,
+          "visits": 107
+        },
+        "median_candidate_share_pct": 2.29997,
+        "samples_candidate_gate_unresolved": 21,
+        "samples_with_mapped_candidate": 529
+      },
+      "downstream_upper": {
+        "contrast_candidate_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            4.00964,
+            7.09386
+          ],
+          "mean_pp": 5.51005,
+          "sites": 48,
+          "visits": 107
+        },
+        "contrast_cbb_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            2.92326,
+            6.02447
+          ],
+          "mean_pp": 4.39108,
+          "sites": 48,
+          "visits": 107
+        },
+        "median_candidate_share_pct": 2.57713,
+        "samples_candidate_gate_unresolved": 21,
+        "samples_with_mapped_candidate": 529
+      },
+      "label": "Bona fide RuBisCO (I/II) + PRK"
+    },
+    "gunc_not_fail": {
+      "counts_lower": {
+        "100": 99,
+        "136": 134,
+        "232": 216,
+        "34": 34
+      },
+      "counts_upper": {
+        "100": 99,
+        "136": 134,
+        "232": 216,
+        "34": 34
+      },
+      "downstream_lower": {
+        "contrast_candidate_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            4.02776,
+            7.12236
+          ],
+          "mean_pp": 5.51957,
+          "sites": 48,
+          "visits": 107
+        },
+        "contrast_cbb_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            3.09379,
+            6.3427
+          ],
+          "mean_pp": 4.63815,
+          "sites": 48,
+          "visits": 107
+        },
+        "median_candidate_share_pct": 2.64215,
+        "samples_candidate_gate_unresolved": 21,
+        "samples_with_mapped_candidate": 529
+      },
+      "label": "GUNC pass or unscored"
+    },
+    "gunc_pass": {
+      "counts_lower": {
+        "100": 88,
+        "136": 119,
+        "232": 199,
+        "34": 30
+      },
+      "counts_upper": {
+        "100": 88,
+        "136": 119,
+        "232": 199,
+        "34": 30
+      },
+      "downstream_lower": {
+        "contrast_candidate_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            3.73233,
+            6.72671
+          ],
+          "mean_pp": 5.17612,
+          "sites": 48,
+          "visits": 107
+        },
+        "contrast_cbb_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            2.78586,
+            5.92508
+          ],
+          "mean_pp": 4.2782,
+          "sites": 48,
+          "visits": 107
+        },
+        "median_candidate_share_pct": 2.56166,
+        "samples_candidate_gate_unresolved": 21,
+        "samples_with_mapped_candidate": 529
+      },
+      "label": "GUNC pass"
+    },
+    "none": {
+      "counts_lower": {
+        "100": 100,
+        "136": 136,
+        "232": 232,
+        "34": 34
+      },
+      "counts_upper": {
+        "100": 100,
+        "136": 136,
+        "232": 232,
+        "34": 34
+      },
+      "downstream_lower": {
+        "contrast_candidate_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            3.99509,
+            7.09698
+          ],
+          "mean_pp": 5.50427,
+          "sites": 48,
+          "visits": 107
+        },
+        "contrast_cbb_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            2.91107,
+            6.00292
+          ],
+          "mean_pp": 4.3782,
+          "sites": 48,
+          "visits": 107
+        },
+        "median_candidate_share_pct": 2.64215,
+        "samples_candidate_gate_unresolved": 21,
+        "samples_with_mapped_candidate": 529
+      },
+      "label": "No gate (KEGG module, default)"
+    },
+    "strict": {
+      "counts_lower": {
+        "100": 78,
+        "136": 95,
+        "232": 158,
+        "34": 27
+      },
+      "counts_upper": {
+        "100": 85,
+        "136": 116,
+        "232": 192,
+        "34": 29
+      },
+      "downstream_lower": {
+        "contrast_candidate_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            3.08075,
+            5.8782
+          ],
+          "mean_pp": 4.39606,
+          "sites": 48,
+          "visits": 107
+        },
+        "contrast_cbb_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            2.11235,
+            5.03937
+          ],
+          "mean_pp": 3.48774,
+          "sites": 48,
+          "visits": 107
+        },
+        "median_candidate_share_pct": 2.12871,
+        "samples_candidate_gate_unresolved": 21,
+        "samples_with_mapped_candidate": 529
+      },
+      "downstream_upper": {
+        "contrast_candidate_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            3.74076,
+            6.72977
+          ],
+          "mean_pp": 5.18191,
+          "sites": 48,
+          "visits": 107
+        },
+        "contrast_cbb_share_shallow_subsurface_minus_root_adjacent": {
+          "ci95_pp": [
+            2.79503,
+            5.93358
+          ],
+          "mean_pp": 4.29108,
+          "sites": 48,
+          "visits": 107
+        },
+        "median_candidate_share_pct": 2.47082,
+        "samples_candidate_gate_unresolved": 21,
+        "samples_with_mapped_candidate": 529
+      },
+      "label": "GUNC pass + bona fide RuBisCO + PRK"
+    }
+  }
+}
