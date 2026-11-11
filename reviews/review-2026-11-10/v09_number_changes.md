@@ -6,7 +6,7 @@ regeneration. The v0.9 macros keep the v0.8 names and live in `paper/tables/v09_
 Direction values are shares of model runs under the sampled assumptions; the primary v0.9 answer is the
 joint analysis (process parameters and scenario settings, observed event depths).
 
-## Macros of v08_numbers.tex (239 changed, 0 without a v0.9 value)
+## Macros of v08_numbers.tex (237 changed, 2 without a v0.9 value)
 
 | Macro | v0.8.3 | v0.9 | Meaning |
 |---|---|---|---|
@@ -147,7 +147,6 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QHotterSoilTenLow` | 3.8 | 4.5 |  |
 | `\QHotterSoilTenMedian` | 35.5 | 41.3 |  |
 | `\QHotterSoilTenRef` | 69.1 | 69.6 |  |
-| `\QMissingCOClosedSamples` | 5 | 0 |  |
 | `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.80 |  |
 | `\QMissingCOOpenHigh` | 501 | 143 |  |
 | `\QMissingCOOpenLow` | 21.1 | 1.85 |  |
@@ -155,7 +154,6 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QMissingCOOpenRef` | 144 | 149 |  |
 | `\QMissingCOOpenSTOne` | 0.84 | 0.71 |  |
 | `\QMissingCOOpenSTTwo` | 0.14 | 0.16 |  |
-| `\QMissingCOOpenSamples` | 2 | 7 |  |
 | `\QMulchFullGroupSTAssum` | 0.98 | 0.49 |  |
 | `\QMulchFullHigh` | 91.8 | 109 |  |
 | `\QMulchFullLow` | 11.2 | 16.8 |  |
@@ -201,7 +199,7 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QSaltyEightMedian` | -37.1 | abstains |  |
 | `\QSaltyEightPneg` | 76.6 | abstains |  |
 | `\QSaltyEightPpos` | 23.4 | abstains |  |
-| `\QSaltyEightRef` | -43.9 | abstains |  |
+| `\QSaltyEightRef` | -43.9 | -45.1 |  |
 | `\QSaltyEightRefusalPct` | 0.78 | 100 |  |
 | `\QSaltyEightSTOne` | 0.52 | 0.84 |  |
 | `\QSaltyEightSTTwo` | 0.41 | 0.54 |  |
@@ -250,7 +248,9 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\UQHeadlinesAssumGeEightyFive` | 13 | 1 |  |
 | `\UQOutputs` | 1{,}383 | 1{,}639 |  |
 
-New v0.9 macros: 1022 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
+Macros without a v0.9 value: `\QMissingCOClosedSamples`, `\QMissingCOOpenSamples`
+
+New v0.9 macros: 1032 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
 
 ## v03_numbers.tex (0 changed)
 
@@ -326,47 +326,14 @@ New v0.9 macros: 1022 (reference scenario, joint 12 mm, second rain product and 
 ## Manuscript verifier (reproducibility/v06/verify_manuscript.py) on the regenerated outputs
 
 ```
-prose/caption literals verified against outputs: 618
-literals allow-listed (design inputs, definitions, constants): 122
-value macros used in the text recomputed from outputs: 150 of 153
+prose/caption literals verified against outputs: 611
+literals allow-listed (design inputs, definitions, constants): 94
+value macros used in the text recomputed from outputs: 209 of 209
 generated table cells cross-checked: 581
-derived claims (directions, counts, orderings) checked: 25
+derived claims (directions, counts, orderings) checked: 24
 
-FAILED: 36 problem(s)
- - MISMATCH supplementary.tex: text says 25 (25), source gives 914 rounded to 0 decimals  [context: In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floatin]
- - supplementary.tex: cannot compute expected value for '20,011' in 'In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floating-point values differed between workstations at a maximum relative difference of $[[e]]\\times [[f]]$, and all published summaries are rounded to [[g]] significant digits.': KeyError('comparison_with_ws')
- - supplementary.tex: cannot compute expected value for '315' in 'In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floating-point values differed between workstations at a maximum relative difference of $[[e]]\\times [[f]]$, and all published summaries are rounded to [[g]] significant digits.': KeyError('comparison_with_ws')
- - supplementary.tex: cannot compute expected value for '2.0' in 'In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floating-point values differed between workstations at a maximum relative difference of $[[e]]\\times [[f]]$, and all published summaries are rounded to [[g]] significant digits.': KeyError('comparison_with_ws')
- - MISMATCH supplementary.tex: text says 1,383 (1,383), source gives 1639 rounded to 0 decimals  [context: evaluate [[a]] management and community questions across [[b]] scenario levels and [[c]] o]
- - MISMATCH supplementary.tex: text says 1,102.3 (1,102.3), source gives 1128.26 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
- - MISMATCH supplementary.tex: text says 937.7 (937.7), source gives 130.081 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
- - MISMATCH supplementary.tex: text says 122.6 (122.6), source gives 10.2639 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
- - MISMATCH supplementary.tex: text says 4,768.4 (4,768.4), source gives 1126.17 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
- - MISMATCH supplementary.tex: text says 0.882 (0.882), source gives 0.771498 rounded to 3 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
- - MISMATCH supplementary.tex: text says 0.130 (0.130), source gives 0.0698404 rounded to 3 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
- - supplementary.tex: cannot compute expected value for '1,024' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('n')
- - supplementary.tex: cannot compute expected value for '1,219' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('tasks')
- - supplementary.tex: cannot compute expected value for '2,285,568' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('evaluations')
- - supplementary.tex: cannot compute expected value for '1,024' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('n')
- - supplementary.tex: cannot compute expected value for '2,048' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
- - supplementary.tex: cannot compute expected value for '171' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
- - supplementary.tex: cannot compute expected value for '2,048' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
- - supplementary.tex: cannot compute expected value for '7' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
- - MISMATCH supplementary.tex: text says 1,383 (1,383), source gives 1639 rounded to 0 decimals  [context: The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' con]
- - MISMATCH supplementary.tex: text says 5.5% (5.5%), source gives 5.01821 rounded to 1 decimals  [context: The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' con]
- - MISMATCH supplementary.tex: text says 10.3% (10.3%), source gives 60.0224 rounded to 1 decimals  [context: The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' con]
- - MISMATCH supplementary.tex: text says 0 (0), source gives 20.6635 rounded to 0 decimals  [context: while closed-gate samples remain identically [[a]] $\mu$mol m$^{-2}$ (interval [[b]] to [[]
- - MISMATCH supplementary.tex: text says 0 (0), source gives 1.84062 rounded to 0 decimals  [context: while closed-gate samples remain identically [[a]] $\mu$mol m$^{-2}$ (interval [[b]] to [[]
- - MISMATCH supplementary.tex: text says 0 (0), source gives 143.305 rounded to 0 decimals  [context: while closed-gate samples remain identically [[a]] $\mu$mol m$^{-2}$ (interval [[b]] to [[]
- - MISMATCH macro \QMissingCOClosedSamples: tables/*.tex defines 0, source gives 5
- - MISMATCH macro \QMissingCOOpenSamples: tables/*.tex defines 7, source gives 2
- - MISMATCH macro \QSaltyEightRef: tables/*.tex defines abstains, source gives -45.1
- - DERIVED claim not supported by the outputs: four 3 mm showers changes uptake in the stated direction in at least 95% of draws (share 0.8120)
- - DERIVED claim not supported by the outputs: daily drizzle changes uptake in the stated direction in at least 95% of draws (share 0.8701)
- - DERIVED claim not supported by the outputs: full solar-panel cover changes uptake in the stated direction in at least 95% of draws (share 0.8862)
- - DERIVED claim not supported by the outputs: daily irrigation has no direction shared by 95% of draws (shares 0.00195312, 0.998047; None = the twin abstains)
- - DERIVED claim not supported by the outputs: irrigation every ten days has no direction shared by 95% of draws (shares 0.0, 1.0; None = the twin abstains)
- - DERIVED claim not supported by the outputs: brackish daily irrigation at 8 dS/m has no direction shared by 95% of draws (shares None, None; None = the twin abstains)
- - DERIVED claim not supported by the outputs: the alfalfa yield is the only headline output with a modeller-assumption group index below 0.85
- - DERIVED claim not supported by the outputs: five samples of the CO question have a closed gate
+FAILED: 3 problem(s)
+ - MISMATCH main.tex: text says 7 (7), source gives 8 rounded to 0 decimals  [context: evaporation at the full demand until air-dry, $W_c=[[a]]$, and four showers on days [[b]],]
+ - MISMATCH main.tex: text says 10 (10), source gives 11 rounded to 0 decimals  [context: evaporation at the full demand until air-dry, $W_c=[[a]]$, and four showers on days [[b]],]
+ - DERIVED claim not supported by the outputs: the carbon-bound sample F14Dr1 has the highest candidate share (highest: F41Dr3, 57.52%; F14Dr1 2.64%)
 ```

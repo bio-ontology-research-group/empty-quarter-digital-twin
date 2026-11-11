@@ -42,8 +42,11 @@ def main() -> int:
     L += ["## 0. Three columns: v0.8.3, v0.9 joint with W_c = 0, v0.9 joint with falling-rate evaporation", "",
           "v0.8.3: stored v0.8.3 summaries (fixed scenario). Joint, W_c = 0: the first v0.9 sweep (scenario settings sampled, "
           "evaporation at the full demand until the bucket is empty). Joint, sampled W_c: the primary v0.9 answer (two-stage "
-          "evaporation, FAO-56; air-dry water held). The four-shower row of the first two columns used days 1, 4, 7, 10; the "
-          "primary column uses days 1, 4, 8, 11 (the schedule of the v0.3 and v0.6 analyses and the web page).", "",
+          "evaporation, FAO-56; air-dry water held). The four-shower row of the v0.8.3 column used days 1, 4, 7, 10. "
+          "The W_c = 0 column was recomputed for the four-shower level on days 1, 4, 8, 11 with the code of the first v0.9 "
+          "sweep (run_record.json joint_wc0_rerun); at full-demand evaporation each 3 mm shower dries out within its day, so "
+          "the answer does not depend on the spacing and equals the first delivery to rounding. The primary column uses days "
+          "1, 4, 8, 11 (the schedule of the v0.3 and v0.6 analyses and the web page).", "",
           "| Question | Change | v0.8.3 | joint, W_c = 0 | joint, sampled W_c | status change (W_c = 0 -> sampled) |",
           "|---|---|---|---|---|---|"]
     for r in ans if isinstance(ans, list) else []:
