@@ -290,7 +290,7 @@ def build_registry():
     chk("genome-resolved intersection, for [[a]] samples", a=lambda d: d.pc["mapping_overlap_samples"])
 
     # ---- results: compartments
-    chk("is [[a]] in subsurface sand, [[b]] in surface sand and [[c]] in root-adjacent soil",
+    chk("is [[a]] in shallow subsurface soil, [[b]] in surface soil and [[c]] in root-adjacent soil",
         a=lambda d: d.comp("Deep").cbb_all_steps_detected_share_mapped.median() * 100,
         b=lambda d: d.comp("Surface").cbb_all_steps_detected_share_mapped.median() * 100,
         c=lambda d: d.comp("PlantRoot").cbb_all_steps_detected_share_mapped.median() * 100)
@@ -699,7 +699,7 @@ def build_registry_supplement():
     # ---- genome evidence and compartments
     chk("A screen for Rubisco alone admits [[a]] MAGs, and Rubisco together with phosphoribulokinase admits [[b]].",
         a=lambda d: d.ont["entailed_class_counts"]["RuBisCOMAG"], b=lambda d: d.ont["entailed_class_counts"]["RuBisCOPRKMAG"])
-    chk("Subsurface sand exceeds root-adjacent soil by [[a]] percentage points across [[b]] matched groups, with a site-bootstrap 95% interval of [[c]]--[[d]] points",
+    chk("Shallow subsurface soil exceeds root-adjacent soil by [[a]] percentage points across [[b]] matched groups, with a site-bootstrap 95% interval of [[c]]--[[d]] points",
         a=lambda d: d.aud_contrast("cbb_all_steps_detected_share_mapped", "Deep minus PlantRoot")["mean_difference_percentage_points"],
         b=lambda d: d.aud_contrast("cbb_all_steps_detected_share_mapped", "Deep minus PlantRoot")["matched_site_campaigns"],
         c=lambda d: d.aud_contrast("cbb_all_steps_detected_share_mapped", "Deep minus PlantRoot")["site_bootstrap_95_percentile"][0],
@@ -1002,7 +1002,7 @@ def build_allow_supplement():
 # ----------------------------------------------------------------------------------------------- allow-list
 def build_allow():
     # Literals that are definitions, arithmetic constants or fixed inputs of the cited experiments or the sampling programme.
-    allow("propagates zeros: $q_s(C_g)=[[a]]$ entails $\\gamma_g=[[b]]$, $k_g=[[c]]$ and $J_g=[[d]]$, and $\\psi\\leq\\psi_d$ entails $A=[[e]]$",
+    allow("propagates zeros: $q_s(C_g)=[[a]]$ entails $\\gamma_g=[[b]]$, $k_g=[[c]]$ and $J_g=[[d]]$, and $\\psi\\leq\\psi_d$ entails $A=a_[[e]]$",
           "definition: zero propagation rules of the deductive closure (identification.closure)")
     allow("site-bootstrap [[a]] interval", "interval level; key site_bootstrap_95_percentile in the audit outputs",
           lambda d: all("site_bootstrap_95_percentile" in c for c in d.aud["matched_compartment_contrasts"]))
