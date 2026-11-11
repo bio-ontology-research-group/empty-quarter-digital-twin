@@ -12,12 +12,12 @@
 set -euo pipefail
 BASE=/ibex/scratch/projects/c2014/eq-biodt-v09
 export PATH="$HOME/.local/bin:$PATH"
-export TMPDIR="${BASE}/tmp/regen_${SLURM_JOB_ID}"; mkdir -p "$TMPDIR"
+export TMPDIR="${SLURM_TMPDIR:-/dev/shm}/eqbdt_regen_${SLURM_JOB_ID}"; mkdir -p "$TMPDIR"   # node-local (km temp files)
 export EQ_BIODT_REASONER_WORKDIR="$TMPDIR" EQ_BIODT_KM_CACHE="${BASE}/km-cache" EQ_BIODT_KM_WORKERS="${SLURM_CPUS_PER_TASK}"
 export UV_CACHE_DIR="${BASE}/uv-cache"
 cd "${BASE}/${TREE:-twin}"
 mkdir "${BASE}/locks/reason_${TREE:-twin}" 2>/dev/null || { echo "a reasoner run holds the lock"; exit 1; }
-trap 'rmdir "${BASE}/locks/reason_${TREE:-twin}"' EXIT
+trap 'rmdir "${BASE}/locks/reason_${TREE:-twin}"; rm -rf "$TMPDIR"' EXIT
 uv sync --locked
 PY=.venv/bin/python
 t() { local s=$(date +%s); echo "[$(date -Is)] start $*"; /usr/bin/time -f "%e s wall, %M kB max RSS" "$@"; echo "[$(date -Is)] done $1 $2 ($(( $(date +%s) - s )) s)"; }
