@@ -125,6 +125,14 @@ def _add_pct_level_macros(
     out: dict[str, Any],
     desc: str,
 ) -> None:
+    if out.get("median") is None:          # the joint analysis abstains at this level (v0.9)
+        ref = (out.get("answers") or {}).get("reference_scenario") or {}
+        macros.append((f"{prefix}RefusedPct", fmt_frac_pct(float(out.get("refusal_fraction", 1.0))),
+                       f"{desc}: share of runs in which the twin abstains (%)"))
+        for k in ("Median", "Low", "High", "Ref", "Pneg", "Ppos"):
+            macros.append((f"{prefix}{k}", "\\textemdash{}", f"{desc}: not available (twin abstains)"))
+        _add_answer_macros(macros, prefix, out, desc)
+        return
     med = float(out["median"])
     lo = float(out["q05"])
     hi = float(out["q95"])

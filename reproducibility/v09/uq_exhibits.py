@@ -173,29 +173,34 @@ def directions_figure(rows: list[dict]) -> None:
     cols = [c for c, _ in COLUMNS if any(r["answers"].get(c) for r in rows)]
     names = {c: n.replace("\\ ", " ") for c, n in COLUMNS}
     items = [r for r in rows if r["output"].endswith("change_pct")]
-    n = len(items)
-    ncol = 4
-    nrow = int(np.ceil(n / ncol))
-    fig, axes = plt.subplots(nrow, ncol, figsize=(180 * MM, 34 * MM * nrow), sharex=True)
-    for ax, r in zip(axes.ravel(), items):
-        y = np.arange(len(cols))
+    ncol = 3
+    nrow = int(np.ceil(len(items) / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(180 * MM, 36 * MM * nrow), sharex=True, sharey=True)
+    y = np.arange(len(cols))
+    for k, (ax, r) in enumerate(zip(axes.ravel(), items)):
         neg = [100 * (r["answers"].get(c) or {}).get("frac_neg", np.nan) for c in cols]
         pos = [100 * (r["answers"].get(c) or {}).get("frac_pos", np.nan) for c in cols]
         ax.barh(y, [-v for v in neg], color="#196B75", height=.7)
         ax.barh(y, pos, color="#D27A36", height=.7)
+        for c_i, c in enumerate(cols):
+            if r["answers"].get(c) is None:
+                ax.text(0, c_i, "twin abstains", ha="center", va="center", fontsize=4.8, color="#5A6872")
         for x in (-95, 95):
             ax.axvline(x, color=INK, lw=.5, ls=":")
-        ax.set_yticks(y, [names[c] for c in cols], fontsize=5.2)
-        ax.invert_yaxis()
+        ax.axvline(0, color=INK, lw=.4)
+        ax.set_yticks(y, [names[c] for c in cols], fontsize=5.0)
         ax.set_xlim(-100, 100)
-        ax.set_title(f"{r['question']}: {r['change']}" + (" (model property)" if r["model_property"] else ""),
-                     fontsize=5.8, loc="left")
-    for ax in axes.ravel()[n:]:
+        ax.set_title(f"{r['question']}\n{r['change']}" + (" †" if r["model_property"] else ""), fontsize=5.8, loc="left")
+    axes.ravel()[0].invert_yaxis()
+    for ax in axes.ravel()[len(items):]:
         ax.axis("off")
-    for ax in axes[-1]:
+    for ax in axes.ravel()[len(items) - ncol:len(items)]:
         ax.set_xticks([-100, -50, 0, 50, 100], ["100", "50", "0", "50", "100"])
-        ax.set_xlabel("% of runs decreasing | increasing", fontsize=5.6)
-    fig.tight_layout()
+        ax.set_xlabel("% of runs: decreasing | increasing", fontsize=5.4)
+        ax.xaxis.set_tick_params(labelbottom=True)
+    fig.text(.01, .002, "† direction follows from a prior or the functional form; dotted lines: 95 % of runs",
+             fontsize=5.2, color="#5A6872")
+    fig.tight_layout(rect=(0, .015, 1, 1))
     _save(fig, "v09_directions")
 
 
