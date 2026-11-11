@@ -21,9 +21,8 @@ rak:RAK_FLUX_CO_OXIDATION_POWER	AnnotationAssertion(rak:measuredEntity)	http://p
 rak:RAK_FLUX_CO_OXIDATION_POWER	AnnotationAssertion(rak:measuredEntity)	http://purl.obolibrary.org/obo/CHEBI_16526	CHEBI:16526	carbon dioxide	chebi	2026-10-30
 rak:OsmoticPotentialAssumption	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/CHEBI_26710	CHEBI:26710	sodium chloride	chebi	2026-10-30
 rak:SurfaceSoilCompartment	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/ENVO_00001998	ENVO:00001998	soil	envo	2026-10-30
-rak:SurfaceSoilCompartment	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/ENVO_01000017	ENVO:01000017	sand	envo	2026-10-30
 rak:DeepSoilCompartment	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/ENVO_00001998	ENVO:00001998	soil	envo	2026-10-30
-rak:PlantRootCompartment	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/ENVO_00005801	ENVO:00005801	rhizosphere	envo	2026-10-30
+rak:PlantRootCompartment	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/ENVO_00001998	ENVO:00001998	soil	envo	2026-10-30
 rak:BulkDensityAssumption	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/ENVO_00010005	ENVO:00010005	soil bulk density	envo	2026-10-30
 rak:VolumetricWaterContentEndpoint	AnnotationAssertion(skos:relatedMatch)	http://purl.obolibrary.org/obo/ENVO_09000026	ENVO:09000026	concentration of liquid water in soil	envo	2026-10-30
 rak:MeasuredQuantity	SubClassOf	http://semanticscience.org/resource/SIO_000070	SIO:000070	measurement value	sio	2026-10-30

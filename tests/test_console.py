@@ -61,9 +61,13 @@ def test_admissibility(node, value, version, admissible, stage):
 def test_daily_12mm_and_gate_zero_co():
     ex = json.loads((ROOT/"data"/"v03"/"example_intervention.json").read_text())
     days = {str(int(i*14/14)): {"water_mm": 12/14} for i in range(14)}
-    body = {**ex, "intervention": {"forcing": days}, "community": {"sample": "51PRr3"}, "coupling": "gate"}
-    d = client.post("/v3/intervene", json=body).json()
+    body = {**ex, "intervention": {"forcing": days, "closure": "mag_only"}, "community": {"sample": "51PRr3"}, "coupling": "gate"}
+    d = client.post("/v3/intervene", json=body).json()                   # v0.8 closed-world rule
     assert round(d["gas_uptake"]["h2_mol_m2"]["intervened"]*1e6, 2) == 2.87
     assert d["gas_uptake"]["co_mol_m2"]["intervened"] == 0
     assert d["deduced"][0]["effect"] == "zero_by_deduction"
     assert all(d["checks"].values())
+    body["intervention"] = {"forcing": days}                              # v0.9: coxL reads -> unresolved interval
+    d = client.post("/v3/intervene", json=body).json()
+    assert d["deduced"] == [] and d["capacity"]["co"]["state"] == "unresolved"
+    assert d["capacity"]["co"]["uptake_mol_m2"]["intervened"][0] == 0.0

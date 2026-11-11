@@ -82,6 +82,7 @@ READABLE_NAMES: dict[str, str] = {
     "retention_b": r"retention exponent $b$",
     "psi_entry_mpa": r"air-entry potential $\psi_e$",
     "q10": r"temperature coefficient $Q_{10}$",
+    "dry_activity_floor": r"dry-activity floor $a_0$",
     "dry_threshold_mpa": r"activation threshold $\psi_d$",
     "psi_d": r"activation threshold $\psi_d$",
     "wet_activation_mpa": r"full-activation potential $\psi_w$",

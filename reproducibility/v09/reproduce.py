@@ -47,8 +47,9 @@ def main(argv=None) -> int:
         step("candidate_gates", candidate_gates.main)
         step("hydrogenase_groups", hydrogenase_groups.main)
         step("sonoran_stats", sonoran_stats.main)
-    from reproducibility.v09 import exhibits
+    from reproducibility.v09 import exhibits, figures as v09_figures
     step("exhibits", exhibits.main)
+    step("parameters_table", v09_figures.parameters_table)
     if args.raw is not None:
         from reproducibility.v09.uq import gather
         step("gather", lambda: gather(args.raw, jobs=int(__import__("os").environ.get("SLURM_CPUS_PER_TASK", "1"))))

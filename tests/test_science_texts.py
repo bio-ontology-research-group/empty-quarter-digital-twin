@@ -61,7 +61,11 @@ def test_render_all_14_questions_succeeds():
 
 def test_no_snake_case_and_no_raw_underscores():
     reg = _load_registry_constants()
+    from eq_biodt.v03.uq_inputs import load_parameter_ranges
+    later = {k for k, e in load_parameter_ranges().items() if e.get("since", "0.8") != "0.8"}   # not in the v0.8 texts
     for key in reg:
+        if key in later:
+            continue
         assert key in READABLE_INPUT_NAMES, f"Missing readable input name for {key!r}"
     for key, readable in READABLE_INPUT_NAMES.items():
         assert not re.search(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b", readable), (

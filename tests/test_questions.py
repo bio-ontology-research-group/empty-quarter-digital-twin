@@ -9,7 +9,7 @@ from eq_biodt.v03.community import carrier_shares, samples_of
 from eq_biodt.v03.composition import run_chain, twin_request
 from eq_biodt.v03.external_models import MODELS
 from eq_biodt.v03.questions import QUESTIONS, co_gate_label, evaluate
-from reproducibility.v08.texts import plain_level_label
+from reproducibility.v09.texts import plain_level_label
 
 ROOT = Path(__file__).resolve().parents[1]
 FORCING = [{"water_mm": 12.0 if d == 0 else 0.0, "nacl_mol_l": 0.0, "evaporation_mm": 1.0, "temp_c": 25.0} for d in range(14)]
@@ -114,15 +114,16 @@ def test_all_question_samples_have_weights_and_consistent_deduced_labels():
                 if q.slug == "missing-co-genes":
                     if sample in {"51PRr3", "55PRr1", "55PRr3", "55Sr1", "58PRr3"}:
                         assert co_share == 0.0
-                        assert co_gate_label(sample) == "CO gate closed"
-                        assert lvl.label == f"{sample} (CO gate closed)"
-                        assert plain_lbl == f"sample {sample} (no carbon-monoxide-eating genes)"
+                        assert co_gate_label(sample) == "CO capacity unresolved"          # form-I coxL reads present
+                        assert co_gate_label(sample, rule="mag_only") == "CO gate closed"  # v0.8 rule
+                        assert lvl.label == f"{sample} (CO capacity unresolved)"
+                        assert plain_lbl == f"sample {sample} (marker reads present, genome not resolved)"
                     else:
                         assert sample in {"10Dr2", "V53PRr2"}
                         assert co_share > 0.0
                         assert co_gate_label(sample) == "CO gate open"
                         assert lvl.label == f"{sample} (CO gate open)"
-                        assert plain_lbl == f"sample {sample} (has carbon-monoxide-eating genes)"
+                        assert plain_lbl == f"sample {sample} (carbon-monoxide-oxidising genome mapped)"
                 elif q.slug == "carbon-fixation":
                     if sample == "14PRr2":
                         assert h2_auto_share == 0.0
@@ -134,12 +135,12 @@ def test_all_question_samples_have_weights_and_consistent_deduced_labels():
                     if sample == "51PRr3":
                         assert co_share == 0.0
                         if "control" not in s.id:
-                            assert "(CO gate closed)" in s.label_science
-                            assert "(CO gate closed)" in lvl.label
-                            assert "lacking carbon-monoxide-eating microbes" in s.label_plain
+                            assert "(CO capacity unresolved)" in s.label_science
+                            assert "(CO capacity unresolved)" in lvl.label
+                            assert "without mapped carbon-monoxide-oxidising genomes" in s.label_plain
                     elif sample == "V53PRr2":
                         assert co_share > 0.0
                         assert "(CO gate open)" in s.label_science
                         assert "(CO gate already open)" in lvl.label
-                        assert "already having carbon-monoxide-eating microbes" in s.label_plain
+                        assert "with mapped carbon-monoxide-oxidising genomes" in s.label_plain
 

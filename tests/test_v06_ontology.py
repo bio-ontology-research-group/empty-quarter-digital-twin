@@ -41,7 +41,8 @@ def test_mapping_table_covers_every_mapping_and_is_verified():
     labels = {r["target_curie"]: r["verified_label"] for r in rows}
     assert labels["GO:0019253"] == "reductive pentose-phosphate cycle"
     assert labels["CHEBI:18276"] == "dihydrogen"
-    assert labels["ENVO:00005801"] == "rhizosphere"
+    assert labels["ENVO:00001998"] == "soil"          # root-adjacent soil is soil, not a defined rhizosphere (v0.9)
+    assert "ENVO:00005801" not in labels
 
 
 def test_ofn_contains_mappings_labels_and_definitions():

@@ -1,0 +1,20 @@
+\begin{tabular}{@{}rlp{1.9cm}p{4.1cm}p{1.4cm}p{3.1cm}@{}}
+\toprule
+\# & Parameter & Distribution & Reference [low, high] & Unit & Status \\
+\midrule
+1 & H$_2$ rate constant $k_{\mathrm{H_2}}$ & loguniform & 0.001 [0.0001, 0.01] & s$^{-1}$ & modeller assumption \\
+2 & CO rate constant $k_{\mathrm{CO}}$ & loguniform & 0.001 [0.0001, 0.01] & s$^{-1}$ & modeller assumption \\
+3 & air-entry potential $\psi_e$ & loguniform & $-$0.001 [$-$0.01, $-$0.0001] & MPa & modeller assumption \\
+4 & retention exponent $b$ & triangular & 4 [2, 6] & -- & modeller assumption \\
+5 & full-activation potential $\psi_w$ & loguniform & $-$0.1 [$-$0.3, $-$0.03] & MPa & modeller assumption \\
+6 & activation threshold $\psi_d$ & triangular & $-$85 [$-$100, $-$70] & MPa & modeller assumption \\
+7 & activation shape $a$ & triangular & 1 [0.5, 2] & -- & modeller assumption \\
+8 & temperature coefficient $Q_{10}$ & uniform & 2 [1, 2] & -- & modeller assumption \\
+9 & free-air diffusivity (H$_2$) & triangular & $7.7\times10^{-5}$ [$6.16\times10^{-5}$, $9.24\times10^{-5}$] & m$^2$ s$^{-1}$ & modeller assumption \\
+10 & free-air diffusivity (CO) & triangular & $2.1\times10^{-5}$ [$1.68\times10^{-5}$, $2.52\times10^{-5}$] & m$^2$ s$^{-1}$ & modeller assumption \\
+11 & drainage fraction & triangular & 0.5 [0.3, 0.7] & day$^{-1}$ & modeller assumption \\
+12 & field-capacity fraction & triangular & 0.5 [0.4, 0.6] & -- & modeller assumption \\
+13 & porosity $\phi$ & triangular & 0.4 [0.35, 0.5] & -- & modeller assumption \\
+14 & dry-activity floor $a_0$ & loguniform & 0.0071 [0.00097, 0.0516] & -- & derived from measurement \\
+\bottomrule
+\end{tabular}

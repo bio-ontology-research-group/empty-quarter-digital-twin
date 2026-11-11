@@ -107,7 +107,7 @@ def pnum(x: float) -> str:
 
 
 def parameters_table() -> None:
-    reg = json.loads(PARAM_PATH.read_text())["parameters"]
+    reg = [e for e in json.loads(PARAM_PATH.read_text())["parameters"] if e.get("since", "0.8") == "0.8"]   # v0.8 parameters only
     rows = []
     for i, p in enumerate(reg, start=1):
         pname = readable_name(p["id"], latex=True)

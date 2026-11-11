@@ -25,7 +25,7 @@ from reproducibility.v08.paper_figures import (  # noqa: E402
     to_latex,
 )
 
-QDIR = ROOT / "reviews/v08/questions"
+QDIR = ROOT / "reviews/v09/questions"
 PARAM_PATH = ROOT / "data/external/twin_parameter_ranges.json"
 FIG = ROOT / "paper/figures"
 TAB = ROOT / "paper/tables"
@@ -52,6 +52,7 @@ STATUS_LABELS = {
     "modeller_assumption": "modeller assumption",
     "verified_in_source": "verified in source",
     "source_not_checked": "source not checked",
+    "derived_from_measurement": "derived from measurement",
 }
 
 PARAM_UNITS = {
@@ -130,7 +131,7 @@ def parameters_table() -> None:
         + "\n\\bottomrule\n\\end{tabular}\n"
     )
     TAB.mkdir(exist_ok=True)
-    (TAB / "v08_parameters.tex").write_text(t)
+    (TAB / "v09_parameters.tex").write_text(t)
 
 
 def _headline_outcome(doc: dict) -> dict:
@@ -183,7 +184,7 @@ def uq_table() -> None:
         + "\n\\bottomrule\n\\end{tabular}\n"
     )
     TAB.mkdir(exist_ok=True)
-    (TAB / "v08_uq.tex").write_text(t)
+    (TAB / "v09_uq.tex").write_text(t)
 
 
 def sensitivity_figure() -> None:
@@ -291,10 +292,10 @@ def sensitivity_figure() -> None:
 
     FIG.mkdir(exist_ok=True)
     fig.savefig(
-        FIG / "v08_sensitivity.pdf",
+        FIG / "v09_sensitivity.pdf",
         metadata={"CreationDate": None, "ModDate": None, "Producer": None},
     )
-    fig.savefig(FIG / "v08_sensitivity.png", dpi=300, metadata={"Software": None})
+    fig.savefig(FIG / "v09_sensitivity.png", dpi=300, metadata={"Software": None})
     plt.close(fig)
 
 
