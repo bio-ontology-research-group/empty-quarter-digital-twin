@@ -113,5 +113,7 @@ def build(scenario: dict | None, p: Parameters) -> dict:
     water = REFERENCE_INITIAL_WATER_MM if psi is None else equilibrium_water_mm(float(psi), p)
     k = gas_scale(s.get("surface_pressure_hpa"), temp) if s.get("surface_pressure_hpa") is not None else 1.0
     params = p if k == 1.0 else replace(p, h2_mol_m3=p.h2_mol_m3 * k, co_mol_m3=p.co_mol_m3 * k)
+    if psi is not None:          # the air-dry water of the run is held against evaporation (falling-rate model, D8)
+        params = replace(params, air_dry_water_mm=water)
     return {"forcing": forcing, "initial": State(water, 0.0), "params": params, "temp_c": temp, "event_mm": event,
             "gas_scale": k}

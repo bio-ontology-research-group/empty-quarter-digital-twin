@@ -6,7 +6,7 @@ No metagenomic count is interpreted as biomass, activity, or a rate constant.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
-from math import isfinite, log, sqrt, tanh
+from math import exp, isfinite, log, sqrt, tanh
 
 from . import VERSION
 
@@ -23,6 +23,8 @@ class Parameters:
     wet_activation_mpa: float = -.1
     activation_shape: float = 1.
     dry_activity_floor: float = 0.       # residual activation a0 of dry soil; 0 reproduces v0.8
+    evaporable_water_stage2_mm: float = 0.   # W_c: evaporable water at which falling-rate (stage 2) evaporation starts
+    air_dry_water_mm: float = 0.         # W_res: water held at air-dry equilibrium, never evaporated
     q10: float = 2.
     reference_temp_c: float = 25.
     d_h2_m2_s: float = 7.7e-5
@@ -62,6 +64,8 @@ class Parameters:
         for k in ("energy_capture_fraction", "field_capacity_fraction", "drainage_fraction_day", "dry_activity_floor"):
             if not 0 <= getattr(self, k) <= 1:
                 raise ValueError(f"Fraction outside [0,1]: {k}")
+        if self.evaporable_water_stage2_mm < 0 or self.air_dry_water_mm < 0:
+            raise ValueError("Evaporable and air-dry water must be non-negative")
         if self.maintenance_w_m2 is not None and self.maintenance_w_m2 <= 0:
             raise ValueError("Maintenance demand must be measured/specified and positive")
         if self.mechanism not in {"activation_diffusion", "diffusion_only"}:
@@ -96,6 +100,28 @@ def activation(psi_mpa: float | None, p: Parameters) -> float:
     ramp = moisture_ramp(psi_mpa, p)
     a0 = p.dry_activity_floor
     return ramp if a0 == 0 else a0 + (1. - a0)*ramp
+
+
+def evaporation_loss(water_mm: float, demand_mm: float, p: Parameters) -> float:
+    """Actual evaporation over one step from the evaporative demand (two-stage model, FAO-56 chapter 7).
+
+    W_e = water - W_res is the evaporable water above the air-dry equilibrium. Stage 1 (W_e >= W_c) removes the full
+    demand; stage 2 (W_e < W_c) removes it in proportion K_r = W_e / W_c, i.e. dW_e/dt = -E W_e / W_c. The step is
+    integrated analytically (linear draw-down, then exponential decay, switching inside the step), so the loss does
+    not depend on the step length. W_c = 0 and W_res = 0 give min(demand, water), the v0.8 loss."""
+    w_e = water_mm - p.air_dry_water_mm
+    if w_e <= 0. or demand_mm <= 0.:
+        return 0.
+    w_c = p.evaporable_water_stage2_mm
+    if w_c == 0.:
+        return min(demand_mm, w_e)
+    if w_e >= w_c:
+        stage1 = w_e - w_c
+        if demand_mm <= stage1:
+            return demand_mm
+        rest = demand_mm - stage1                       # demand left after reaching W_c, in mm at full rate
+        return stage1 + w_c * (1. - exp(-rest / w_c))
+    return w_e * (1. - exp(-demand_mm / w_c))
 
 
 def deposition_flux(concentration: float, diffusivity: float, k: float, depth: float) -> float:
@@ -206,7 +232,7 @@ def simulate(initial: State, forcing: list[dict], p: Parameters, state_overrides
             previous_water, previous_salt = water, salt
             drainage = max(0., water-capacity*p.field_capacity_fraction)*drain_fraction
             salt_loss = salt*drainage/water if water else 0.
-            loss = min(evap/steps, water-drainage)
+            loss = evaporation_loss(water-drainage, evap/steps, p)
             water = max(0., water-drainage-loss)
             salt = max(0., salt-salt_loss)
             outwater += drainage

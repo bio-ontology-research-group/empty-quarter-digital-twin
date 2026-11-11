@@ -241,6 +241,8 @@ def main():
             "wet_activation_mpa": r"Full-activation endpoint $\psi_w$ (MPa)",
             "activation_shape": r"Activation shape exponent $a$",
             "dry_activity_floor": r"Dry-soil activity floor $a_0$ (residual activation below the dry threshold)",
+            "evaporable_water_stage2_mm": r"Evaporable water at the start of falling-rate evaporation $W_c$ (mm)",
+            "air_dry_water_mm": r"Air-dry water held against evaporation $W_{\mathrm{res}}$ (mm)",
             "q10": r"Temperature response $Q_{10}$",
             "reference_temp_c": r"Reference temperature $T_{\mathrm{ref}}$ ($^\circ\mathrm{C}$)",
             "d_h2_m2_s": r"$\mathrm{H_2}$ free-air diffusivity $D_{0,\mathrm{H_2}}$ ($\mathrm{m}^2\,\mathrm{s}^{-1}$)",
@@ -269,6 +271,13 @@ def main():
         ]
         body += [tex(k.replace("_", " ").capitalize()) + " & " + tex(", ".join(v)) + r" \\" for k, v in model["CBB_step_alternatives"].items()]
         body += [r"\bottomrule\end{longtable}"]
+        body += [r"\section{Taxonomy snapshot}",
+                 "MAG taxonomy is the legacy analytical GTDB snapshot of the companion data descriptor "
+                 "(EQ-TAX-LEGACY-ANALYTICAL-v0), not the canonical GTDB R232 table; the two differ on 1,898 of the 5,438 "
+                 "representatives. The legacy snapshot lists 52 phyla (44 bacterial, 8 archaeal) where R232 lists 51, "
+                 "because it splits Desulfobacterota into Desulfobacterota\\_B and Desulfobacterota\\_I; the other "
+                 "differences are renamed taxa. The phyla used by the twin (Actinomycetota, Thermoplasmatota, "
+                 "Halobacteriota and the remainder) are not affected."]
         (dest / "assumptions.tex").write_text("\n\n".join(body) + "\n")
         rows = []
         for campaign, g in scores.groupby("campaign"):

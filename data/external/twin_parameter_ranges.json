@@ -255,6 +255,26 @@
     "page_or_table": "Jordaan et al. 2020 Results text (950-fold Australian microcosms, Fig. 3c; 1,031-fold Namib/Gobi/Mojave, Fig. 5c-d); data/external/tribbia2026 Tables S7-S8 via reviews/v05/namib_hydration_contrasts.tsv"
    },
    "note": "Derivation: a0 is the ratio of the first-order H2 oxidation rate of native dry soil to that of the same soil after wetting, taking the wetted state as full activation (A = 1). Low end 1/1031 = 9.7e-4: Jordaan et al. 2020 report wetting raised rates 950-fold in South Australian desert microcosms (dry k = 0.0020 +- 0.012 h-1, i.e. the dry rate is not distinguishable from zero) and 1,031-fold in pooled Namib, Gobi and Mojave soils; these numbers are given in the article text (figures 3c and 5c-d), not in its supplementary tables, which hold soil chemistry, sequencing and community data only. High end 1/19.39 = 0.0516: Namib sites C14-2 and C14-4 of Tribbia et al. 2026 (5 dry and 5 wet bottle rates each; wet/dry 41.3-fold [31.1, 56.0] and 19.4-fold [15.6, 24.0], reviews/v05/namib_hydration_contrasts.tsv). Log-uniform because the two sources differ by more than an order of magnitude. Limits: bottle (mass-normalised, headspace) rates, not field fluxes; the dry-state water potential was not measured in either study (Jordaan dry microcosms at 29-45 % RH, Table S1; Namib dry gravimetric water 0.015 g/g); 8 of 10 Namib sites gave no quantifiable dry rate within 1500 h, so the Namib ratios come from the two sites with detectable dry activity and overstate the floor elsewhere; the wetted rate may itself be below full activation, which would make a0 an upper estimate; no Rub' al-Khali measurement exists. value is the geometric midpoint used only as a central value; reference_value 0 reproduces v0.8."
+  },
+  {
+   "id": "evaporable_water_stage2_mm",
+   "dist": "triangular",
+   "low": 0.0,
+   "value": 4.5,
+   "high": 10.0,
+   "unit": "mm",
+   "meaning": "Evaporable water W_c (above air-dry) at which soil evaporation falls below the evaporative demand (start of FAO-56 stage 2); W_c = TEW - REW",
+   "status": "verified_in_source",
+   "since": "0.9",
+   "reference_value": 0.0,
+   "source": {
+    "authors": "Allen RG, Pereira LS, Raes D, Smith M",
+    "year": 1998,
+    "title": "Crop evapotranspiration - Guidelines for computing crop water requirements. FAO Irrigation and Drainage Paper 56",
+    "doi_or_url": "https://www.fao.org/4/x0490e/x0490e0c.htm",
+    "page_or_table": "Chapter 7 (ETc - dual crop coefficient), Table 19 'Typical soil water characteristics for different soil types', row Sand: REW 2-7 mm, TEW (Ze = 0.10 m) 6-12 mm; Eq. 73 (TEW), Eq. 74 (Kr); page number not shown in the HTML edition read on 2026-11-11"
+   },
+   "note": "FAO-56 two-stage evaporation: stage 1 (energy-limited, Kr = 1) until the cumulative depletion reaches REW; stage 2 (falling rate) with evaporation proportional to the water remaining, Kr = (TEW - De)/(TEW - REW). With W_e = TEW - De the evaporable water above air-dry, stage 2 starts at W_e = W_c = TEW - REW and Kr = W_e/W_c. Table 19 gives TEW for Ze = 0.10 m, the model's layer depth (Parameters.depth_m = 0.1), so no depth scaling is needed. Sand: TEW 6-12 mm, REW 2-7 mm; the table does not pair the ranges, so the bounds are the extreme combinations max(0, 6 - 7) = 0 and 12 - 2 = 10 mm with the mode at the midpoints, 9 - 4.5 = 4.5 mm (triangular). Demand is reference evapotranspiration ET0; FAO-56 bounds evaporation plus transpiration by Kc max = 1.05-1.30 times ET0, which the twin does not model (demand = ET0). reference_value 0 reproduces v0.8."
   }
  ]
 }

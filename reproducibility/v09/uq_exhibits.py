@@ -75,9 +75,10 @@ ITEMS = [
     ("Carbon fixation", "Bound, F14Dr1 (g C m-2 yr-1)", "carbon-fixation", "baseline-12mm", 1, "c_fixed_upper_bound_g_m2_yr", None),
 ]
 COLUMNS = [("v083", "v0.8.3"), ("reference_scenario", "Ref.\\ scenario"), ("joint_12mm", "Joint, 12 mm"),
-           ("joint", "Joint"), ("hot_fast", "Hot"), ("mild_slow", "Mild"), ("dry_start", "Dry start"), ("wet_start", "Wetter start"),
+           ("joint_wc0", "Joint, $W_c{=}0$"), ("joint", "Joint"), ("hot_fast", "Hot"), ("mild_slow", "Mild"), ("dry_start", "Dry start"), ("wet_start", "Wetter start"),
            ("small_event", "Small event"), ("large_event", "Large event"), ("joint_nasa", "Joint, 2nd rain product")]
-DESIGN_OF = {"reference_scenario": "process", "joint_12mm": "joint12", "joint": "joint", "joint_nasa": "joint_nasa"}
+DESIGN_OF = {"reference_scenario": "process", "joint_12mm": "joint12", "joint_wc0": "joint_wc0", "joint": "joint",
+             "joint_nasa": "joint_nasa"}
 STRATA = ("hot_fast", "mild_slow", "dry_start", "wet_start", "small_event", "large_event")
 
 

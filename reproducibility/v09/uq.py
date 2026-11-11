@@ -90,7 +90,8 @@ def run_task(tasks, idx: int, out_dir: Path) -> Path:
 
 def central_params() -> dict:
     from eq_biodt.v03.uq_inputs import load_parameter_ranges
-    return {"dry_activity_floor": float(load_parameter_ranges()["dry_activity_floor"]["value"])}
+    reg = load_parameter_ranges()
+    return {k: float(e["value"]) for k, e in reg.items() if e.get("since", "0.8") != "0.8"}   # a0, W_c at central values
 
 
 def strata_masks(inps, base_rows: np.ndarray) -> dict[str, np.ndarray]:

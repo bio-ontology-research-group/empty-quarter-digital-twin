@@ -152,7 +152,7 @@ def _add_pct_level_macros(
     _add_answer_macros(macros, prefix, out, desc)
 
 
-ANSWER_NAMES = {"reference_scenario": "RefScen", "joint_12mm": "JointTwelve", "joint_nasa": "JointNasa"}
+ANSWER_NAMES = {"reference_scenario": "RefScen", "joint_12mm": "JointTwelve", "joint_wc0": "JointWcZero", "joint_nasa": "JointNasa"}
 STRATUM_NAMES = {"hot_fast": "HotFast", "mild_slow": "MildSlow", "dry_start": "DryStart", "wet_start": "WetStart",
                  "small_event": "SmallEvent", "large_event": "LargeEvent"}
 

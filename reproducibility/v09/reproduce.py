@@ -53,6 +53,8 @@ def main(argv=None) -> int:
     if args.raw is not None:
         from reproducibility.v09.uq import gather
         step("gather", lambda: gather(args.raw, jobs=int(__import__("os").environ.get("SLURM_CPUS_PER_TASK", "1"))))
+    from reproducibility.v09 import floor_share
+    step("floor_share", lambda: floor_share.main(["--jobs", __import__("os").environ.get("SLURM_CPUS_PER_TASK", "1")]))
     from reproducibility.v09.questions import build_questions
     step("questions", build_questions)
     from reproducibility.v09.paper_numbers import write_numbers_tex

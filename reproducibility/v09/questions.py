@@ -44,7 +44,8 @@ from reproducibility.v09.texts import (  # noqa: E402
 DEFAULT_UQ_DIR = ROOT / "reviews" / "v09" / "uq" / "joint"
 DEFAULT_OUT_DIR = ROOT / "reviews" / "v09" / "questions"
 UQ_ROOT = ROOT / "reviews" / "v09" / "uq"
-ANSWER_DESIGNS = {"reference_scenario": "process", "joint_12mm": "joint12", "joint": "joint", "joint_nasa": "joint_nasa"}
+ANSWER_DESIGNS = {"reference_scenario": "process", "joint_12mm": "joint12", "joint_wc0": "joint_wc0", "joint": "joint",
+                  "joint_nasa": "joint_nasa"}
 
 
 def _load_design_docs(slug: str) -> dict[str, dict]:

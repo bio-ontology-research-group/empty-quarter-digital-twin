@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 V09 = ROOT / "reviews/v09"
 OUT = ROOT / "reviews/review-2026-11-10/v09_results.md"
 COLS = [("v083", "v0.8.3"), ("reference_scenario", "v0.9 ref. scenario"), ("joint_12mm", "joint, 12 mm"),
-        ("joint", "joint"), ("hot_fast", "hot+fast"), ("mild_slow", "mild+slow"), ("dry_start", "dry start"),
+        ("joint_wc0", "joint, W_c = 0 (v0.9 as first delivered)"), ("joint", "joint, sampled W_c (primary)"), ("hot_fast", "hot+fast"), ("mild_slow", "mild+slow"), ("dry_start", "dry start"),
         ("wet_start", "wetter start"), ("small_event", "small event"), ("large_event", "large event"),
         ("joint_nasa", "joint, 2nd rain product")]
 
