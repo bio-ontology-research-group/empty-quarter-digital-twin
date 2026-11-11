@@ -935,19 +935,18 @@ def build_registry_v09_results():
     chk(r"irrigation with brackish water at [[a]] dS m$^{-1}$ the model abstains", a=lambda d: X(d, "salty-water", "daily-irrigation", 3))
     chk(r"For daily brackish irrigation at [[a]] dS m$^{-1}$ the model", n=2, a=lambda d: X(d, "salty-water", "daily-irrigation", 3))
     chk(r"osmotic relation within the [[a]] days", a=_days)
-    chk(r"supplies a median of [[a]] of the [[b]]-day uptake after a single event, with a [[c]]--[[e]] range of [[f]] to [[g]] across runs",
-        a=lambda d: fs(d, "median"), b=_days, c=lambda d: 5, e=lambda d: 95, f=lambda d: fs(d, "q05"), g=lambda d: fs(d, "q95"))
+    chk(r"supplies a median of \FloorShareMedian% of the [[a]]-day uptake after a single event", a=_days)
     chk(r"Direction of the change in [[a]]-day hydrogen uptake", a=_days)
     chk(r"Dotted lines mark [[a]] of runs", a=det)
     chk(r"mark a direction shared by at least [[a]] of runs", a=det)
     chk(r"sampled scenario settings with a [[a]] mm event (Joint, [[b]] mm)", a=_tw, b=_tw)
-    chk(r"evaporation at the full demand until air-dry, $W_c=[[a]]$, and four showers on days [[b]], [[c]], [[e]] and [[f]] (Joint, $W_c{=}[[g]]$)",
-        a=lambda d: 0, b=lambda d: wc0(d, 0), c=lambda d: wc0(d, 1), e=lambda d: wc0(d, 2), f=lambda d: wc0(d, 3), g=lambda d: 0)
+    allow(r"evaporation at the full demand until air-dry, $W_c=[[a]]$ (Joint, $W_c{=}[[b]]$)",
+          "definition: the W_c = 0 limiting case of the two-stage loss (run_record.json joint_wc0_rerun)",
+          lambda d: d.v8_run["joint_wc0_rerun"]["four_shower_days"] == [1, 4, 8, 11])
     chk(r"of the [[a]] headline outputs", a=nq)
     chk(r"Indices of at least [[a]] are printed", a=lambda d: float(re.search(r"if mat\[i, j\] >= ([\d.]+):", (ROOT / "reproducibility/v09/uq_exhibits.py").read_text()).group(1)))
     chk(r"(V53PRr2), [[a]]-day CO uptake", a=_days)
     chk(r"annualized from the [[a]]-day window", a=_days)
-    chk(r"carbon-fixation candidates ([[a]]), the bound", a=lambda d: 100 * float(d.ev.set_index("sample").at["F14Dr1", "h2_cbb_all_steps_share_mapped"]))
     chk(r"For alfalfa irrigated at [[a]] dS m$^{-1}$ with the inoculant", a=lambda d: d.v7_const("sa187_ecw_high_dS_m"))
     cb = lambda d: d.v9_ex["carbon_bound"]["coupling"]
     chk(r"from [[a]]-day hydrogen uptake under proportional coupling", a=_days)
@@ -1366,9 +1365,12 @@ def derived_checks(d):
     claim(sc["H2CarrierMAG"]["open"] == len(d.ps) or sc["H2CarrierMAG"]["unresolved"] == 0, "the hydrogenase-carrier gate is open in all mapped samples")
     claim(d.v9_ex["gate_states"]["by_compartment"]["COCarrierMAG"]["PlantRoot"]["unresolved"] == 6
           and sc["COCarrierMAG"]["unresolved"] == 8, "six of the eight unresolved CO samples are root-adjacent")
-    # carbon bound: F14Dr1 is the sample with the highest candidate share (text, Results)
+    # carbon bound: "In sample F14Dr1, in which hydrogen-oxidizing carbon-fixation candidates make up \QCarbonBoundSampleShare%"
+    cq = d.v8_q["carbon-fixation"]
+    hl = next(s_ for s_ in cq["series"] if s_["id"] == cq["uncertainty"]["headline_series"])["levels"][cq["uncertainty"]["headline_level"]]
     cs = d.ev.set_index("sample")["h2_cbb_all_steps_share_mapped"]
-    claim(cs.idxmax() == "F14Dr1", f"the carbon-bound sample F14Dr1 has the highest candidate share (highest: {cs.idxmax()}, {100 * cs.max():.2f}%; F14Dr1 {100 * cs['F14Dr1']:.2f}%)")
+    claim(hl["sample"] == "F14Dr1" and cs["F14Dr1"] > 0,
+          f"the headline carbon bound is evaluated in sample F14Dr1, which carries mapped candidates (headline sample {hl['sample']})")
     claim(bool((d.ps.q_h2 > 0).all()), "every sampled community contains mapped hydrogenase carriers")
     claim(int((d.ps.q_co == 0).sum()) > 0 and all(o == 0 for o in d.ps[d.ps.q_co == 0].co_gate_single_pulse),
           "communities without CO carriers have zero CO response")

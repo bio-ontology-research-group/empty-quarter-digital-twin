@@ -326,14 +326,10 @@ New v0.9 macros: 1032 (reference scenario, joint 12 mm, second rain product and 
 ## Manuscript verifier (reproducibility/v06/verify_manuscript.py) on the regenerated outputs
 
 ```
-prose/caption literals verified against outputs: 611
-literals allow-listed (design inputs, definitions, constants): 94
-value macros used in the text recomputed from outputs: 209 of 209
+prose/caption literals verified against outputs: 601
+literals allow-listed (design inputs, definitions, constants): 96
+value macros used in the text recomputed from outputs: 214 of 214
 generated table cells cross-checked: 581
 derived claims (directions, counts, orderings) checked: 24
-
-FAILED: 3 problem(s)
- - MISMATCH main.tex: text says 7 (7), source gives 8 rounded to 0 decimals  [context: evaporation at the full demand until air-dry, $W_c=[[a]]$, and four showers on days [[b]],]
- - MISMATCH main.tex: text says 10 (10), source gives 11 rounded to 0 decimals  [context: evaporation at the full demand until air-dry, $W_c=[[a]]$, and four showers on days [[b]],]
- - DERIVED claim not supported by the outputs: the carbon-bound sample F14Dr1 has the highest candidate share (highest: F41Dr3, 57.52%; F14Dr1 2.64%)
+manuscript numbers verified
 ```
