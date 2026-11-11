@@ -1,55 +1,55 @@
 {
  "schema": "eq-biodt twin scenario ranges v1",
  "note": "Scenario settings of the 14-day question baseline as sampled inputs (v0.9). Ranges are p05-p95 of site-visit measurements or reanalysis at the sampled sites; reference_value is the v0.8 setting.",
- "source_sha256": "b6e981b16bc0107bc7b01b2874f194c84eba5a941be37c3230c848bc22f9bd5d",
+ "source_sha256": "a480c7a43c80821d3616ef304e2a047d26dd25ce5f632caf4554eae2f4338710",
  "inputs": [
   {
    "id": "temp_c",
    "dist": "empirical",
    "unit": "degC",
-   "low": 17.025,
-   "value": 30.3,
-   "high": 39.4,
+   "low": 18.624999999999996,
+   "value": 32.55625,
+   "high": 41.583333333333336,
    "quantiles": {
-    "p05": 17.025,
-    "p25": 23.3,
-    "p50": 30.3,
-    "p75": 35.7,
-    "p95": 39.4
+    "p05": 18.624999999999996,
+    "p25": 24.808333333333326,
+    "p50": 32.55625,
+    "p75": 37.84583333333334,
+    "p95": 41.583333333333336
    },
    "status": "reanalysis_at_sites",
    "reference_value": 25.0,
    "meaning": "Soil temperature of the 14-day scenario (constant over the window)",
    "source": {
     "registry": "data/external/scenario_ranges.json",
-    "id": "temp_c_reanalysis_daily_mean_2m",
-    "detail": "companion metadata/climate/daily_weather_canonical.tsv, column Mean_Temp_C (Open-Meteo archive variable temperature_2m_mean per metadata/climate/climate_acquisition_frozen.json); DP citation: openmeteo, 'Open-Meteo: free weather API', https://open-meteo.com/, 2024 (sn-bibliography.bib); descriptor 02_methods.tex:202"
+    "id": "soil_temp_c",
+    "detail": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable soil_temperature_0_to_7cm (hourly, aggregated here); same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)"
    },
-   "note": "Sampled from temp_c_reanalysis_daily_mean_2m (year-round daily series; visit air temperatures are daytime and are a check only). Open-Meteo archive DAILY MEAN 2 m air temperature (24 h mean, day and night) over 66 sites x full years 2022-2025 (site-days pooled, not independent). The model behind Open-Meteo is not recorded in the file (climate_acquisition_frozen.json 'unrecoverable': model/dataset version); a sibling file outside this repo and the companion repo states the frozen record is Open-Meteo 'best_match', which blends ERA5 with ECMWF IFS (INFERRED, /home/leechuck/Documents/papers/empty-quarter-mags/lifeonair/code/fetch_era5_2025.py). So this is NOT pure ERA5. Air, not soil; daily mean (lower than daytime visit values)."
+   "note": "Sampled from soil_temp_c (year-round daily means of reanalysis soil temperature 0-7 cm; visit air temperatures are daytime and are a check only; the Q10 domain 0-50 C still refuses warmer regimes). daily MEAN of hourly soil temperature 0-7 cm, site-days pooled, 66 sites x 2022-2025. Reanalysis (ERA5-Land family, inferred) 0-7 cm layer; a gridded estimate, never validated against soil temperature at these sites (none measured). The model layer is 0-10 cm. The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved)."
   },
   {
    "id": "evaporation_mm",
    "dist": "empirical",
    "unit": "mm/day",
-   "low": 1.0,
-   "value": 1.0,
-   "high": 1.0,
+   "low": 4.19,
+   "value": 7.93,
+   "high": 11.17,
    "quantiles": {
-    "p05": 1.0,
-    "p25": 1.0,
-    "p50": 1.0,
-    "p75": 1.0,
-    "p95": 1.0
+    "p05": 4.19,
+    "p25": 5.8,
+    "p50": 7.93,
+    "p75": 9.37,
+    "p95": 11.17
    },
-   "status": "not_available",
+   "status": "reanalysis_at_sites",
    "reference_value": 1.0,
-   "meaning": "Prescribed evaporative demand (placeholder until a reanalysis ET0 entry exists)",
+   "meaning": "Prescribed evaporative demand; the bucket removes it only while water is available, so reference evapotranspiration (ET0) is the analogue of this demand",
    "source": {
     "registry": "data/external/scenario_ranges.json",
     "id": "evaporation_mm_day",
-    "detail": ""
+    "detail": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable daily et0_fao_evapotranspiration; same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)"
    },
-   "note": "PLACEHOLDER: no evaporation entry is available yet; held at the v0.8 value and not sampled."
+   "note": "Reference evapotranspiration from reanalysis at the sites, used as the evaporative demand. FAO-56 Penman-Monteith REFERENCE evapotranspiration (ET0, short grass, unlimited water) from the Open-Meteo archive: an atmospheric-demand analogue of the model's potential evaporation cap, NOT actual soil evaporation of bare sand (which is a fraction of ET0 and is limited by water). Site-days pooled over 66 sites x 2022-2025 (not independent). Not measured at the sites; computed by the provider from gridded reanalysis fields. The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved)."
   },
   {
    "id": "psi_air_dry_mpa",

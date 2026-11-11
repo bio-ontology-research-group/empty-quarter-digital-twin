@@ -16,7 +16,7 @@ OUT = ROOT / "data/external/twin_scenario_ranges.json"
 KNOTS = ("p05", "p25", "p50", "p75", "p95")
 REFERENCE = {"temp_c": 25.0, "evaporation_mm": 1.0, "psi_air_dry_mpa": None, "surface_pressure_hpa": None,
              "event_mm": 12.0, "event_mm_nasapower": 12.0}
-TEMP_PREFERENCE = ("temp_c_era5land_soil_0_7cm", "temp_c_era5_soil_level1", "temp_c_soil_0_7cm",
+TEMP_PREFERENCE = ("soil_temp_c", "temp_c_era5land_soil_0_7cm", "temp_c_era5_soil_level1", "temp_c_soil_0_7cm",
                    "temp_c_reanalysis_daily_mean_2m")
 
 
@@ -39,7 +39,7 @@ def build() -> dict:
     temp_id = next(i for i in TEMP_PREFERENCE if _available(by.get(i)))
     out.append(_entry("temp_c", by[temp_id], unit="degC", reference=25.0,
                       meaning="Soil temperature of the 14-day scenario (constant over the window)",
-                      note=f"Sampled from {temp_id} (year-round daily series; visit air temperatures are daytime and are a check only)."))
+                      note=f"Sampled from {temp_id} (year-round daily means of reanalysis soil temperature 0-7 cm; visit air temperatures are daytime and are a check only; the Q10 domain 0-50 C still refuses warmer regimes)."))
     ev = by.get("evaporation_mm_day")
     if _available(ev):
         out.append(_entry("evaporation_mm", ev, unit="mm/day", reference=1.0,

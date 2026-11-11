@@ -1,0 +1,1203 @@
+{
+ "schema": "scenario_ranges/1",
+ "generated_by": "reviews/review-2026-11-10/derive_scenario_ranges.py",
+ "model_domain": {
+  "temp_c": [
+   0,
+   50
+  ]
+ },
+ "inputs": {
+  "companion_repo": "/home/leechuck/Public/software/empty-quarter-ecology-data",
+  "n_visit_rows": 274,
+  "openmeteo_download": {
+   "n_sites": 66,
+   "accessed_utc_min": "2026-11-11T09:16:31+00:00",
+   "accessed_utc_max": "2026-11-11T09:45:53+00:00",
+   "response_top_level_keys": [
+    "daily",
+    "daily_units",
+    "elevation",
+    "generationtime_ms",
+    "hourly",
+    "hourly_units",
+    "latitude",
+    "longitude",
+    "timezone",
+    "timezone_abbreviation",
+    "utc_offset_seconds"
+   ],
+   "model_named_in_response": false,
+   "example_request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.14977&longitude=45.16651&start_date=2022-01-01&end_date=2025-12-31&daily=et0_fao_evapotranspiration,temperature_2m_mean,temperature_2m_max,precipitation_sum&hourly=soil_temperature_0_to_7cm,soil_moisture_0_to_7cm&timezone=auto"
+  }
+ },
+ "settings": [
+  {
+   "id": "temp_c",
+   "unit": "degC",
+   "low": 20.0,
+   "value": 35.2,
+   "high": 49.4,
+   "dist": "empirical",
+   "n": 273,
+   "quantiles": {
+    "p05": 24.36,
+    "p25": 31.3,
+    "p50": 35.2,
+    "p75": 38.5,
+    "p95": 43.044
+   },
+   "status": "measured_at_site_visits",
+   "source": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; column temperature_c",
+   "note": "AIR temperature (instrument unstated) recorded at the moment of each site visit, rows with a value only; visits are daytime (local hour 5-18, median 11), so this is biased toward daytime and the campaign seasons (Trips 1-5, Mar 2023-Oct 2025); soil temperature was NOT measured. Proxy for soil temperature in the model's 0-50 C Q10 domain; the 10 cm soil layer is damped and lagged against air, so daytime surface soil can exceed air and 10 cm temperature is lower in daytime and warmer at night. Trip 2 temperatures come from QC-confirmed shifted-column rows (8 rows). low/high are min/max of the observations.",
+   "extra": {
+    "per_expedition": {
+     "Trip 1 (2023)": {
+      "n": 64,
+      "median": 31.799999999999997,
+      "min": 20.0,
+      "max": 38.4
+     },
+     "Trip 1 auxiliary/revisit (2023)": {
+      "n": 14,
+      "median": 33.9,
+      "min": 21.8,
+      "max": 37.3
+     },
+     "Trip 2 (2023)": {
+      "n": 8,
+      "median": 38.900000000000006,
+      "min": 34.5,
+      "max": 41.9
+     },
+     "Trip 3 (2024)": {
+      "n": 65,
+      "median": 31.6,
+      "min": 21.9,
+      "max": 49.4
+     },
+     "Trip 4 (2024)": {
+      "n": 60,
+      "median": 41.94,
+      "min": 30.83,
+      "max": 44.28
+     },
+     "Trip 5 (2025)": {
+      "n": 62,
+      "median": 35.55,
+      "min": 26.4,
+      "max": 42.8
+     }
+    },
+    "visit_hour_local_quantiles": {
+     "p05": 6.0,
+     "p25": 9.0,
+     "p50": 11.0,
+     "p75": 14.0,
+     "p95": 16.0
+    },
+    "visit_hour_range": [
+     5,
+     18
+    ],
+    "fraction_T_gt_50": 0.0,
+    "fraction_T_ge_45": 0.0036496350364963502,
+    "qc_status_counts": {
+     "source_as_recorded": 248,
+     "confirmed_source_workbook": 14,
+     "confirmed_shifted_column": 8,
+     "confirmed_copied_adjacent_site": 2,
+     "confirmed_copied_adjacent_site,confirmed_source_workbook": 1,
+     "quarantined_out_of_range": 1
+    },
+    "rows_total": 274
+   },
+   "use": "daytime_check_not_for_sampling"
+  },
+  {
+   "id": "temp_c_reanalysis_daily_mean_2m",
+   "unit": "degC",
+   "low": 10.6,
+   "value": 30.3,
+   "high": 42.5,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 17.025,
+    "p25": 23.3,
+    "p50": 30.3,
+    "p75": 35.7,
+    "p95": 39.4
+   },
+   "status": "reanalysis_at_sites",
+   "source": "companion metadata/climate/daily_weather_canonical.tsv, column Mean_Temp_C (Open-Meteo archive variable temperature_2m_mean per metadata/climate/climate_acquisition_frozen.json); DP citation: openmeteo, 'Open-Meteo: free weather API', https://open-meteo.com/, 2024 (sn-bibliography.bib); descriptor 02_methods.tex:202",
+   "note": "Open-Meteo archive DAILY MEAN 2 m air temperature (24 h mean, day and night) over 66 sites x full years 2022-2025 (site-days pooled, not independent). The model behind Open-Meteo is not recorded in the file (climate_acquisition_frozen.json 'unrecoverable': model/dataset version); a sibling file outside this repo and the companion repo states the frozen record is Open-Meteo 'best_match', which blends ERA5 with ECMWF IFS (INFERRED, /home/leechuck/Documents/papers/empty-quarter-mags/lifeonair/code/fetch_era5_2025.py). So this is NOT pure ERA5. Air, not soil; daily mean (lower than daytime visit values).",
+   "extra": {
+    "by_season": {
+     "DJF": {
+      "median": 19.9,
+      "p05": 14.4,
+      "p95": 25.2
+     },
+     "MAM": {
+      "median": 30.6,
+      "p05": 22.2,
+      "p95": 36.6
+     },
+     "JJA": {
+      "median": 37.7,
+      "p05": 33.4,
+      "p95": 40.5
+     },
+     "SON": {
+      "median": 30.0,
+      "p05": 22.1,
+      "p95": 37.0
+     }
+    },
+    "n_sites": 66,
+    "years": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "visit_day_comparison": {
+     "n_matched": 256,
+     "visit_air_minus_daily_mean_quantiles": {
+      "p05": -2.402499999999998,
+      "p25": 2.374999999999999,
+      "p50": 5.0500000000000025,
+      "p75": 7.800000000000001,
+      "p95": 11.399999999999999
+     },
+     "visit_air_minus_daily_mean_mean": 4.9526171875000005
+    },
+    "sampling_rule": "year-round prior: p05-p95 of the daily series (supervisor decision); visit air temperature kept as a daytime check"
+   },
+   "use": "for_sampling",
+   "sampling_low": 17.025,
+   "sampling_high": 39.4
+  },
+  {
+   "id": "temp_c_era5_2m",
+   "unit": "degC",
+   "low": null,
+   "value": null,
+   "high": null,
+   "dist": null,
+   "n": 0,
+   "quantiles": {
+    "p05": null,
+    "p25": null,
+    "p50": null,
+    "p75": null,
+    "p95": null
+   },
+   "status": "not_available",
+   "source": "looked in: companion metadata/climate/*, this repo data/processed/*.parquet (all columns), data/sources, data/external; only ERA5-labelled items are era5_cell identifiers, map_era5_mm and precipitation window sums (P*_era5*), no ERA5 temperature",
+   "note": "No ERA5 2 m temperature series exists in the two repositories. Closest available: temp_c_reanalysis_daily_mean_2m (Open-Meteo) and sites-cube mat_c (annual mean, product unlabelled)."
+  },
+  {
+   "id": "relative_humidity",
+   "unit": "percent",
+   "low": 9.5,
+   "value": 20.45,
+   "high": 62.5,
+   "dist": "empirical",
+   "n": 264,
+   "quantiles": {
+    "p05": 12.515,
+    "p25": 16.2,
+    "p50": 20.45,
+    "p75": 25.924999999999997,
+    "p95": 40.449999999999996
+   },
+   "status": "measured_at_site_visits",
+   "source": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; column relative_humidity_pct",
+   "note": "Relative humidity of the AIR at the visit (Trips 1, 3, 4, 5; Trip 2 recorded temperature only). Daytime, hours 5-18. Proxy for the air-dry end state of the surface soil only if the soil is in vapour equilibrium with air, which the data do not establish. One row has humidity quarantined as out of range (qc_status quarantined_out_of_range) and is excluded if its value is empty.",
+   "extra": {
+    "per_expedition": {
+     "Trip 1 (2023)": {
+      "n": 64,
+      "median": 28.549999999999997,
+      "min": 14.4,
+      "max": 62.5
+     },
+     "Trip 1 auxiliary/revisit (2023)": {
+      "n": 14,
+      "median": 23.0,
+      "min": 17.7,
+      "max": 61.9
+     },
+     "Trip 2 (2023)": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+     },
+     "Trip 3 (2024)": {
+      "n": 65,
+      "median": 19.0,
+      "min": 9.5,
+      "max": 55.0
+     },
+     "Trip 4 (2024)": {
+      "n": 60,
+      "median": 16.5,
+      "min": 11.6,
+      "max": 31.8
+     },
+     "Trip 5 (2025)": {
+      "n": 61,
+      "median": 19.7,
+      "min": 10.1,
+      "max": 36.3
+     }
+    }
+   }
+  },
+  {
+   "id": "psi_air_dry_mpa",
+   "unit": "MPa",
+   "low": -350.70563784920745,
+   "value": -227.29137965860076,
+   "high": -63.7952856628566,
+   "dist": "empirical",
+   "n": 264,
+   "quantiles": {
+    "p05": -301.4947058304201,
+    "p25": -258.02218415741714,
+    "p50": -227.29137965860076,
+    "p75": -190.9079083499394,
+    "p95": -125.95608846009924
+   },
+   "status": "derived_from_measurement",
+   "source": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; columns temperature_c, relative_humidity_pct; formula constants R from src/eq_biodt/v03/process.py:212, Vw=1.8e-5 m3/mol",
+   "note": "psi = (R*T/Vw)*ln(RH/100), per visit with that visit's air temperature (T in K), in MPa; visits having both T and RH. Equilibrium water potential of the air, used as an air-dry soil potential (matric+osmotic total) ONLY IF the soil equilibrates with ambient air (INFERRED, not measured; soil moisture was not measured). Vw is a physical constant not read from a file (sensitivity +-0.4 % for 18.0-18.07 cm3/mol). Model dry threshold is -70 to -100 MPa, i.e. RH about 61-50 % at 35 C. 'low' is the most negative.",
+   "extra": {
+    "fraction_psi_above_minus70": 0.011363636363636364,
+    "fraction_psi_above_minus100": 0.03409090909090909,
+    "RH_at_psi_minus70_and_minus100_at_35C_percent": [
+     61.153458637676316,
+     49.53214979114312
+    ]
+   }
+  },
+  {
+   "id": "surface_pressure_hpa",
+   "unit": "hPa",
+   "low": 894.0,
+   "value": 972.0,
+   "high": 998.0,
+   "dist": "empirical",
+   "n": 201,
+   "quantiles": {
+    "p05": 920.0,
+    "p25": 948.0,
+    "p50": 972.0,
+    "p75": 986.0,
+    "p95": 994.0
+   },
+   "status": "measured_at_site_visits",
+   "source": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; column pressure_mbar (field logs in hPa = mbar; DP multiplies by 100 to Pa)",
+   "note": "Station air pressure at visits, Trips 1, 3, 5 only (Trips 2 and 4 missing, so no coverage of the hottest campaigns); instrument unnamed. Pressure depends on altitude (73-975 m).",
+   "extra": {
+    "per_expedition": {
+     "Trip 1 (2023)": {
+      "n": 63,
+      "median": 970.0,
+      "min": 928.0,
+      "max": 992.0
+     },
+     "Trip 1 auxiliary/revisit (2023)": {
+      "n": 15,
+      "median": 980.0,
+      "min": 934.0,
+      "max": 992.0
+     },
+     "Trip 2 (2023)": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+     },
+     "Trip 3 (2024)": {
+      "n": 61,
+      "median": 978.0,
+      "min": 898.0,
+      "max": 998.0
+     },
+     "Trip 4 (2024)": {
+      "n": 0,
+      "median": null,
+      "min": null,
+      "max": null
+     },
+     "Trip 5 (2025)": {
+      "n": 62,
+      "median": 967.0,
+      "min": 894.0,
+      "max": 992.0
+     }
+    }
+   }
+  },
+  {
+   "id": "gas_scale_vs_model_air",
+   "unit": "dimensionless",
+   "low": 0.8839539949157963,
+   "value": 0.9505685963840212,
+   "high": 1.004157084731902,
+   "dist": "empirical",
+   "n": 200,
+   "quantiles": {
+    "p05": 0.8935037527475135,
+    "p25": 0.9297341892796435,
+    "p50": 0.9505685963840212,
+    "p75": 0.9648786242705719,
+    "p95": 0.9786821320120789
+   },
+   "status": "derived_from_measurement",
+   "source": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; columns pressure_mbar, temperature_c; model constants from src/eq_biodt/v03/process.py (h2_mol_m3, reference_temp_c) and data/external/composition_constants.json (h2_background_ppm 0.53)",
+   "note": "Factor multiplying the model's atmospheric concentrations (H2 2.13e-5, CO 4.02e-6 mol m-3) assuming constant mole fraction: s = [P/(R*T_visit)] / n_model, with n_model = 2.13e-5/0.53e-6 = 40.19 mol m-3 of air (INFERRED: the model constant implies this air density, equal to 1013.25 hPa at 30 C or 996 hPa at 25 C). Uses visit air temperature (daytime) and visit pressure; n=visits with both. Mole fraction constancy at altitude is assumed (true for H2 within the 0.53 ppm background). Cancels in paired percentage changes.",
+   "extra": {
+    "n_model_mol_m3": 40.18867924528302
+   }
+  },
+  {
+   "id": "gas_scale_vs_1013hPa_25C",
+   "unit": "dimensionless",
+   "low": 0.8691320857203642,
+   "value": 0.9346297109887747,
+   "high": 0.9873196415918165,
+   "dist": "empirical",
+   "n": 200,
+   "quantiles": {
+    "p05": 0.878521715712585,
+    "p25": 0.9141446497689314,
+    "p50": 0.9346297109887747,
+    "p75": 0.9486997920736382,
+    "p95": 0.9622718462106593
+   },
+   "status": "derived_from_measurement",
+   "source": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; columns pressure_mbar, temperature_c; model constants from src/eq_biodt/v03/process.py (h2_mol_m3, reference_temp_c) and data/external/composition_constants.json (h2_background_ppm 0.53)",
+   "note": "Same as gas_scale_vs_model_air but against the task-stated reference 1013.25 hPa at the model reference temperature 25 C (n_ref = 40.87 mol m-3): s = (P/T_visit)/(1013.25 hPa/298.15 K). The model's own constant is not that density (see gas_scale_vs_model_air).",
+   "extra": {
+    "n_ref_mol_m3": 40.874044524329435,
+    "pressure_only_factor_quantiles": {
+     "p05": 0.9078707130520602,
+     "p25": 0.9356032568467801,
+     "p50": 0.9583024919812485,
+     "p75": 0.9731063409819887,
+     "p95": 0.9810017271157168
+    }
+   }
+  },
+  {
+   "id": "rain_daily_mm_openmeteo",
+   "unit": "mm/day",
+   "low": 0.0,
+   "value": 0.0,
+   "high": 112.5,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p95": 0.0
+   },
+   "status": "reanalysis_at_sites",
+   "source": "companion metadata/climate/daily_weather_canonical.tsv, column Precip_mm (identical to Rain_mm in all rows); dataset citation (descriptor): openmeteo, https://open-meteo.com/ (2024); descriptor 02_methods.tex:202",
+   "note": "Daily precipitation, Open-Meteo archive, 66 sites x 2022-2025 (site-days pooled; spatially and serially correlated). Reanalysis grid-cell value, not gauge; a desert point value differs from the site by km-scale convective rain. value is the median over ALL days (zero), so use extra.wet_day_amount quantiles for the event-size distribution. Model/version unrecoverable and the default best-match model changes over time (re-query not reproducible, per the sibling file named in temp_c_reanalysis_daily_mean_2m). Proxy for event depth and frequency feeding the 12 mm baseline event.",
+   "extra": {
+    "n_site_days": 96426,
+    "n_sites": 66,
+    "years": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "product": "Open-Meteo archive precipitation_sum (all 66 sites)",
+    "exceedance_fraction_of_site_days": {
+     ">=0.1mm": 0.02905855267251571,
+     ">=1mm": 0.012849231535063158,
+     ">=2.34mm": 0.008306888183684899,
+     ">=5mm": 0.004531972704457304,
+     ">=12mm": 0.0013585547466450957
+    },
+    "n_site_days_ge": {
+     "0.1": 2802,
+     "1": 1239,
+     "2.34": 801,
+     "5": 437,
+     "12": 131
+    },
+    "wet_day_amount_mm_quantiles_ge0p1": {
+     "p05": 0.1,
+     "p25": 0.2,
+     "p50": 0.7,
+     "p75": 2.9,
+     "p95": 11.2
+    },
+    "wet_day_amount_mm_quantiles_ge2p34": {
+     "p05": 2.5,
+     "p25": 3.5,
+     "p50": 5.4,
+     "p75": 9.2,
+     "p95": 25.9
+    },
+    "annual_total_mm_quantiles_per_site_year": {
+     "p05": 1.6999999999999997,
+     "p25": 11.549999999999999,
+     "p50": 26.1,
+     "p75": 39.15,
+     "p95": 81.78
+    },
+    "n_site_years": 264,
+    "annual_total_mm_max": 305.7,
+    "site_years_with_zero_rain": 0,
+    "wet_days_ge0p1_per_year_quantiles": {
+     "p05": 3.0,
+     "p25": 7.0,
+     "p50": 10.0,
+     "p75": 14.0,
+     "p95": 19.0
+    },
+    "days_ge1mm_per_year_median": 5.0,
+    "events_consecutive_wet_days": {
+     "definition": "maximal run of days >=0.1 mm with run total >=2.34 mm",
+     "n_events": 602,
+     "run_length_days_quantiles": {
+      "p05": 1.0,
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "p95": 5.0
+     },
+     "run_total_mm_quantiles": {
+      "p05": 2.6,
+      "p25": 3.9,
+      "p50": 6.4,
+      "p75": 11.1,
+      "p95": 49.20499999999988
+     },
+     "fraction_single_day": 0.3554817275747508
+    },
+    "window14_from_day_ge2p34": {
+     "definition": "14 days starting on a day >=2.34 mm: wet days (>=0.1) and total mm",
+     "n_windows": 789,
+     "wet_days_quantiles": {
+      "p05": 1.0,
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 4.0,
+      "p95": 6.0
+     },
+     "total_mm_quantiles": {
+      "p05": 2.9,
+      "p25": 4.9,
+      "p50": 9.2,
+      "p75": 17.8,
+      "p95": 76.41999999999994
+     }
+    }
+   }
+  },
+  {
+   "id": "rain_daily_mm_nasapower",
+   "unit": "mm/day",
+   "low": 0.0,
+   "value": 0.0,
+   "high": 28.54,
+   "dist": "empirical",
+   "n": 87660,
+   "quantiles": {
+    "p05": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p95": 0.31
+   },
+   "status": "reanalysis_at_sites",
+   "source": "companion metadata/climate/nasa_power_daily_precipitation.tsv.gz column Precip_mm (manifest: parameter PRECTOTCORR, mm/day); descriptor 02_methods.tex:204; NASA POWER dataset citation: NOT given in the descriptor text or its bibliography (grep of sn-bibliography.bib finds no POWER entry); pointer only: https://power.larc.nasa.gov/ (from rain_event_product_exposures.manifest.json)",
+   "note": "Daily bias-corrected precipitation (PRECTOTCORR; IMERG/MERRA-2 based, INFERRED from product name, not stated in files) at sites 1-60 for 2022-2025. Request metadata not preserved (manifest: original_request_metadata_status not_preserved_with_source_csv).",
+   "extra": {
+    "n_site_days": 87660,
+    "n_sites": 60,
+    "years": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "product": "NASA POWER PRECTOTCORR (sites 1-60)",
+    "exceedance_fraction_of_site_days": {
+     ">=0.1mm": 0.07569016655258955,
+     ">=1mm": 0.028336755646817247,
+     ">=2.34mm": 0.01587953456536619,
+     ">=5mm": 0.00459730778005932,
+     ">=12mm": 0.0003992699064567648
+    },
+    "n_site_days_ge": {
+     "0.1": 6635,
+     "1": 2484,
+     "2.34": 1392,
+     "5": 403,
+     "12": 35
+    },
+    "wet_day_amount_mm_quantiles_ge0p1": {
+     "p05": 0.11,
+     "p25": 0.225,
+     "p50": 0.58,
+     "p75": 1.92,
+     "p95": 5.33
+    },
+    "wet_day_amount_mm_quantiles_ge2p34": {
+     "p05": 2.4655,
+     "p25": 2.96,
+     "p50": 3.885,
+     "p75": 5.26,
+     "p95": 9.18
+    },
+    "annual_total_mm_quantiles_per_site_year": {
+     "p05": 9.119,
+     "p25": 19.59,
+     "p50": 38.82,
+     "p75": 57.28,
+     "p95": 82.49399999999991
+    },
+    "n_site_years": 240,
+    "annual_total_mm_max": 113.84,
+    "site_years_with_zero_rain": 0,
+    "wet_days_ge0p1_per_year_quantiles": {
+     "p05": 8.950000000000001,
+     "p25": 17.0,
+     "p50": 29.0,
+     "p75": 37.25,
+     "p95": 44.0
+    },
+    "days_ge1mm_per_year_median": 10.0,
+    "events_consecutive_wet_days": {
+     "definition": "maximal run of days >=0.1 mm with run total >=2.34 mm",
+     "n_events": 1240,
+     "run_length_days_quantiles": {
+      "p05": 1.0,
+      "p25": 2.0,
+      "p50": 2.0,
+      "p75": 4.0,
+      "p95": 6.0
+     },
+     "run_total_mm_quantiles": {
+      "p05": 2.55,
+      "p25": 3.53,
+      "p50": 4.94,
+      "p75": 7.92,
+      "p95": 17.539499999999993
+     },
+     "fraction_single_day": 0.23790322580645162
+    },
+    "window14_from_day_ge2p34": {
+     "definition": "14 days starting on a day >=2.34 mm: wet days (>=0.1) and total mm",
+     "n_windows": 1392,
+     "wet_days_quantiles": {
+      "p05": 1.0,
+      "p25": 2.0,
+      "p50": 4.0,
+      "p75": 5.0,
+      "p95": 8.0
+     },
+     "total_mm_quantiles": {
+      "p05": 2.9884999999999997,
+      "p25": 4.819999999999999,
+      "p50": 8.06,
+      "p75": 12.48,
+      "p95": 22.729999999999997
+     }
+    }
+   }
+  },
+  {
+   "id": "rain_product_disagreement",
+   "unit": "mm",
+   "low": -42.312499999999986,
+   "value": 12.928749999999997,
+   "high": 39.71,
+   "dist": "empirical",
+   "n": 60,
+   "quantiles": {
+    "p05": -13.909999999999984,
+    "p25": 6.941875,
+    "p50": 12.928749999999997,
+    "p75": 15.752499999999994,
+    "p95": 22.881249999999994
+   },
+   "status": "reanalysis_at_sites",
+   "source": "companion daily_weather_canonical.tsv + nasa_power_daily_precipitation.tsv.gz + rain_event_product_exposures.tsv; this repo data/processed/eq_visit_compartment_cube.parquet (P*_era5_exact, P*_power_exact, P365_bestmatch), eq_sites_cube.parquet (map_mm, map_era5_mm, rainy_days_per_yr)",
+   "note": "Sample = per-site mean annual total (2022-2025) NASA POWER minus Open-Meteo, 60 sites; the products disagree strongly: see extra. ERA5-labelled quantities exist only as annual/window sums in the legacy cubes, not as daily series (so not usable for event statistics). Unit definitions of cube P* columns (mm summed over the preceding N days) and of map_mm / rainy_days_per_yr are INFERRED from names; no data dictionary was found.",
+   "extra": {
+    "per_site_mean_annual_mm": {
+     "open_meteo": {
+      "p05": 17.27375,
+      "p25": 21.63125,
+      "p50": 28.9375,
+      "p75": 34.13125,
+      "p95": 68.43749999999996
+     },
+     "nasa_power": {
+      "p05": 33.4515,
+      "p25": 36.197500000000005,
+      "p50": 39.97,
+      "p75": 42.17999999999999,
+      "p95": 54.5275
+     }
+    },
+    "ratio_nasa_over_openmeteo_per_site_quantiles": {
+     "p05": 0.7521910815163794,
+     "p25": 1.197928133548849,
+     "p50": 1.4636314389835516,
+     "p75": 1.7052100881352148,
+     "p95": 2.159129684605821
+    },
+    "pooled_wet_ge1mm_fraction": {
+     "open_meteo": 0.012879306411133927,
+     "nasa_power": 0.028336755646817247
+    },
+    "days_both_ge1mm_over_days_either": 0.14371636593858816,
+    "daily_pearson_r": 0.14160200154269834,
+    "trip1_4day_window_sum_by_product_mm": {
+     "CHIRPS_v2.0": {
+      "n": 60,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 6.962921857833862,
+      "p95": 14.00147452354431,
+      "mean": 2.953500588734945
+     },
+     "CMORPH_V1.0_ADJ": {
+      "n": 60,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.12500000186264515,
+      "p95": 0.7100000105798239,
+      "mean": 0.12500000186264515
+     },
+     "GPM_3IMERGDF_07B": {
+      "n": 60,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.2499999962747097,
+      "p75": 5.263749673962593,
+      "p95": 11.196499919891355,
+      "mean": 2.5234999778835725
+     },
+     "NASA_POWER_PRECTOTCORR": {
+      "n": 60,
+      "p05": 0.0,
+      "p25": 0.060000000000002274,
+      "p50": 1.4649999999999999,
+      "p75": 7.25,
+      "p95": 10.600000000000005,
+      "mean": 3.337166666666668
+     },
+     "Open_Meteo_precipitation_sum": {
+      "n": 60,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 1.0500000000000007,
+      "p95": 3.8649999999999936,
+      "mean": 0.8916666666666667
+     }
+    },
+    "sites_cube": {
+     "map_mm": {
+      "p05": 14.9596666666667,
+      "p25": 17.642,
+      "p50": 21.42533333333335,
+      "p75": 28.4103333333333,
+      "p95": 47.04756666666669
+     },
+     "map_era5_mm": {
+      "p05": 13.475166666666684,
+      "p25": 14.4033333333333,
+      "p50": 15.58,
+      "p75": 16.382499999999972,
+      "p95": 19.1566666666667
+     },
+     "rainy_days_per_yr": {
+      "p05": 3.33333333333333,
+      "p25": 3.83333333333333,
+      "p50": 5.466666666666665,
+      "p75": 7.26666666666667,
+      "p95": 8.941666666666668
+     },
+     "n": 70
+    },
+    "visit_cube_window_sums_mm": {
+     "P14_era5_exact": {
+      "n": 214,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.4,
+      "p75": 1.3,
+      "p95": 5.679999999999996
+     },
+     "P14_power_exact": {
+      "n": 214,
+      "p05": 0.0,
+      "p25": 0.03,
+      "p50": 0.8200000000000001,
+      "p75": 4.575,
+      "p95": 14.149999999999999
+     },
+     "P365_era5_exact": {
+      "n": 214,
+      "p05": 0.5,
+      "p25": 4.7,
+      "p50": 15.0,
+      "p75": 23.5,
+      "p95": 55.02499999999999
+     },
+     "P365_power_exact": {
+      "n": 214,
+      "p05": 9.33,
+      "p25": 27.339999999999996,
+      "p50": 44.39,
+      "p75": 56.802499999999995,
+      "p95": 78.86
+     },
+     "P365_bestmatch": {
+      "n": 163,
+      "p05": 28.97,
+      "p25": 40.29,
+      "p50": 48.09,
+      "p75": 62.31,
+      "p95": 79.418
+     }
+    }
+   }
+  },
+  {
+   "id": "relative_humidity_openmeteo_monthly",
+   "unit": "percent",
+   "low": 10.07,
+   "value": 26.605,
+   "high": 57.77,
+   "dist": "empirical",
+   "n": 3234,
+   "quantiles": {
+    "p05": 11.81,
+    "p25": 17.535,
+    "p50": 26.605,
+    "p75": 36.4825,
+    "p95": 47.94
+   },
+   "status": "reanalysis_at_sites",
+   "source": "companion metadata/climate/monthly_weather_averages_canonical.tsv column Avg_Humidity_Percent (relative_humidity_2m_mean); Open-Meteo citation as above",
+   "note": "Monthly mean 2 m RH (all hours), 66 sites x 49 months Jan 2022-Jan 2026 incl. Jan 2026 partial; year-round, so wetter than the daytime visit values (median here vs visits)."
+  },
+  {
+   "id": "altitude_m",
+   "unit": "m",
+   "low": 73.0,
+   "value": 259.5,
+   "high": 975.0,
+   "dist": "empirical",
+   "n": 70,
+   "quantiles": {
+    "p05": 76.9,
+    "p25": 130.25,
+    "p50": 259.5,
+    "p75": 463.5,
+    "p95": 735.1
+   },
+   "status": "derived_from_measurement",
+   "source": "this repo data/processed/eq_sites_cube.parquet column elevation_m (70 sites); cross-checked against companion metadata/geodata/site_altitudes.tsv column Altitude (81 rows, 73-975 m). Descriptor: 'Altitude was not measured with these field observations' (env_table.tex:5); source of the altitude not stated in the authoritative text.",
+   "note": "Site elevation above sea level, NOT a field measurement (digital elevation source unstated; status marked derived). Use to compute pressure where it was not logged. Sites, not visits, are the sampling unit.",
+   "extra": {
+    "site_altitudes_tsv": {
+     "n": 81,
+     "p05": 76.0,
+     "p25": 126.0,
+     "p50": 232.0,
+     "p75": 415.0,
+     "p95": 734.0
+    },
+    "n_shared_sites_with_tsv": 60,
+    "max_abs_diff_cube_vs_tsv_m": 24.0,
+    "sites_differing_gt_0p5m": {
+     "52": {
+      "cube": 111.0,
+      "tsv": 87.0
+     }
+    }
+   }
+  },
+  {
+   "id": "evaporation_mm_day",
+   "unit": "mm/day",
+   "low": 0.92,
+   "value": 7.93,
+   "high": 15.74,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 4.19,
+    "p25": 5.8,
+    "p50": 7.93,
+    "p75": 9.37,
+    "p95": 11.17
+   },
+   "status": "reanalysis_at_sites",
+   "source": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable daily et0_fao_evapotranspiration; same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)",
+   "note": "FAO-56 Penman-Monteith REFERENCE evapotranspiration (ET0, short grass, unlimited water) from the Open-Meteo archive: an atmospheric-demand analogue of the model's potential evaporation cap, NOT actual soil evaporation of bare sand (which is a fraction of ET0 and is limited by water). Site-days pooled over 66 sites x 2022-2025 (not independent). Not measured at the sites; computed by the provider from gridded reanalysis fields. The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved).",
+   "extra": {
+    "n_sites": 66,
+    "years": [
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "fetch": {
+     "n_sites": 66,
+     "accessed_utc_min": "2026-11-11T09:16:31+00:00",
+     "accessed_utc_max": "2026-11-11T09:45:53+00:00",
+     "response_top_level_keys": [
+      "daily",
+      "daily_units",
+      "elevation",
+      "generationtime_ms",
+      "hourly",
+      "hourly_units",
+      "latitude",
+      "longitude",
+      "timezone",
+      "timezone_abbreviation",
+      "utc_offset_seconds"
+     ],
+     "model_named_in_response": false,
+     "example_request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.14977&longitude=45.16651&start_date=2022-01-01&end_date=2025-12-31&daily=et0_fao_evapotranspiration,temperature_2m_mean,temperature_2m_max,precipitation_sum&hourly=soil_temperature_0_to_7cm,soil_moisture_0_to_7cm&timezone=auto"
+    },
+    "consistency_with_frozen_series": {
+     "precip_openmeteo_refetch_vs_frozen_canonical": {
+      "n": 96426,
+      "max_abs_diff_mm": 5.9,
+      "mean_annual_total_refetch_mm": 31.95795454545455,
+      "mean_annual_total_frozen_mm": 31.921969696969704
+     },
+     "temp_mean_refetch_minus_frozen_c": {
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p95": 0.0
+     }
+    },
+    "by_rain_state": {
+     "after_rain_14d": {
+      "n": 7448,
+      "p05": 3.62,
+      "p25": 5.43,
+      "p50": 7.1850000000000005,
+      "p75": 8.62,
+      "p95": 10.266499999999995
+     },
+     "after_rain_days1_3": {
+      "n": 1925,
+      "p05": 3.18,
+      "p25": 4.06,
+      "p50": 5.38,
+      "p75": 6.84,
+      "p95": 8.76
+     },
+     "not_within_14d_after_rain": {
+      "n": 88978,
+      "p05": 4.25,
+      "p25": 5.83,
+      "p50": 8.01,
+      "p75": 9.42,
+      "p95": 11.22
+     }
+    },
+    "per_season_median": {
+     "DJF": 4.93,
+     "MAM": 8.66,
+     "JJA": 9.6,
+     "SON": 7.25
+    },
+    "after_rain_definition": "site-days d+1..d+14 after any day with canonical Open-Meteo Precip_mm >= 2.34 mm (union, each day counted once)"
+   },
+   "use": "for_sampling",
+   "sampling_low": 4.19,
+   "sampling_high": 11.17
+  },
+  {
+   "id": "evaporation_mm_day_after_rain",
+   "unit": "mm/day",
+   "low": 0.92,
+   "value": 7.1850000000000005,
+   "high": 12.78,
+   "dist": "empirical",
+   "n": 7448,
+   "quantiles": {
+    "p05": 3.62,
+    "p25": 5.43,
+    "p50": 7.1850000000000005,
+    "p75": 8.62,
+    "p95": 10.266499999999995
+   },
+   "status": "reanalysis_at_sites",
+   "source": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable daily et0_fao_evapotranspiration; same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)",
+   "note": "ET0 restricted to site-days d+1..d+14 after a day with >= 2.34 mm rain (Open-Meteo canonical precipitation). Demand, not actual evaporation: reanalysis ET0 does not respond to soil wetness. The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved).",
+   "extra": {
+    "note": "rain trigger from companion daily_weather_canonical.tsv"
+   }
+  },
+  {
+   "id": "soil_temp_c",
+   "unit": "degC",
+   "low": 11.816666666666668,
+   "value": 32.55625,
+   "high": 46.11666666666667,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 18.624999999999996,
+    "p25": 24.808333333333326,
+    "p50": 32.55625,
+    "p75": 37.84583333333334,
+    "p95": 41.583333333333336
+   },
+   "status": "reanalysis_at_sites",
+   "source": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable soil_temperature_0_to_7cm (hourly, aggregated here); same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)",
+   "note": "daily MEAN of hourly soil temperature 0-7 cm, site-days pooled, 66 sites x 2022-2025. Reanalysis (ERA5-Land family, inferred) 0-7 cm layer; a gridded estimate, never validated against soil temperature at these sites (none measured). The model layer is 0-10 cm. The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved).",
+   "extra": {
+    "by_rain_state": {
+     "after_rain_14d": {
+      "n": 7448,
+      "p05": 18.137708333333336,
+      "p25": 24.483333333333334,
+      "p50": 30.1375,
+      "p75": 34.29687500000001,
+      "p95": 39.97354166666666
+     },
+     "after_rain_days1_3": {
+      "n": 1925,
+      "p05": 15.745833333333332,
+      "p25": 21.766666666666666,
+      "p50": 27.229166666666668,
+      "p75": 30.6875,
+      "p95": 36.27083333333333
+     },
+     "not_within_14d_after_rain": {
+      "n": 88978,
+      "p05": 18.666041666666665,
+      "p25": 24.84583333333333,
+      "p50": 32.916666666666664,
+      "p75": 38.05416666666667,
+      "p95": 41.64583333333333
+     }
+    },
+    "by_season_median": {
+     "DJF": 21.354166666666668,
+     "MAM": 32.84375,
+     "JJA": 39.72083333333333,
+     "SON": 32.2375
+    },
+    "soil_minus_air_daily_mean_quantiles": {
+     "p05": 0.5125000000000028,
+     "p25": 1.312499999999993,
+     "p50": 1.8875000000000028,
+     "p75": 2.50416666666667,
+     "p95": 3.5124999999999957
+    },
+    "n_above_50c": 0,
+    "fraction_above_50c": 0.0
+   },
+   "use": "for_sampling",
+   "sampling_low": 18.624999999999996,
+   "sampling_high": 41.583333333333336
+  },
+  {
+   "id": "soil_temp_c_daily_max",
+   "unit": "degC",
+   "low": 18.9,
+   "value": 43.8,
+   "high": 59.9,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 27.9,
+    "p25": 34.9,
+    "p50": 43.8,
+    "p75": 49.5,
+    "p95": 53.6
+   },
+   "status": "reanalysis_at_sites",
+   "source": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable soil_temperature_0_to_7cm (hourly, aggregated here); same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)",
+   "note": "daily MAXIMUM of hourly soil temperature 0-7 cm (daytime peak), site-days pooled, 66 sites x 2022-2025. Reanalysis (ERA5-Land family, inferred) 0-7 cm layer; a gridded estimate, never validated against soil temperature at these sites (none measured). The model layer is 0-10 cm. The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved).",
+   "extra": {
+    "by_rain_state": {
+     "after_rain_14d": {
+      "n": 7448,
+      "p05": 26.2,
+      "p25": 33.2,
+      "p50": 39.7,
+      "p75": 45.4,
+      "p95": 51.2
+     },
+     "after_rain_days1_3": {
+      "n": 1925,
+      "p05": 23.6,
+      "p25": 28.8,
+      "p50": 33.8,
+      "p75": 40.2,
+      "p95": 47.7
+     },
+     "not_within_14d_after_rain": {
+      "n": 88978,
+      "p05": 28.0,
+      "p25": 35.0,
+      "p50": 44.3,
+      "p75": 49.7,
+      "p95": 53.7
+     }
+    },
+    "by_season_median": {
+     "DJF": 31.2,
+     "MAM": 44.4,
+     "JJA": 51.0,
+     "SON": 43.4
+    },
+    "soil_minus_air_daily_mean_quantiles": null,
+    "n_above_50c": 21050,
+    "fraction_above_50c": 0.21830211768610125
+   },
+   "use": "daytime_check_not_for_sampling"
+  },
+  {
+   "id": "temp_c_reanalysis_daily_max_2m",
+   "unit": "degC",
+   "low": 16.3,
+   "value": 36.7,
+   "high": 49.9,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 23.0,
+    "p25": 29.8,
+    "p50": 36.7,
+    "p75": 42.1,
+    "p95": 46.0
+   },
+   "status": "reanalysis_at_sites",
+   "source": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable daily temperature_2m_max; same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)",
+   "note": "Daily maximum 2 m air temperature (Open-Meteo), site-days pooled; upper-bound daytime check beside the visit air temperature. The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved)."
+  },
+  {
+   "id": "soil_moisture_vol_0_7cm",
+   "unit": "m3 m-3",
+   "low": -0.0005,
+   "value": 0.009875000000000004,
+   "high": 0.3680833333333333,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 0.0,
+    "p25": 0.0008750000000000002,
+    "p50": 0.009875000000000004,
+    "p75": 0.010583333333333335,
+    "p95": 0.02641666666666667
+   },
+   "status": "reanalysis_at_sites",
+   "source": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable soil_moisture_0_to_7cm (hourly, aggregated here); same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)",
+   "note": "Reanalysis volumetric soil water content 0-7 cm, daily mean of hourly values, site-days pooled. NOT measured at the sites (soil moisture was never measured). Known limits (general knowledge, not checked against any file here): land-surface-model soil moisture in hyper-arid sand depends on a prescribed soil-texture map, tends to be wetter than field values after rain, has coarse (about 9 km) grid cells, and does not represent vapour-phase or sub-mm water; treat as a rank/relative index. For scale: the sites-cube SMAP 30-day value has median 0.040 m3 m-3 (companions/data.md, computed). The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved).",
+   "extra": {
+    "by_rain_state": {
+     "after_rain_14d": {
+      "n": 7448,
+      "p05": 0.0011250000000000001,
+      "p25": 0.010250000000000002,
+      "p50": 0.020375000000000004,
+      "p75": 0.028791666666666674,
+      "p95": 0.1276229166666666
+     },
+     "after_rain_days1_3": {
+      "n": 1925,
+      "p05": 0.009875000000000002,
+      "p25": 0.023833333333333342,
+      "p50": 0.04408333333333334,
+      "p75": 0.10183333333333333,
+      "p95": 0.21538333333333334
+     },
+     "not_within_14d_after_rain": {
+      "n": 88978,
+      "p05": 0.0,
+      "p25": 0.00016666666666666666,
+      "p50": 0.009791666666666669,
+      "p75": 0.010000000000000004,
+      "p95": 0.024000000000000007
+     }
+    },
+    "model_default_water_storage_equivalent_mm_in_10cm": "theta*100 mm: multiply by 100 for the model's 10 cm layer",
+    "n_sites": 66
+   }
+  },
+  {
+   "id": "soil_moisture_vol_0_7cm_daily_min",
+   "unit": "m3 m-3",
+   "low": -0.013,
+   "value": 0.009,
+   "high": 0.301,
+   "dist": "empirical",
+   "n": 96426,
+   "quantiles": {
+    "p05": 0.0,
+    "p25": 0.0,
+    "p50": 0.009,
+    "p75": 0.01,
+    "p95": 0.025
+   },
+   "status": "reanalysis_at_sites",
+   "source": "data/external/openmeteo_sites/site_*.json.gz (raw responses; request URLs, access date inside each file and in README.md); endpoint https://archive-api.open-meteo.com/v1/archive, variable soil_moisture_0_to_7cm (hourly, aggregated here); same endpoint family and 66 sites as companion scripts/utils/fetch_daily_weather.py; citation: Open-Meteo (https://open-meteo.com/; descriptor bib key openmeteo) and the provider's attribution (see README.md)",
+   "note": "Reanalysis volumetric soil water content 0-7 cm, daily minimum of hourly values, site-days pooled. NOT measured at the sites (soil moisture was never measured). Known limits (general knowledge, not checked against any file here): land-surface-model soil moisture in hyper-arid sand depends on a prescribed soil-texture map, tends to be wetter than field values after rain, has coarse (about 9 km) grid cells, and does not represent vapour-phase or sub-mm water; treat as a rank/relative index. For scale: the sites-cube SMAP 30-day value has median 0.040 m3 m-3 (companions/data.md, computed). The API response names NO model (top-level keys: daily, daily_units, elevation, generationtime_ms, hourly, hourly_units, latitude, longitude, timezone, timezone_abbreviation, utc_offset_seconds), and no 'models' parameter was sent, so the provider's default combination was used (inferred: ECMWF IFS/ERA5-family for 2 m fields, ERA5-Land for soil fields, per the provider's documentation, which was not retrieved).",
+   "extra": {
+    "by_rain_state": {
+     "after_rain_14d": {
+      "n": 7448,
+      "p05": 0.0,
+      "p25": 0.01,
+      "p50": 0.019,
+      "p75": 0.026,
+      "p95": 0.095
+     },
+     "after_rain_days1_3": {
+      "n": 1925,
+      "p05": 0.009,
+      "p25": 0.02,
+      "p50": 0.031,
+      "p75": 0.073,
+      "p95": 0.17
+     },
+     "not_within_14d_after_rain": {
+      "n": 88978,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p50": 0.009,
+      "p75": 0.01,
+      "p95": 0.022
+     }
+    },
+    "model_default_water_storage_equivalent_mm_in_10cm": "theta*100 mm: multiply by 100 for the model's 10 cm layer",
+    "n_sites": 66
+   }
+  }
+ ]
+}
