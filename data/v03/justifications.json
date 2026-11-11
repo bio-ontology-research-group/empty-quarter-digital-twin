@@ -3333,7 +3333,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -3692,6 +3692,7 @@
     "mag_axioms": [
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00134))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00615))",
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00616))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00855))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00927))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01601))",
@@ -3700,8 +3701,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -3718,7 +3718,6 @@
      13,
      14,
      15,
-     16,
      17,
      19,
      20,
@@ -3727,6 +3726,7 @@
      23,
      24,
      25,
+     27,
      28,
      29,
      30
@@ -5219,7 +5219,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01783))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_2A))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -5265,7 +5265,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -5302,6 +5302,7 @@
     "mag_axioms": [
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00134))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00615))",
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00616))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00855))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00927))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01601))",
@@ -5310,8 +5311,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -5328,7 +5328,6 @@
      13,
      14,
      15,
-     16,
      17,
      19,
      20,
@@ -5337,6 +5336,7 @@
      23,
      24,
      25,
+     27,
      28,
      29,
      30
@@ -5357,7 +5357,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -5587,7 +5587,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -5633,7 +5633,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01807))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -6873,7 +6873,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_2A))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -6910,6 +6910,7 @@
     "mag_axioms": [
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00134))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00615))",
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00616))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00855))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00927))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01086))",
@@ -6918,7 +6919,6 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01783))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01807))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_2A))"
     ],
     "tbox_axiom_ids": [
@@ -6938,7 +6938,6 @@
      13,
      14,
      15,
-     16,
      17,
      18,
      19,
@@ -6947,7 +6946,8 @@
      22,
      23,
      24,
-     25
+     25,
+     27
     ]
    },
    "V17PRr1__single_SemiBin_130": {
@@ -6956,7 +6956,6 @@
     "mag_axioms": [
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00134))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00615))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00616))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00855))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00927))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01086))",
@@ -6965,6 +6964,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01783))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01807))",
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_2A))"
     ],
     "tbox_axiom_ids": [
@@ -6983,6 +6983,7 @@
      13,
      14,
      15,
+     16,
      17,
      18,
      19,
@@ -6992,7 +6993,6 @@
      23,
      24,
      25,
-     27,
      29
     ]
    },
@@ -7600,6 +7600,7 @@
     "mag_axioms": [
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00134))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00615))",
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00616))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00855))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00927))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01086))",
@@ -7608,7 +7609,6 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01783))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01807))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_2A))"
     ],
     "tbox_axiom_ids": [
@@ -7628,7 +7628,6 @@
      13,
      14,
      15,
-     16,
      17,
      18,
      19,
@@ -7637,7 +7636,8 @@
      22,
      23,
      24,
-     25
+     25,
+     27
     ]
    },
    "V47PRr1__self_SemiBin_326": {
@@ -7830,6 +7830,7 @@
     "mag_axioms": [
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00134))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00615))",
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00616))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00855))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00927))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01601))",
@@ -7838,8 +7839,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))"
     ],
     "tbox_axiom_ids": [
      0,
@@ -7856,7 +7856,6 @@
      13,
      14,
      15,
-     16,
      17,
      19,
      20,
@@ -7865,6 +7864,7 @@
      23,
      24,
      25,
+     27,
      28,
      29,
      30
@@ -8014,7 +8014,6 @@
     "mag_axioms": [
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00134))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00615))",
-     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00616))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00855))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K00927))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01601))",
@@ -8023,6 +8022,7 @@
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01803))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K01808))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K02446))",
+     "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasKO kegg:K13810))",
      "SubClassOf(?mag ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))"
     ],
     "tbox_axiom_ids": [
@@ -8041,6 +8041,7 @@
      13,
      14,
      15,
+     16,
      17,
      19,
      20,
@@ -8049,7 +8050,6 @@
      23,
      24,
      25,
-     27,
      28,
      30
     ]
@@ -8244,9 +8244,9 @@
   "COCarrierMAG": 198,
   "H2AutotrophicCandidateMAG": 136
  },
- "ontology_sha256": "36699fcaf33240f6184121326cdb18703a45b366b3f932263900f8022f83288d",
+ "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
  "reasoner_binary_sha256": "2470b0415f1a78533024e15b5c317f9e743a98916b597739db93b9452a8dd8d4",
- "rules_sha256": "497f6fcaa109561d28f1b7203c040ca0206dd5ab9ab312cd52b23220a21c7a3a",
+ "rules_sha256": "992ed1c9071fb1ad11eddc3ba3432334c5923cf31ec2dda9b8d3bc6c070c544b",
  "schema_version": 1,
  "tbox_axioms": [
   "DisjointUnion(rak:RAK_GUILD_TOTAL_H2ASE rak:RAK_GUILD_HYDB_1L rak:RAK_GUILD_HYDB_1H rak:RAK_GUILD_HYDB_2A)",
@@ -8284,6 +8284,6 @@
   "SubClassOf(kegg:K03841 rak:StepKO_fructose_bisphosphatase)",
   "EquivalentClasses(rak:COCarrierMAG ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_COXL_FORMI))"
  ],
- "wall_seconds": 170.9,
- "workers": 8
+ "wall_seconds": 142.5,
+ "workers": 16
 }
