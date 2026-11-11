@@ -1,3 +1,43 @@
+# v0.9.0 — scenario settings as sampled inputs; read-licensed capacity gates; dry-soil activity — 11 November 2026
+
+- Scenario layer. The 14-day question baseline takes its settings from site measurements and reanalysis at the sampled
+  sites (`data/external/scenario_ranges.json` -> `data/external/twin_scenario_ranges.json`, built by
+  `reproducibility/v09/scenario_registry.py`; statuses `measured_at_site_visits`, `reanalysis_at_sites`,
+  `derived_from_measurement`): soil temperature (reanalysis 0-7 cm), evaporative demand (FAO-56 reference
+  evapotranspiration, removed only while water is available), initial water in vapour equilibrium with air of the
+  measured humidity (Kelvin potential through the run's own retention curve), H2 and CO concentrations scaled by measured
+  pressure and temperature, and the event depth from observed wet days (second rain product as a sensitivity). Ranges are
+  p05-p95. `src/eq_biodt/v03/scenario.py`; omitting a setting gives the v0.8 value.
+- Uncertainty designs `process` (v0.8 reference scenario), `joint12` (scenario sampled, 12 mm event), `joint` (event depth
+  sampled) and `joint_nasa`; Sobol indices include the scenario inputs (group `scenario`); answers are reported jointly and
+  per scenario stratum (hot and fast-drying / mild and slow-drying, dry / wetter start, small / large event). Direction
+  shares are shares of model runs under the sampled assumptions; "determined" means at least 95 % of runs share a sign.
+- Dry-soil activity floor: activation `A = a0 + (1 - a0) ramp(psi)` (`dry_activity_floor`, log-uniform 1/1031 to 1/19.4,
+  from dry-to-wet H2 oxidation ratios of Jordaan et al. 2020 and two Namib sites of Tribbia et al. 2026; `a0 = 0` gives
+  the earlier activation). Dry soil is reaction-limited, with deposition velocity `k a0 L`.
+- Capacity gates are three-valued. A gate is closed (community factor exactly zero) only when no carrier MAG is entailed
+  and the read-level marker was measured as zero; without a mapped carrier but with marker reads the state is "capacity
+  detected in reads, carrier genome unresolved" and the community factor is the interval `[0, GE x Q95(q/GE)]`
+  (cohort ratio through the origin). The twin evaluates both ends (`capacity` block of `intervene`). The ontology
+  declares the community states, with the closure premise `ReadMarkerAbsentCommunity`. `closure="mag_only"` gives the
+  earlier closed-world rule.
+- Hydrogenase groups 1l, 1h and 2a are carrier subclasses (`H2Group1l/1h/2aCarrierMAG`); one uptake pathway is kept;
+  `reproducibility/v09/hydrogenase_groups.py` decomposes the community factor and the compartment contrasts by group.
+- Optional quality gates (GUNC, bona fide form I/II RuBisCO with PRK) on the carbon-fixation candidate classes, with a
+  sensitivity table (`data/sources/cbb_candidates`, `reproducibility/v09/candidate_gates.py`); the KEGG module classes
+  remain the default.
+- External Sonoran test: out-of-fold R2, paired and campaign-clustered intervals, sign-flip test and leave-plot-out
+  comparison (`reproducibility/v09/sonoran_stats.py`, `paper/tables/v09_sonoran_numbers.tex`).
+- Assumed closures (Campbell retention, osmotic potential, Millington-Quirk diffusivity, energy yields) are mechanisms of
+  the causal zone; definitions are water content, pore capacity, total potential and shares.
+- Names follow the companion papers: shallow subsurface soil (data code `Deep`), root-adjacent soil (`PlantRoot`), soil
+  rather than sand; the >=90 %/<5 % screen is stated by its thresholds. The Darwin Core XRF records no longer assert a unit.
+- Reasoner justifications are cached by content (`EQ_BIODT_KM_CACHE`), retried, and run on relocatable scratch
+  (`EQ_BIODT_REASONER_WORKDIR`, `EQ_BIODT_KM_WORKERS`); `reproducibility/v09/reason.py` runs the stage alone.
+- Reproduction: `reproducibility/v09/reproduce.py`, sweep `reproducibility/v09/uq.py` with
+  `reproducibility/v09/slurm/uq_array.sbatch`; outputs in `reviews/v09/`, `paper/tables/v09_*`, `paper/figures/v09_*`.
+  The v0.8 settings (`release="0.8"` inputs, no scenario, `closure="mag_only"`) reproduce every v0.8.3 central value.
+
 # v0.8.3 — direction probabilities; universality claims corrected — 1 November 2026
 
 - Add direction probabilities (`frac_neg`, `frac_zero`, `frac_pos`) to every UQ output summary and question outcome;
