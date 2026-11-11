@@ -940,7 +940,7 @@ def build_registry_v09_results():
     chk(r"Dotted lines mark [[a]] of runs", a=det)
     chk(r"mark a direction shared by at least [[a]] of runs", a=det)
     chk(r"sampled scenario settings with a [[a]] mm event (Joint, [[b]] mm)", a=_tw, b=_tw)
-    allow(r"evaporation at the full demand until air-dry, $W_c=[[a]]$ (Joint, $W_c{=}[[b]]$)",
+    allow(r"evaporation at the full demand until the layer is empty, $W_c=[[a]]$ (Joint, $W_c{=}[[b]]$)",
           "definition: the W_c = 0 limiting case of the two-stage loss (run_record.json joint_wc0_rerun)",
           lambda d: d.v8_run["joint_wc0_rerun"]["four_shower_days"] == [1, 4, 8, 11])
     chk(r"of the [[a]] headline outputs", a=nq)
