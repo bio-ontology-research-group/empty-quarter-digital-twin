@@ -834,7 +834,9 @@ def evaluate_ontology_reasoning(mag: pd.DataFrame, panel: pd.DataFrame, ofn_path
 
     # Extract subset-minimal explanation on the first candidate MAG in lexical order
     first_candidate = sorted(entailed["H2AutotrophicCandidateMAG"])[0]
-    with tempfile.TemporaryDirectory(prefix="reason-", dir=os.environ.get("EQ_BIODT_REASONER_WORKDIR") or ofn_path.parent) as work:
+    workdir = os.environ.get("EQ_BIODT_REASONER_WORKDIR") or str(ofn_path.parent)
+    Path(workdir).mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="reason-", dir=workdir) as work:
         mag_exp = explain_mag_entailment(mag, first_candidate, "H2AutotrophicCandidateMAG", Path(work))
         conflict_exp = explain_endpoint_conflict("GenomicCapacityEndpoint", "MappedReadCompositionEndpoint", Path(work))
 
@@ -847,8 +849,6 @@ def evaluate_ontology_reasoning(mag: pd.DataFrame, panel: pd.DataFrame, ofn_path
     conflict_just = conflict_exp["justifications"][0]
     # EQ_BIODT_REASONER_WORKDIR puts the reasoner's scratch files on fast (node-local) storage; the justification step
     # spawns km once per candidate and is disk-bound on shared spinning disks. EQ_BIODT_KM_WORKERS sets its threads.
-    workdir = os.environ.get("EQ_BIODT_REASONER_WORKDIR") or str(ofn_path.parent)
-    Path(workdir).mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="reason-", dir=workdir) as work:
         observation = build_observation_table(Path(work))
         # Exhaustive justification extraction only for the shipped data/ontology layout.
