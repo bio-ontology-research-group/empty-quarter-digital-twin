@@ -1,0 +1,5964 @@
+{
+ "constants_sha256": "d3ffce8f565b35c6b166557cceabcc3332b6a92321f4a2f8a71a54b82ccc0578",
+ "design": "process",
+ "headline": [
+  "h2_uptake_umol_m2",
+  "h2_uptake_contrast_umol_m2"
+ ],
+ "parameter_ranges_sha256": "2934f03ea46a80e90ceb6042a23c7d4b99ab4e02ffc151a5fc80022a8f59c1d0",
+ "scenario_ranges_sha256": "60a893ccddbc1b4c946d2f2fa9d5c24401f2634b321b87d635626003005df027",
+ "series": [
+  {
+   "id": "h2-multiplier",
+   "label_plain": "Air hydrogen multiple",
+   "label_science": "Multiple of background atmospheric H2 concentration",
+   "levels": [
+    {
+     "central": {
+      "active_days": 12.0,
+      "co_uptake_contrast_umol_m2": 0.0,
+      "co_uptake_umol_m2": 145.581,
+      "final_salt_mol_m2": 0.0,
+      "final_water_mm": 0.0,
+      "h2_uptake_contrast_umol_m2": 0.0,
+      "h2_uptake_umol_m2": 1109.68,
+      "mean_nacl_mol_l": 0.0,
+      "porosity": 0.4
+     },
+     "central_capacity": null,
+     "central_deduced": [],
+     "central_refused": null,
+     "d": 15,
+     "inputs": [
+      {
+       "dist": "triangular",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.5,
+       "name": "activation_shape",
+       "status": "modeller_assumption",
+       "value": 1.0
+      },
+      {
+       "dist": "triangular",
+       "high": 2.52e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.68e-05,
+       "name": "d_co_m2_s",
+       "status": "modeller_assumption",
+       "value": 2.1e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 9.24e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 6.16e-05,
+       "name": "d_h2_m2_s",
+       "status": "modeller_assumption",
+       "value": 7.7e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 0.7,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.3,
+       "name": "drainage_fraction_day",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.0516,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.00097,
+       "name": "dry_activity_floor",
+       "status": "derived_from_measurement",
+       "value": 0.0071
+      },
+      {
+       "dist": "triangular",
+       "high": -70.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": -100.0,
+       "name": "dry_threshold_mpa",
+       "status": "modeller_assumption",
+       "value": -85.0
+      },
+      {
+       "dist": "triangular",
+       "high": 0.6,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.4,
+       "name": "field_capacity_fraction",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "triangular",
+       "high": 0.55,
+       "kind": "constant",
+       "knots": [],
+       "low": 0.5,
+       "name": "h2_background_ppm",
+       "status": "verified_in_source",
+       "value": 0.53
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_co_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_h2_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "triangular",
+       "high": 0.5,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.35,
+       "name": "porosity",
+       "status": "modeller_assumption",
+       "value": 0.4
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.0001,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.01,
+       "name": "psi_entry_mpa",
+       "status": "modeller_assumption",
+       "value": -0.001
+      },
+      {
+       "dist": "uniform",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.0,
+       "name": "q10",
+       "status": "modeller_assumption",
+       "value": 2.0
+      },
+      {
+       "dist": "triangular",
+       "high": 6.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 2.0,
+       "name": "retention_b",
+       "status": "modeller_assumption",
+       "value": 4.0
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.03,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.3,
+       "name": "wet_activation_mpa",
+       "status": "modeller_assumption",
+       "value": -0.1
+      }
+     ],
+     "joint": {
+      "active_days": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 12.0,
+       "n": 1024,
+       "q05": 9.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refused": 0
+      },
+      "co_uptake_change_pct": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 133.593,
+       "n": 1024,
+       "q05": 21.5228,
+       "q25": 55.1137,
+       "q75": 262.766,
+       "q95": 500.274,
+       "refused": 0
+      },
+      "final_salt_mol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "final_water_mm": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "h2_uptake_change_pct": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "h2_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 991.883,
+       "n": 1024,
+       "q05": 123.084,
+       "q25": 359.81,
+       "q75": 2289.24,
+       "q95": 5012.02,
+       "refused": 0
+      },
+      "mean_nacl_mol_l": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "porosity": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 0.413375,
+       "n": 1024,
+       "q05": 0.36945,
+       "q25": 0.393401,
+       "q75": 0.43866,
+       "q95": 0.472482,
+       "refused": 0
+      }
+     },
+     "label": "1x background",
+     "level": 0,
+     "level_seed": 10009858364256611848,
+     "n": 512,
+     "outputs": {
+      "active_days": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         -0.00692236,
+         -0.0861885,
+         0.0807417
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.0927597,
+         -0.0813535,
+         0.271398
+        ],
+        "psi_entry_mpa": [
+         0.282432,
+         -0.235584,
+         0.762668
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.668008,
+         0.0224714,
+         1.3014
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.00865295,
+         0.00537988,
+         0.0122166
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.0432648,
+         0.0361826,
+         0.0519227
+        ],
+        "psi_entry_mpa": [
+         0.303892,
+         0.263987,
+         0.351093
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.726502,
+         0.629724,
+         0.850128
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         0.94421,
+         0.200872,
+         1.67371
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         0.993013,
+         0.900517,
+         1.06422
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 12.0,
+       "mode": "variance",
+       "q05": 9.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.0128139,
+         -0.0092329,
+         0.0369151
+        ],
+        "d_co_m2_s": [
+         0.000898998,
+         -0.00849281,
+         0.0109434
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.000219945,
+         -0.00667093,
+         0.0069724
+        ],
+        "dry_threshold_mpa": [
+         9.93097e-05,
+         -0.0013978,
+         0.00145824
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.776448,
+         0.581451,
+         1.00374
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.00206503,
+         -0.00845427,
+         0.0140064
+        ],
+        "psi_entry_mpa": [
+         0.0673779,
+         0.0143155,
+         0.126506
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0757569,
+         0.019295,
+         0.136373
+        ],
+        "wet_activation_mpa": [
+         0.00502149,
+         -0.00954382,
+         0.0195427
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0116565,
+         0.00853113,
+         0.0150708
+        ],
+        "d_co_m2_s": [
+         0.00329199,
+         0.00249148,
+         0.00412501
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00147034,
+         0.00105774,
+         0.002026
+        ],
+        "dry_threshold_mpa": [
+         7.63917e-05,
+         5.63763e-05,
+         0.000103695
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.859111,
+         0.766293,
+         0.97126
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.00452953,
+         0.00328722,
+         0.00582552
+        ],
+        "psi_entry_mpa": [
+         0.0807489,
+         0.0644801,
+         0.100173
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.124294,
+         0.100422,
+         0.151057
+        ],
+        "wet_activation_mpa": [
+         0.00442625,
+         0.00349438,
+         0.00543311
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.0257353
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.000219945,
+         -0.00667093,
+         0.0069724
+        ],
+        "modeller_assumption": [
+         1.01595,
+         0.772624,
+         1.27257
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.00147034,
+         0.00105774,
+         0.002026
+        ],
+        "modeller_assumption": [
+         1.01599,
+         0.934575,
+         1.09606
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 133.593,
+       "mode": "variance",
+       "q05": 21.5228,
+       "q25": 55.1137,
+       "q75": 262.766,
+       "q95": 500.274,
+       "refusal_fraction": 0.0
+      },
+      "final_salt_mol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "final_water_mm": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00147606,
+         -0.0203315,
+         0.0204848
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.00254855,
+         -0.00474604,
+         0.00985822
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         4.59015e-05,
+         -0.00471101,
+         0.00463185
+        ],
+        "dry_threshold_mpa": [
+         2.89045e-06,
+         -0.0010924,
+         0.00115174
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.762526,
+         0.58122,
+         0.96362
+        ],
+        "porosity": [
+         -0.00015299,
+         -0.00827351,
+         0.00756605
+        ],
+        "psi_entry_mpa": [
+         0.0438482,
+         0.00192724,
+         0.0903071
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0594422,
+         -0.0034612,
+         0.128866
+        ],
+        "wet_activation_mpa": [
+         0.00453138,
+         -0.00789073,
+         0.0180725
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0113326,
+         0.00821365,
+         0.0151509
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0015699,
+         0.00111477,
+         0.00204065
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.000754672,
+         0.000438452,
+         0.00115838
+        ],
+        "dry_threshold_mpa": [
+         5.58338e-05,
+         4.29004e-05,
+         6.96552e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.863829,
+         0.759151,
+         0.980238
+        ],
+        "porosity": [
+         0.0023363,
+         0.00167443,
+         0.00302162
+        ],
+        "psi_entry_mpa": [
+         0.0756049,
+         0.0590453,
+         0.0962936
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.110483,
+         0.0876841,
+         0.13174
+        ],
+        "wet_activation_mpa": [
+         0.00482845,
+         0.00394571,
+         0.00596097
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00135829
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         4.59015e-05,
+         -0.00471101,
+         0.00463185
+        ],
+        "modeller_assumption": [
+         1.0024,
+         0.775128,
+         1.24176
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.000754672,
+         0.000438452,
+         0.00115838
+        ],
+        "modeller_assumption": [
+         0.983847,
+         0.899013,
+         1.06836
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 991.883,
+       "mode": "variance",
+       "q05": 123.084,
+       "q25": 359.81,
+       "q75": 2289.24,
+       "q95": 5012.02,
+       "refusal_fraction": 0.0
+      },
+      "mean_nacl_mol_l": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "porosity": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.999461,
+         -0.925193,
+         2.74106
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         1.00097,
+         0.905267,
+         1.09378
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00189284
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         0.999461,
+         -0.925193,
+         2.74106
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.00097,
+         0.905267,
+         1.09378
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 0.413375,
+       "mode": "variance",
+       "q05": 0.36945,
+       "q25": 0.393401,
+       "q75": 0.43866,
+       "q95": 0.472482,
+       "refusal_fraction": 0.0
+      }
+     },
+     "strata": {},
+     "x": 1.0
+    },
+    {
+     "central": {
+      "active_days": 12.0,
+      "co_uptake_contrast_umol_m2": 0.0,
+      "co_uptake_umol_m2": 145.581,
+      "final_salt_mol_m2": 0.0,
+      "final_water_mm": 0.0,
+      "h2_uptake_contrast_umol_m2": 554.842,
+      "h2_uptake_umol_m2": 1664.52,
+      "mean_nacl_mol_l": 0.0,
+      "porosity": 0.4
+     },
+     "central_capacity": null,
+     "central_deduced": [],
+     "central_refused": null,
+     "d": 15,
+     "inputs": [
+      {
+       "dist": "triangular",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.5,
+       "name": "activation_shape",
+       "status": "modeller_assumption",
+       "value": 1.0
+      },
+      {
+       "dist": "triangular",
+       "high": 2.52e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.68e-05,
+       "name": "d_co_m2_s",
+       "status": "modeller_assumption",
+       "value": 2.1e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 9.24e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 6.16e-05,
+       "name": "d_h2_m2_s",
+       "status": "modeller_assumption",
+       "value": 7.7e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 0.7,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.3,
+       "name": "drainage_fraction_day",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.0516,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.00097,
+       "name": "dry_activity_floor",
+       "status": "derived_from_measurement",
+       "value": 0.0071
+      },
+      {
+       "dist": "triangular",
+       "high": -70.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": -100.0,
+       "name": "dry_threshold_mpa",
+       "status": "modeller_assumption",
+       "value": -85.0
+      },
+      {
+       "dist": "triangular",
+       "high": 0.6,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.4,
+       "name": "field_capacity_fraction",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "triangular",
+       "high": 0.55,
+       "kind": "constant",
+       "knots": [],
+       "low": 0.5,
+       "name": "h2_background_ppm",
+       "status": "verified_in_source",
+       "value": 0.53
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_co_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_h2_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "triangular",
+       "high": 0.5,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.35,
+       "name": "porosity",
+       "status": "modeller_assumption",
+       "value": 0.4
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.0001,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.01,
+       "name": "psi_entry_mpa",
+       "status": "modeller_assumption",
+       "value": -0.001
+      },
+      {
+       "dist": "uniform",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.0,
+       "name": "q10",
+       "status": "modeller_assumption",
+       "value": 2.0
+      },
+      {
+       "dist": "triangular",
+       "high": 6.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 2.0,
+       "name": "retention_b",
+       "status": "modeller_assumption",
+       "value": 4.0
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.03,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.3,
+       "name": "wet_activation_mpa",
+       "status": "modeller_assumption",
+       "value": -0.1
+      }
+     ],
+     "joint": {
+      "active_days": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 12.0,
+       "n": 1024,
+       "q05": 9.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refused": 0
+      },
+      "co_uptake_change_pct": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 131.13,
+       "n": 1024,
+       "q05": 22.7451,
+       "q25": 56.0927,
+       "q75": 259.0,
+       "q95": 515.184,
+       "refused": 0
+      },
+      "final_salt_mol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "final_water_mm": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "h2_uptake_change_pct": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 50.0,
+       "n": 1024,
+       "q05": 50.0,
+       "q25": 50.0,
+       "q75": 50.0,
+       "q95": 50.0,
+       "refused": 0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 484.171,
+       "n": 1024,
+       "q05": 63.3441,
+       "q25": 172.471,
+       "q75": 1152.03,
+       "q95": 2458.08,
+       "refused": 0
+      },
+      "h2_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 1452.51,
+       "n": 1024,
+       "q05": 190.032,
+       "q25": 517.413,
+       "q75": 3456.1,
+       "q95": 7374.25,
+       "refused": 0
+      },
+      "mean_nacl_mol_l": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "porosity": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 0.413453,
+       "n": 1024,
+       "q05": 0.369298,
+       "q25": 0.393351,
+       "q75": 0.438739,
+       "q95": 0.472369,
+       "refused": 0
+      }
+     },
+     "label": "1.5x background",
+     "level": 1,
+     "level_seed": 16687207043636588311,
+     "n": 512,
+     "outputs": {
+      "active_days": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         -0.0315627,
+         -0.12063,
+         0.0575085
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         -0.188675,
+         -0.350572,
+         -0.0179219
+        ],
+        "psi_entry_mpa": [
+         0.133265,
+         -0.362133,
+         0.613431
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.62915,
+         -0.115873,
+         1.35275
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0112223,
+         0.00704854,
+         0.0148243
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.0396288,
+         0.0326345,
+         0.0482071
+        ],
+        "psi_entry_mpa": [
+         0.31177,
+         0.269964,
+         0.355347
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.764169,
+         0.678792,
+         0.861467
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.01913,
+         0.170501,
+         1.84693
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.05069,
+         0.961578,
+         1.13556
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 12.0,
+       "mode": "variance",
+       "q05": 9.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00967889,
+         -0.0108933,
+         0.0313923
+        ],
+        "d_co_m2_s": [
+         -0.00118634,
+         -0.010393,
+         0.00732175
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         -0.0010721,
+         -0.00864404,
+         0.00463688
+        ],
+        "dry_threshold_mpa": [
+         0.000187091,
+         -0.00142398,
+         0.00186004
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.77365,
+         0.561504,
+         0.962297
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         -0.00200171,
+         -0.0169628,
+         0.0129956
+        ],
+        "psi_entry_mpa": [
+         0.0552182,
+         0.00265876,
+         0.108052
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0779679,
+         0.0165698,
+         0.142896
+        ],
+        "wet_activation_mpa": [
+         0.000866706,
+         -0.0100874,
+         0.0130875
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0110994,
+         0.00862494,
+         0.0140862
+        ],
+        "d_co_m2_s": [
+         0.00329576,
+         0.00247625,
+         0.00415939
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0016143,
+         0.00103553,
+         0.00224482
+        ],
+        "dry_threshold_mpa": [
+         7.17412e-05,
+         5.46359e-05,
+         8.98638e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.848892,
+         0.745145,
+         0.953196
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.0051612,
+         0.00357618,
+         0.00702537
+        ],
+        "psi_entry_mpa": [
+         0.0831113,
+         0.0683462,
+         0.100037
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.13166,
+         0.103777,
+         0.165735
+        ],
+        "wet_activation_mpa": [
+         0.00422462,
+         0.00340774,
+         0.00510098
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.0267277
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         -0.0010721,
+         -0.00864404,
+         0.00463688
+        ],
+        "modeller_assumption": [
+         1.00264,
+         0.752058,
+         1.24849
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0016143,
+         0.00103553,
+         0.00224482
+        ],
+        "modeller_assumption": [
+         0.999111,
+         0.911628,
+         1.07911
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 131.13,
+       "mode": "variance",
+       "q05": 22.7451,
+       "q25": 56.0927,
+       "q75": 259.0,
+       "q95": 515.184,
+       "refusal_fraction": 0.0
+      },
+      "final_salt_mol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "final_water_mm": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": false,
+        "flagged": true,
+        "half_n_shift_frac": 0.1
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 50.0,
+       "mode": "constant",
+       "q05": 50.0,
+       "q25": 50.0,
+       "q75": 50.0,
+       "q95": 50.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         -0.00211224,
+         -0.0194627,
+         0.014649
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         -5.65885e-05,
+         -0.00708283,
+         0.00656794
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00120348,
+         -0.00267204,
+         0.00561357
+        ],
+        "dry_threshold_mpa": [
+         0.000212255,
+         -0.000897251,
+         0.00130894
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.770002,
+         0.578271,
+         0.963219
+        ],
+        "porosity": [
+         -0.00308506,
+         -0.0109237,
+         0.00497523
+        ],
+        "psi_entry_mpa": [
+         0.0449058,
+         -0.001962,
+         0.0919769
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0711802,
+         0.0150917,
+         0.1336
+        ],
+        "wet_activation_mpa": [
+         0.00456935,
+         -0.00741145,
+         0.0157505
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.00985272,
+         0.00751802,
+         0.0128907
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0015681,
+         0.00116164,
+         0.00202681
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.000646995,
+         0.000431481,
+         0.000954623
+        ],
+        "dry_threshold_mpa": [
+         6.57419e-05,
+         4.73727e-05,
+         9.00248e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.837107,
+         0.722914,
+         0.971475
+        ],
+        "porosity": [
+         0.00285912,
+         0.00194899,
+         0.00384815
+        ],
+        "psi_entry_mpa": [
+         0.0742098,
+         0.0603379,
+         0.0901756
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.112172,
+         0.0885156,
+         0.141367
+        ],
+        "wet_activation_mpa": [
+         0.00475032,
+         0.00362396,
+         0.00623149
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.0279151
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.00120348,
+         -0.00267204,
+         0.00561357
+        ],
+        "modeller_assumption": [
+         1.05454,
+         0.781037,
+         1.29711
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.000646995,
+         0.000431481,
+         0.000954623
+        ],
+        "modeller_assumption": [
+         1.00006,
+         0.915454,
+         1.08106
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 484.171,
+       "mode": "variance",
+       "q05": 63.3441,
+       "q25": 172.471,
+       "q75": 1152.03,
+       "q95": 2458.08,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         -0.00211224,
+         -0.0194627,
+         0.014649
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         -5.65885e-05,
+         -0.00708283,
+         0.00656794
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00120348,
+         -0.00267204,
+         0.00561357
+        ],
+        "dry_threshold_mpa": [
+         0.000212255,
+         -0.000897251,
+         0.00130894
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.770002,
+         0.578271,
+         0.963219
+        ],
+        "porosity": [
+         -0.00308506,
+         -0.0109237,
+         0.00497523
+        ],
+        "psi_entry_mpa": [
+         0.0449058,
+         -0.001962,
+         0.0919769
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0711802,
+         0.0150917,
+         0.1336
+        ],
+        "wet_activation_mpa": [
+         0.00456935,
+         -0.00741145,
+         0.0157505
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.00985272,
+         0.00751802,
+         0.0128907
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0015681,
+         0.00116164,
+         0.00202681
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.000646995,
+         0.000431481,
+         0.000954623
+        ],
+        "dry_threshold_mpa": [
+         6.57419e-05,
+         4.73727e-05,
+         9.00248e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.837107,
+         0.722914,
+         0.971475
+        ],
+        "porosity": [
+         0.00285912,
+         0.00194899,
+         0.00384815
+        ],
+        "psi_entry_mpa": [
+         0.0742098,
+         0.0603379,
+         0.0901756
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.112172,
+         0.0885156,
+         0.141367
+        ],
+        "wet_activation_mpa": [
+         0.00475032,
+         0.00362396,
+         0.00623149
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.0279151
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.00120348,
+         -0.00267204,
+         0.00561357
+        ],
+        "modeller_assumption": [
+         1.05454,
+         0.781037,
+         1.29711
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.000646995,
+         0.000431481,
+         0.000954623
+        ],
+        "modeller_assumption": [
+         1.00006,
+         0.915454,
+         1.08106
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 1452.51,
+       "mode": "variance",
+       "q05": 190.032,
+       "q25": 517.413,
+       "q75": 3456.1,
+       "q95": 7374.25,
+       "refusal_fraction": 0.0
+      },
+      "mean_nacl_mol_l": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "porosity": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.994057,
+         -0.662081,
+         2.70832
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         1.00079,
+         0.910665,
+         1.08522
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00441888
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         0.994057,
+         -0.662081,
+         2.70832
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.00079,
+         0.910665,
+         1.08522
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 0.413453,
+       "mode": "variance",
+       "q05": 0.369298,
+       "q25": 0.393351,
+       "q75": 0.438739,
+       "q95": 0.472369,
+       "refusal_fraction": 0.0
+      }
+     },
+     "strata": {},
+     "x": 1.5
+    },
+    {
+     "central": {
+      "active_days": 12.0,
+      "co_uptake_contrast_umol_m2": 0.0,
+      "co_uptake_umol_m2": 145.581,
+      "final_salt_mol_m2": 0.0,
+      "final_water_mm": 0.0,
+      "h2_uptake_contrast_umol_m2": 1109.68,
+      "h2_uptake_umol_m2": 2219.37,
+      "mean_nacl_mol_l": 0.0,
+      "porosity": 0.4
+     },
+     "central_capacity": null,
+     "central_deduced": [],
+     "central_refused": null,
+     "d": 15,
+     "inputs": [
+      {
+       "dist": "triangular",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.5,
+       "name": "activation_shape",
+       "status": "modeller_assumption",
+       "value": 1.0
+      },
+      {
+       "dist": "triangular",
+       "high": 2.52e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.68e-05,
+       "name": "d_co_m2_s",
+       "status": "modeller_assumption",
+       "value": 2.1e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 9.24e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 6.16e-05,
+       "name": "d_h2_m2_s",
+       "status": "modeller_assumption",
+       "value": 7.7e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 0.7,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.3,
+       "name": "drainage_fraction_day",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.0516,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.00097,
+       "name": "dry_activity_floor",
+       "status": "derived_from_measurement",
+       "value": 0.0071
+      },
+      {
+       "dist": "triangular",
+       "high": -70.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": -100.0,
+       "name": "dry_threshold_mpa",
+       "status": "modeller_assumption",
+       "value": -85.0
+      },
+      {
+       "dist": "triangular",
+       "high": 0.6,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.4,
+       "name": "field_capacity_fraction",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "triangular",
+       "high": 0.55,
+       "kind": "constant",
+       "knots": [],
+       "low": 0.5,
+       "name": "h2_background_ppm",
+       "status": "verified_in_source",
+       "value": 0.53
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_co_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_h2_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "triangular",
+       "high": 0.5,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.35,
+       "name": "porosity",
+       "status": "modeller_assumption",
+       "value": 0.4
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.0001,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.01,
+       "name": "psi_entry_mpa",
+       "status": "modeller_assumption",
+       "value": -0.001
+      },
+      {
+       "dist": "uniform",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.0,
+       "name": "q10",
+       "status": "modeller_assumption",
+       "value": 2.0
+      },
+      {
+       "dist": "triangular",
+       "high": 6.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 2.0,
+       "name": "retention_b",
+       "status": "modeller_assumption",
+       "value": 4.0
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.03,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.3,
+       "name": "wet_activation_mpa",
+       "status": "modeller_assumption",
+       "value": -0.1
+      }
+     ],
+     "joint": {
+      "active_days": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 12.0,
+       "n": 1024,
+       "q05": 9.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refused": 0
+      },
+      "co_uptake_change_pct": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 126.449,
+       "n": 1024,
+       "q05": 21.2127,
+       "q25": 56.0514,
+       "q75": 267.242,
+       "q95": 503.766,
+       "refused": 0
+      },
+      "final_salt_mol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "final_water_mm": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "h2_uptake_change_pct": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 100.0,
+       "n": 1024,
+       "q05": 100.0,
+       "q25": 100.0,
+       "q75": 100.0,
+       "q95": 100.0,
+       "refused": 0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 964.222,
+       "n": 1024,
+       "q05": 127.751,
+       "q25": 344.224,
+       "q75": 2349.2,
+       "q95": 4911.28,
+       "refused": 0
+      },
+      "h2_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 1928.44,
+       "n": 1024,
+       "q05": 255.503,
+       "q25": 688.449,
+       "q75": 4698.4,
+       "q95": 9822.56,
+       "refused": 0
+      },
+      "mean_nacl_mol_l": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "porosity": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 0.413404,
+       "n": 1024,
+       "q05": 0.369432,
+       "q25": 0.393348,
+       "q75": 0.438748,
+       "q95": 0.472463,
+       "refused": 0
+      }
+     },
+     "label": "2x background",
+     "level": 2,
+     "level_seed": 12843450213783444244,
+     "n": 512,
+     "outputs": {
+      "active_days": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0899962,
+         0.00510505,
+         0.181439
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.12572,
+         -0.0402195,
+         0.284679
+        ],
+        "psi_entry_mpa": [
+         0.28579,
+         -0.205475,
+         0.725428
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.733023,
+         0.0531382,
+         1.37121
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.00996141,
+         0.00664038,
+         0.0140049
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.0401892,
+         0.03306,
+         0.0473393
+        ],
+        "psi_entry_mpa": [
+         0.312926,
+         0.274234,
+         0.354554
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.732679,
+         0.644094,
+         0.839664
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.09
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.12324,
+         0.296937,
+         1.82816
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         0.990302,
+         0.90079,
+         1.07964
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 12.0,
+       "mode": "variance",
+       "q05": 9.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00963535,
+         -0.0105379,
+         0.0307377
+        ],
+        "d_co_m2_s": [
+         0.00271633,
+         -0.00647124,
+         0.0128144
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         -0.00052771,
+         -0.00632806,
+         0.00614479
+        ],
+        "dry_threshold_mpa": [
+         -0.000271898,
+         -0.00192226,
+         0.00139636
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.760885,
+         0.554088,
+         0.969624
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         -0.00123464,
+         -0.0137177,
+         0.0100353
+        ],
+        "psi_entry_mpa": [
+         0.0342943,
+         -0.0142249,
+         0.0853822
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.086746,
+         0.0117893,
+         0.164159
+        ],
+        "wet_activation_mpa": [
+         0.00130733,
+         -0.0101421,
+         0.013786
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0111904,
+         0.00886291,
+         0.0139593
+        ],
+        "d_co_m2_s": [
+         0.00316448,
+         0.00231893,
+         0.00405307
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00157699,
+         0.00107627,
+         0.00214653
+        ],
+        "dry_threshold_mpa": [
+         7.39765e-05,
+         5.82049e-05,
+         9.43888e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.837513,
+         0.7286,
+         0.959263
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.00430043,
+         0.00308457,
+         0.0057722
+        ],
+        "psi_entry_mpa": [
+         0.0824955,
+         0.0673541,
+         0.100997
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.128359,
+         0.105292,
+         0.152403
+        ],
+        "wet_activation_mpa": [
+         0.00460437,
+         0.00371798,
+         0.00557376
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00678862
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         -0.00052771,
+         -0.00632806,
+         0.00614479
+        ],
+        "modeller_assumption": [
+         0.973357,
+         0.744632,
+         1.19101
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.00157699,
+         0.00107627,
+         0.00214653
+        ],
+        "modeller_assumption": [
+         0.972445,
+         0.875688,
+         1.06676
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 126.449,
+       "mode": "variance",
+       "q05": 21.2127,
+       "q25": 56.0514,
+       "q75": 267.242,
+       "q95": 503.766,
+       "refusal_fraction": 0.0
+      },
+      "final_salt_mol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "final_water_mm": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": false,
+        "flagged": true,
+        "half_n_shift_frac": 0.5
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 100.0,
+       "mode": "constant",
+       "q05": 100.0,
+       "q25": 100.0,
+       "q75": 100.0,
+       "q95": 100.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00404629,
+         -0.0134308,
+         0.0215641
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         9.82854e-07,
+         -0.00878004,
+         0.0092415
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         -0.000332058,
+         -0.00417505,
+         0.0032851
+        ],
+        "dry_threshold_mpa": [
+         -0.000607429,
+         -0.00206429,
+         0.000758698
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.779153,
+         0.583492,
+         0.961816
+        ],
+        "porosity": [
+         0.00408016,
+         -0.00592975,
+         0.0131911
+        ],
+        "psi_entry_mpa": [
+         0.0460752,
+         -0.002784,
+         0.093386
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0598514,
+         0.00690753,
+         0.109504
+        ],
+        "wet_activation_mpa": [
+         0.00275443,
+         -0.00758566,
+         0.0124254
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0106522,
+         0.00816512,
+         0.0133578
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.00194542,
+         0.00149244,
+         0.00254383
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00068251,
+         0.0004734,
+         0.000958208
+        ],
+        "dry_threshold_mpa": [
+         6.28793e-05,
+         4.61448e-05,
+         8.23289e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.859436,
+         0.766321,
+         0.969806
+        ],
+        "porosity": [
+         0.00259963,
+         0.00173002,
+         0.00355812
+        ],
+        "psi_entry_mpa": [
+         0.0794119,
+         0.0650407,
+         0.0962778
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.111891,
+         0.0892518,
+         0.13595
+        ],
+        "wet_activation_mpa": [
+         0.00502759,
+         0.0038576,
+         0.00638507
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00428166
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         -0.000332058,
+         -0.00417505,
+         0.0032851
+        ],
+        "modeller_assumption": [
+         1.02182,
+         0.785104,
+         1.23819
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.00068251,
+         0.0004734,
+         0.000958208
+        ],
+        "modeller_assumption": [
+         0.995493,
+         0.909912,
+         1.09102
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 964.222,
+       "mode": "variance",
+       "q05": 127.751,
+       "q25": 344.224,
+       "q75": 2349.2,
+       "q95": 4911.28,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00404629,
+         -0.0134308,
+         0.0215641
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         9.82854e-07,
+         -0.00878004,
+         0.0092415
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         -0.000332058,
+         -0.00417505,
+         0.0032851
+        ],
+        "dry_threshold_mpa": [
+         -0.000607429,
+         -0.00206429,
+         0.000758698
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.779153,
+         0.583492,
+         0.961816
+        ],
+        "porosity": [
+         0.00408016,
+         -0.00592975,
+         0.0131911
+        ],
+        "psi_entry_mpa": [
+         0.0460752,
+         -0.002784,
+         0.093386
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0598514,
+         0.00690753,
+         0.109504
+        ],
+        "wet_activation_mpa": [
+         0.00275443,
+         -0.00758566,
+         0.0124254
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0106522,
+         0.00816512,
+         0.0133578
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.00194542,
+         0.00149244,
+         0.00254383
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00068251,
+         0.0004734,
+         0.000958208
+        ],
+        "dry_threshold_mpa": [
+         6.28793e-05,
+         4.61448e-05,
+         8.23289e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.859436,
+         0.766321,
+         0.969806
+        ],
+        "porosity": [
+         0.00259963,
+         0.00173002,
+         0.00355812
+        ],
+        "psi_entry_mpa": [
+         0.0794119,
+         0.0650407,
+         0.0962778
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.111891,
+         0.0892518,
+         0.13595
+        ],
+        "wet_activation_mpa": [
+         0.00502759,
+         0.0038576,
+         0.00638507
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00428166
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         -0.000332058,
+         -0.00417505,
+         0.0032851
+        ],
+        "modeller_assumption": [
+         1.02182,
+         0.785104,
+         1.23819
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.00068251,
+         0.0004734,
+         0.000958208
+        ],
+        "modeller_assumption": [
+         0.995493,
+         0.909912,
+         1.09102
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 1928.44,
+       "mode": "variance",
+       "q05": 255.503,
+       "q25": 688.449,
+       "q75": 4698.4,
+       "q95": 9822.56,
+       "refusal_fraction": 0.0
+      },
+      "mean_nacl_mol_l": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "porosity": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         1.00282,
+         -0.447268,
+         2.71195
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         1.00034,
+         0.911363,
+         1.08969
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00226002
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.00282,
+         -0.447268,
+         2.71195
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.00034,
+         0.911363,
+         1.08969
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 0.413404,
+       "mode": "variance",
+       "q05": 0.369432,
+       "q25": 0.393348,
+       "q75": 0.438748,
+       "q95": 0.472463,
+       "refusal_fraction": 0.0
+      }
+     },
+     "strata": {},
+     "x": 2.0
+    },
+    {
+     "central": {
+      "active_days": 12.0,
+      "co_uptake_contrast_umol_m2": 0.0,
+      "co_uptake_umol_m2": 145.581,
+      "final_salt_mol_m2": 0.0,
+      "final_water_mm": 0.0,
+      "h2_uptake_contrast_umol_m2": 9987.15,
+      "h2_uptake_umol_m2": 11096.8,
+      "mean_nacl_mol_l": 0.0,
+      "porosity": 0.4
+     },
+     "central_capacity": null,
+     "central_deduced": [],
+     "central_refused": null,
+     "d": 15,
+     "inputs": [
+      {
+       "dist": "triangular",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.5,
+       "name": "activation_shape",
+       "status": "modeller_assumption",
+       "value": 1.0
+      },
+      {
+       "dist": "triangular",
+       "high": 2.52e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.68e-05,
+       "name": "d_co_m2_s",
+       "status": "modeller_assumption",
+       "value": 2.1e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 9.24e-05,
+       "kind": "parameter",
+       "knots": [],
+       "low": 6.16e-05,
+       "name": "d_h2_m2_s",
+       "status": "modeller_assumption",
+       "value": 7.7e-05
+      },
+      {
+       "dist": "triangular",
+       "high": 0.7,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.3,
+       "name": "drainage_fraction_day",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.0516,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.00097,
+       "name": "dry_activity_floor",
+       "status": "derived_from_measurement",
+       "value": 0.0071
+      },
+      {
+       "dist": "triangular",
+       "high": -70.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": -100.0,
+       "name": "dry_threshold_mpa",
+       "status": "modeller_assumption",
+       "value": -85.0
+      },
+      {
+       "dist": "triangular",
+       "high": 0.6,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.4,
+       "name": "field_capacity_fraction",
+       "status": "modeller_assumption",
+       "value": 0.5
+      },
+      {
+       "dist": "triangular",
+       "high": 0.55,
+       "kind": "constant",
+       "knots": [],
+       "low": 0.5,
+       "name": "h2_background_ppm",
+       "status": "verified_in_source",
+       "value": 0.53
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_co_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "loguniform",
+       "high": 0.01,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.0001,
+       "name": "k_h2_s",
+       "status": "modeller_assumption",
+       "value": 0.001
+      },
+      {
+       "dist": "triangular",
+       "high": 0.5,
+       "kind": "parameter",
+       "knots": [],
+       "low": 0.35,
+       "name": "porosity",
+       "status": "modeller_assumption",
+       "value": 0.4
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.0001,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.01,
+       "name": "psi_entry_mpa",
+       "status": "modeller_assumption",
+       "value": -0.001
+      },
+      {
+       "dist": "uniform",
+       "high": 2.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 1.0,
+       "name": "q10",
+       "status": "modeller_assumption",
+       "value": 2.0
+      },
+      {
+       "dist": "triangular",
+       "high": 6.0,
+       "kind": "parameter",
+       "knots": [],
+       "low": 2.0,
+       "name": "retention_b",
+       "status": "modeller_assumption",
+       "value": 4.0
+      },
+      {
+       "dist": "loguniform",
+       "high": -0.03,
+       "kind": "parameter",
+       "knots": [],
+       "low": -0.3,
+       "name": "wet_activation_mpa",
+       "status": "modeller_assumption",
+       "value": -0.1
+      }
+     ],
+     "joint": {
+      "active_days": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 12.0,
+       "n": 1024,
+       "q05": 8.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refused": 0
+      },
+      "co_uptake_change_pct": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "co_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 130.417,
+       "n": 1024,
+       "q05": 21.353,
+       "q25": 55.1565,
+       "q75": 269.348,
+       "q95": 523.733,
+       "refused": 0
+      },
+      "final_salt_mol_m2": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "final_water_mm": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "h2_uptake_change_pct": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 900.0,
+       "n": 1024,
+       "q05": 900.0,
+       "q25": 900.0,
+       "q75": 900.0,
+       "q95": 900.0,
+       "refused": 0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 8740.19,
+       "n": 1024,
+       "q05": 1108.8,
+       "q25": 3191.05,
+       "q75": 20801.1,
+       "q95": 43270.9,
+       "refused": 0
+      },
+      "h2_uptake_umol_m2": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 9711.32,
+       "n": 1024,
+       "q05": 1232.0,
+       "q25": 3545.61,
+       "q75": 23112.3,
+       "q95": 48078.7,
+       "refused": 0
+      },
+      "mean_nacl_mol_l": {
+       "determined": false,
+       "direction": "not determined",
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "median": 0.0,
+       "n": 1024,
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refused": 0
+      },
+      "porosity": {
+       "determined": true,
+       "direction": "increase",
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "median": 0.413376,
+       "n": 1024,
+       "q05": 0.369336,
+       "q25": 0.393312,
+       "q75": 0.438776,
+       "q95": 0.472675,
+       "refused": 0
+      }
+     },
+     "label": "10x background",
+     "level": 3,
+     "level_seed": 12637319808708805736,
+     "n": 512,
+     "outputs": {
+      "active_days": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.00826215,
+         -0.0759234,
+         0.0988067
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.0385567,
+         -0.145914,
+         0.245915
+        ],
+        "psi_entry_mpa": [
+         0.16662,
+         -0.267151,
+         0.598239
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.780085,
+         0.0652263,
+         1.45741
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.00998344,
+         0.00618989,
+         0.0136519
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.0478516,
+         0.0395806,
+         0.0567962
+        ],
+        "psi_entry_mpa": [
+         0.310175,
+         0.271344,
+         0.354373
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.752545,
+         0.660126,
+         0.85354
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.0307,
+         0.222949,
+         1.79412
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         1.02141,
+         0.936245,
+         1.10389
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 12.0,
+       "mode": "variance",
+       "q05": 8.0,
+       "q25": 11.0,
+       "q75": 13.0,
+       "q95": 14.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_contrast_umol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "co_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00385722,
+         -0.0182165,
+         0.0259737
+        ],
+        "d_co_m2_s": [
+         0.00112252,
+         -0.0083376,
+         0.0108825
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.000724709,
+         -0.00506766,
+         0.00658914
+        ],
+        "dry_threshold_mpa": [
+         0.000295447,
+         -0.00126213,
+         0.00189076
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.792765,
+         0.581628,
+         1.01225
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.00109672,
+         -0.00995938,
+         0.0117681
+        ],
+        "psi_entry_mpa": [
+         0.0530144,
+         0.00867077,
+         0.104662
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0700774,
+         0.000830693,
+         0.136598
+        ],
+        "wet_activation_mpa": [
+         0.00296886,
+         -0.00755513,
+         0.0162074
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0120445,
+         0.00930354,
+         0.0157537
+        ],
+        "d_co_m2_s": [
+         0.00326991,
+         0.00250106,
+         0.00417603
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00148215,
+         0.00101379,
+         0.00207189
+        ],
+        "dry_threshold_mpa": [
+         7.52894e-05,
+         5.65379e-05,
+         9.5812e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.860862,
+         0.7573,
+         0.966937
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.00469844,
+         0.0029262,
+         0.00660744
+        ],
+        "psi_entry_mpa": [
+         0.0821844,
+         0.0657524,
+         0.100452
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.124695,
+         0.101258,
+         0.14904
+        ],
+        "wet_activation_mpa": [
+         0.00447769,
+         0.00354772,
+         0.00549227
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00830418
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.000724709,
+         -0.00506766,
+         0.00658914
+        ],
+        "modeller_assumption": [
+         1.0168,
+         0.770674,
+         1.25102
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.00148215,
+         0.00101379,
+         0.00207189
+        ],
+        "modeller_assumption": [
+         1.01434,
+         0.933867,
+         1.08705
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 130.417,
+       "mode": "variance",
+       "q05": 21.353,
+       "q25": 55.1565,
+       "q75": 269.348,
+       "q95": 523.733,
+       "refusal_fraction": 0.0
+      },
+      "final_salt_mol_m2": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "final_water_mm": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_change_pct": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 900.0,
+       "mode": "constant",
+       "q05": 900.0,
+       "q25": 900.0,
+       "q75": 900.0,
+       "q95": 900.0,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_contrast_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00347928,
+         -0.0139113,
+         0.0197013
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0012578,
+         -0.00539487,
+         0.00894131
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00132562,
+         -0.00264341,
+         0.00514912
+        ],
+        "dry_threshold_mpa": [
+         -0.000301968,
+         -0.00128915,
+         0.000693815
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.787423,
+         0.584287,
+         0.969111
+        ],
+        "porosity": [
+         -0.00510889,
+         -0.0141677,
+         0.00387156
+        ],
+        "psi_entry_mpa": [
+         0.0501504,
+         -0.000377328,
+         0.105068
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0747215,
+         0.0113065,
+         0.148117
+        ],
+        "wet_activation_mpa": [
+         0.00247741,
+         -0.00813199,
+         0.0131258
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0115805,
+         0.0086915,
+         0.0156849
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.00235315,
+         0.00163413,
+         0.00318944
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.000667445,
+         0.000437601,
+         0.000964822
+        ],
+        "dry_threshold_mpa": [
+         5.3015e-05,
+         4.07423e-05,
+         6.66229e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.846505,
+         0.741088,
+         0.95696
+        ],
+        "porosity": [
+         0.00226391,
+         0.00152074,
+         0.0031805
+        ],
+        "psi_entry_mpa": [
+         0.0809605,
+         0.0632247,
+         0.102975
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.121719,
+         0.0913888,
+         0.155383
+        ],
+        "wet_activation_mpa": [
+         0.00473632,
+         0.00371392,
+         0.00607652
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00584839
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.00132562,
+         -0.00264341,
+         0.00514912
+        ],
+        "modeller_assumption": [
+         1.05009,
+         0.804046,
+         1.26491
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.000667445,
+         0.000437601,
+         0.000964822
+        ],
+        "modeller_assumption": [
+         1.00722,
+         0.921894,
+         1.08177
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 8740.19,
+       "mode": "variance",
+       "q05": 1108.8,
+       "q25": 3191.05,
+       "q75": 20801.1,
+       "q95": 43270.9,
+       "refusal_fraction": 0.0
+      },
+      "h2_uptake_umol_m2": {
+       "S1": {
+        "activation_shape": [
+         0.00347928,
+         -0.0139113,
+         0.0197013
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0012578,
+         -0.00539487,
+         0.00894131
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.00132562,
+         -0.00264341,
+         0.00514912
+        ],
+        "dry_threshold_mpa": [
+         -0.000301968,
+         -0.00128915,
+         0.000693815
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.787423,
+         0.584287,
+         0.969111
+        ],
+        "porosity": [
+         -0.00510889,
+         -0.0141677,
+         0.00387156
+        ],
+        "psi_entry_mpa": [
+         0.0501504,
+         -0.000377328,
+         0.105068
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0747215,
+         0.0113065,
+         0.148117
+        ],
+        "wet_activation_mpa": [
+         0.00247741,
+         -0.00813199,
+         0.0131258
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0115805,
+         0.0086915,
+         0.0156849
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.00235315,
+         0.00163413,
+         0.00318944
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.000667445,
+         0.000437601,
+         0.000964822
+        ],
+        "dry_threshold_mpa": [
+         5.3015e-05,
+         4.07423e-05,
+         6.66229e-05
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.846505,
+         0.741088,
+         0.95696
+        ],
+        "porosity": [
+         0.00226391,
+         0.00152074,
+         0.0031805
+        ],
+        "psi_entry_mpa": [
+         0.0809605,
+         0.0632247,
+         0.102975
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.121719,
+         0.0913888,
+         0.155383
+        ],
+        "wet_activation_mpa": [
+         0.00473632,
+         0.00371392,
+         0.00607652
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00584839
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.00132562,
+         -0.00264341,
+         0.00514912
+        ],
+        "modeller_assumption": [
+         1.05009,
+         0.804046,
+         1.26491
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.000667445,
+         0.000437601,
+         0.000964822
+        ],
+        "modeller_assumption": [
+         1.00722,
+         0.921894,
+         1.08177
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 9711.32,
+       "mode": "variance",
+       "q05": 1232.0,
+       "q25": 3545.61,
+       "q75": 23112.3,
+       "q95": 48078.7,
+       "refusal_fraction": 0.0
+      },
+      "mean_nacl_mol_l": {
+       "S1": {},
+       "ST": {},
+       "convergence": {
+        "discrete": true,
+        "flagged": false,
+        "half_n_shift_frac": 0.0
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 0.0,
+       "frac_zero": 1.0,
+       "group_S1": null,
+       "group_ST": null,
+       "median": 0.0,
+       "mode": "constant",
+       "q05": 0.0,
+       "q25": 0.0,
+       "q75": 0.0,
+       "q95": 0.0,
+       "refusal_fraction": 0.0
+      },
+      "porosity": {
+       "S1": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.996642,
+         -0.65064,
+         2.70463
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "ST": {
+        "activation_shape": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_co_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "d_h2_m2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "drainage_fraction_day": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_activity_floor": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dry_threshold_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "field_capacity_fraction": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "h2_background_ppm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_co_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "k_h2_s": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "porosity": [
+         0.999143,
+         0.912784,
+         1.08513
+        ],
+        "psi_entry_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "q10": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "retention_b": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "wet_activation_mpa": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "convergence": {
+        "discrete": false,
+        "flagged": false,
+        "half_n_shift_frac": 0.00376699
+       },
+       "frac_neg": 0.0,
+       "frac_pos": 1.0,
+       "frac_zero": 0.0,
+       "group_S1": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         0.996642,
+         -0.65064,
+         2.70463
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "group_ST": {
+        "derived_from_measurement": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "modeller_assumption": [
+         0.999143,
+         0.912784,
+         1.08513
+        ],
+        "source_not_checked": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "verified_in_source": [
+         0.0,
+         0.0,
+         0.0
+        ]
+       },
+       "median": 0.413376,
+       "mode": "variance",
+       "q05": 0.369336,
+       "q25": 0.393312,
+       "q75": 0.438776,
+       "q95": 0.472675,
+       "refusal_fraction": 0.0
+      }
+     },
+     "strata": {},
+     "x": 10.0
+    }
+   ]
+  }
+ ],
+ "slug": "air-hydrogen",
+ "theme": "microbes",
+ "wording": "direction shares are shares of model runs under the sampled assumptions, not probabilities"
+}

@@ -1416,9 +1416,21 @@ def table_checks(d):
 
 
 # ----------------------------------------------------------------------------------------------- driver
+def _input_tables() -> list:
+    """Macro files the manuscript actually inputs (\\input{tables/...}); v0.8 and v0.9 macro files share macro names,
+    so only the files in use define the values checked against the outputs."""
+    names = set()
+    for tex in ("main.tex", "supplementary.tex"):
+        f = PAPER / tex
+        if f.exists():
+            names |= set(re.findall(r"\\input\{tables/([A-Za-z0-9_]+)\}", f.read_text()))
+    files = [PAPER / "tables" / f"{n}.tex" for n in sorted(names)]
+    return [f for f in files if f.exists()] or sorted((PAPER / "tables").glob("*.tex"))
+
+
 def macro_defs():
     defs = {}
-    for p in sorted((PAPER / "tables").glob("*.tex")):
+    for p in _input_tables():
         for m in re.finditer(r"\\newcommand\{\\([A-Za-z]+)\}\{([^\n]*)\}\s*$", p.read_text(), re.M):
             defs[m.group(1)] = m.group(2)
     return defs

@@ -1,0 +1,266 @@
+{
+ "carbon_bound": {
+  "candidate_unresolved_samples": 21,
+  "coupling": "proportional (gamma_H2 = q / median q), reference parameters, a0 central, 12 mm every 14 days",
+  "max": 0.145663,
+  "median_by_compartment": {
+   "Deep": 0.0807056,
+   "PlantRoot": 0.0389632,
+   "Surface": 0.062242
+  }
+ },
+ "dry_floor": {
+  "a0_central": 0.0071,
+  "a0_range": [
+   0.00097,
+   0.0516
+  ],
+  "deposition_velocity": {
+   "k_high": {
+    "dry_a0_central_cm_s": 0.000701491,
+    "dry_a0_high_cm_s": 0.0047477,
+    "dry_a0_low_cm_s": 9.68392e-05,
+    "wet_peak_cm_s": 0.0277321,
+    "wet_peak_theta": 0.085
+   },
+   "k_low": {
+    "dry_a0_central_cm_s": 7.09914e-06,
+    "dry_a0_high_cm_s": 5.15545e-05,
+    "dry_a0_low_cm_s": 9.69984e-07,
+    "wet_peak_cm_s": 0.000948891,
+    "wet_peak_theta": 0.13
+   },
+   "k_ref": {
+    "dry_a0_central_cm_s": 7.09138e-05,
+    "dry_a0_high_cm_s": 0.000511488,
+    "dry_a0_low_cm_s": 9.69839e-06,
+    "wet_peak_cm_s": 0.00678559,
+    "wet_peak_theta": 0.125
+   }
+  },
+  "diffusion_check": "At theta -> 0 the Millington-Quirk factor is porosity^(4/3) (0.295 at porosity 0.4), so the dry layer is reaction-limited (L sqrt(k a0 / D) << 1) and v_d = k a0 L: the floor yields a finite, diffusion-unconstrained deposition velocity.",
+  "dry_uptake_umol_m2_14d": {
+   "a0_central": 18.2735,
+   "a0_high": 132.751,
+   "a0_low": 2.51584
+  },
+  "namib_band": [
+   0.0178652,
+   0.0642582
+  ],
+  "published_ranges": "The repository holds no checked published deposition-velocity range (ehhalt2009h2cycle is in the bibliography without extracted values); values are reported without comparison."
+ },
+ "external": {
+  "campaign_cluster_rmse_diff_ci95": [
+   -0.217436,
+   0.164366
+  ],
+  "rows": {
+   "calibrated_diffusion_only": {
+    "mae": 1.43994,
+    "mse": 2.97376,
+    "r2_oof": -6.3958,
+    "rmse": 1.72446
+   },
+   "calibrated_kinetics": {
+    "mae": 1.43366,
+    "mse": 2.94762,
+    "r2_oof": -6.33077,
+    "rmse": 1.71686
+   },
+   "calibrated_retention": {
+    "mae": 0.52913,
+    "mse": 0.478968,
+    "r2_oof": -0.1912,
+    "rmse": 0.692075
+   },
+   "frozen_reference": {
+    "mae": 1.48419,
+    "mse": 2.70991,
+    "r2_oof": -5.73959,
+    "rmse": 1.64618
+   },
+   "linear_moisture_temperature": {
+    "mae": 1.18738,
+    "mse": 1.83117,
+    "r2_oof": -3.55415,
+    "rmse": 1.35321
+   },
+   "training_mean": {
+    "mae": 0.637813,
+    "mse": 0.62094,
+    "r2_oof": -0.544289,
+    "rmse": 0.787998
+   }
+  }
+ },
+ "gate_states": {
+  "by_compartment": {
+   "COCarrierMAG": {
+    "Deep": {
+     "closed": 0,
+     "open": 165,
+     "unresolved": 0
+    },
+    "PlantRoot": {
+     "closed": 0,
+     "open": 262,
+     "unresolved": 6
+    },
+    "Surface": {
+     "closed": 0,
+     "open": 115,
+     "unresolved": 2
+    }
+   },
+   "H2AutotrophicCandidateMAG": {
+    "Deep": {
+     "closed": 0,
+     "open": 162,
+     "unresolved": 3
+    },
+    "PlantRoot": {
+     "closed": 0,
+     "open": 256,
+     "unresolved": 12
+    },
+    "Surface": {
+     "closed": 0,
+     "open": 111,
+     "unresolved": 6
+    }
+   },
+   "H2CarrierMAG": {
+    "Deep": {
+     "closed": 0,
+     "open": 165,
+     "unresolved": 0
+    },
+    "PlantRoot": {
+     "closed": 0,
+     "open": 268,
+     "unresolved": 0
+    },
+    "Surface": {
+     "closed": 0,
+     "open": 117,
+     "unresolved": 0
+    }
+   }
+  },
+  "closed_under_v08_rule": {
+   "COCarrierMAG": 8,
+   "H2AutotrophicCandidateMAG": 21,
+   "H2CarrierMAG": 0
+  },
+  "cohort_relation": {
+   "COCarrierMAG": {
+    "class": "COCarrierMAG",
+    "interval": "[0, GE x Q95(q/GE)] for the share; gamma interval = gamma(share interval)",
+    "marker": "coxL_formI",
+    "method": "ratio through the origin, upper bound GE x Q95(q/GE)",
+    "n": 542,
+    "ratio_median": 0.309153,
+    "ratio_q95": 0.700501,
+    "spearman": 0.770914
+   },
+   "H2AutotrophicCandidateMAG": {
+    "class": "H2AutotrophicCandidateMAG",
+    "interval": "[0, GE x Q95(q/GE)] for the share; gamma interval = gamma(share interval)",
+    "marker": "total_h2_marker_ge",
+    "method": "ratio through the origin, upper bound GE x Q95(q/GE)",
+    "n": 529,
+    "ratio_median": 0.0469235,
+    "ratio_q95": 0.113711,
+    "spearman": 0.901306
+   },
+   "H2CarrierMAG": {
+    "class": "H2CarrierMAG",
+    "interval": "[0, GE x Q95(q/GE)] for the share; gamma interval = gamma(share interval)",
+    "marker": "total_h2_marker_ge",
+    "method": "ratio through the origin, upper bound GE x Q95(q/GE)",
+    "n": 550,
+    "ratio_median": 0.349241,
+    "ratio_q95": 0.759708,
+    "spearman": 0.958522
+   }
+  },
+  "state_counts": {
+   "COCarrierMAG": {
+    "closed": 0,
+    "open": 542,
+    "unresolved": 8
+   },
+   "H2AutotrophicCandidateMAG": {
+    "closed": 0,
+    "open": 529,
+    "unresolved": 21
+   },
+   "H2CarrierMAG": {
+    "closed": 0,
+    "open": 550,
+    "unresolved": 0
+   }
+  },
+  "unresolved_samples": {
+   "COCarrierMAG": [
+    "51PRr3",
+    "55PRr1",
+    "55PRr3",
+    "55Sr1",
+    "58PRr3",
+    "F13Sr1",
+    "F57PRr2",
+    "S55PRr1"
+   ],
+   "H2AutotrophicCandidateMAG": [
+    "14PRr2",
+    "1Sr3",
+    "48PRr1",
+    "48PRr2",
+    "49Dr2",
+    "51PRr2",
+    "51PRr3",
+    "55PRr1",
+    "55Sr1",
+    "57PRr2",
+    "58PRr3",
+    "58Sr1",
+    "F13Sr1",
+    "F45PRr3",
+    "F46Dr2",
+    "F57PRr2",
+    "F58PRr1",
+    "S55Sr1",
+    "V51PRr2",
+    "V55Dr1",
+    "V55Sr2"
+   ],
+   "H2CarrierMAG": []
+  }
+ },
+ "scenarios": {
+  "event_12mm_fraction_of_site_days": {
+   "primary": 0.00135855,
+   "products": [
+    "Open-Meteo archive precipitation_sum (all 66 sites)",
+    "NASA POWER PRECTOTCORR (sites 1-60)"
+   ],
+   "second": 0.00039927
+  },
+  "former_baseline": {
+   "evaporation_mm": 1.0,
+   "event_mm": 12.0,
+   "event_mm_nasapower": 12.0,
+   "psi_air_dry_mpa": -243.865,
+   "surface_pressure_hpa": 996.2,
+   "temp_c": 25.0
+  },
+  "initial_water_mm_at_p05_p50_p95_reference_retention": [
+   1.70703,
+   1.83195,
+   2.12327
+  ],
+  "v08_initial_water_potential_mpa": -243.865
+ }
+}
