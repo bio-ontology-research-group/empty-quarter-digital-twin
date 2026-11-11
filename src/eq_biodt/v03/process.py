@@ -22,6 +22,7 @@ class Parameters:
     dry_threshold_mpa: float = -85.
     wet_activation_mpa: float = -.1
     activation_shape: float = 1.
+    dry_activity_floor: float = 0.       # residual activation a0 of dry soil; 0 reproduces v0.8
     q10: float = 2.
     reference_temp_c: float = 25.
     d_h2_m2_s: float = 7.7e-5
@@ -58,7 +59,7 @@ class Parameters:
                   "oxygen_supply_mol_m2_s"):
             if getattr(self, k) < 0:
                 raise ValueError(f"Negative parameter: {k}")
-        for k in ("energy_capture_fraction", "field_capacity_fraction", "drainage_fraction_day"):
+        for k in ("energy_capture_fraction", "field_capacity_fraction", "drainage_fraction_day", "dry_activity_floor"):
             if not 0 <= getattr(self, k) <= 1:
                 raise ValueError(f"Fraction outside [0,1]: {k}")
         if self.maintenance_w_m2 is not None and self.maintenance_w_m2 <= 0:
@@ -75,9 +76,8 @@ def water_potential(theta: float, p: Parameters) -> float | None:
     return p.psi_entry_mpa * (theta/p.porosity)**(-p.retention_b) if theta else None
 
 
-def activation(psi_mpa: float | None, p: Parameters) -> float:
-    if p.mechanism == "diffusion_only":
-        return 1.                        # explicit falsifiable alternative
+def moisture_ramp(psi_mpa: float | None, p: Parameters) -> float:
+    """Clipped logarithmic ramp: 0 at or below the dry threshold, 1 at or above the wet activation potential."""
     if psi_mpa is None or psi_mpa <= p.dry_threshold_mpa:
         return 0.
     if not isfinite(psi_mpa) or psi_mpa > 0:
@@ -86,6 +86,16 @@ def activation(psi_mpa: float | None, p: Parameters) -> float:
         return 1.
     return (log(abs(p.dry_threshold_mpa/psi_mpa)) /
             log(abs(p.dry_threshold_mpa/p.wet_activation_mpa)))**p.activation_shape
+
+
+def activation(psi_mpa: float | None, p: Parameters) -> float:
+    """A = a0 + (1 - a0) * ramp(psi). a0 = dry_activity_floor is the residual activity of dry soil
+    (also at theta = 0, the numerical lower bound of the bucket); a0 = 0 is the v0.8 activation."""
+    if p.mechanism == "diffusion_only":
+        return 1.                        # explicit falsifiable alternative
+    ramp = moisture_ramp(psi_mpa, p)
+    a0 = p.dry_activity_floor
+    return ramp if a0 == 0 else a0 + (1. - a0)*ramp
 
 
 def deposition_flux(concentration: float, diffusivity: float, k: float, depth: float) -> float:
@@ -114,6 +124,7 @@ def gas_exchange(theta: float, temp_c: float, p: Parameters, *,
         raise ValueError("Osmotic potential must be non-positive")
     total_psi = psi + osmotic_mpa if psi is not None else None
     a = activation(total_psi, p)
+    ramp = 1. if p.mechanism == "diffusion_only" else moisture_ramp(total_psi, p)
     mq = (p.porosity-theta)**(10/3)/p.porosity**2
     thermal = p.q10**((temp_c-p.reference_temp_c)/10)
     h2 = deposition_flux(p.h2_mol_m3, p.d_h2_m2_s*mq, p.k_h2_s*p.gamma_h2*a*thermal, p.depth_m)
@@ -125,7 +136,7 @@ def gas_exchange(theta: float, temp_c: float, p: Parameters, *,
     gross = h2*202000 + co*243000
     captured = gross*p.energy_capture_fraction
     return {"matric_potential_mpa": psi, "total_water_potential_mpa": total_psi,
-            "activation": a, "gas_diffusivity_ratio": mq,
+            "activation": a, "moisture_activation": ramp, "gas_diffusivity_ratio": mq,
             "h2_mol_m2_s": h2, "co_mol_m2_s": co,
             "oxygen_used_mol_m2_s": .5*(h2+co),
             "chemical_power_w_m2": gross, "captured_power_w_m2": captured,

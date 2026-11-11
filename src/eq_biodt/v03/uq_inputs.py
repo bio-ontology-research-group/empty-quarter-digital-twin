@@ -17,7 +17,7 @@ from .process import Parameters
 
 PARAM_REGISTRY_PATH = Path(__file__).resolve().parents[3] / "data" / "external" / "twin_parameter_ranges.json"
 DISTS = {"triangular", "uniform", "loguniform"}
-STATUSES = {"verified_in_source", "modeller_assumption", "source_not_checked"}
+STATUSES = {"verified_in_source", "modeller_assumption", "source_not_checked", "derived_from_measurement"}
 SOURCE_KEYS = {"authors", "year", "title", "doi_or_url", "page_or_table"}
 
 _PARAM_CACHE: dict[str, dict[str, dict]] = {}
@@ -59,8 +59,9 @@ def load_parameter_ranges(path: Path | None = None) -> dict[str, dict]:
                 raise CompositionError(f"parameter {pid!r}: need low <= value <= high")
             if e["dist"] == "loguniform" and (e["low"] == 0 or e["high"] == 0 or (e["low"] < 0) != (e["high"] < 0)):
                 raise CompositionError(f"parameter {pid!r}: loguniform bounds must have the same non-zero sign")
-            if getattr(ref, pid) != e["value"]:
-                raise CompositionError(f"parameter {pid!r}: value {e['value']} != reference {getattr(ref, pid)}")
+            reference = e.get("reference_value", e["value"])
+            if getattr(ref, pid) != reference:
+                raise CompositionError(f"parameter {pid!r}: reference value {reference} != process default {getattr(ref, pid)}")
             out[pid] = e
         _PARAM_CACHE[key] = out
     return _PARAM_CACHE[key]
@@ -70,8 +71,16 @@ def parameter_ranges_sha256(path: Path | None = None) -> str:
     return hashlib.sha256(Path(path or PARAM_REGISTRY_PATH).read_bytes()).hexdigest()
 
 
-def inputs_for(constant_ids: Iterable[str] = (), exclude_params: set[str] | frozenset[str] = frozenset()) -> list[Input]:
-    """Uncertain inputs (constants used by the chain + non-intervened twin parameters), sorted by name."""
+def _release_key(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in str(v).split("."))
+
+
+def inputs_for(constant_ids: Iterable[str] = (), exclude_params: set[str] | frozenset[str] = frozenset(),
+               release: str | None = None) -> list[Input]:
+    """Uncertain inputs (constants used by the chain + non-intervened twin parameters), sorted by name.
+
+    `release` (e.g. "0.8") restricts the parameters to the entries present in that release (entry field `since`);
+    None uses every entry of the current registry."""
     consts = load_constants()
     params = load_parameter_ranges()
     excl = set(exclude_params or ())
@@ -93,6 +102,8 @@ def inputs_for(constant_ids: Iterable[str] = (), exclude_params: set[str] | froz
         ))
     for pid, e in params.items():
         if pid in excl or e["low"] == e["high"]:
+            continue
+        if release is not None and _release_key(e.get("since", "0.8")) > _release_key(release):
             continue
         items.append(Input(
             name=pid,

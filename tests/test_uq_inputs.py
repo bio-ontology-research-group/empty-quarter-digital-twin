@@ -8,9 +8,9 @@ def test_registry_has_required_parameters():
             "activation_shape","q10","d_h2_m2_s","d_co_m2_s","drainage_fraction_day",
             "field_capacity_fraction","porosity"} <= set(R)
     for e in R.values():
-        assert e["status"] in {"verified_in_source","modeller_assumption","source_not_checked"}
+        assert e["status"] in {"verified_in_source","modeller_assumption","source_not_checked","derived_from_measurement"}
         assert e["low"] <= e["value"] <= e["high"]
-        assert e["value"] == getattr(Parameters(k_h2_s=.001, k_co_s=.001), e["id"])
+        assert e.get("reference_value", e["value"]) == getattr(Parameters(k_h2_s=.001, k_co_s=.001), e["id"])
 
 
 def test_existing_ensemble_bounds_reused():

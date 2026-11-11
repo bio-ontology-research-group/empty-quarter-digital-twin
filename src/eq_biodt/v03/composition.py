@@ -265,7 +265,7 @@ def _twin_outputs(res: dict, arm: str) -> dict:
             "final_water_mm": res[arm]["summary"]["final_water_mm"],
             "final_salt_mol_m2": res[arm]["summary"]["final_salt_mol_m2"],
             "mean_nacl_mol_l": (sum(conc) / len(conc)) if conc else None,
-            "active_days": sum(1 for r in rows if r["gas"] is not None and r["gas"]["activation"] > 0)}
+            "active_days": sum(1 for r in rows if r["gas"] is not None and r["gas"].get("moisture_activation", r["gas"]["activation"]) > 0)}
 
 
 def _build_intervention(req: dict, bound: dict) -> dict:
