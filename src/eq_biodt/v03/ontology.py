@@ -1023,7 +1023,23 @@ def ontology_path(data: Path) -> Path:
     raise FileNotFoundError(f"Shipped ontology {OFN_NAME} not found next to {data}")
 
 
+_CLASSIFICATION_CACHE: dict = {}
+
+
 def load_classification(data: Path) -> dict:
+    """Verified reasoner memberships. The digest checks are memoised per process on the size and modification time
+    of the checked files (an unchanged file is not re-hashed on every evaluation; a changed one is)."""
+    data = Path(data)
+    files = [data / "manifest.json", data / "entailed_memberships.json", data / "ontology_report.json",
+             data / "mag_evidence.tsv", ontology_path(data)]
+    key = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in files)
+    if key not in _CLASSIFICATION_CACHE:
+        _CLASSIFICATION_CACHE.clear()
+        _CLASSIFICATION_CACHE[key] = _load_classification_checked(data)
+    return _CLASSIFICATION_CACHE[key]
+
+
+def _load_classification_checked(data: Path) -> dict:
     manifest = json.loads((data / "manifest.json").read_text())
     for name in ("entailed_memberships.json", "ontology_report.json"):
         if sha256(data / name) != manifest["artifacts"].get(name):
