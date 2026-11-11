@@ -28,6 +28,8 @@ def normalise(s):
     for env in SKIP_ENV:
         s = re.sub(r"\\begin\{%s\*?\}.*?\\end\{%s\*?\}" % (env, env), " ", s, flags=re.S)
     s = re.sub(r"\\begin\{(?:tabular|longtable)\*?\}(?:\[[^\]]*\])?\{(?:[^{}]|\{[^{}]*\})*\}", " ", s)
+    s = re.sub(r"\\begin\{tabularx\}\{[^{}]*\}\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}", " ", s)
+    s = re.sub(r"\\multicolumn\{\d+\}\{(?:[^{}]|\{[^{}]*\})*\}", " ", s)
     s = re.sub(r"\\begin\{(figure|table)\*?\}\[[^\]]*\]", r"\\begin{\1}", s)
     for cmd in SKIP_CMD_ARG:
         s = re.sub(r"\\%s\*?(?:\[[^\]]*\])?\{(?:[^{}]|\{[^{}]*\})*\}" % cmd, " ", s)

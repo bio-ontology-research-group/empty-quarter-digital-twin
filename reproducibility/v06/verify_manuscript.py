@@ -102,7 +102,8 @@ class D:
             "reproducibility/v06/analyse.py", "reproducibility/v05/external_transfer.py", "src/eq_biodt/v03/resources.py",
             "reproducibility/v07/digitise_fig1.py", "reproducibility/v07/composition.py",
             "src/eq_biodt/v03/uq.py", "reproducibility/v08/gather.py", "reproducibility/v08/paper_figures.py",
-            "reproducibility/v08/paper_numbers.py")}
+            "reproducibility/v08/paper_numbers.py", "reproducibility/v09/uq.py")}
+        self.src_cbb = (ROOT / "data/sources/cbb_candidates/scripts/04_rubisco_calls.py").read_text()
         self.v7_sum = J("reviews/v07/composition/summary.json")
         self.v7 = {r["id"]: J(f"reviews/v07/composition/{r['id']}.json") for r in self.v7_sum["experiments"]}
         self.v7_reg = {c["id"]: c for c in J("data/external/composition_constants.json")["constants"]}
@@ -308,7 +309,6 @@ def build_registry():
     # ---- abstract
 
     # ---- results: primary observations
-    chk("The twin represents [[a]] soil metagenomes", a=lambda d: d.pc["samples"])
     chk("contribute [[a]], [[b]] and [[c]] metagenomes, respectively",
         a=lambda d: d.pc["compartments"]["Surface"], b=lambda d: d.pc["compartments"]["Deep"],
         c=lambda d: d.pc["compartments"]["PlantRoot"])
@@ -361,7 +361,6 @@ def build_registry():
 
     # ---- methods: evidence inputs
     chk("the [[a]] core-site reference coordinates", a=lambda d: d.pc["core_sites"])
-    chk("molecular analysis starts from [[a]] metagenomes", a=lambda d: d.pc["samples"])
     chk("with a [[a]] identity floor", a=lambda d: d.cl("M4", r"(\d+)-percent identity"))
     chk("implements the [[a]] conjunctive requirements of KEGG", a=lambda d: d.cl("M2", r"the (\d+) KEGG M00165"))
     # ---- methods: process model
@@ -551,18 +550,20 @@ def build_registry_restructured():
     chk(r"from [[a]] primary soil metagenomes that separates", a=lambda d: d.pc["samples"])
     chk(r"uncertainty through [[a]] management questions", a=nq)
     # ---- results 1: primary observations and deduction
-    chk(r"They cover [[a]] site--campaign visits at [[b]] of the [[c]] core sites",
-        a=lambda d: d.pc["site_campaigns"], b=lambda d: d.pc["core_sites"], c=lambda d: len(_ledger_core_sites()))
+    chk(r"The data descriptor provides [[a]] shotgun metagenome libraries collected during five campaigns between March 2023 and October 2025 at [[b]] site--campaign visits, covering [[c]] of the [[e]] core sites",
+        a=lambda d: d.pc["samples"], b=lambda d: d.pc["site_campaigns"], c=lambda d: d.pc["core_sites"], e=lambda d: len(_ledger_core_sites()))
     chk(r"a screen for Rubisco alone admits [[a]] MAGs", a=lambda d: d.ont["entailed_class_counts"]["RuBisCOMAG"])
     chk(r"(median width [[a]] percentage points)", a=lambda d: d.pc["median_overlap_interval_percentage_points"])
     chk(r"raises the ceiling [[a]]-fold, to [[b]]",
         a=lambda d: d.trace["unsupported_CO_admission"]["fluxes"]["carbohydrate_c"] / d.trace["ontology_supported"]["fluxes"]["carbohydrate_c"],
         b=lambda d: d.trace["unsupported_CO_admission"]["fluxes"]["carbohydrate_c"] * NM)
-    chk(r"in mapped CBB carrier share by [[a]] percentage points across [[b]] matched site--campaign groups (site-bootstrap 95% interval [[c]]--[[d]];",
-        a=lambda d: d.aud_contrast("cbb_all_steps_detected_share_mapped", "Deep minus PlantRoot")["mean_difference_percentage_points"],
-        b=lambda d: d.aud_contrast("cbb_all_steps_detected_share_mapped", "Deep minus PlantRoot")["matched_site_campaigns"],
-        c=lambda d: d.aud_contrast("cbb_all_steps_detected_share_mapped", "Deep minus PlantRoot")["site_bootstrap_95_percentile"][0],
-        d=lambda d: d.aud_contrast("cbb_all_steps_detected_share_mapped", "Deep minus PlantRoot")["site_bootstrap_95_percentile"][1])
+    _gc = lambda d: {k: g["downstream_lower"]["contrast_cbb_share_shallow_subsurface_minus_root_adjacent"]
+                     for k, g in d.v9_cg["gates"].items()}
+    # range over the optional gates; None (a failed check) unless every gated site-bootstrap interval excludes zero
+    _gr = lambda d, f: (f(c["mean_pp"] for k, c in _gc(d).items() if k != "none")
+                        if all(c["ci95_pp"][0] > 0 for c in _gc(d).values()) else None)
+    chk(r"in mapped CBB carrier share, by [[a]] to [[b]] percentage points across gates, with site-bootstrap intervals that exclude zero ([[c]] percentage points without a gate",
+        a=lambda d: _gr(d, min), b=lambda d: _gr(d, max), c=lambda d: _gc(d)["none"]["mean_pp"])
     chk(r"Site reference coordinates between [[a]] and [[b]]$^\circ$E and [[c]] and [[d]]$^\circ$N",
         a=lambda d: d.ev.lon.min(), b=lambda d: d.ev.lon.max(), c=lambda d: d.ev.lat.min(), d=lambda d: d.ev.lat.max())
     # ---- results 2: interventions
@@ -574,11 +575,6 @@ def build_registry_restructured():
         a=lambda d: d.namib("C14-2").fold, b=lambda d: d.namib("C14-4").fold)
     chk(r"uptake increased from [[a]] to [[b]] g g$^{-1}$ gravimetric water content in every plot, by [[c]]--[[d]] nmol",
         a=lambda d: 0.10, b=lambda d: 0.20, c=lambda d: d.sonoran_range(0.1, 0.2)[0], d=lambda d: d.sonoran_range(0.1, 0.2)[1])
-    chk(r"The frozen reference model had RMSE [[a]] nmol", a=lambda d: d.sonoran_model("frozen_reference")["rmse"])
-    chk(r"kinetic coefficient gave [[a]]. Calibrating", a=lambda d: d.sonoran_model("calibrated_kinetics")["rmse"])
-    chk(r"reduced the error to [[a]], compared with [[b]] for the training mean and [[c]] for a linear",
-        a=lambda d: d.sonoran_model("calibrated_retention")["rmse"], b=lambda d: d.sonoran_model("training_mean")["rmse"],
-        c=lambda d: d.sonoran_model("linear_moisture_temperature")["rmse"])
     # ---- results 4: composition and the Hada Al-Sham trial
     chk(r"The [[a]] constants of the external models are recorded with their sources; we verified [[b]] against the cited source, [[c]] are modeller assumptions and [[e]] could not be checked",
         a=lambda d: len(d.v7_reg), b=lambda d: d.v7_status_count("verified_in_source"),
@@ -604,8 +600,6 @@ def build_registry_restructured():
         a=lambda d: d.v7_const("sa187_ecw_high_dS_m"), b=lambda d: d.v7_const("sa187_ecw_low_dS_m"))
     # ---- results 5-7: joint uncertainty
     chk(r"We posed [[a]] questions about desert land management", a=nq)
-    chk(r"common [[a]]-day baseline of a single [[b]] mm rain event. We sampled the [[c]] twin process parameters",
-        a=_days, b=_tw, c=lambda d: len(d.v8_params))
     chk(r"Partitioning [[a]] mm of rain into four [[b]] mm events", a=_tw, b=lambda d: _tw(d) / 4)
     chk(r"Cloud seeding that adds [[a]] to each rain event", a=lambda d: d.v7_const("cloud_seeding_rain_increase_frac") * 100)
     chk(r"warming the soil by [[a]] $^\circ$C at fixed moisture", a=lambda d: _lvl_x(d, "hotter", "warmer-soil-only", 3))
@@ -635,7 +629,7 @@ def build_registry_restructured():
         a=lambda d: len(d.v7_reg), b=lambda d: d.v7_status_count("modeller_assumption") + d.v7_status_count("source_not_checked"))
     # ---- methods
     chk(r"; [[a]] supported genomes use the transaldolase route", a=lambda d: d.aud["pathway_audit"]["transaldolase_route_without_sbpase"])
-    chk(r"requires completeness at least [[a]] and contamination below [[b]], a subset of the MIMAG",
+    chk(r"at least [[a]] complete and under [[b]] contaminated", n=4,
         a=lambda d: d.cl("M5", r"at least (\d+) percent"), b=lambda d: d.cl("M5", r"below (\d+) percent"))
     chk(r"Increasing the resolution from [[a]] to [[b]] substeps per day changes reference-schedule uptake by at most [[c]]",
         a=OneOf(lambda d: set(d.aud["numerical_convergence"][1]["h2_uptake_by_steps"])),
@@ -653,46 +647,36 @@ def build_registry_restructured():
     chk(r"Three schedules add [[a]] mm as one pulse, four pulses or daily pulses", a=_tw)
     chk(r"reproduces the printed percentages to within [[a]] percentage points",
         a=lambda d: d.v7["inoculated_alfalfa_salinity"]["digitisation_error"]["relative"] * 100)
-    chk(r"Each of the [[a]] questions is a set of composed chains evaluated against a common baseline: a single [[b]] mm rain event on day [[c]], initial water storage [[e]] mm, soil temperature [[f]] $^\circ$C and evaporation demand [[g]] mm day$^{-1}$ over [[h]] days",
-        a=nq, b=_tw, c=lambda d: 0, e=lambda d: d.v7["drip_vs_flood"]["baseline"]["initial_water_mm"],
-        f=lambda d: _src_num(d, "analyse.py", r"\"temp_c\": ([\d.]+)"), g=lambda d: _src_num(d, "analyse.py", r"\"evaporation_mm\": ([\d.]+)"), h=_days)
+    chk(r"Each of the [[a]] questions is a set of composed chains evaluated against a [[b]]-day baseline in which a single rain event falls on the first day",
+        a=nq, b=_days)
+    chk(r"Each question is a composed chain evaluated on a common [[a]]-day baseline of a single [[b]] mm rain event", a=_days, b=_tw)
+    chk(r"with initial water storage of [[a]] mm, and samples the process parameters and chain constants",
+        a=lambda d: d.v7["drip_vs_flood"]["baseline"]["initial_water_mm"])
     chk(r"irrigation intervals of [[a]], [[b]] and [[c]] days",
         a=OneOf(lambda d: {l["x"] for l in d.v8_q["drip-or-flood"]["series"][0]["levels"]}),
         b=OneOf(lambda d: {l["x"] for l in d.v8_q["drip-or-flood"]["series"][0]["levels"]}),
         c=OneOf(lambda d: {l["x"] for l in d.v8_q["drip-or-flood"]["series"][0]["levels"]}))
-    chk(r"and the [[a]] twin process parameters, all of which are modeller assumptions", a=lambda d: len(d.v8_params))
-    chk(r"follow log-uniform distributions on $[[[a]],[[b]]]$ s$^{-1}$ around $[[c]]$ s$^{-1}$; $\psi_e$ and $\psi_w$ follow log-uniform distributions on magnitude over $[-[[e]],-[[f]]]$ and $[-[[g]],-[[h]]]$ MPa; $Q_{10}$ is uniform on $[[[i]],[[j]]]$; and $b\in[[[k]],[[l]]]$, $\psi_d\in[-[[m]],-[[w]]]$ MPa, $a\in[[[o]],[[p]]]$, $D_{\mathrm{H_2}}$, $D_{\mathrm{CO}}$, $d\in[[[q]],[[r]]]$ day$^{-1}$, $f\in[[[s]],[[t]]]$ and $\phi\in[[[u]],[[v]]]$ are triangular",
+    chk(r"follow log-uniform distributions on $[[[a]],[[b]]]$ s$^{-1}$ around $[[c]]$ s$^{-1}$; $\psi_e$ and $\psi_w$ follow log-uniform distributions on magnitude over $[-[[e]],-[[f]]]$ and $[-[[g]],-[[h]]]$ MPa; $Q_{10}$ is uniform on $[[[i]],[[j]]]$; $a_0$ is log-uniform over the range of Suppl. Table",
         a=lambda d: d.v8_param("k_h2_s", "low"), b=lambda d: d.v8_param("k_h2_s", "high"), c=lambda d: d.v8_param("k_h2_s", "value"),
         e=lambda d: -d.v8_param("psi_entry_mpa", "low"), f=lambda d: -d.v8_param("psi_entry_mpa", "high"),
         g=lambda d: -d.v8_param("wet_activation_mpa", "low"), h=lambda d: -d.v8_param("wet_activation_mpa", "high"),
-        i=lambda d: d.v8_param("q10", "low"), j=lambda d: d.v8_param("q10", "high"),
+        i=lambda d: d.v8_param("q10", "low"), j=lambda d: d.v8_param("q10", "high"))
+    chk(r"; and $b\in[[[k]],[[l]]]$, $\psi_d\in[-[[m]],-[[w]]]$ MPa, $a\in[[[o]],[[p]]]$, $D_{\mathrm{H_2}}$, $D_{\mathrm{CO}}$, $d\in[[[q]],[[r]]]$ day$^{-1}$, $f\in[[[s]],[[t]]]$, $\phi\in[[[u]],[[v]]]$ and $W_c$ are triangular around their contract defaults",
         k=lambda d: d.v8_param("retention_b", "low"), l=lambda d: d.v8_param("retention_b", "high"),
         m=lambda d: -d.v8_param("dry_threshold_mpa", "low"), w=lambda d: -d.v8_param("dry_threshold_mpa", "high"),
         o=lambda d: d.v8_param("activation_shape", "low"), p=lambda d: d.v8_param("activation_shape", "high"),
         q=lambda d: d.v8_param("drainage_fraction_day", "low"), r=lambda d: d.v8_param("drainage_fraction_day", "high"),
         s=lambda d: d.v8_param("field_capacity_fraction", "low"), t=lambda d: d.v8_param("field_capacity_fraction", "high"),
         u=lambda d: d.v8_param("porosity", "low"), v=lambda d: d.v8_param("porosity", "high"))
-    chk(r"Saltelli design with base sample size $N=[[a]]$ generates $N(d+[[b]])$ runs per level",
-        a=lambda d: d.v8_run["full_run"]["n"], b=lambda d: 2 + len(d.v8_q["hotter"]["uncertainty"]["group_ST"]))
+    allow(r"generates $N(d+[[a]]+g)$ runs per level", "definition: the two base matrices A and B of the Saltelli design (src/eq_biodt/v03/uq.py design)")
     chk(r"with [[a]] percentile-bootstrap draws (95% intervals; seed derived from the question, series and level)",
         a=lambda d: int(re.search(r"boot:\s*int\s*=\s*(\d+)", d.src["src/eq_biodt/v03/uq.py"]).group(1)))
-    chk(r"The [[a]] non-discrete levels whose interval endpoints shifted by more than [[b]] of the full-$N$ interval width were rerun at $N=[[c]]$ ([[e]] array tasks), leaving [[f]] of [[g]] outputs flagged (endpoint shifts of [[h]] to [[i]])",
-        a=lambda d: len(d.v8_run["convergence_rerun"]["levels"]),
-        b=lambda d: float(re.search(r"shift\s*>\s*([\d.]+)", d.src["src/eq_biodt/v03/uq.py"]).group(1)) * 100,
-        c=lambda d: d.v8_run["convergence_rerun"]["n"], e=lambda d: d.v8_run["convergence_rerun"]["tasks"],
-        f=lambda d: d.v8_run["convergence_rerun"]["still_flagged_after_rerun"], g=lambda d: d.v8_total_outputs(),
-        h=lambda d: min(d.v8_flagged_shifts_pct()), i=lambda d: max(d.v8_flagged_shifts_pct()))
     chk(r"When fewer than [[a]] of draws violate a validity or osmotic domain, quantiles and indices are computed on admitted draws and the refusal fraction is reported; when at least [[b]] are refused",
         a=lambda d: d.v8_q["hotter"]["methods"]["admissibility"]["refusal_threshold_fraction"] * 100,
         b=lambda d: d.v8_q["hotter"]["methods"]["admissibility"]["refusal_threshold_fraction"] * 100)
-    chk(r"The full design ([[a]] tasks, [[b]] evaluations)",
-        a=lambda d: d.v8_run["full_run"]["tasks"], b=lambda d: d.v8_run["full_run"]["evaluations"])
-    chk(r"In a [[a]]-task cross-machine check ([[b]] scalar outputs), raw floating-point values agreed to within $[[c]]\times [[e]]$ relative difference, and published summaries are rounded to [[f]] significant digits",
-        a=lambda d: d.v8_run["pilot"]["tasks"],
-        b=lambda d: int(re.search(r"of (\d+) raw values", d.v8_run["pilot"]["comparison_with_ws"]).group(1)),
-        c=lambda d: float(re.search(r"difference ([\d.e-]+)", d.v8_run["pilot"]["comparison_with_ws"]).group(1)) / 1e-11,
-        e=lambda d: 1e-11,
-        f=lambda d: int(re.search(r"SIG_DIGITS(?::\s*int)?\s*=\s*(\d+)", d.src["reproducibility/v08/gather.py"]).group(1)))
+    chk(r"were executed deterministically as Slurm array tasks, and published summaries are rounded to [[a]] significant digits",
+        a=lambda d: int(re.search(r"SIG_DIGITS(?::\s*int)?\s*=\s*(\d+)", d.src["reproducibility/v08/gather.py"]).group(1))
+        if "from reproducibility.v08.gather import _add_relative_changes, _round_floats" in d.src["reproducibility/v09/uq.py"] else None)
     chk(r"and the [[a]] questions can be explored interactively", a=nq)
 
 
@@ -905,9 +889,7 @@ def build_registry_supplement():
     chk("across all [[a]] management and community questions (", a=nq)
     chk("evaluate [[a]] management and community questions across [[b]] scenario levels and [[c]] output series", a=nq,
         b=lambda d: d.v8_total_levels(), c=lambda d: d.v8_total_outputs())
-    chk("lists all [[a]] uncertain twin process parameters", a=lambda d: len(d.v8_params))
     chk("[[a]] constants in total, each assigned a triangular distribution", a=lambda d: len(d.v7_reg))
-    chk("All [[a]] parameters carry the verification status", a=lambda d: len(d.v8_params))
     chk("for the headline level and output of each of the [[a]] questions. For the doubling of atmospheric hydrogen ($[[b]]\\times$ background H$_2$), the relative H$_2$ uptake change is $+[[c]]$ across every parameter draw (5--95% interval $[[e]]$ to $[[f]]$) because the first-order reaction--diffusion equation is linear in surface concentration. The Sobol' indices in Table and Fig. for this question are therefore reported on the paired [[g]]-day H$_2$ uptake contrast (central $[[h]] \\mu$mol m$^{-2}$, median $[[i]]$, 5--95% interval $[[j]]$ to $[[k]] \\mu$mol m$^{-2}$, where the H$_2$ rate constant has $S_T=[[l]]$ and the retention exponent has $S_T=[[m]]$)",
         a=nq, b=lambda d: d.v8_q_lvl("air-hydrogen", "h2-multiplier", 2)["x"],
         c=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_change_pct")["value"],
@@ -1038,7 +1020,50 @@ def build_allow():
           "data descriptor (04_data_records.tex: GTDB R232, 51 phyla; reviews/review-2026-11-10/companions/data.md)")
     chk("which resolves [[a]] phyla among the representatives",
         a=lambda d: d.v9_mag[d.v9_mag.phylum.fillna("").ne("")].phylum.nunique())
-    allow("propagates zeros: $q_s(C_g)=[[a]]$ entails $\\gamma_g=[[b]]$, $k_g=[[c]]$ and $J_g=[[d]]$, and $\\psi\\leq\\psi_d$ entails $A=a_[[e]]$",
+    # ---- v0.9 Results (a): capacity gates, hydrogenase groups, candidate gates (reviews/v09/*.json)
+    gs = lambda d, c, st: d.v9_ex["gate_states"]["state_counts"][c][st]
+    chk(r"The CO-carrier gate is open in [[a]] samples and unresolved in [[b]], each of which",
+        a=lambda d: gs(d, "COCarrierMAG", "open"), b=lambda d: gs(d, "COCarrierMAG", "unresolved"))
+    chk(r"carbon-fixation candidates is open in [[a]] samples and unresolved in [[b]].",
+        a=lambda d: gs(d, "H2AutotrophicCandidateMAG", "open"), b=lambda d: gs(d, "H2AutotrophicCandidateMAG", "unresolved"))
+    hl = lambda d: d.v9_hg["contrasts_mapped_share_pp"]["h2_1l"]["shallow_subsurface_minus_root_adjacent"]
+    chk(r"the share of group 1l carriers is [[a]] percentage points higher in shallow subsurface soil (site-bootstrap 95% interval [[b]]--[[c]])",
+        a=lambda d: hl(d)["mean_pp"], b=lambda d: hl(d)["ci95_pp"][0], c=lambda d: hl(d)["ci95_pp"][1])
+    cg = lambda d, k: d.v9_cg["gates"][k]
+    chk(r"keeps [[a]] of the \HtwoCBB{} hydrogen-oxidizing candidates", a=lambda d: cg(d, "gunc_pass")["counts_lower"]["136"])
+    chk(r"together with phosphoribulokinase keeps between [[a]] and [[b]];",
+        a=lambda d: cg(d, "bona_fide_rubisco")["counts_lower"]["136"], b=lambda d: cg(d, "bona_fide_rubisco")["counts_upper"]["136"])
+    chk(r"Hydrogenase and RuBisCO genes share a contig in [[a]] of the", a=lambda d: int((d.v9_cand.in_136.astype(bool) &
+        d.v9_cand.same_contig_h2ase_rubisco.astype(str).str.lower().eq("true")).sum()))
+    chk(r"The model's cohort is the full release of the descriptor: [[a]] libraries", a=lambda d: d.pc["samples"])
+    allow(r"auxiliary locations [[a]] and [[b]]", "site identifiers of the two auxiliary locations (data descriptor; reviews/review-2026-11-10/companions/ecology.md)")
+    chk(r"(at least [[a]] identity over at least [[b]] of the query)",
+        a=lambda d: int(re.search(r"pident >= (\d+)", d.src_cbb).group(1)), b=lambda d: int(re.search(r"qcovhsp >= (\d+)", d.src_cbb).group(1)))
+    # ---- v0.9 Methods: scenarios, dry-state floor, two-stage evaporation, designs
+    allow(r"FAO-[[a]]", "name of the cited guideline (FAO Irrigation and Drainage Paper 56)", n=4)
+    allow(r"the daily mean soil temperature of the [[a]]--[[b]] cm layer", "layer of the Open-Meteo soil_temperature_0_to_7cm variable (reproducibility/v09/scenario_registry.py)",
+          lambda d: "soil_temperature_0_to_7cm" in (ROOT / "reproducibility/v09/scenario_registry.py").read_text()
+          or "0_to_7" in (ROOT / "data/external/scenario_ranges.json").read_text())
+    allow(r"Soil temperature (daily mean, [[a]]--[[b]] cm)", "layer of the Open-Meteo soil_temperature_0_to_7cm variable", None)
+    allow(r"With $W_c=[[a]]$ and $W_r=[[b]]$ the loss reduces", "definition: the v0.8 special case of the two-stage loss (tests/test_v09_falling_rate.py)")
+    allow(r"A point value $\gamma_g=[[a]]$ requires a closed gate", "definition: zero community factor")
+    allow(r"The gate is closed when $G_s=[[a]]$", "definition: closed capacity gate")
+    allow(r"Wetting raised hydrogen oxidation [[a]]-fold in South Australian desert microcosms and [[b]]-fold in pooled Namib, Gobi and Mojave soils, as reported in the text of Jordaan et al.",
+          "literature values quoted from Jordaan et al. (text); they set the lower end of the a0 range in data/external/twin_parameter_ranges.json",
+          lambda d: abs(d.v8_params["dry_activity_floor"]["low"] - 1 / 1031) < 1e-5)
+    chk(r"and [[a]]-fold at the Namib site C14-4", a=lambda d: d.namib("C14-4").fold)
+    chk(r"(\SonoranVNinePairedDraws{} draws, seed [[a]])",
+        a=lambda d: int(re.search(r"SEED\s*=\s*(\d+)", (ROOT / "reproducibility/v09/sonoran_stats.py").read_text()).group(1)))
+    allow(r"([[a]] interval \SonoranVNineCampaignRmseDiffLow{}", "interval level of the Sonoran bootstrap (reviews/v09/sonoran_stats.json)")
+    allow(r"with its [[a]] campaign-cluster bootstrap interval", "interval level of the Sonoran bootstrap (reviews/v09/sonoran_stats.json)")
+    allow(r"Difference [[[a]] interval]", "table header: interval level", None)
+    chk(r"and pressure with a [[a]] mm event", a=_tw)
+    chk(r"A direction is called determined when at least [[a]] of runs share its sign",
+        a=lambda d: float(re.search(r"DETERMINED\s*=\s*([\d.]+)", d.src["reproducibility/v09/uq.py"]).group(1)) * 100)
+    nd = lambda d, k: d.v8_run["designs"][k]["n"]
+    chk(r"The base sample size is $N=[[a]]$ for the primary design, [[b]] for the first two designs and [[c]] for the second rain product",
+        a=lambda d: nd(d, "joint"), b=lambda d: nd(d, "process") if nd(d, "process") == nd(d, "joint12") else None, c=lambda d: nd(d, "joint_nasa"))
+    allow("a closed capacity gate entails $\\gamma_g=[[a]]$, $k_g=[[b]]$ and $J_g=[[c]]$, and $\\psi\\leq\\psi_d$ entails $A=a_[[e]]$",
           "definition: zero propagation rules of the deductive closure (identification.closure)")
     allow("site-bootstrap [[a]] interval", "interval level; key site_bootstrap_95_percentile in the audit outputs",
           lambda d: all("site_bootstrap_95_percentile" in c for c in d.aud["matched_compartment_contrasts"]))
@@ -1050,7 +1075,7 @@ def build_allow():
     allow("In Namib Desert microcosms, [[a]] $\\mu$L of added water", "design input of the cited Namib experiment (Tribbia et al.), see reviews/v05/external-evaluation-protocol.md")
     allow("over [[a]] days, using a shared initial state", "design input, see process/contract: 14-day horizon fixed in reproducibility/v06/analyse.py",
           lambda d: _src_num(d, "analyse.py", r"for day in range\((\d+)\)") == 14)
-    allow("bulk subsurface soil at [[a]]--[[b]] cm", "sampling protocol of the primary programme; not an analysis output")
+    allow("bulk subsurface soil at a nominal depth of [[a]]--[[b]] cm", "sampling protocol of the primary programme; not an analysis output")
     allow("percentages to $[[a]]\\pm[[b]]%$", "closure tolerance of the evidence builder, see src/eq_biodt/v03/evidence.py")
     allow("and [[a]] g soil mass", "design input of the cited Namib experiment (Tribbia et al.), see reviews/v05/external-evaluation-protocol.md")
     allow("Hydration contrasts match the source batch, and uncertainty resamples the four source batches within each plot ([[a]] draws)",
