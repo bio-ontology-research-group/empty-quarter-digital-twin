@@ -73,3 +73,20 @@ def test_evaluate_with_scenario_runs_and_event_rescales_schedules():
     t = evaluate(spec, scenario={"event_mm": 6.}, keep_twin_result=True)["__twin__"]
     w = [f["water_mm"] for f in t["result"]["intervened"]["forcing"]]
     assert sum(w) == pytest.approx(6.)
+
+
+def test_strata_split_at_registry_medians_and_wording():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from reproducibility.v09.uq import strata_masks, summarise
+    spec = level_of("rain-pattern", x="four")
+    inps = inputs_for_spec(spec, design="joint")
+    rows = design(inps, 64, 3)[:128]
+    m = strata_masks(inps, rows)
+    assert {"hot_fast", "mild_slow", "dry_start", "wet_start", "small_event", "large_event"} <= set(m)
+    assert not (m["hot_fast"] & m["mild_slow"]).any()
+    assert (m["dry_start"] ^ m["wet_start"]).all()
+    s = summarise([-1.0] * 96 + [1.0] * 4)
+    assert s["determined"] and s["direction"] == "decrease" and s["frac_neg"] == 0.96
+    assert not summarise([-1.0] * 90 + [1.0] * 10)["determined"]
