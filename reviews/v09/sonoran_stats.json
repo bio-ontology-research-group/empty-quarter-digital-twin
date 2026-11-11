@@ -1,0 +1,232 @@
+{
+  "calibrated_vs_training_mean": {
+    "campaign_cluster_bootstrap_exact_256": {
+      "draws": 256,
+      "mae_diff_ci95": [
+        -0.302353,
+        0.155978
+      ],
+      "mse_diff_ci95": [
+        -0.391986,
+        0.149466
+      ],
+      "prob_cal_worse_or_equal": 0.144531,
+      "rmse_diff_ci95": [
+        -0.217436,
+        0.164366
+      ],
+      "rmse_diff_se": 0.095322
+    },
+    "crossed_campaign_plot_bootstrap": {
+      "draws": 20000,
+      "prob_cal_worse_or_equal": 0.19775,
+      "rmse_diff_ci95": [
+        -0.279873,
+        0.18703
+      ],
+      "rmse_diff_se": 0.116846,
+      "seed": 42
+    },
+    "difference": "calibrated_retention minus training_mean (negative favours the calibrated model)",
+    "evaluation_unit": "16 plot-campaign means (4 campaigns x 4 plots, each the mean of 4 collars)",
+    "hierarchical_two_stage_bootstrap": {
+      "draws": 20000,
+      "mae_diff_ci95": [
+        -0.331724,
+        0.175759
+      ],
+      "prob_cal_worse_or_equal": 0.181,
+      "rmse_diff_ci95": [
+        -0.260783,
+        0.168372
+      ],
+      "rmse_diff_se": 0.108332,
+      "seed": 42
+    },
+    "notes": {
+      "campaign_cluster_bootstrap_exact_256": "All 4**4 resamples of the 4 campaigns (each with its 4 plots); exact, no seed",
+      "ci95": "Percentile intervals (2.5 and 97.5 per cent quantiles, numpy linear interpolation)",
+      "crossed_campaign_plot_bootstrap": "Resample 4 campaigns and 4 plots independently; take the crossed cells",
+      "hierarchical_two_stage_bootstrap": "Resample 4 campaigns, then 4 plots within each",
+      "paired_bootstrap_16": "Resample the 16 paired means with replacement; statistic recomputed per draw",
+      "plot_cluster_bootstrap_exact_256": "All 4**4 resamples of the 4 plots (each with its 4 campaigns)",
+      "sign_flip_permutation_16_exact": "All 2**16 swaps of the paired errors of the 16 means",
+      "sign_flip_permutation_4_campaigns_exact": "All 2**4 swaps of campaign-level MSEs"
+    },
+    "observed": {
+      "mae_diff": -0.108682,
+      "mse_diff": -0.141973,
+      "n_campaigns_cal_mse_smaller": 3,
+      "n_means_cal_abs_error_smaller": 11,
+      "rmse_calibrated": 0.692075,
+      "rmse_diff": -0.095923,
+      "rmse_training_mean": 0.787998
+    },
+    "paired_bootstrap_16": {
+      "draws": 20000,
+      "mae_diff_ci95": [
+        -0.272937,
+        0.0671995
+      ],
+      "mse_diff_ci95": [
+        -0.337371,
+        0.0464885
+      ],
+      "prob_cal_worse_or_equal": 0.0702,
+      "rmse_diff_ci95": [
+        -0.207956,
+        0.0387664
+      ],
+      "rmse_diff_se": 0.0621761,
+      "seed": 42
+    },
+    "plot_cluster_bootstrap_exact_256": {
+      "draws": 256,
+      "mae_diff_ci95": [
+        -0.259828,
+        -0.00278345
+      ],
+      "mse_diff_ci95": [
+        -0.255494,
+        0.00699827
+      ],
+      "prob_cal_worse_or_equal": 0.0351562,
+      "rmse_diff_ci95": [
+        -0.152571,
+        0.00568642
+      ],
+      "rmse_diff_se": 0.0408606
+    },
+    "sign_flip_permutation_16_exact": {
+      "n_flips": 65536,
+      "p_one_sided_rmse": 0.089798,
+      "p_two_sided_mae": 0.241974,
+      "p_two_sided_mse": 0.179596,
+      "p_two_sided_rmse": 0.179596
+    },
+    "sign_flip_permutation_4_campaigns_exact": {
+      "n_flips": 16,
+      "p_one_sided_rmse": 0.25,
+      "p_two_sided_rmse": 0.5
+    }
+  },
+  "loco": {
+    "evaluation_unit": "16 plot-campaign means (4 campaigns x 4 plots, each the mean of 4 collars)",
+    "models": {
+      "calibrated_diffusion_only": {
+        "mae": 1.43994,
+        "mse": 2.97376,
+        "r2_oof": -6.3958,
+        "rmse": 1.72446
+      },
+      "calibrated_kinetics": {
+        "mae": 1.43366,
+        "mse": 2.94762,
+        "r2_oof": -6.33077,
+        "rmse": 1.71686
+      },
+      "calibrated_retention": {
+        "mae": 0.52913,
+        "mse": 0.478968,
+        "r2_oof": -0.1912,
+        "rmse": 0.692075
+      },
+      "frozen_reference": {
+        "mae": 1.48419,
+        "mse": 2.70991,
+        "r2_oof": -5.73959,
+        "rmse": 1.64618
+      },
+      "linear_moisture_temperature": {
+        "mae": 1.18738,
+        "mse": 1.83117,
+        "r2_oof": -3.55415,
+        "rmse": 1.35321
+      },
+      "training_mean": {
+        "mae": 0.637813,
+        "mse": 0.62094,
+        "r2_oof": -0.544289,
+        "rmse": 0.787998
+      }
+    },
+    "n_campaigns": 4,
+    "n_means": 16,
+    "protocol": "Leave-one-campaign-out, four entire campaigns (external_transfer.evaluate_sonoran_fold)",
+    "ss_total": 6.43341
+  },
+  "lopo": {
+    "evaluation_unit": "16 plot-campaign means (4 campaigns x 4 plots, each the mean of 4 collars)",
+    "fits": [
+      {
+        "heldout_plot": "Active",
+        "tuned": {
+          "b": 6.0,
+          "entry": -0.01,
+          "k": 0.00882713,
+          "phi": 0.5,
+          "q10": 1.0
+        },
+        "tuned_training_mse": 0.243986
+      },
+      {
+        "heldout_plot": "Control",
+        "tuned": {
+          "b": 6.0,
+          "entry": -0.01,
+          "k": 0.0091084,
+          "phi": 0.5,
+          "q10": 1.0
+        },
+        "tuned_training_mse": 0.206175
+      },
+      {
+        "heldout_plot": "Greywater",
+        "tuned": {
+          "b": 6.0,
+          "entry": -0.01,
+          "k": 0.00768639,
+          "phi": 0.5,
+          "q10": 1.0
+        },
+        "tuned_training_mse": 0.148996
+      },
+      {
+        "heldout_plot": "Passive",
+        "tuned": {
+          "b": 6.0,
+          "entry": -0.01,
+          "k": 0.00854522,
+          "phi": 0.5,
+          "q10": 1.0
+        },
+        "tuned_training_mse": 0.243585
+      }
+    ],
+    "models": {
+      "calibrated_retention": {
+        "mae": 0.449392,
+        "mse": 0.300602,
+        "r2_oof": 0.252398,
+        "rmse": 0.548272
+      },
+      "same_campaign_training_mean": {
+        "mae": 0.326458,
+        "mse": 0.21459,
+        "r2_oof": 0.466312,
+        "rmse": 0.463238
+      },
+      "training_mean": {
+        "mae": 0.533776,
+        "mse": 0.436064,
+        "r2_oof": -0.0844994,
+        "rmse": 0.660352
+      }
+    },
+    "protocol": "Leave-one-plot-out: four folds, each holding out one plot (4 campaign means); same_campaign_training_mean predicts the mean of the other three plots in the same campaign"
+  },
+  "r2_definition": "Out-of-fold R2 = 1 - sum((y - yhat_oof)^2) / sum((y - mean(y))^2), pooled over the 16 plot-campaign means; yhat_oof is the prediction from the fold that held the mean out, mean(y) is the mean of all 16 observed means (not the training mean of the fold).",
+  "review_reference": "reviews/review-2026-11-10/sonoran/part_a_results.json",
+  "source": "reproducibility/v09/sonoran_stats.py",
+  "unit": "nmol H2 m-2 s-1"
+}
