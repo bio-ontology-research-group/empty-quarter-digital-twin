@@ -1,0 +1,287 @@
+{
+  "contrasts_mapped_share_pp": {
+    "h2_1h": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          -1.35652,
+          0.911195
+        ],
+        "mean_pp": -0.170353,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -2.06671,
+          -0.614078
+        ],
+        "mean_pp": -1.39997,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "h2_1l": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          16.0986,
+          23.7863
+        ],
+        "mean_pp": 20.1045,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -14.2848,
+          -7.15367
+        ],
+        "mean_pp": -10.7475,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "h2_2a": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          -0.831827,
+          0.306472
+        ],
+        "mean_pp": -0.219841,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -1.01857,
+          -0.325164
+        ],
+        "mean_pp": -0.641667,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "multi": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          0.0720683,
+          1.49392
+        ],
+        "mean_pp": 0.65034,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -0.573703,
+          -0.282141
+        ],
+        "mean_pp": -0.421907,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "only_1h": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          -1.81925,
+          0.0727278
+        ],
+        "mean_pp": -0.802039,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -1.60249,
+          -0.245554
+        ],
+        "mean_pp": -0.980277,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "only_1l": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          15.5242,
+          22.6931
+        ],
+        "mean_pp": 19.2819,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -13.8355,
+          -6.80515
+        ],
+        "mean_pp": -10.3511,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "only_2a": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          -0.616358,
+          0.415331
+        ],
+        "mean_pp": -0.0662197,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -0.991216,
+          -0.301857
+        ],
+        "mean_pp": -0.614027,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "union": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          14.9044,
+          22.9529
+        ],
+        "mean_pp": 19.064,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -15.8359,
+          -8.68064
+        ],
+        "mean_pp": -12.3673,
+        "sites": 37,
+        "visits": 69
+      }
+    }
+  },
+  "contrasts_read_ge": {
+    "hydB_1h": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          -0.000345258,
+          0.0442662
+        ],
+        "mean_pp": 0.0229043,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -0.0645723,
+          -0.0312303
+        ],
+        "mean_pp": -0.0486817,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "hydB_1l": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          0.57921,
+          0.896197
+        ],
+        "mean_pp": 0.744073,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -0.755141,
+          -0.377965
+        ],
+        "mean_pp": -0.570616,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "hydB_2a": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          -0.00556438,
+          0.0116142
+        ],
+        "mean_pp": 0.00361978,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -0.0183027,
+          -0.0063233
+        ],
+        "mean_pp": -0.0120179,
+        "sites": 37,
+        "visits": 69
+      }
+    },
+    "total_h2_marker_ge": {
+      "shallow_subsurface_minus_root_adjacent": {
+        "ci95_pp": [
+          0.592642,
+          0.930071
+        ],
+        "mean_pp": 0.770597,
+        "sites": 48,
+        "visits": 107
+      },
+      "surface_minus_shallow_subsurface": {
+        "ci95_pp": [
+          -0.821119,
+          -0.426807
+        ],
+        "mean_pp": -0.631316,
+        "sites": 37,
+        "visits": 69
+      }
+    }
+  },
+  "gamma_proportional_decomposition": {
+    "identity": "q_union = q_1l_only + q_1h_only + q_2a_only + q_multi in every sample",
+    "mean_fraction_of_union_share": {
+      "multi": 0.0263805,
+      "only_1h": 0.217047,
+      "only_1l": 0.689309,
+      "only_2a": 0.0672638
+    },
+    "median_contribution_to_gamma": {
+      "multi": 0.0161395,
+      "only_1h": 0.112881,
+      "only_1l": 0.627811,
+      "only_2a": 0.0351933
+    },
+    "median_union_share": 0.239627
+  },
+  "group_1l_scale_check": {
+    "ecology_text": {
+      "root_adjacent": 0.056,
+      "shallow_subsurface": 0.271,
+      "sites": 47,
+      "source": "ecology companion, Results (group 1l HhyL, 4.8-fold lower beside roots)",
+      "visits": 106
+    },
+    "matched_visits": 107,
+    "reading": "The twin's absolute group 1l medians are 4.0-fold (subsurface) and 2.7-fold (root-adjacent) above the values in the ecology text, so the difference is not one normalisation constant; the median log2 ratio agrees with the ecology paper (-2.27). The repository holds only the v2_r3noflagged screen, so which absolute scale is current cannot be decided here; twin outputs use relative shares and ratios, not the absolute GE scale.",
+    "twin_input": "data/sources/guild_genome_equivalents_v2_r3noflagged.tsv.gz (60 % identity floor; 50 % and 70 % floors give the same medians within 3 %)",
+    "twin_median_log2_ratio_root_vs_subsurface": -2.52344,
+    "twin_visit_median_root_adjacent": 0.149365,
+    "twin_visit_median_shallow_subsurface": 1.08323
+  },
+  "mag_counts": {
+    "h2_1h": 410,
+    "h2_1l": 597,
+    "h2_2a": 134,
+    "multi": 47,
+    "only_1h": 364,
+    "only_1l": 557,
+    "only_2a": 126,
+    "union": 1094
+  }
+}
