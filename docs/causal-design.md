@@ -62,8 +62,11 @@ values, and regimes that violate a constitutive constraint, such as stored water
 above pore storage. Uptake, relative abundance, carbon removal and annotation
 membership cannot be set through this interface. A saline regime may be physically
 accounted for while its gas output is unavailable. If the selected community has no
-entailed carrier for a gas, its uptake is zero in every regime and is reported as
-`zero_by_deduction`; this reflects the annotation evidence, not biological absence.
+entailed carrier for a gas and its read-level marker was measured as zero (the closure
+premise), its uptake is zero in every regime and is reported as `zero_by_deduction`.
+Without that read-level zero the capacity is unresolved: the community factor is an
+interval from zero to an upper bound from the cohort relation between read-level genome
+equivalents and mapped carrier share, and both ends are reported (`capacity`).
 
 The resource ceiling is a distinct coupling of deduction and numerical calculation.
 Only verified H2-plus-CBB membership admits the synthesis calculation. CO oxidation

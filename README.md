@@ -223,16 +223,17 @@ the endpoint reference is [docs/causal-design.md](docs/causal-design.md).
   stored water above pore capacity) are rejected with a zone-specific error.
 - **Community coupling.** `reference` (default) leaves rate coefficients unchanged;
   `gate` sets a gas's coefficient to zero when the selected community has no
-  reasoner-entailed carrier (`H2CarrierMAG`, `COCarrierMAG`); `proportional` scales
+  reasoner-entailed carrier (`H2CarrierMAG`, `COCarrierMAG`) and no marker reads, and to
+  the interval [0, 1] when reads detect the marker; `proportional` scales
   it by the carrier's read-weighted share relative to the median sample. The
   proportional scaling is an assumption, not a validated law.
 - **Version relevance.** Whether a constituted target such as `psi` has a
   version-dependent effect on an outcome is decided from the graph: it does if some
   physical handle reaches the outcome by a path that avoids the target.
-- **Deductive null effects.** If a gate closes, uptake of that gas is zero in every
-  admissible regime. The response reports this as `zero_by_deduction` with its
-  derivation, checks that memberships and shares are identical in both arms, and
-  does not read absent entailment as biological absence.
+- **Deductive null effects.** A gate closes only when no carrier is entailed and the
+  read-level marker is zero; then uptake of that gas is zero in every admissible regime,
+  reported as `zero_by_deduction` with its derivation. Absent entailment with marker
+  reads is reported as unresolved capacity, an interval from zero.
 
 Worked examples (inputs in [docs/examples](docs/examples)):
 
