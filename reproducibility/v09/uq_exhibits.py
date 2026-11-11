@@ -74,7 +74,7 @@ ITEMS = [
     ("Missing CO genes", "CO uptake, open sample V53PRr2", "missing-co-genes", "co-gate-samples", 6, "co_uptake_umol_m2", None),
     ("Carbon fixation", "Bound, F14Dr1 (g C m-2 yr-1)", "carbon-fixation", "baseline-12mm", 1, "c_fixed_upper_bound_g_m2_yr", None),
 ]
-COLUMNS = [("v083", "v0.8.3"), ("reference_scenario", "Ref.\\ scenario"), ("joint_12mm", "Joint, 12 mm"),
+COLUMNS = [("v083", "Fixed reference scenario"), ("reference_scenario", "Ref.\\ scenario"), ("joint_12mm", "Joint, 12 mm"),
            ("joint_wc0", "Joint, $W_c{=}0$"), ("joint", "Joint"), ("hot_fast", "Hot"), ("mild_slow", "Mild"), ("dry_start", "Dry start"), ("wet_start", "Wetter start"),
            ("small_event", "Small event"), ("large_event", "Large event"), ("joint_nasa", "Joint, 2nd rain product")]
 DESIGN_OF = {"reference_scenario": "process", "joint_12mm": "joint12", "joint_wc0": "joint_wc0", "joint": "joint",
@@ -135,6 +135,19 @@ def collect() -> list[dict]:
     return rows
 
 
+def _tex(t: str) -> str:
+    """Escape LaTeX specials in generated plain text (%, &, #, _) unless already escaped; $...$ math is kept."""
+    out, math = [], False
+    for i, ch in enumerate(t):
+        if ch == "$" and (i == 0 or t[i - 1] != "\\"):
+            math = not math
+        if not math and ch in "%&#_" and (i == 0 or t[i - 1] != "\\"):
+            out.append("\\" + ch)
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def _cell(a: dict | None) -> str:
     if not a:
         return "--"
@@ -157,7 +170,7 @@ def write_table(rows: list[dict]) -> None:
              "Question & Change & " + " & ".join(head) + r" \\", r"\midrule"]
     for r in rows:
         mark = r"$^\dagger$" if r["model_property"] else ""
-        lines.append(f"{r['question']} & {r['change']}{mark} & " + " & ".join(_cell(r["answers"].get(c)) for c in cols) + r" \\")
+        lines.append(f"{_tex(r['question'])} & {_tex(r['change'])}{mark} & " + " & ".join(_cell(r["answers"].get(c)) for c in cols) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     TAB.mkdir(parents=True, exist_ok=True)
     (TAB / "v09_answers.tex").write_text("\n".join(lines))

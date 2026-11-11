@@ -104,6 +104,7 @@ class D:
             "src/eq_biodt/v03/uq.py", "reproducibility/v08/gather.py", "reproducibility/v08/paper_figures.py",
             "reproducibility/v08/paper_numbers.py", "reproducibility/v09/uq.py")}
         self.src_cbb = (ROOT / "data/sources/cbb_candidates/scripts/04_rubisco_calls.py").read_text()
+        self.src_q = (ROOT / "src/eq_biodt/v03/questions.py").read_text()
         self.v7_sum = J("reviews/v07/composition/summary.json")
         self.v7 = {r["id"]: J(f"reviews/v07/composition/{r['id']}.json") for r in self.v7_sum["experiments"]}
         self.v7_reg = {c["id"]: c for c in J("data/external/composition_constants.json")["constants"]}
@@ -125,6 +126,7 @@ class D:
             self.v9_son = J("reviews/v09/sonoran_stats.json")
             self.v9_cand = T("data/sources/cbb_candidates/cbb_candidate_evidence.tsv")
             self.v9_mag = T("data/v03/mag_evidence.tsv")
+            self.v9_fs = J("reviews/v09/floor_share.json")
 
     def v7_lvl(self, exp, **kw):
         return next(l for l in self.v7[exp]["levels"] if all(l.get(k, l.get("action", {}).get(k)) == v for k, v in kw.items()))
@@ -343,7 +345,6 @@ def build_registry():
         a=lambda d: 0.02, b=lambda d: 0.20, c=lambda d: d.sonoran_range(0.02, 0.2)[0], d=lambda d: d.sonoran_range(0.02, 0.2)[1])
     chk("Uptake also increased from [[a]] to [[b]] g g$^{-1}$ in every plot, by [[c]]--[[d]] nmol",
         a=lambda d: 0.10, b=lambda d: 0.20, c=lambda d: d.sonoran_range(0.1, 0.2)[0], d=lambda d: d.sonoran_range(0.1, 0.2)[1])
-    chk("an assumed bulk density of [[a]] g cm$^{-3}$, the twin instead", a=lambda d: d.ext["sonoran"]["lab_default_assumed_density_g_cm3"])
     chk("against [[a]] Sonoran field measurements, aggregated into [[b]] plot--campaign means",
         a=lambda d: d.ext["sonoran"]["field_collars"], b=lambda d: d.ext["sonoran"]["field_plot_campaign_means"])
     chk("no-temperature-amplification member, $Q_{10}=[[a]]$", a=lambda d: _unique(d.fit_values("q10")))
@@ -484,17 +485,6 @@ def build_registry():
     # ---- v0.8 uncertainty quantification: main.tex Results, Methods, Discussion
 
     # ---- v0.8 uncertainty quantification: supplementary.tex Section S6
-    chk("Headline joint parameter-uncertainty summary across the [[a]] questions",
-        a=lambda d: len(d.v8_idx["questions"]))
-    chk("In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floating-point values differed between workstations at a maximum relative difference of $[[e]]\\times [[f]]$, and all published summaries are rounded to [[g]] significant digits.",
-        a=lambda d: d.v8_run["pilot"]["tasks"],
-        b=lambda d: int(re.search(r"of (\d+) raw values", d.v8_run["pilot"]["comparison_with_ws"]).group(1)),
-        c=lambda d: int(re.search(r"(\d+) of \d+ raw values", d.v8_run["pilot"]["comparison_with_ws"]).group(1)),
-        e=lambda d: float(re.search(r"difference ([\d.e-]+)", d.v8_run["pilot"]["comparison_with_ws"]).group(1)) / 1e-11,
-        f=lambda d: 1e-11,
-        g=lambda d: int(re.search(r"SIG_DIGITS(?::\s*int)?\s*=\s*(\d+)", d.src["reproducibility/v08/gather.py"]).group(1)))
-    chk("Global sensitivity of the [[a]] headline question outputs under joint parameter uncertainty.",
-        a=lambda d: len(d.v8_idx["questions"]))
 
 
 def _unique(vals):
@@ -547,8 +537,6 @@ def build_registry_restructured():
     """Numbers of the restructured manuscript (main text and supplement), tied to generated outputs."""
     nq = lambda d: len(d.v8_idx["questions"])
     # ---- abstract and introduction
-    chk(r"from [[a]] primary soil metagenomes that separates", a=lambda d: d.pc["samples"])
-    chk(r"uncertainty through [[a]] management questions", a=nq)
     # ---- results 1: primary observations and deduction
     chk(r"The data descriptor provides [[a]] shotgun metagenome libraries collected during five campaigns between March 2023 and October 2025 at [[b]] site--campaign visits, covering [[c]] of the [[e]] core sites",
         a=lambda d: d.pc["samples"], b=lambda d: d.pc["site_campaigns"], c=lambda d: d.pc["core_sites"], e=lambda d: len(_ledger_core_sites()))
@@ -579,54 +567,14 @@ def build_registry_restructured():
     chk(r"The [[a]] constants of the external models are recorded with their sources; we verified [[b]] against the cited source, [[c]] are modeller assumptions and [[e]] could not be checked",
         a=lambda d: len(d.v7_reg), b=lambda d: d.v7_status_count("verified_in_source"),
         c=lambda d: d.v7_status_count("modeller_assumption"), e=lambda d: d.v7_status_count("source_not_checked"))
-    chk(r"alfalfa was irrigated at [[a]] and [[b]] dS m$^{-1}$ with and without",
-        a=lambda d: d.v7_const("sa187_ecw_low_dS_m"), b=lambda d: d.v7_const("sa187_ecw_high_dS_m"))
-    chk(r"the high-salinity treatment yielded [[a]] of the low-salinity yield for fresh biomass and [[b]] for dry biomass",
-        a=lambda d: _fresh_alf(d)["observed"]["fresh"]["value"], b=lambda d: _fresh_alf(d)["observed"]["dry"]["value"])
-    chk(r"$\mathrm{EC_e}=[[a]] \mathrm{EC_w}$ , combined with the Maas--Hoffman alfalfa response", a=lambda d: d.v7_const("fao29_ece_per_ecw"))
-    chk(r"predicts a ratio of [[a]] (Fig", a=lambda d: _fresh_alf(d)["validation_mock_ratio"]["A_fao_fixed_leaching"]["predicted_ratio"]["value"])
-    chk(r"salt balance predicts [[a]], because drainage",
-        a=lambda d: _fresh_alf(d)["validation_mock_ratio"]["B_twin_physics"]["predicted_ratio"]["value"])
-    chk(r"gives $f=[[a]]$ for fresh and $f=[[b]]$ for dry biomass",
-        a=lambda d: _fresh_alf(d)["fitted_leaching"]["fresh"]["f_central"], b=lambda d: _fresh_alf(d)["fitted_leaching"]["dry"]["f_central"])
-    chk(r"root-zone $\mathrm{EC_e}$ of [[a]] to [[b]] dS m$^{-1}$ under the low-salinity treatment",
-        a=lambda d: _fresh_alf(d)["fitted_leaching"]["dry"]["ece_at_3_12_dS_m"], b=lambda d: _fresh_alf(d)["fitted_leaching"]["fresh"]["ece_at_3_12_dS_m"])
-    chk(r"measured site soil conductivity of [[a]] dS m$^{-1}$, a quantity independent of the fit", a=lambda d: d.v7_const("sa187_soil_ec_dS_m"))
-    chk(r"The standard rule implies [[a]] dS m$^{-1}$", a=lambda d: _fresh_alf(d)["fitted_leaching"]["comparison_with_measured_soil_ec"]["A_1.5x3.12"])
-    chk(r"relative yield at [[a]] dS m$^{-1}$ has a median of", a=lambda d: d.v7_const("sa187_ecw_high_dS_m"))
-    chk(r"across the tested range of [[a]] to [[b]] dS m$^{-1}$",
-        a=lambda d: d.v7_const("sa187_ecw_low_dS_m"), b=lambda d: d.v7_const("sa187_ecw_high_dS_m"))
     chk(r"in the Hada Al-Sham trial ([[a]] versus [[b]] dS m$^{-1}$)",
         a=lambda d: d.v7_const("sa187_ecw_high_dS_m"), b=lambda d: d.v7_const("sa187_ecw_low_dS_m"))
     # ---- results 5-7: joint uncertainty
     chk(r"We posed [[a]] questions about desert land management", a=nq)
-    chk(r"Partitioning [[a]] mm of rain into four [[b]] mm events", a=_tw, b=lambda d: _tw(d) / 4)
-    chk(r"Cloud seeding that adds [[a]] to each rain event", a=lambda d: d.v7_const("cloud_seeding_rain_increase_frac") * 100)
-    chk(r"warming the soil by [[a]] $^\circ$C at fixed moisture", a=lambda d: _lvl_x(d, "hotter", "warmer-soil-only", 3))
-    chk(r"Climate warming of [[a]] $^\circ$C with unchanged rainfall", a=lambda d: _lvl_x(d, "hotter", "warmer-climate", 3))
-    chk(r"Biochar at [[a]] w/w reduced uptake", a=lambda d: _lvl_x(d, "biochar", "biochar-dose", 3))
-    chk(r"and [[a]] off-road vehicle passes in", a=lambda d: _lvl_x(d, "compaction", "offroad-passes", 3))
-    chk(r"seasonal demand of [[a]] mm day$^{-1}$ decreased uptake", a=lambda d: d.v7_const("crop_etc_mm_per_day"))
-    chk(r"Irrigating daily with brackish water at [[a]] dS m$^{-1}$ changed uptake", a=lambda d: _lvl_x(d, "salty-water", "daily-irrigation", 3))
-    chk(r"for the same irrigation at [[a]] dS m$^{-1}$; the added water", a=lambda d: _lvl_x(d, "salty-water", "daily-irrigation", 0))
-    chk(r"Brackish irrigation at [[a]] dS m$^{-1}$ acts on microbial uptake", a=lambda d: _lvl_x(d, "salty-water", "daily-irrigation", 3))
-    chk(r"relative to a single [[a]] mm rain event for each intervention", a=_tw)
-    chk(r"Percentage change in [[a]]-day hydrogen uptake", a=_days)
-    chk(r"Answers to the [[a]] management and community questions", a=nq)
-    chk(r"relative to a single [[a]] mm rain event over [[b]] days", a=_tw, b=_days)
-    chk(r"In [[a]] of the [[b]] headline outputs, the inputs that we classified as modeller assumptions",
-        a=lambda d: sum(1 for q in d.v8_q.values() if q["uncertainty"]["group_ST"]["modeller_assumption"][0] >= 0.85), b=nq)
-    chk(r"samples with mapped carriers, [[a]]-day CO uptake has a median", a=_days)
-    chk(r"a [[a]] inoculum has no effect", a=lambda d: _lvl_x(d, "adding-microbes", "V53PRr2-proportional", 1))
-    chk(r"in a sample with a [[a]] initial carrier share", a=lambda d: float(d.ps[d.ps["sample"] == "V53PRr2"].q_co.iloc[0]) * 100)
     chk(r"knallgas CBB stoichiometry of [[a]]/[[b]] mol CO$_2$ per mol H$_2$",
         a=lambda d: 1, b=lambda d: 1.0 / d.v7_const("knallgas_co2_per_h2"))
-    chk(r"highest autotroph share ([[a]]), the annualized bound",
-        a=lambda d: d.v7_lvl("carbon_fixation_bound", sample="F14Dr1", scenario="baseline (12 mm pulse)")["h2_autotroph_share"] * 100)
     chk(r"of a [[a]] g C m$^{-2}$ yr$^{-1}$ dryland biocrust reference flux", a=lambda d: d.v7_const("biocrust_net_c_fixation_g_c_m2_yr"))
     chk(r"above the [[a]] ppm background", a=lambda d: d.v7_const("h2_background_ppm"))
-    chk(r"Of the [[a]] external constants, [[b]] are modeller assumptions or values whose source could not be checked",
-        a=lambda d: len(d.v7_reg), b=lambda d: d.v7_status_count("modeller_assumption") + d.v7_status_count("source_not_checked"))
     # ---- methods
     chk(r"; [[a]] supported genomes use the transaldolase route", a=lambda d: d.aud["pathway_audit"]["transaldolase_route_without_sbpase"])
     chk(r"at least [[a]] complete and under [[b]] contaminated", n=4,
@@ -649,7 +597,6 @@ def build_registry_restructured():
         a=lambda d: d.v7["inoculated_alfalfa_salinity"]["digitisation_error"]["relative"] * 100)
     chk(r"Each of the [[a]] questions is a set of composed chains evaluated against a [[b]]-day baseline in which a single rain event falls on the first day",
         a=nq, b=_days)
-    chk(r"Each question is a composed chain evaluated on a common [[a]]-day baseline of a single [[b]] mm rain event", a=_days, b=_tw)
     chk(r"with initial water storage of [[a]] mm, and samples the process parameters and chain constants",
         a=lambda d: d.v7["drip_vs_flood"]["baseline"]["initial_water_mm"])
     chk(r"irrigation intervals of [[a]], [[b]] and [[c]] days",
@@ -674,17 +621,12 @@ def build_registry_restructured():
     chk(r"When fewer than [[a]] of draws violate a validity or osmotic domain, quantiles and indices are computed on admitted draws and the refusal fraction is reported; when at least [[b]] are refused",
         a=lambda d: d.v8_q["hotter"]["methods"]["admissibility"]["refusal_threshold_fraction"] * 100,
         b=lambda d: d.v8_q["hotter"]["methods"]["admissibility"]["refusal_threshold_fraction"] * 100)
-    chk(r"were executed deterministically as Slurm array tasks, and published summaries are rounded to [[a]] significant digits",
-        a=lambda d: int(re.search(r"SIG_DIGITS(?::\s*int)?\s*=\s*(\d+)", d.src["reproducibility/v08/gather.py"]).group(1))
-        if "from reproducibility.v08.gather import _add_relative_changes, _round_floats" in d.src["reproducibility/v09/uq.py"] else None)
     chk(r"and the [[a]] questions can be explored interactively", a=nq)
 
 
 def build_allow_restructured():
     thr = lambda d: "frac_neg >= 0.95" in d.src["reproducibility/v08/paper_figures.py"] and "frac_pos >= 0.95" in d.src["reproducibility/v08/paper_figures.py"] \
         or "fn >= 0.95" in d.src["reproducibility/v08/paper_figures.py"]
-    allow("at least [[a]] of parameter draws", "direction-reporting threshold: a direction is reported when at least 95% of draws share it (fn >= 0.95 in reproducibility/v08/paper_figures.py)", thr, n=3)
-    allow("at least [[a]] of draws", "direction-reporting threshold: a direction is reported when at least 95% of draws share it (fn >= 0.95 in reproducibility/v08/paper_figures.py)", thr, n=3)
     allow(r"\setcounter{table}{[[a]]}", "LaTeX counter reset, not a quantity")
     allow("the intervention by Rule [[a]].", "name of do-calculus rule 3, not a quantity")
     allow("We digitised Fig. [[a]] of de Z", "figure number in the cited article, see data/external/de_zelicourt_2018/fig1_digitised.json",
@@ -759,10 +701,6 @@ def build_registry_supplement():
         c=OneOf(lambda d: _axis(d, "brackish_irrigation", "ec_w_dS_m")), e=OneOf(lambda d: _axis(d, "brackish_irrigation", "ec_w_dS_m")))
     chk("The high-salinity constant-envelope runs at [[a]] dS m$^{-1}$ exceed the [[b]] mol L$^{-1}$ dilute osmotic domain",
         a=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["action"]["ec_w_dS_m"], b=lambda d: d.defaults["osmotic_domain_mol_l"])
-    chk("a generic crop water demand ([[a]] mm day$^{-1}$) and an irrigation schedule deliver equal seasonal water demand on [[b]]-, [[c]]- or [[e]]-day intervals on top of the [[f]] mm rain pulse, and the twin integrates [[g]]-day hydrogen and CO uptake",
-        a=lambda d: d.v7_const("crop_etc_mm_per_day"),
-        b=OneOf(lambda d: _axis(d, "drip_vs_flood", "irrigation_interval_days")), c=OneOf(lambda d: _axis(d, "drip_vs_flood", "irrigation_interval_days")),
-        e=OneOf(lambda d: _axis(d, "drip_vs_flood", "irrigation_interval_days")), f=_tw, g=_days)
     chk("across mulch fractions of [[a]], [[b]] and [[c]] and shade levels of [[e]], [[f]] and [[g]]; full mulch with shade increases [[h]]-day hydrogen uptake by [[i]] ($[[j]]$ to [[k]])",
         a=OneOf(lambda d: _axis(d, "mulch_shade", "mulch_cover_fraction")), b=OneOf(lambda d: _axis(d, "mulch_shade", "mulch_cover_fraction")),
         c=OneOf(lambda d: _axis(d, "mulch_shade", "mulch_cover_fraction")),
@@ -780,16 +718,11 @@ def build_registry_supplement():
     chk("a non-carrier MAG at shares of [[a]], [[b]] and [[c]] into a sample",
         a=OneOf(lambda d: {s * 100 for s in _axis(d, "inoculation", "inoculum_share")}), b=OneOf(lambda d: {s * 100 for s in _axis(d, "inoculation", "inoculum_share")}),
         c=OneOf(lambda d: {s * 100 for s in _axis(d, "inoculation", "inoculum_share")}))
-    chk("In the carbon fixation experiment, twin [[a]]-day hydrogen and CO uptake feed", a=lambda d: d.v7["carbon_fixation_bound"]["baseline"]["period_days"])
     chk("uses the stoichiometry of [[a]]/[[b]] mol CO$_2$ per mol H$_2$ of Bongers", a=lambda d: 1, b=lambda d: 1.0 / d.v7_const("knallgas_co2_per_h2"))
     chk("across [[a]], [[b]], [[c]] and [[e]] times the [[f]] ppm background",
         a=OneOf(lambda d: _axis(d, "h2_leakage", "h2_multiplier")), b=OneOf(lambda d: _axis(d, "h2_leakage", "h2_multiplier")),
         c=OneOf(lambda d: _axis(d, "h2_leakage", "h2_multiplier")), e=OneOf(lambda d: _axis(d, "h2_leakage", "h2_multiplier")),
         f=lambda d: d.v7_const("h2_background_ppm"))
-    chk("and [[a]]-day wash pulses across panel cover fractions of [[b]], [[c]] and [[e]] before the twin runs",
-        a=lambda d: d.v7_const("panel_wash_interval_days"),
-        b=OneOf(lambda d: _axis(d, "solar_park", "panel_cover_fraction")), c=OneOf(lambda d: _axis(d, "solar_park", "panel_cover_fraction")),
-        e=OneOf(lambda d: _axis(d, "solar_park", "panel_cover_fraction")))
     chk("increases bulk density from [[a]] g cm$^{-3}$ toward an asymptotic increment of [[b]] g cm$^{-3}$ across [[c]], [[e]], [[f]] and [[g]] vehicle passes",
         a=lambda d: (1.0 - d.defaults["porosity"]) * d.v7_const("particle_density_g_cm3"), b=lambda d: d.v7_const("offroad_bd_max_increase_g_cm3"),
         c=OneOf(lambda d: _axis(d, "compaction", "offroad_passes")), e=OneOf(lambda d: _axis(d, "compaction", "offroad_passes")),
@@ -812,21 +745,6 @@ def build_registry_supplement():
         c=lambda d: _pc(d, "drip_vs_flood", irrigation_interval_days=1)["low"], e=lambda d: _pc(d, "drip_vs_flood", irrigation_interval_days=1)["high"],
         f=lambda d: _pc(d, "drip_vs_flood", irrigation_interval_days=3)["value"], g=lambda d: d.v7_lvl("drip_vs_flood", irrigation_interval_days=3)["action"]["irrigation_interval_days"],
         h=lambda d: _pc(d, "drip_vs_flood", irrigation_interval_days=10)["value"], i=lambda d: d.v7_lvl("drip_vs_flood", irrigation_interval_days=10)["action"]["irrigation_interval_days"])
-    chk("Under daily brackish irrigation from [[a]] to [[b]] dS m$^{-1}$, twin hydrogen uptake declines by [[c]] to [[e]] as accumulated salt lowers osmotic potential, and the high-salinity envelope runs at [[f]] dS m$^{-1}$ exceed the [[g]] mol L$^{-1}$ dilute domain. Downstream Maas--Hoffman relative yield at [[h]] dS m$^{-1}$ is [[i]] ([[j]] to [[k]]) for alfalfa, [[l]] for barley, [[m]] ([[o]] to [[p]]) for date palm and [[q]] ([[r]] to [[s]]) for tomato",
-        a=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=0.5)["action"]["ec_w_dS_m"], b=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["action"]["ec_w_dS_m"],
-        c=lambda d: -_pc(d, "brackish_irrigation", ec_w_dS_m=0.5)["value"], e=lambda d: -_pc(d, "brackish_irrigation", ec_w_dS_m=8)["value"],
-        f=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["action"]["ec_w_dS_m"], g=lambda d: d.defaults["osmotic_domain_mol_l"],
-        h=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["action"]["ec_w_dS_m"],
-        i=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_alfalfa"]["relative_yield_alfalfa"]["value"],
-        j=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_alfalfa"]["relative_yield_alfalfa"]["low"],
-        k=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_alfalfa"]["relative_yield_alfalfa"]["high"],
-        l=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_barley"]["relative_yield_barley"]["value"],
-        m=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_date_palm"]["relative_yield_date_palm"]["value"],
-        o=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_date_palm"]["relative_yield_date_palm"]["low"],
-        p=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_date_palm"]["relative_yield_date_palm"]["high"],
-        q=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_tomato"]["relative_yield_tomato"]["value"],
-        r=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_tomato"]["relative_yield_tomato"]["low"],
-        s=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_tomato"]["relative_yield_tomato"]["high"])
     chk("full organic mulch changes [[a]]-day hydrogen uptake by [[b]], solar-panel cover with [[c]]-day washing by [[e]], cloud seeding (+[[f]] rain on rain days) by [[g]], +[[h]] $^\\circ$C warming at unchanged rainfall by [[i]], shade-net cooling ($-[[j]] ^\\circ$C) by $[[k]]$, [[l]] w/w biochar by $[[m]]$ and [[o]] off-road vehicle passes by $[[p]]$",
         a=lambda d: d.v7["mulch_shade"]["baseline"]["period_days"], b=lambda d: d.v7_head("mulch_shade")["value"],
         c=lambda d: d.v7_const("panel_wash_interval_days"), e=lambda d: d.v7_head("solar_park")["value"],
@@ -855,11 +773,6 @@ def build_registry_supplement():
         i=lambda d: d.v7["carbon_fixation_bound"]["baseline"]["period_days"],
         j=lambda d: d.v7_lvl("carbon_fixation_bound", sample="F14Dr1", scenario="baseline (12 mm pulse)")["bound_over_context"] * 100,
         k=lambda d: d.v7_const("biocrust_net_c_fixation_g_c_m2_yr"))
-    chk("In a sample where the entailed hydrogen-autotroph share is [[a]], the downstream deductive gate returns [[b]] fixed carbon with deduced provenance while twin hydrogen oxidation continues ([[c]] $\\mu$mol m$^{-2}$ under the gate). Coupled CO oxidation converts CO to CO$_2$ in equimolar stoichiometry with [[e]] net change in atmospheric carbon atoms",
-        a=lambda d: d.v7_lvl("carbon_fixation_bound", sample="14PRr2", scenario="baseline (12 mm pulse)")["h2_autotroph_share"] * 100,
-        b=lambda d: d.v7_lvl("carbon_fixation_bound", sample="14PRr2", scenario="baseline (12 mm pulse)")["c_fixed_upper_bound"]["per_year_ug_c_m2"]["value"],
-        c=lambda d: d.v7_lvl("carbon_fixation_bound", sample="14PRr2", scenario="baseline (12 mm pulse)")["twin"]["h2_uptake_mol_m2"]["value"] * UM,
-        e=lambda d: d.v7_lvl("carbon_fixation_bound", sample="F14Dr1", scenario="baseline (12 mm pulse)")["co_oxidation"]["net_atmospheric_c_change_mol_m2"])
     chk("In a sample with [[a]] mapped CO-carrier share and a closed CO gate ([[b]] $\\mu$mol m$^{-2}$ uptake), introducing a CO-carrier MAG at [[c]], [[e]] or [[f]] share opens the gate and increases [[g]]-day CO uptake to [[h]] $\\mu$mol m$^{-2}$ under gate coupling, or to [[i]], [[j]] and [[k]] $\\mu$mol m$^{-2}$ under proportional coupling",
         a=lambda d: float(d.ps[d.ps["sample"] == "51PRr3"].q_co.iloc[0]) * 100, b=lambda d: d.v7["inoculation"]["gate"]["co_uptake_before_umol_m2"],
         c=lambda d: d.v7_lvl("inoculation", sample="51PRr3", coupling="gate", share=0.001)["share"] * 100,
@@ -886,48 +799,9 @@ def build_registry_supplement():
         h=lambda d: d.v7_head("inoculated_alfalfa_salinity")["high"], i=lambda d: d.v7_const("sa187_ecw_low_dS_m"),
         j=lambda d: d.v7_const("sa187_ecw_high_dS_m"))
     # ---- uncertainty quantification
-    chk("across all [[a]] management and community questions (", a=nq)
     chk("evaluate [[a]] management and community questions across [[b]] scenario levels and [[c]] output series", a=nq,
         b=lambda d: d.v8_total_levels(), c=lambda d: d.v8_total_outputs())
     chk("[[a]] constants in total, each assigned a triangular distribution", a=lambda d: len(d.v7_reg))
-    chk("for the headline level and output of each of the [[a]] questions. For the doubling of atmospheric hydrogen ($[[b]]\\times$ background H$_2$), the relative H$_2$ uptake change is $+[[c]]$ across every parameter draw (5--95% interval $[[e]]$ to $[[f]]$) because the first-order reaction--diffusion equation is linear in surface concentration. The Sobol' indices in Table and Fig. for this question are therefore reported on the paired [[g]]-day H$_2$ uptake contrast (central $[[h]] \\mu$mol m$^{-2}$, median $[[i]]$, 5--95% interval $[[j]]$ to $[[k]] \\mu$mol m$^{-2}$, where the H$_2$ rate constant has $S_T=[[l]]$ and the retention exponent has $S_T=[[m]]$)",
-        a=nq, b=lambda d: d.v8_q_lvl("air-hydrogen", "h2-multiplier", 2)["x"],
-        c=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_change_pct")["value"],
-        e=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_change_pct")["q05"],
-        f=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_change_pct")["q95"],
-        g=lambda d: d.v7["h2_leakage"]["baseline"]["period_days"],
-        h=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_contrast_umol_m2")["reference"],
-        i=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_contrast_umol_m2")["median"],
-        j=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_contrast_umol_m2")["q05"],
-        k=lambda d: d.v8_q_out("air-hydrogen", "h2-multiplier", 2, "h2_uptake_contrast_umol_m2")["q95"],
-        l=lambda d: d.v8_q["air-hydrogen"]["uncertainty"]["ST"]["k_h2_s"][0],
-        m=lambda d: d.v8_q["air-hydrogen"]["uncertainty"]["ST"]["retention_b"][0])
-    chk("The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width",
-        a=lambda d: d.v8_run["full_run"]["n"], b=lambda d: int(re.search(r"boot:\s*int\s*=\s*(\d+)", d.src["src/eq_biodt/v03/uq.py"]).group(1)),
-        c=lambda d: d.v8_run["full_run"]["tasks"], e=lambda d: d.v8_run["full_run"]["evaluations"], f=lambda d: d.v8_run["full_run"]["n"],
-        g=lambda d: float(re.search(r"shift\s*>\s*([\d.]+)", d.src["src/eq_biodt/v03/uq.py"]).group(1)) * 100,
-        h=lambda d: d.v8_run["convergence_rerun"]["n"], i=lambda d: d.v8_run["convergence_rerun"]["tasks"], j=lambda d: d.v8_run["convergence_rerun"]["n"],
-        k=lambda d: d.v8_run["convergence_rerun"]["still_flagged_after_rerun"], l=lambda d: d.v8_total_outputs(),
-        m=lambda d: min(d.v8_flagged_shifts_pct()), o=lambda d: max(d.v8_flagged_shifts_pct()))
-    chk("at base sample size $N=[[a]]$) shows that absolute [[b]]-day hydrogen uptake on the single-pulse baseline spans an order of magnitude",
-        a=lambda d: d.v8_run["designs"]["joint"]["n"] if "designs" in d.v8_run else d.v8_run["full_run"]["n"], b=_days)
-    chk("Four [[a]] mm showers", a=lambda d: _tw(d) / 4)
-    chk("daily [[a]] mm drizzle", a=lambda d: _tw(d) / 14)
-    chk("soil-only heating by [[a]] $^\\circ$C at fixed moisture", a=lambda d: _lvl_x(d, "hotter", "warmer-soil-only", 3))
-    chk("negative and positive percentage changes for [[a]] $^\\circ$C climate warming at unchanged rainfall", a=lambda d: _lvl_x(d, "hotter", "warmer-climate", 3))
-    chk("), [[a]] w/w biochar (", a=lambda d: _lvl_x(d, "biochar", "biochar-dose", 3))
-    chk("), [[a]] vehicle passes (", a=lambda d: _lvl_x(d, "compaction", "offroad-passes", 3))
-    chk("), [[a]]-day flood irrigation (", a=lambda d: _lvl_x(d, "drip-or-flood", "irrigation-interval", 2))
-    chk("daily brackish irrigation at [[a]] dS m$^{-1}$ (", a=lambda d: _lvl_x(d, "salty-water", "daily-irrigation", 3))
-    chk("refused outside the [[a]] mol L$^{-1}$ dilute osmotic domain", a=lambda d: d.defaults["osmotic_domain_mol_l"])
-    chk("Open-gate [[a]]-day CO uptake has median", a=lambda d: d.v7["inoculation"]["baseline"]["period_days"])
-    chk("while closed-gate samples remain identically [[a]] $\\mu$mol m$^{-2}$ (interval [[b]] to [[c]])",
-        a=lambda d: d.v8_q_out("missing-co-genes", "co-gate-samples", 0, "co_uptake_umol_m2")["value"],
-        b=lambda d: d.v8_q_out("missing-co-genes", "co-gate-samples", 0, "co_uptake_umol_m2")["q05"],
-        c=lambda d: d.v8_q_out("missing-co-genes", "co-gate-samples", 0, "co_uptake_umol_m2")["q95"])
-    chk("alfalfa relative yield at [[a]] dS m$^{-1}$ under the fitted fresh-weight leaching model", a=lambda d: d.v7_const("sa187_ecw_high_dS_m"))
-    chk("contributed by constants verified in source and [[a]] by modeller assumptions",
-        a=lambda d: d.v8_q["alfalfa-bacterium"]["uncertainty"]["group_ST"]["modeller_assumption"][0] * 100)
     # ---- Hada Al-Sham digitisation and salinity models (copied from the earlier composition text, unchanged numbers)
     chk("In each panel, the digitiser detects the horizontal y-axis tick marks from [[a]] to [[b]] t ha$^{-1}$ (step [[c]] t ha$^{-1}$) at pixel column $x=[[e]]$ and fits a linear pixel-to-yield calibration by ordinary least squares, with a maximum calibration residual of [[f]] t ha$^{-1}$ in the low-salinity panel and [[g]] t ha$^{-1}$ in the high-salinity panel",
             a=lambda d: 0,
@@ -955,22 +829,6 @@ def build_registry_supplement():
             r=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["A_fao_fixed_leaching"]["value"],
             s=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["A_fao_fixed_leaching"]["low"],
             t=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["A_fao_fixed_leaching"]["high"])
-    chk("Model B runs the twin's bare-sand water and salt balance under daily irrigation at [[a]] mm day$^{-1}$ and converts mean soil-water conductivity via $\\mathrm{EC_e}=\\mathrm{EC_{sw}}/2$. With [[b]] mm day$^{-1}$ bare-soil evaporation and no crop transpiration, drainage keeps implied $\\mathrm{EC_e}$ at [[c]] dS m$^{-1}$ for $\\mathrm{EC_w}=[[e]]$ dS m$^{-1}$, predicting a mock yield ratio of [[f]] ([[g]] to [[h]]; gap +[[i]] fresh and +[[j]] dry) and an inoculated relative yield at [[k]] dS m$^{-1}$ of [[l]] ([[m]] to [[o]]), while twin gas uptake abstains at $\\mathrm{EC_w}=[[p]]$ dS m$^{-1}$ outside the [[q]] mol L$^{-1}$ dilute NaCl domain",
-            a=lambda d: d.v7_const("alfalfa_etc_mm_per_day"),
-            b=lambda d: _src_num(d, "analyse.py", r"\"evaporation_mm\": ([\d.]+)"),
-            c=lambda d: d.v7["inoculated_alfalfa_salinity"]["fitted_leaching"]["comparison_with_measured_soil_ec"]["B_twin_ece_at_3.12"],
-            e=lambda d: d.v7_const("sa187_ecw_low_dS_m"),
-            f=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["predicted_ratio"]["value"],
-            g=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["predicted_ratio"]["low"],
-            h=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["predicted_ratio"]["high"],
-            i=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["gap_to_observed_fresh"],
-            j=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["gap_to_observed_dry"],
-            k=lambda d: d.v7_const("sa187_ecw_high_dS_m"),
-            l=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["B_twin_physics"]["value"],
-            m=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["B_twin_physics"]["low"],
-            o=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["B_twin_physics"]["high"],
-            p=lambda d: d.v7_lvl("inoculated_alfalfa_salinity", ec_w_dS_m=12)["action"]["ec_w_dS_m"],
-            q=lambda d: d.defaults["osmotic_domain_mol_l"])
     chk("Model C fits $f$ in $\\mathrm{EC_e}=f \\mathrm{EC_w}$ so that the Maas--Hoffman mock yield ratio between [[a]] and [[b]] dS m$^{-1}$ matches the digitised first-season mock ratio, yielding $f=[[c]]$ ([[e]] to [[f]]) for fresh weight and $f=[[g]]$ ([[h]] to [[i]]) for dry biomass. At $\\mathrm{EC_w}=[[j]]$ dS m$^{-1}$, these fitted factors imply root-zone $\\mathrm{EC_e}=[[k]]$ dS m$^{-1}$ ([[l]] to [[m]] dS m$^{-1}$, fresh) and $[[o]]$ dS m$^{-1}$ ([[p]] to [[q]] dS m$^{-1}$, dry), which matches the measured site soil conductivity of [[r]] dS m$^{-1}$, and predict inoculated relative yields at [[s]] dS m$^{-1}$ of [[t]] ([[u]] to [[v]]) for fresh weight and [[w]] ([[x]] to [[y]]) for dry biomass",
             a=lambda d: d.v7_const("sa187_ecw_high_dS_m"),
             b=lambda d: d.v7_const("sa187_ecw_low_dS_m"),
@@ -997,6 +855,131 @@ def build_registry_supplement():
             y=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["C_fitted_dry"]["high"])
 
 
+def build_registry_recovered():
+    """Supplement sentences of v0.8 whose wording changed from twin to model (v0.9 second writing pass)."""
+    chk("an assumed bulk density of [[a]] g cm$^{-3}$, the model instead", a=lambda d: d.ext["sonoran"]["lab_default_assumed_density_g_cm3"])
+    chk("a generic crop water demand ([[a]] mm day$^{-1}$) and an irrigation schedule deliver equal seasonal water demand on [[b]]-, [[c]]- or [[e]]-day intervals on top of the [[f]] mm rain pulse, and the model integrates [[g]]-day hydrogen and CO uptake",
+        a=lambda d: d.v7_const("crop_etc_mm_per_day"),
+        b=OneOf(lambda d: _axis(d, "drip_vs_flood", "irrigation_interval_days")), c=OneOf(lambda d: _axis(d, "drip_vs_flood", "irrigation_interval_days")),
+        e=OneOf(lambda d: _axis(d, "drip_vs_flood", "irrigation_interval_days")), f=_tw, g=_days)
+    chk("In the carbon fixation experiment, model [[a]]-day hydrogen and CO uptake feed", a=lambda d: d.v7["carbon_fixation_bound"]["baseline"]["period_days"])
+    chk("and [[a]]-day wash pulses across panel cover fractions of [[b]], [[c]] and [[e]] before the model runs",
+        a=lambda d: d.v7_const("panel_wash_interval_days"),
+        b=OneOf(lambda d: _axis(d, "solar_park", "panel_cover_fraction")), c=OneOf(lambda d: _axis(d, "solar_park", "panel_cover_fraction")),
+        e=OneOf(lambda d: _axis(d, "solar_park", "panel_cover_fraction")))
+    chk("Under daily brackish irrigation from [[a]] to [[b]] dS m$^{-1}$, model hydrogen uptake declines by [[c]] to [[e]] as accumulated salt lowers osmotic potential, and the high-salinity envelope runs at [[f]] dS m$^{-1}$ exceed the [[g]] mol L$^{-1}$ dilute domain. Downstream Maas--Hoffman relative yield at [[h]] dS m$^{-1}$ is [[i]] ([[j]] to [[k]]) for alfalfa, [[l]] for barley, [[m]] ([[o]] to [[p]]) for date palm and [[q]] ([[r]] to [[s]]) for tomato",
+        a=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=0.5)["action"]["ec_w_dS_m"], b=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["action"]["ec_w_dS_m"],
+        c=lambda d: -_pc(d, "brackish_irrigation", ec_w_dS_m=0.5)["value"], e=lambda d: -_pc(d, "brackish_irrigation", ec_w_dS_m=8)["value"],
+        f=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["action"]["ec_w_dS_m"], g=lambda d: d.defaults["osmotic_domain_mol_l"],
+        h=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["action"]["ec_w_dS_m"],
+        i=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_alfalfa"]["relative_yield_alfalfa"]["value"],
+        j=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_alfalfa"]["relative_yield_alfalfa"]["low"],
+        k=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_alfalfa"]["relative_yield_alfalfa"]["high"],
+        l=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_barley"]["relative_yield_barley"]["value"],
+        m=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_date_palm"]["relative_yield_date_palm"]["value"],
+        o=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_date_palm"]["relative_yield_date_palm"]["low"],
+        p=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_date_palm"]["relative_yield_date_palm"]["high"],
+        q=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_tomato"]["relative_yield_tomato"]["value"],
+        r=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_tomato"]["relative_yield_tomato"]["low"],
+        s=lambda d: d.v7_lvl("brackish_irrigation", ec_w_dS_m=8)["downstream"]["maas_hoffman_tomato"]["relative_yield_tomato"]["high"])
+    chk("In a sample where the entailed hydrogen-autotroph share is [[a]], the downstream deductive gate returns [[b]] fixed carbon with deduced provenance while model hydrogen oxidation continues ([[c]] $\\mu$mol m$^{-2}$ under the gate). Coupled CO oxidation converts CO to CO$_2$ in equimolar stoichiometry with [[e]] net change in atmospheric carbon atoms",
+        a=lambda d: d.v7_lvl("carbon_fixation_bound", sample="14PRr2", scenario="baseline (12 mm pulse)")["h2_autotroph_share"] * 100,
+        b=lambda d: d.v7_lvl("carbon_fixation_bound", sample="14PRr2", scenario="baseline (12 mm pulse)")["c_fixed_upper_bound"]["per_year_ug_c_m2"]["value"],
+        c=lambda d: d.v7_lvl("carbon_fixation_bound", sample="14PRr2", scenario="baseline (12 mm pulse)")["twin"]["h2_uptake_mol_m2"]["value"] * UM,
+        e=lambda d: d.v7_lvl("carbon_fixation_bound", sample="F14Dr1", scenario="baseline (12 mm pulse)")["co_oxidation"]["net_atmospheric_c_change_mol_m2"])
+    chk("Model B runs the model's bare-soil water and salt balance under daily irrigation at [[a]] mm day$^{-1}$ and converts mean soil-water conductivity via $\\mathrm{EC_e}=\\mathrm{EC_{sw}}/2$. With [[b]] mm day$^{-1}$ bare-soil evaporation and no crop transpiration, drainage keeps implied $\\mathrm{EC_e}$ at [[c]] dS m$^{-1}$ for $\\mathrm{EC_w}=[[e]]$ dS m$^{-1}$, predicting a mock yield ratio of [[f]] ([[g]] to [[h]]; gap +[[i]] fresh and +[[j]] dry) and an inoculated relative yield at [[k]] dS m$^{-1}$ of [[l]] ([[m]] to [[o]]), while model gas uptake abstains at $\\mathrm{EC_w}=[[p]]$ dS m$^{-1}$ outside the [[q]] mol L$^{-1}$ dilute NaCl domain",
+            a=lambda d: d.v7_const("alfalfa_etc_mm_per_day"),
+            b=lambda d: _src_num(d, "analyse.py", r"\"evaporation_mm\": ([\d.]+)"),
+            c=lambda d: d.v7["inoculated_alfalfa_salinity"]["fitted_leaching"]["comparison_with_measured_soil_ec"]["B_twin_ece_at_3.12"],
+            e=lambda d: d.v7_const("sa187_ecw_low_dS_m"),
+            f=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["predicted_ratio"]["value"],
+            g=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["predicted_ratio"]["low"],
+            h=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["predicted_ratio"]["high"],
+            i=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["gap_to_observed_fresh"],
+            j=lambda d: d.v7["inoculated_alfalfa_salinity"]["validation_mock_ratio"]["B_twin_physics"]["gap_to_observed_dry"],
+            k=lambda d: d.v7_const("sa187_ecw_high_dS_m"),
+            l=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["B_twin_physics"]["value"],
+            m=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["B_twin_physics"]["low"],
+            o=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["B_twin_physics"]["high"],
+            p=lambda d: d.v7_lvl("inoculated_alfalfa_salinity", ec_w_dS_m=12)["action"]["ec_w_dS_m"],
+            q=lambda d: d.defaults["osmotic_domain_mol_l"])
+
+def build_registry_v09_results():
+    """v0.9 second writing pass: schedule and dose descriptors, design wording and run descriptors."""
+    X = _lvl_x
+    nq = lambda d: len(d.v8_idx["questions"])
+    det = lambda d: float(re.search(r"DETERMINED\s*=\s*([\d.]+)", d.src["reproducibility/v09/uq.py"]).group(1)) * 100
+    days4 = lambda d, i: [int(x) + 1 for x in re.search(r"FOUR_SHOWER_DAYS = \(([\d, ]+)\)", d.src_q).group(1).split(",")][i]
+    wc0 = lambda d, i: d.v8_run["joint_wc0_rerun"]["four_shower_days"][i]
+    sig_digits = lambda d: int(re.search(r"SIG_DIGITS(?::\s*int)?\s*=\s*(\d+)", d.src["reproducibility/v08/gather.py"]).group(1))
+    fs = lambda d, k: round(100 * d.v9_fs["floor_share_of_uptake"][k])
+    allow(r"[[a]]--[[b]] range", "quantile levels of every reported range (q05 and q95 in src/eq_biodt/v03/uq.py summaries)",
+          lambda d: "q05" in d.src["src/eq_biodt/v03/uq.py"] and "q95" in d.src["src/eq_biodt/v03/uq.py"], n=5)
+    allow(r"Median [[[a]]--[[b]]]", "table header: quantile levels q05 and q95", None)
+    allow(r"and the [[a]] intervals of the inverse ratios", "interval level (reviews/v05/namib_hydration_contrasts.tsv)")
+    allow(r"between [[a]] and [[b]] g g$^{-1}$ and every", "moisture levels of the cited Sonoran incubation (Buzzard et al.), see reviews/v05/external-evaluation-protocol.md")
+    chk(r"Under site conditions, irrigation every [[a]] days and organic mulch", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"Each question compares [[a]] days with an intervention against the same [[b]] days without it", a=_days, b=_days)
+    chk(r"poorly constrained: [[a]]-day hydrogen uptake", a=_days)
+    chk(r"call a direction determined when at least [[a]] of runs share it", a=det)
+    chk(r"Irrigation every [[a]] days at a seasonal demand of [[b]] mm day$^{-1}$ increased [[c]]-day uptake",
+        a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2), b=lambda d: d.v7_const("crop_etc_mm_per_day"), c=_days)
+    chk(r"so warming the soil by [[a]] $^\circ$C at fixed evaporative demand", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
+    chk(r"cloud seeding that adds [[a]] to each event", a=lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2))
+    chk(r"a [[a]] inoculum of a CO-carrier MAG", a=lambda d: X(d, "adding-microbes", "V53PRr2-proportional", 1))
+    chk(r"four showers on days [[a]], [[b]], [[c]] and [[e]] decreased uptake",
+        a=lambda d: days4(d, 0), b=lambda d: days4(d, 1), c=lambda d: days4(d, 2), e=lambda d: days4(d, 3))
+    chk(r"[[a]] off-road vehicle passes in", a=lambda d: X(d, "compaction", "offroad-passes", 3))
+    chk(r"biochar at [[a]] w/w decreased it", a=lambda d: X(d, "biochar", "biochar-dose", 3))
+    chk(r"Warming the air by [[a]] $^\circ$C, with the evaporative demand", a=lambda d: X(d, "hotter", "warmer-climate", 3))
+    chk(r"irrigation with brackish water at [[a]] dS m$^{-1}$ the model abstains", a=lambda d: X(d, "salty-water", "daily-irrigation", 3))
+    chk(r"For daily brackish irrigation at [[a]] dS m$^{-1}$ the model", n=2, a=lambda d: X(d, "salty-water", "daily-irrigation", 3))
+    chk(r"osmotic relation within the [[a]] days", a=_days)
+    chk(r"supplies a median of [[a]] of the [[b]]-day uptake after a single event, with a [[c]]--[[e]] range of [[f]] to [[g]] across runs",
+        a=lambda d: fs(d, "median"), b=_days, c=lambda d: 5, e=lambda d: 95, f=lambda d: fs(d, "q05"), g=lambda d: fs(d, "q95"))
+    chk(r"Direction of the change in [[a]]-day hydrogen uptake", a=_days)
+    chk(r"Dotted lines mark [[a]] of runs", a=det)
+    chk(r"mark a direction shared by at least [[a]] of runs", a=det)
+    chk(r"sampled scenario settings with a [[a]] mm event (Joint, [[b]] mm)", a=_tw, b=_tw)
+    chk(r"evaporation at the full demand until air-dry, $W_c=[[a]]$, and four showers on days [[b]], [[c]], [[e]] and [[f]] (Joint, $W_c{=}[[g]]$)",
+        a=lambda d: 0, b=lambda d: wc0(d, 0), c=lambda d: wc0(d, 1), e=lambda d: wc0(d, 2), f=lambda d: wc0(d, 3), g=lambda d: 0)
+    chk(r"of the [[a]] headline outputs", a=nq)
+    chk(r"Indices of at least [[a]] are printed", a=lambda d: float(re.search(r"if mat\[i, j\] >= ([\d.]+):", (ROOT / "reproducibility/v09/uq_exhibits.py").read_text()).group(1)))
+    chk(r"(V53PRr2), [[a]]-day CO uptake", a=_days)
+    chk(r"annualized from the [[a]]-day window", a=_days)
+    chk(r"carbon-fixation candidates ([[a]]), the bound", a=lambda d: 100 * float(d.ev.set_index("sample").at["F14Dr1", "h2_cbb_all_steps_share_mapped"]))
+    chk(r"For alfalfa irrigated at [[a]] dS m$^{-1}$ with the inoculant", a=lambda d: d.v7_const("sa187_ecw_high_dS_m"))
+    cb = lambda d: d.v9_ex["carbon_bound"]["coupling"]
+    chk(r"from [[a]]-day hydrogen uptake under proportional coupling", a=_days)
+    chk(r"a [[a]] mm event every [[b]] days. Lines",
+        a=lambda d: float(re.search(r"(\d+) mm every", cb(d)).group(1)), b=lambda d: float(re.search(r"every (\d+) days", cb(d)).group(1)))
+    chk(r"determines the sign of the [[a]]-day response", a=_days)
+    chk(r"Irrigation at [[a]]-day intervals and organic mulch", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"One well-mixed [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
+    chk(r"because [[a]] of the \CBBFull{} CBB-supported", a=lambda d: d.v9_hg["cbb_mag_counts"]["h2_1l"])
+    chk(r"written for a [[a]] mm event and are scaled by the ratio of the sampled event depth to [[b]] mm", a=_tw, b=_tw)
+    conv = lambda d: float(re.search(r">\s*([\d.]+)\s*%", d.v8_run["convergence"]["rule"]).group(1))
+    chk(r"shifted by more than [[a]] of the interval width", a=conv)
+    chk(r"had an endpoint shift of more than [[a]] of the interval width", a=conv)
+    chk(r"published summaries are rounded to [[a]] significant digits", n=2, a=sig_digits)
+    chk(r"evaporable water for sand in an evaporating layer of [[a]] cm in FAO-", a=lambda d: d.defaults["depth_m"] * 100)
+    allow(r"(Table [[a]]); the", "table number in FAO Irrigation and Drainage Paper 56 (data/external/twin_parameter_ranges.json source)",
+          lambda d: "Table 19" in d.v8_params["evaporable_water_stage2_mm"]["source"]["page_or_table"])
+    chk(r"Absolute [[a]]-day hydrogen uptake after a", a=_days)
+    chk(r"the indices refer to the paired [[a]]-day uptake contrast", a=_days)
+    chk(r"Headline outputs of the [[a]] questions in the primary analysis", a=nq)
+    # headline table of the supplement (row descriptors)
+    chk(r"Irrigation every [[a]] days (%)", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"+[[a]] rain (%)", a=lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2))
+    chk(r"Daily irrigation, [[a]] dS m$^{-1}$ (%)", a=lambda d: X(d, "salty-water", "daily-irrigation", 3))
+    chk(r"+[[a]] $^\circ$C air, faster drying", a=lambda d: X(d, "hotter", "warmer-climate", 3))
+    chk(r"+[[a]] $^\circ$C soil, fixed demand", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
+    chk(r"[[a]] vehicle passes (%)", a=lambda d: X(d, "compaction", "offroad-passes", 3))
+    chk(r"Biochar & [[a]] w/w (%)", a=lambda d: X(d, "biochar", "biochar-dose", 3))
+    chk(r"[[a]] CO carrier, proportional", a=lambda d: X(d, "adding-microbes", "V53PRr2-proportional", 1))
+
+
+
 def build_allow_supplement():
     allow("(Table [[a]])", "table number in the cited FAO evapotranspiration paper (source page of the alfalfa slope in the constants registry)",
           lambda d: "Table 23" in d.v7_reg["mh_alfalfa_slope_pct_per_dS_m"]["source"]["authors"], n=1)
@@ -1007,7 +990,6 @@ def build_allow_supplement():
           lambda d: "by about 5% for each 10%" in d.v7_reg["mulch_evap_reduction_frac"]["source"]["page_or_table"])
     allow("we digitised Fig. [[a]] of the published article", "figure number in the cited article, see data/external/de_zelicourt_2018/fig1_digitised.json",
           lambda d: "Fig 1" in d.v7_fig1["source"])
-    allow("return exact [[a]] with interval $[[[b]],[[c]]]$ and deduced provenance", "definition: closed deductive gate returns exact zero [0, 0] (see src/eq_biodt/v03/uq.py)")
 
 
 # ----------------------------------------------------------------------------------------------- allow-list
@@ -1061,8 +1043,6 @@ def build_allow():
     chk(r"A direction is called determined when at least [[a]] of runs share its sign",
         a=lambda d: float(re.search(r"DETERMINED\s*=\s*([\d.]+)", d.src["reproducibility/v09/uq.py"]).group(1)) * 100)
     nd = lambda d, k: d.v8_run["designs"][k]["n"]
-    chk(r"The base sample size is $N=[[a]]$ for the primary design, [[b]] for the first two designs and [[c]] for the second rain product",
-        a=lambda d: nd(d, "joint"), b=lambda d: nd(d, "process") if nd(d, "process") == nd(d, "joint12") else None, c=lambda d: nd(d, "joint_nasa"))
     allow("a closed capacity gate entails $\\gamma_g=[[a]]$, $k_g=[[b]]$ and $J_g=[[c]]$, and $\\psi\\leq\\psi_d$ entails $A=a_[[e]]$",
           "definition: zero propagation rules of the deductive closure (identification.closure)")
     allow("site-bootstrap [[a]] interval", "interval level; key site_bootstrap_95_percentile in the audit outputs",
@@ -1089,11 +1069,7 @@ def build_allow():
     allow("so their sum is free to differ from [[a]] in", "arithmetic constant (percentages)")
     allow("[[a]]--[[b]] interval", "quantile interval level (5th to 95th percentile, q05 and q95 in reviews/v08/uq/*.json)",
           lambda d: all("q05" in o and "q95" in o for o in d.v8_all_outputs()))
-    allow("[[a]]--[[b]] parameter-uncertainty interval", "quantile interval level (5th to 95th percentile, q05 and q95 in reviews/v08/uq/*.json)",
-          lambda d: all("q05" in o and "q95" in o for o in d.v8_all_outputs()))
     allow("[[a]] intervals; seed derived", "bootstrap confidence interval level (95%, see src/eq_biodt/v03/uq.py)")
-    allow("[[a]] Sobol' confidence intervals", "bootstrap confidence interval level (95%, see src/eq_biodt/v03/uq.py)")
-    allow("with [[a]] bootstrap intervals", "bootstrap confidence interval level (95%, see src/eq_biodt/v03/uq.py)", n=2)
 
 
 # ----------------------------------------------------------------------------------------------- macros
@@ -1306,6 +1282,20 @@ def v9_macro_expectations(E):
     cc = lambda d, k: g(d, k)["downstream_lower"]["contrast_cbb_share_shallow_subsurface_minus_root_adjacent"]
     E["CandStrictContrast"] = lambda d: cc(d, "strict")["mean_pp"]
     E["CandNotFailContrast"] = lambda d: cc(d, "gunc_not_fail")["mean_pp"]
+    fs = lambda d: d.v9_fs["floor_share_of_uptake"]
+    E["FloorShareMedian"] = lambda d: round(100 * fs(d)["median"])
+    E["FloorShareLow"] = lambda d: round(100 * fs(d)["q05"])
+    E["FloorShareHigh"] = lambda d: round(100 * fs(d)["q95"])
+    tr = lambda d, c: d.v9_mag[c].astype(str).eq("True")
+    for grp, nm in (("h2_1l", "OneL"), ("h2_1h", "OneH"), ("h2_2a", "TwoA")):
+        E["CBBGroup" + nm] = lambda d, grp=grp: int((tr(d, "cbb_all_steps_detected") & tr(d, grp)).sum())
+    E["QCarbonBoundSampleShare"] = lambda d: 100 * float(d.ev.set_index("sample").at["F14Dr1", "h2_cbb_all_steps_share_mapped"])
+    E["QCarbonBoundRefScenMedian"] = lambda d: sig(next(l for s in d.v8_q["carbon-fixation"]["series"] if s["id"] == "baseline-12mm"
+                                                       for l in s["levels"] if l["sample"] == "F14Dr1")
+                                                  ["outcomes"]["c_fixed_upper_bound_g_m2_yr"]["answers"]["reference_scenario"]["median"], 2)
+    co_lv = lambda d: d.v8_q["missing-co-genes"]["series"][0]["levels"]
+    E["QMissingCOUnresolvedSamples"] = lambda d: sum("genome not resolved" in l["label"] for l in co_lv(d))
+    E["QMissingCOMappedSamples"] = lambda d: sum("genome mapped" in l["label"] for l in co_lv(d))
     # Sonoran statistics (reviews/v09/sonoran_stats.json)
     lo = lambda d: d.v9_son["loco"]["models"]
     pc = lambda d: d.v9_son["calibrated_vs_training_mean"]
@@ -1341,32 +1331,44 @@ def derived_checks(d):
         if not ok:
             bad.append(f"DERIVED claim not supported by the outputs: {text}")
 
-    determined = {  # intervention -> sign of the effect that the text states for it
-        "four 3 mm showers": (out("rain-pattern", "rain-schedule", 2), -1),
-        "daily drizzle": (out("rain-pattern", "rain-schedule", 3), -1),
-        "full organic mulch": (out("mulch-shade", "mulch-only", 2), +1),
-        "full solar-panel cover": (out("solar-park", "panel-cover", 2), +1),
-        "cloud seeding of 10%": (out("cloud-seeding", "seeding-intensity", 2), +1),
-        "full shade net": (out("mulch-shade", "shade-only", 2), -1),
-        "soil warming of 4 C": (out("hotter", "warmer-soil-only", 3), +1)}
-    undetermined = {
-        "climate warming of 4 C": out("hotter", "warmer-climate", 3), "biochar 5%": out("biochar", "biochar-dose", 3),
-        "50 vehicle passes": out("compaction", "offroad-passes", 3), "daily irrigation": out("drip-or-flood", "irrigation-interval", 0),
-        "irrigation every ten days": out("drip-or-flood", "irrigation-interval", 2),
-        "brackish daily irrigation at 8 dS/m": out("salty-water", "daily-irrigation", 3)}
-    claim(len(determined) == 7, "seven interventions are listed as determined")
-    for name, (o, sign) in determined.items():
-        share = (o["frac_pos"] if sign > 0 else o["frac_neg"]) or 0.0      # None: the twin abstains
-        claim(share >= 0.95, f"{name} changes uptake in the stated direction in at least 95% of draws (share {share:.4f})")
-    for name, o in undetermined.items():
-        fn, fp = o["frac_neg"], o["frac_pos"]
-        claim(fn is not None and max(fp, fn) < 0.95,
-              f"{name} has no direction shared by 95% of draws (shares {fn}, {fp}; None = the twin abstains)")
-    for name in ("cloud seeding of 10%", "full shade net", "soil warming of 4 C"):
-        o, sign = determined[name]
-        claim(((o["frac_pos"] if sign > 0 else o["frac_neg"]) or 0.0) == 1.0, f"{name}: the text states 'in every draw'")
+    def ans(o, k):          # answer of another design or a scenario stratum of the same level (v0.9)
+        a = o.get("answers") or {}
+        return a.get(k) or (a.get("strata") or {}).get(k)
+
+    sites = ("joint", "joint_12mm", "joint_nasa", "hot_fast", "mild_slow", "dry_start", "wet_start", "small_event", "large_event")
+    # Results: two actions determined in every design with site conditions and in every stratum, in every run
+    for name, o in (("irrigation every 10 days", out("drip-or-flood", "irrigation-interval", 2)),
+                    ("full organic mulch", out("mulch-shade", "mulch-only", 2))):
+        claim(all(ans(o, k) and ans(o, k)["frac_pos"] == 1.0 for k in sites),
+              f"{name} increases uptake in every run of every site-condition design and stratum")
+    # five consistency checks hold in every run of the primary design
+    for name, o, sign in (("doubling atmospheric H2", out("air-hydrogen", "h2-multiplier", 2), +1),
+                          ("soil warming of 10 C", out("hotter", "warmer-soil-only", 4), +1),
+                          ("full shade net", out("mulch-shade", "shade-only", 2), -1),
+                          ("cloud seeding of 10%", out("cloud-seeding", "seeding-intensity", 2), +1),
+                          ("a 1% CO-carrier inoculum", out("adding-microbes", "V53PRr2-proportional", 1, "co_uptake_change_pct"), +1)):
+        claim((o["frac_pos"] if sign > 0 else o["frac_neg"]) == 1.0, f"{name}: the text states 'in every run'")
     claim(out("air-hydrogen", "h2-multiplier", 2)["q05"] == out("air-hydrogen", "h2-multiplier", 2)["q95"] == 100.0,
           "doubling atmospheric hydrogen doubles uptake in every draw")
+    # six actions undetermined in the primary design
+    for name, o in (("four showers", out("rain-pattern", "rain-schedule", 2)), ("daily drizzle", out("rain-pattern", "rain-schedule", 3)),
+                    ("full panel cover", out("solar-park", "panel-cover", 2)), ("50 vehicle passes", out("compaction", "offroad-passes", 3)),
+                    ("biochar 5%", out("biochar", "biochar-dose", 3)), ("air warming of 4 C", out("hotter", "warmer-climate", 3))):
+        claim(o["frac_neg"] is not None and max(o["frac_neg"], o["frac_pos"]) < 0.95,
+              f"{name} has no direction shared by 95% of runs in the primary design (shares {o['frac_neg']}, {o['frac_pos']})")
+    # brackish irrigation at 8 dS/m: abstention in every run of the designs with sampled scenario settings
+    o8 = out("salty-water", "daily-irrigation", 3)
+    claim(o8["median"] is None and all(ans(o8, k) is None or ans(o8, k).get("median") is None for k in sites),
+          "the model abstains in every run at 8 dS/m in the designs with sampled scenario settings")
+    # capacity gates: no closed gate, unresolved counts as in the text
+    sc = d.v9_ex["gate_states"]["state_counts"]
+    claim(all(sc[c]["closed"] == 0 for c in sc), "no sample reaches the closed value for any of the three classes")
+    claim(sc["H2CarrierMAG"]["open"] == len(d.ps) or sc["H2CarrierMAG"]["unresolved"] == 0, "the hydrogenase-carrier gate is open in all mapped samples")
+    claim(d.v9_ex["gate_states"]["by_compartment"]["COCarrierMAG"]["PlantRoot"]["unresolved"] == 6
+          and sc["COCarrierMAG"]["unresolved"] == 8, "six of the eight unresolved CO samples are root-adjacent")
+    # carbon bound: F14Dr1 is the sample with the highest candidate share (text, Results)
+    cs = d.ev.set_index("sample")["h2_cbb_all_steps_share_mapped"]
+    claim(cs.idxmax() == "F14Dr1", f"the carbon-bound sample F14Dr1 has the highest candidate share (highest: {cs.idxmax()}, {100 * cs.max():.2f}%; F14Dr1 {100 * cs['F14Dr1']:.2f}%)")
     claim(bool((d.ps.q_h2 > 0).all()), "every sampled community contains mapped hydrogenase carriers")
     claim(int((d.ps.q_co == 0).sum()) > 0 and all(o == 0 for o in d.ps[d.ps.q_co == 0].co_gate_single_pulse),
           "communities without CO carriers have zero CO response")
@@ -1382,11 +1384,7 @@ def derived_checks(d):
     claim(d.nam_o[d.nam_o.state == "dry"].site.nunique() == 2 and len(d.nam_o[d.nam_o.state == "wet"].site.unique()) == 10,
           "dry rates are quantified for two of ten sites, wet rates for ten")
     # exception of the inoculated alfalfa yield among the headline outputs
-    low = [s for s, q in d.v8_q.items() if q["uncertainty"]["group_ST"]["modeller_assumption"][0] < 0.85]
-    claim(low == ["alfalfa-bacterium"], "the alfalfa yield is the only headline output with a modeller-assumption group index below 0.85")
     claim(d.v8_q["alfalfa-bacterium"]["uncertainty"]["group_ST"]["verified_in_source"][0] > 0.85, "alfalfa variance comes from constants verified in the trial publication")
-    claim(sum(1 for l in d.v8_q["missing-co-genes"]["series"][0]["levels"] if l["outcomes"]["co_uptake_umol_m2"].get("mode") == "deduced") == 5,
-          "five samples of the CO question have a closed gate")
     return n, bad
 
 
@@ -1604,6 +1602,8 @@ def main():
     build_registry_restructured()
     build_allow_restructured()
     build_registry_supplement()
+    build_registry_recovered()
+    build_registry_v09_results()
     build_allow_supplement()
     errors, verified, allowed = [], [], []
     covered = {f: [] for f in FILES}

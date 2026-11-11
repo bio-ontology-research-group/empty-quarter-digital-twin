@@ -38,9 +38,10 @@ ECOLOGY_1L_MEDIANS = {"shallow_subsurface": 0.271, "root_adjacent": 0.056, "visi
 
 def build() -> dict:
     mag = pd.read_csv(ROOT / "data/v03/mag_evidence.tsv", sep="\t", keep_default_na=False,
-                      usecols=["rep", *GROUPS])
-    for g in GROUPS:
+                      usecols=["rep", "cbb_all_steps_detected", *GROUPS])
+    for g in (*GROUPS, "cbb_all_steps_detected"):
         mag[g] = mag[g].astype(str).eq("True")
+    cbb = mag.loc[mag["cbb_all_steps_detected"]]
     n_groups = mag[list(GROUPS)].sum(axis=1)
     members = {"union": set(mag.loc[n_groups > 0, "rep"]), **{g: set(mag.loc[mag[g], "rep"]) for g in GROUPS},
                "multi": set(mag.loc[n_groups > 1, "rep"])}
@@ -54,6 +55,7 @@ def build() -> dict:
     med = float(q["union"].median())
     parts = ("only_1l", "only_1h", "only_2a", "multi")
     out = {"mag_counts": {k: len(v) for k, v in members.items()},
+           "cbb_mag_counts": {"cbb_complete": int(len(cbb)), **{g: int(cbb[g].sum()) for g in GROUPS}},
            "gamma_proportional_decomposition": {
                "median_union_share": med,
                "median_contribution_to_gamma": {p: float((q[p] / med).median()) for p in parts},

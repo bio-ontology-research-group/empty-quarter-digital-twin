@@ -12,6 +12,7 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -310,12 +311,6 @@ def collect_macros(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> list[tuple[st
     # 5. Missing-CO-genes open-gate CO uptake and number of closed-gate samples
     mcg_doc = q_docs["missing-co-genes"]
     mcg_levels = mcg_doc["series"][0]["levels"]
-    n_closed_co = sum(
-        1 for lvl in mcg_levels if lvl["outcomes"]["co_uptake_umol_m2"].get("mode") == "deduced"
-    )
-    n_open_co = sum(
-        1 for lvl in mcg_levels if lvl["outcomes"]["co_uptake_umol_m2"].get("mode") == "variance"
-    )
     mcg_open = _get_level_outcome(mcg_doc, "co-gate-samples", 6, "co_uptake_umol_m2")
     macros.extend(
         [
@@ -325,8 +320,6 @@ def collect_macros(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> list[tuple[st
             ("QMissingCOOpenRef", _fmt_sig_latex(float(mcg_open["reference"]), 3), "missing-co-genes V53PRr2 CO uptake reference (umol m^-2)"),
             ("QMissingCOOpenPneg", fmt_frac_pct(float(mcg_open["frac_neg"])), "missing-co-genes V53PRr2 frac_neg x 100 (%)"),
             ("QMissingCOOpenPpos", fmt_frac_pct(float(mcg_open["frac_pos"])), "missing-co-genes V53PRr2 frac_pos x 100 (%)"),
-            ("QMissingCOClosedSamples", str(n_closed_co), "missing-co-genes closed-gate sample count"),
-            ("QMissingCOOpenSamples", str(n_open_co), "missing-co-genes open-gate sample count"),
         ]
     )
 
@@ -425,6 +418,27 @@ def v09_extra_macros() -> list[tuple[str, str, str]]:
     for des, nm in (("process", "Process"), ("joint12", "JointTwelve"), ("joint", "Joint"), ("joint_nasa", "JointNasa")):
         m.append((f"UQN{nm}", _int(rr["designs"][des]["n"]), f"base sample size N, design {des}"))
     m.append(("UQTasks", _int(rr["tasks"]), "sweep tasks"))
+    fs = J("reviews/v09/floor_share.json")["floor_share_of_uptake"]
+    m += [("FloorShareMedian", f"{round(100 * fs['median']):d}", "share of 14-day H2 uptake from the dry-state floor, median (%)"),
+          ("FloorShareLow", f"{round(100 * fs['q05']):d}", "floor share, 5th percentile (%)"),
+          ("FloorShareHigh", f"{round(100 * fs['q95']):d}", "floor share, 95th percentile (%)")]
+    m += [("CBBGroupOneL", _int(hg["cbb_mag_counts"]["h2_1l"]), "CBB-supported MAGs carrying a group 1l hydrogenase"),
+          ("CBBGroupOneH", _int(hg["cbb_mag_counts"]["h2_1h"]), "CBB-supported MAGs carrying a group 1h hydrogenase"),
+          ("CBBGroupTwoA", _int(hg["cbb_mag_counts"]["h2_2a"]), "CBB-supported MAGs carrying a group 2a hydrogenase")]
+    # carbon-fixation question: candidate share of the evaluated sample and the reference-scenario answer
+    cfq = J("reviews/v09/questions/carbon-fixation.json")
+    lvl = next(l for s_ in cfq["series"] if s_["id"] == "baseline-12mm" for l in s_["levels"] if l["sample"] == "F14Dr1")
+    sys.path.insert(0, str(ROOT / "src"))
+    from eq_biodt.v03 import community as _comm
+    share = float(_comm._load()["table"]["H2AutotrophicCandidateMAG"]["F14Dr1"])
+    m.append(("QCarbonBoundSampleShare", f"{100 * share:.2f}", "H2-autotroph candidate share of sample F14Dr1 (%)"))
+    rs = lvl["outcomes"]["c_fixed_upper_bound_g_m2_yr"]["answers"]["reference_scenario"]
+    m.append(("QCarbonBoundRefScenMedian", _fmt_sig_latex(float(rs["median"]), 2), "carbon bound F14Dr1, reference scenario design, median (g C m^-2 yr^-1)"))
+    # CO question: evaluated samples by capacity state
+    unres = set(ex["gate_states"]["unresolved_samples"]["COCarrierMAG"])
+    co_s = [l["sample"] for l in J("reviews/v09/questions/missing-co-genes.json")["series"][0]["levels"]]
+    m += [("QMissingCOUnresolvedSamples", _int(sum(s_ in unres for s_ in co_s)), "CO-question samples with unresolved CO capacity"),
+          ("QMissingCOMappedSamples", _int(sum(s_ not in unres for s_ in co_s)), "CO-question samples with a mapped CO-carrier MAG")]
     if "convergence" in rr:
         cv = rr["convergence"]
         m += [("UQConvLevelsChecked", _int(cv["levels_checked"]), "levels checked at N/2 vs N (joint design)"),
