@@ -549,6 +549,15 @@ def build_questions(
             h_uq_lvl = next(l for l in h_uq_series["levels"] if int(l["level"]) == h_level_idx)
             h_uq_out = h_uq_lvl["outputs"][h_out_key]
             h_central_val = float(h_uq_lvl["central"][h_out_key])
+            text_doc, abstain_note = uq_doc, None
+            if h_uq_out.get("median") is None and ref_doc is not None:
+                # the joint analysis abstains (e.g. pore-water NaCl beyond the ideal-dilute domain under the sampled
+                # evaporative demand): texts quote the reference scenario and state the abstention share
+                ref_lvl = _level_of(ref_doc, h_series_id, h_level_idx)
+                refused = float(h_uq_out.get("refusal_fraction", 1.0))
+                abstain_note = (refused, ref_lvl)
+                h_uq_out = ref_lvl["outputs"][h_out_key]
+                text_doc = ref_doc
             h_median_val = float(h_uq_out["median"])
 
             texts = render_question_texts(
@@ -556,8 +565,21 @@ def build_questions(
                 central_val=h_median_val,
                 outcome_uq=h_uq_out,
                 max_refusal_fraction=max_refusal_fraction,
-                uq_doc=uq_doc,
+                uq_doc=text_doc,
             )
+            if abstain_note:
+                pct = round(100 * abstain_note[0])
+                texts["headline_plain"] = (f"Under the evaporative demand measured around the sites the model gives no answer in "
+                                           f"{pct} of every 100 runs, because the salt in the drying soil water becomes too "
+                                           f"concentrated for its formulas. At the former fixed baseline: "
+                                           + texts["headline_plain"])
+                texts["answer_plain"] = (f"With the evaporative demand of the sites, salty water concentrates in the drying soil "
+                                         f"beyond 0.1 mol/L NaCl in {pct} of every 100 model runs, so the model abstains there. "
+                                         f"The rest of this answer is for the former fixed baseline (25 °C, 1 mm/day). "
+                                         + texts["answer_plain"])
+                texts["answer_science"] = (f"Under the sampled scenario settings the twin abstains in {pct}% of runs at this level "
+                                           f"(pore-water NaCl above 0.1 mol/L, the ideal-dilute limit). The following refers to "
+                                           f"the v0.8 reference scenario. " + texts["answer_science"])
 
             chain, methods = _build_chain_and_methods(q)
             enriched_inputs = _enrich_inputs(h_uq_lvl["inputs"])

@@ -26,7 +26,16 @@ for p in (ROOT / "src", ROOT):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from reproducibility.v08.paper_figures import readable_name  # noqa: E402
+from reproducibility.v08.paper_figures import READABLE_NAMES  # noqa: E402
+
+V09_NAMES = {"dry_activity_floor": "dry-activity floor $a_0$", "temp_c": "soil temperature",
+             "evaporation_mm": "evaporative demand", "psi_air_dry_mpa": "air-dry water potential",
+             "surface_pressure_hpa": "surface pressure", "event_mm": "rain event depth",
+             "event_mm_nasapower": "rain event depth (2nd product)"}
+
+
+def readable_name(k: str) -> str:
+    return V09_NAMES.get(k) or READABLE_NAMES.get(k, k)
 
 UQ = ROOT / "reviews/v09/uq"
 V08 = ROOT / "reviews/v08/uq"

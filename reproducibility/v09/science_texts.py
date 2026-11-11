@@ -10,6 +10,13 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 
 READABLE_INPUT_NAMES: dict[str, str] = {
+    "dry_activity_floor": "the dry-activity floor a0",
+    "temp_c": "soil temperature",
+    "evaporation_mm": "evaporative demand",
+    "psi_air_dry_mpa": "the air-dry starting water potential",
+    "surface_pressure_hpa": "surface pressure",
+    "event_mm": "the rain event depth",
+    "event_mm_nasapower": "the rain event depth (second product)",
     "k_h2_s": "the H₂ rate constant k_H2",
     "k_co_s": "the CO rate constant k_CO",
     "retention_b": "the retention exponent b",
@@ -107,17 +114,17 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
             "Delivering the same irrigation volume, on top of the 12 mm rain, daily, every three days or every ten "
             "days changed 14-day H₂ uptake by a median of {irrigation-interval/0:h2_uptake_change_pct:median}, "
             "{irrigation-interval/1:h2_uptake_change_pct:median} and "
-            "{irrigation-interval/2:h2_uptake_change_pct:median}, respectively. The 90 % intervals of all three "
-            "schedules include both decreases and increases ({irrigation-interval/0:h2_uptake_change_pct:ci90}, "
+            "{irrigation-interval/2:h2_uptake_change_pct:median}, respectively, with 90 % intervals "
+            "({irrigation-interval/0:h2_uptake_change_pct:ci90}, "
             "{irrigation-interval/1:h2_uptake_change_pct:ci90} and "
             "{irrigation-interval/2:h2_uptake_change_pct:ci90}). Irrigation acts in two directions in the twin: it "
             "lengthens the period above the activation threshold, and it fills pores, which slows H₂ diffusion to "
-            "the reacting community. The balance is set by the retention curve; "
+            "the reacting community. Of the sampled inputs, "
             "{irrigation-interval/2:h2_uptake_change_pct:st1name} and "
             "{irrigation-interval/2:h2_uptake_change_pct:st2name} explain most of the variance for the ten-day "
             "schedule (S_T = {irrigation-interval/2:h2_uptake_change_pct:st1|idx} and "
-            "{irrigation-interval/2:h2_uptake_change_pct:st2|idx}). Ranking the schedules therefore requires a "
-            "measured retention curve for Rub' al Khali soil."
+            "{irrigation-interval/2:h2_uptake_change_pct:st2|idx}). Shares of runs by direction for each schedule and "
+            "scenario stratum are listed with the answers."
         ),
         "limits_science": (
             "The irrigation volume follows the FAO-56 order-of-magnitude crop demand and is a scenario input. "
@@ -129,16 +136,16 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
         "title_science": "Additional rain from cloud seeding",
         "answer_science": (
             "With the seeding efficacy sampled between no effect and 20 % additional rain on rain days (central "
-            "10 %), 14-day H₂ uptake rose in every parameter draw at the central intensity, by a median of "
+            "10 %), 14-day H₂ uptake rose in every model run at the central intensity, by a median of "
             "{seeding-intensity/2:h2_uptake_change_pct:median|abspos} "
             "(90 % interval {seeding-intensity/2:h2_uptake_change_pct:ci90|abspos}; reference parameterisation "
             "{seeding-intensity/2:h2_uptake_change_pct:central}). Doubling the seeding intensity raised uptake in "
             "{seeding-intensity/3:h2_uptake_change_pct:frac_pos|ppos} of model runs under the sampled assumptions, by "
             "{seeding-intensity/3:h2_uptake_change_pct:median|ppos} "
             "({seeding-intensity/3:h2_uptake_change_pct:ci90|ppos}), because the extra "
-            "water lengthens the period above the activation threshold. The efficacy itself is the largest single "
-            "source of variance at the central intensity (S_T = {seeding-intensity/2:h2_uptake_change_pct:st1|idx} "
-            "for {seeding-intensity/2:h2_uptake_change_pct:st1name}), followed by "
+            "water lengthens the period above the activation threshold. The largest single source of variance at the "
+            "central intensity is {seeding-intensity/2:h2_uptake_change_pct:st1name} (S_T = "
+            "{seeding-intensity/2:h2_uptake_change_pct:st1|idx}), followed by "
             "{seeding-intensity/2:h2_uptake_change_pct:st2name} (S_T = "
             "{seeding-intensity/2:h2_uptake_change_pct:st2|idx})."
         ),
@@ -200,7 +207,7 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
     "hotter": {
         "title_science": "Soil warming and climate warming",
         "answer_science": (
-            "Warming the soil at fixed moisture raised 14-day H₂ uptake in every draw, by a median of "
+            "Warming the soil at fixed moisture raised 14-day H₂ uptake in every model run, by a median of "
             "{warmer-soil-only/3:h2_uptake_change_pct:median|abspos} at +4 °C "
             "({warmer-soil-only/3:h2_uptake_change_pct:ci90|abspos}) and "
             "{warmer-soil-only/4:h2_uptake_change_pct:median|abspos} at +10 °C "
@@ -230,7 +237,7 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
             "{mulch-only/2:h2_uptake_change_pct:ci90|ppos}), because the reduced evaporation keeps "
             "the soil above the activation threshold for longer. A full shade net lowered uptake by "
             "{shade-only/2:h2_uptake_change_pct:median|absneg} ({shade-only/2:h2_uptake_change_pct:ci90|absneg}) "
-            "in every parameter draw: the net cools the soil and slows the reaction through Q10 (S_T = "
+            "in every model run: the net cools the soil and slows the reaction through Q10 (S_T = "
             "{shade-only/2:h2_uptake_change_pct:st1|idx}). Combining full mulch and shade changed uptake by "
             "{mulch-and-shade/2:h2_uptake_change_pct:median}, with an interval that includes both directions "
             "({mulch-and-shade/2:h2_uptake_change_pct:ci90}). The mulch effect depends mostly on "
@@ -322,13 +329,15 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
         "answer_science": (
             "Inoculation changes the community: the reasoner memberships of the added genome are reused and the "
             "community factor γ_CO is recomputed for the hypothetical community. Adding a CO-carrier genome to "
-            "51PRr3, whose deduced carrier share is zero, opens CO uptake. The amount depends on the coupling "
+            "51PRr3, which has no mapped CO carrier but form-I coxL reads (capacity unresolved), gives the following CO "
+            "uptake; relative to the unresolved baseline [0, upper] the gain lies between all of it and none. The amount "
+            "depends on the coupling "
             "between carrier share and rate: under presence coupling, uptake is "
             "{51PRr3-gate/1:co_uptake_umol_m2:median|um} (90 % interval "
             "{51PRr3-gate/1:co_uptake_umol_m2:ci90|um}) at any dose, whereas under share-proportional coupling it "
             "rises from {51PRr3-proportional/0:co_uptake_umol_m2:median|um} at 0.1 % to "
             "{51PRr3-proportional/2:co_uptake_umol_m2:median|um} at 5 % inoculum. A non-carrier genome leaves uptake "
-            "at zero under both couplings. Where carriers are already present (V53PRr2), proportional coupling gives "
+            "unchanged under both couplings. Where carriers are already present (V53PRr2), proportional coupling gives "
             "gains of {V53PRr2-proportional/1:co_uptake_change_pct:median|abspos} at 1 % and "
             "{V53PRr2-proportional/2:co_uptake_change_pct:median|abspos} at 5 %."
         ),
@@ -344,7 +353,7 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
             "({const:h2_background_ppm|plain} ppm; Novelli et al. 1999) increased 14-day soil uptake by "
             "{h2-multiplier/1:h2_uptake_change_pct:median|abspos}, "
             "{h2-multiplier/2:h2_uptake_change_pct:median|abspos} and "
-            "{h2-multiplier/3:h2_uptake_change_pct:median|abspos}, identically in every parameter draw. "
+            "{h2-multiplier/3:h2_uptake_change_pct:median|abspos}, identically in every model run. "
             "Proportionality follows from the first-order kinetics of the twin; the percentage change has no "
             "variance, so sensitivity indices are not defined for it. The absolute additional sink at twice "
             "background is {h2-multiplier/2:h2_uptake_contrast_umol_m2:median|um} over 14 days (90 % interval "
@@ -557,6 +566,9 @@ def _format_ci90(q05: float, q95: float, output_key: str, mod: str | None) -> st
             hi_s = _fmt_signed_pct_endpoint(hi, span_zero)
             return f"{lo_s} to {hi_s} %"
         return f"{_fmt_plain(lo)} to {_fmt_plain(hi)}"
+    if mod in {"pneg", "ppos"} and lo < 0.0 < hi:
+        # majority-direction slots whose interval straddles zero keep their signs (v0.9)
+        return f"{_fmt_signed_pct_endpoint(lo, True)} to {_fmt_signed_pct_endpoint(hi, True)} %"
     if mod in {"absneg", "pneg"}:
         mags = sorted([abs(lo), abs(hi)])
         return f"{_fmt_pct_mag(mags[0])} to {_fmt_pct_mag(mags[1])} %"
@@ -591,6 +603,10 @@ def _check_sign_guard(
     if med is None or q05 is None or q95 is None:
         raise ValueError(f"Missing quantile/median values for sign-checked slot {expr!r}")
     four = {"central": float(c_val), "median": float(med), "q05": float(q05), "q95": float(q95)}
+    # v0.9: |pneg and |ppos claim a majority share of runs in one direction; the interval printed next to them may
+    # straddle zero. |absneg and |abspos claim every run and keep the strict check.
+    if mod in {"pneg", "ppos"}:
+        four = {k: v for k, v in four.items() if k in ("median",)}
     if mod in {"absneg", "pneg"}:
         bad = {k: v for k, v in four.items() if v > 0.0}
         if bad:

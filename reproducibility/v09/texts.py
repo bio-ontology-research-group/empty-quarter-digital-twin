@@ -555,7 +555,7 @@ def format_change_pct_interval(q05: float | None, q95: float | None) -> str:
     r_hi = round_plain(hi)
     if r_lo == r_hi:
         val_str = round_plain(abs(lo))
-        return f"exactly {val_str} % in every case we tried"
+        return f"exactly {val_str} % in every model run"
     if lo < 0.0 < hi:
         return f"from {round_plain(abs(lo))} % lower to {round_plain(abs(hi))} % higher"
     mag_min = min(abs(lo), abs(hi))
@@ -685,28 +685,27 @@ def render_question_texts(
     elif slug == "drip-or-flood":
         days_10 = _num_word(int(round(float((h_lvl or {}).get("x", 10)))))
         signed_core = f"-{core}" if display_core < 0 else f"+{core}"
-        lvl_3 = _get_uq_level(uq_doc, "irrigation-interval", 1)
-        days_3 = _num_word(int(round(float((lvl_3 or {}).get("x", 3)))))
-        c_3 = round_plain(abs(_level_median(lvl_3, "h2_uptake_change_pct", -26.64)))
-        o_3 = (lvl_3 or {}).get("outputs", {}).get("h2_uptake_change_pct", {})
-        lo_3 = round_plain(abs(float(o_3.get("q05", -68.34))))
-        hi_3 = round_plain(abs(float(o_3.get("q95", 128.57))))
-        lvl_1 = _get_uq_level(uq_doc, "irrigation-interval", 0)
-        c_1 = round_plain(abs(_level_median(lvl_1, "h2_uptake_change_pct", -28.93)))
-        o_1 = (lvl_1 or {}).get("outputs", {}).get("h2_uptake_change_pct", {})
-        lo_1 = round_plain(abs(float(o_1.get("q05", -72.56))))
-        hi_1 = round_plain(abs(float(o_1.get("q95", 136.47))))
+
+        def _chg(v: float) -> str:
+            return f"{round_plain(abs(v))} % {'less' if v < 0 else 'more'}"
+
+        def _lvl(i):
+            o = (_get_uq_level(uq_doc, "irrigation-interval", i) or {}).get("outputs", {}).get("h2_uptake_change_pct", {})
+            return float(o.get("median", 0.0)), float(o.get("q05", 0.0)), float(o.get("q95", 0.0))
+
+        m3, lo3, hi3 = _lvl(1)
+        m1, lo1, hi1 = _lvl(0)
+        days_3 = _num_word(int(round(float((_get_uq_level(uq_doc, "irrigation-interval", 1) or {}).get("x", 3)))))
         headline_plain = (
             f"Giving the same total water every {days_10} days changes hydrogen uptake over two weeks "
-            f"by about {signed_core} % relative to a single rain, versus about {c_1} % less for daily drip, "
+            f"by about {signed_core} % relative to a single rain, versus about {_chg(m1)} for daily drip, "
             f"and the change {hedge}."
         )
         answer_plain = (
             f"Giving the same total water in one go and then every {days_10} days changes hydrogen uptake "
-            f"over two weeks by about {signed_core} % relative to a single rain, but it {hedge} ({rng_plain}). "
-            f"Spreading it every {days_3} days gives about {c_3} % less ({lo_3} % less to {hi_3} % more) "
-            f"and daily drip about {c_1} % less ({lo_1} % less to {hi_1} % more). "
-            f"One possible reason is that frequent small doses mostly evaporate from the surface."
+            f"over two weeks by about {signed_core} % relative to a single rain; it {hedge} ({rng_plain}). "
+            f"Spreading it every {days_3} days gives about {_chg(m3)} ({_chg(lo3)} to {_chg(hi3)}) "
+            f"and daily drip about {_chg(m1)} ({_chg(lo1)} to {_chg(hi1)})."
         )
         limits_extra_plain = (
             "Pipe layout, root uptake and uneven wetting around drip emitters are not represented."
@@ -962,11 +961,11 @@ def render_question_texts(
         c_10 = round_plain(abs(_level_median(lvl_10, "h2_uptake_change_pct", 900.0)))
         headline_plain = (
             f"Doubling hydrogen in the air doubles soil hydrogen uptake over two weeks "
-            f"(+{core} %, the same in every case we tried)."
+            f"(+{core} %, the same in every model run)."
         )
         answer_plain = (
             f"Doubling hydrogen in the air doubles soil hydrogen uptake over two weeks "
-            f"(+{core} %, the same in every case we tried), and {mult_10} times as much air hydrogen "
+            f"(+{core} %, the same in every model run), and {mult_10} times as much air hydrogen "
             f"gives {mult_10} times the uptake (+{c_10} %)."
         )
         limits_extra_plain = (
