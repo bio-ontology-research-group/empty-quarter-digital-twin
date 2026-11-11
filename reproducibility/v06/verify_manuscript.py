@@ -109,10 +109,21 @@ class D:
         self.v7_fig1 = J("data/external/de_zelicourt_2018/fig1_digitised.json")
         self.v8_params_list = J("data/external/twin_parameter_ranges.json")["parameters"]
         self.v8_params = {p["id"]: p for p in self.v8_params_list}
-        self.v8_run = J("reviews/v08/uq/run_record.json")
-        self.v8_idx = J("reviews/v08/questions/index.json")
-        self.v8_q = {q["slug"]: J(f"reviews/v08/questions/{q['slug']}.json") for q in self.v8_idx["questions"]}
-        self.v8_uq = {q["slug"]: J(f"reviews/v08/uq/{q['slug']}.json") for q in self.v8_idx["questions"]}
+        # the question macros are checked against the release whose macro file the manuscript inputs (v0.9 or v0.8)
+        rel = "v09" if any("v09_numbers" in str(f) for f in _input_tables()) else "v08"
+        self.qrel = rel
+        self.v8_run = J(f"reviews/{rel}/uq/run_record.json")
+        self.v8_idx = J(f"reviews/{rel}/questions/index.json")
+        self.v8_q = {q["slug"]: J(f"reviews/{rel}/questions/{q['slug']}.json") for q in self.v8_idx["questions"]}
+        uqdir = "reviews/v09/uq/joint" if rel == "v09" else "reviews/v08/uq"
+        self.v8_uq = {q["slug"]: J(f"{uqdir}/{q['slug']}.json") for q in self.v8_idx["questions"]}
+        if rel == "v09":
+            self.v9_ex = J("reviews/v09/exhibits.json")
+            self.v9_cg = J("reviews/v09/candidate_gates.json")
+            self.v9_hg = J("reviews/v09/hydrogenase_groups.json")
+            self.v9_son = J("reviews/v09/sonoran_stats.json")
+            self.v9_cand = T("data/sources/cbb_candidates/cbb_candidate_evidence.tsv")
+            self.v9_mag = T("data/v03/mag_evidence.tsv")
 
     def v7_lvl(self, exp, **kw):
         return next(l for l in self.v7[exp]["levels"] if all(l.get(k, l.get("action", {}).get(k)) == v for k, v in kw.items()))
@@ -234,7 +245,12 @@ def rounded(value, places):
     return Decimal(repr(round(float(value), 9))).quantize(q, rounding=ROUND_HALF_UP)
 
 
+ABSTAINS = "abstains"          # macro value of an output for which the twin abstains in every run (v0.9)
+
+
 def literal_matches(lit, value):
+    if isinstance(value, str) or lit.strip() == ABSTAINS:
+        return isinstance(value, str) and lit.strip() == value
     if value is None or (isinstance(value, float) and not np.isfinite(value)):
         return False
     if "E" in lit:
@@ -1066,6 +1082,7 @@ def macro_expectations():
     # matched contrast, proportional coupling, single pulse: Deep minus root
     E["ContrastDeepRootEst"] = lambda d: d.matched_contrast("Deep", "PlantRoot", "h2eff_proportional_single_pulse")[0] * UM
     E["ContrastDeepRootVisits"] = lambda d: d.matched_contrast("Deep", "PlantRoot", "h2eff_proportional_single_pulse")[1]
+    E["ContrastDeepSurfaceVisits"] = lambda d: d.matched_contrast("Deep", "Surface", "h2eff_proportional_single_pulse")[1]
     ci = lambda d: next(c for c in d.v6["paired"]["contrasts"] if c["coupling"] == "proportional" and c["contrast"] == "Deep minus PlantRoot")
     E["ContrastDeepRootLow"] = lambda d: ci(d)["site_bootstrap_95_percentile"][0] * UM
     E["ContrastDeepRootHigh"] = lambda d: ci(d)["site_bootstrap_95_percentile"][1] * UM
@@ -1091,7 +1108,9 @@ def sig(value, digits):
 
 
 def pct_sig(value):
-    """Percentage-change macros carry 3 significant digits from 10 upwards and 2 below."""
+    """Percentage-change macros carry 3 significant digits from 10 upwards and 2 below; None (abstention) -> 'abstains'."""
+    if value is None:
+        return ABSTAINS
     return sig(value, 3 if abs(sig(value, 2)) >= 10 else 2)
 
 
@@ -1148,12 +1167,12 @@ def v8_macro_expectations(E):
         E[prefix + "Low"] = lambda d, o=o: pct_sig(o(d)["q05"])
         E[prefix + "High"] = lambda d, o=o: pct_sig(o(d)["q95"])
         E[prefix + "Ref"] = lambda d, o=o: pct_sig(o(d)["reference"])
-        E[prefix + "Pneg"] = lambda d, o=o: o(d)["frac_neg"] * 100
-        E[prefix + "Ppos"] = lambda d, o=o: o(d)["frac_pos"] * 100
+        E[prefix + "Pneg"] = lambda d, o=o: ABSTAINS if o(d)["frac_neg"] is None else o(d)["frac_neg"] * 100
+        E[prefix + "Ppos"] = lambda d, o=o: ABSTAINS if o(d)["frac_pos"] is None else o(d)["frac_pos"] * 100
     E["UQQuestions"] = lambda d: len(d.v8_idx["questions"])
     E["UQLevels"] = lambda d: d.v8_total_levels()
     E["UQOutputs"] = lambda d: d.v8_total_outputs()
-    E["UQEvaluations"] = lambda d: d.v8_run["full_run"]["evaluations"]
+    E["UQEvaluations"] = lambda d: d.v8_run.get("evaluations") or d.v8_run["full_run"]["evaluations"]
     E["UQHeadlinesAssumGeEightyFive"] = lambda d: sum(1 for q in d.v8_q.values() if q["uncertainty"]["group_ST"]["modeller_assumption"][0] >= 0.85)
     base = lambda d: d.v8_q_out("rain-pattern", "rain-schedule", 1, "h2_uptake_umol_m2")
     E["QBaseHtwoMedian"] = lambda d: sig(base(d)["median"], 3)
@@ -1191,6 +1210,62 @@ def v8_macro_expectations(E):
         E[prefix + "STOne"] = lambda d, r=ranked: r(d)[0][1][0]
         E[prefix + "STTwo"] = lambda d, r=ranked: r(d)[1][1][0]
         E[prefix + "GroupSTAssum"] = lambda d, s=slug: d.v8_q[s]["uncertainty"]["group_ST"]["modeller_assumption"][0]
+    return v9_macro_expectations(E)
+
+
+def v9_macro_expectations(E):
+    """Independent sources of the v0.9 macros (gate states, designs, candidate gates, groups, Sonoran statistics)."""
+    gs = lambda d: d.v9_ex["gate_states"]
+    for cls, tag in (("COCarrierMAG", "CO"), ("H2CarrierMAG", "Htwo"), ("H2AutotrophicCandidateMAG", "Cand")):
+        for st, nm in (("open", "Open"), ("closed", "Closed"), ("unresolved", "Unresolved")):
+            E[f"Gate{tag}{nm}"] = lambda d, c=cls, s=st: gs(d)["state_counts"][c][s]
+    E["GateCOUnresolvedRootAdjacent"] = lambda d: gs(d)["by_compartment"]["COCarrierMAG"]["PlantRoot"]["unresolved"]
+    E["GateCandUnresolvedRootAdjacent"] = lambda d: gs(d)["by_compartment"]["H2AutotrophicCandidateMAG"]["PlantRoot"]["unresolved"]
+    E["CandSameContig"] = lambda d: int((d.v9_cand.in_136.astype(bool) &
+                                         d.v9_cand.same_contig_h2ase_rubisco.astype(str).str.lower().eq("true")).sum())
+    ph = lambda d: d.v9_mag[d.v9_mag.phylum.fillna("").ne("")]
+    E["PhylaLegacy"] = lambda d: ph(d).phylum.nunique()
+    E["PhylaLegacyBacteria"] = lambda d: ph(d)[ph(d).domain == "Bacteria"].phylum.nunique()
+    E["PhylaLegacyArchaea"] = lambda d: ph(d)[ph(d).domain == "Archaea"].phylum.nunique()
+    for des, nm in (("process", "Process"), ("joint12", "JointTwelve"), ("joint", "Joint"), ("joint_nasa", "JointNasa")):
+        E[f"UQN{nm}"] = lambda d, x=des: d.v8_run["designs"][x]["n"]
+    E["UQTasks"] = lambda d: d.v8_run["tasks"]
+    E["UQConvLevelsFlagged"] = lambda d: d.v8_run["convergence"]["levels_flagged"]
+    E["UQConvOutputsFlagged"] = lambda d: d.v8_run["convergence"]["outputs_flagged"]
+    E["UQConvLevelsChecked"] = lambda d: d.v8_run["convergence"]["levels_checked"]
+    E["UQCrossTasks"] = lambda d: d.v8_run["cross_machine"]["tasks"]
+    E["UQCrossValues"] = lambda d: d.v8_run["cross_machine"]["values"]
+    E["UQCrossMaxRelDiff"] = lambda d: f"{d.v8_run['cross_machine']['max_relative_difference']:.1e}"
+    hl = lambda d, k: d.v9_hg["contrasts_mapped_share_pp"][k]["shallow_subsurface_minus_root_adjacent"]
+    E["HydOneLContrast"] = lambda d: hl(d, "h2_1l")["mean_pp"]
+    E["HydOneLContrastLow"] = lambda d: hl(d, "h2_1l")["ci95_pp"][0]
+    E["HydOneLContrastHigh"] = lambda d: hl(d, "h2_1l")["ci95_pp"][1]
+    g = lambda d, k: d.v9_cg["gates"][k]
+    E["CandGuncPassHtwo"] = lambda d: g(d, "gunc_pass")["counts_lower"]["136"]
+    E["CandBonaFideHtwo"] = lambda d: g(d, "bona_fide_rubisco")["counts_lower"]["136"]
+    E["CandBonaFideHtwoUpper"] = lambda d: g(d, "bona_fide_rubisco")["counts_upper"]["136"]
+    cc = lambda d, k: g(d, k)["downstream_lower"]["contrast_cbb_share_shallow_subsurface_minus_root_adjacent"]
+    E["CandStrictContrast"] = lambda d: cc(d, "strict")["mean_pp"]
+    E["CandNotFailContrast"] = lambda d: cc(d, "gunc_not_fail")["mean_pp"]
+    # Sonoran statistics (reviews/v09/sonoran_stats.json)
+    lo = lambda d: d.v9_son["loco"]["models"]
+    pc = lambda d: d.v9_son["calibrated_vs_training_mean"]
+    E["SonoranVNineNumMeans"] = lambda d: d.v9_son["loco"]["n_means"]
+    E["SonoranVNineNumCampaigns"] = lambda d: d.v9_son["loco"]["n_campaigns"]
+    E["SonoranVNineRmseCalibrated"] = lambda d: lo(d)["calibrated_retention"]["rmse"]
+    E["SonoranVNineRmseTrainingMean"] = lambda d: lo(d)["training_mean"]["rmse"]
+    E["SonoranVNineRtwoCalibrated"] = lambda d: lo(d)["calibrated_retention"]["r2_oof"]
+    E["SonoranVNineRtwoTrainingMean"] = lambda d: lo(d)["training_mean"]["r2_oof"]
+    E["SonoranVNineRmseDiff"] = lambda d: pc(d)["observed"]["rmse_diff"]
+    E["SonoranVNinePairedDraws"] = lambda d: pc(d)["paired_bootstrap_16"]["draws"]
+    E["SonoranVNinePairedRmseDiffLow"] = lambda d: pc(d)["paired_bootstrap_16"]["rmse_diff_ci95"][0]
+    E["SonoranVNinePairedRmseDiffHigh"] = lambda d: pc(d)["paired_bootstrap_16"]["rmse_diff_ci95"][1]
+    E["SonoranVNineCampaignDraws"] = lambda d: pc(d)["campaign_cluster_bootstrap_exact_256"]["draws"]
+    E["SonoranVNineCampaignRmseDiffLow"] = lambda d: pc(d)["campaign_cluster_bootstrap_exact_256"]["rmse_diff_ci95"][0]
+    E["SonoranVNineCampaignRmseDiffHigh"] = lambda d: pc(d)["campaign_cluster_bootstrap_exact_256"]["rmse_diff_ci95"][1]
+    E["SonoranVNineSignFlipP"] = lambda d: pc(d)["sign_flip_permutation_16_exact"]["p_two_sided_rmse"]
+    E["SonoranVNineLopoRmseCalibrated"] = lambda d: d.v9_son["lopo"]["models"]["calibrated_retention"]["rmse"]
+    E["SonoranVNineLopoRmseSameCampaignMean"] = lambda d: d.v9_son["lopo"]["models"]["same_campaign_training_mean"]["rmse"]
     return E
 
 

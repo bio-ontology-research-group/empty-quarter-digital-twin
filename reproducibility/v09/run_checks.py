@@ -1,0 +1,78 @@
+"""Convergence and cross-machine checks of the v0.9 sweep; results are written into reviews/v09/uq/run_record.json.
+
+convergence: for every level of the joint design, the headline outputs whose 5-95 % interval endpoints move by more
+than 5 % of the interval width between N/2 and N (uq.analyse, non-discrete outputs) are flagged.
+cross-machine: tasks recomputed on a second machine (python reproducibility/v09/uq.py run ... --out OTHER) are compared
+with the sweep's raw files value by value (largest relative difference).
+Usage: python reproducibility/v09/run_checks.py [--raw RAW --other OTHER]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RECORD = ROOT / "reviews/v09/uq/run_record.json"
+
+
+def convergence(uq_dir: Path = ROOT / "reviews/v09/uq/joint") -> dict:
+    levels = flagged_levels = flagged = 0
+    for f in sorted(uq_dir.glob("*.json")):
+        doc = json.loads(f.read_text())
+        for s in doc["series"]:
+            for lvl in s["levels"]:
+                levels += 1
+                hit = [k for k in doc["headline"] if lvl["outputs"].get(k, {}).get("convergence", {}).get("flagged")]
+                flagged += len(hit)
+                flagged_levels += bool(hit)
+    return {"design": "joint", "levels_checked": levels, "levels_flagged": flagged_levels, "outputs_flagged": flagged,
+            "rule": "5-95 % endpoints move > 5 % of the interval width between N/2 and N (headline outputs)"}
+
+
+def _values(x, out):
+    if isinstance(x, dict):
+        for k in sorted(x):
+            if not k.startswith("__"):
+                _values(x[k], out)
+    elif isinstance(x, list):
+        for v in x:
+            _values(v, out)
+    elif isinstance(x, (int, float)) and not isinstance(x, bool):
+        out.append(float(x))
+
+
+def cross_machine(raw: Path, other: Path) -> dict:
+    n = 0
+    worst = 0.0
+    files = sorted(other.glob("*.json"))
+    for f in files:
+        a, b = [], []
+        _values(json.loads((raw / f.name).read_text())["outputs"], a)
+        _values(json.loads(f.read_text())["outputs"], b)
+        if len(a) != len(b):
+            raise ValueError(f"{f.name}: different output structure")
+        for x, y in zip(a, b):
+            n += 1
+            if x != y:
+                worst = max(worst, abs(x - y) / max(abs(x), abs(y)))
+    return {"tasks": len(files), "values": n, "max_relative_difference": worst}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", type=Path)
+    ap.add_argument("--other", type=Path)
+    ap.add_argument("--other-machine", default="")
+    a = ap.parse_args(argv)
+    rec = json.loads(RECORD.read_text())
+    rec["convergence"] = convergence()
+    if a.raw and a.other:
+        rec["cross_machine"] = {**cross_machine(a.raw, a.other), "machines": a.other_machine}
+    RECORD.write_text(json.dumps(rec, indent=1) + "\n")
+    print(json.dumps({k: rec[k] for k in ("convergence",) + (("cross_machine",) if "cross_machine" in rec else ())}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
