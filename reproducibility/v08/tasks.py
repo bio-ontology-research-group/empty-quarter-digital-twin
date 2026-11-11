@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from eq_biodt.v03.questions import QUESTIONS  # noqa: E402
+from eq_biodt.v03.questions import QUESTIONS_V08 as QUESTIONS  # noqa: E402
 from eq_biodt.v03.uq import inputs_for_spec  # noqa: E402
 
 DEFAULT_TASKS_PATH = ROOT / "reviews" / "v08" / "uq" / "tasks.json"

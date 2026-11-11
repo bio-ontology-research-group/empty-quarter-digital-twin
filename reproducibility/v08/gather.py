@@ -12,7 +12,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from eq_biodt.v03.composition import constants_sha256  # noqa: E402
-from eq_biodt.v03.questions import QUESTIONS, evaluate  # noqa: E402
+from eq_biodt.v03.questions import QUESTIONS_V08 as QUESTIONS, evaluate  # noqa: E402
 from eq_biodt.v03.uq import analyse, inputs_for_spec, task_seed  # noqa: E402
 from eq_biodt.v03.uq_inputs import parameter_ranges_sha256  # noqa: E402
 

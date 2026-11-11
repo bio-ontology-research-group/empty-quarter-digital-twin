@@ -19,7 +19,7 @@ from dataclasses import asdict, is_dataclass
 from eq_biodt.v03 import interventions, ontology, process  # noqa: E402
 from eq_biodt.v03.composition import constants_sha256, load_constants  # noqa: E402
 from eq_biodt.v03.external_models import MODELS  # noqa: E402
-from eq_biodt.v03.questions import QUESTIONS, LevelSpec, Question, evaluate  # noqa: E402
+from eq_biodt.v03.questions import QUESTIONS_V08 as QUESTIONS, LevelSpec, Question, evaluate  # noqa: E402
 from eq_biodt.v03.uq_inputs import (  # noqa: E402
     load_parameter_ranges,
     parameter_ranges_sha256,

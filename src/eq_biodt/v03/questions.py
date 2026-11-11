@@ -32,7 +32,7 @@ DEFAULT_FORCING: list[dict[str, float]] = [
 SCHEDULES_V06: dict[str, list[float]] = {
     "dry": [0.0] * 14,
     "single": [12.0 if d == 0 else 0.0 for d in range(14)],
-    "four": [3.0 if d in (0, 3, 6, 9) else 0.0 for d in range(14)],
+    "four": [3.0 if d in (0, 3, 6, 9) else 0.0 for d in range(14)],    # v0.8 question schedule (days 1, 4, 7, 10)
     "daily": [12.0 / 14.0] * 14,
 }
 
@@ -107,7 +107,20 @@ def _adding_microbes_labels(sample: str, mode: str, *, control: bool = False) ->
     return plain_lbl, sci_lbl, case_name
 
 
-def _build_questions() -> dict[str, Question]:
+# Four showers on days 1, 4, 8 and 11 (zero-based 0, 3, 7, 10 = int(i * 14 / 4)): the schedule of the v0.3 decision grid,
+# the v0.6 paired regimes, the live web page and the manuscript's v0.6 numbers. v0.8 used days 1, 4, 7, 10 in this
+# question only; QUESTIONS_V08 keeps that schedule so the v0.8 outputs reproduce.
+FOUR_SHOWER_DAYS = (0, 3, 7, 10)
+FOUR_SHOWER_DAYS_V08 = (0, 3, 6, 9)
+
+
+def _four(days: tuple[int, ...]) -> list[float]:
+    return [3.0 if d in days else 0.0 for d in range(14)]
+
+
+def _build_questions(four_days: tuple[int, ...] = FOUR_SHOWER_DAYS) -> dict[str, Question]:
+    four_label = ("Four 3 mm showers" if four_days == FOUR_SHOWER_DAYS_V08 else
+                  "Four 3 mm showers (days " + ", ".join(str(d + 1) for d in four_days) + ")")
     q_list: list[Question] = [
         # 1. rain-pattern (water) — v0.6 schedules
         Question(
@@ -128,7 +141,7 @@ def _build_questions() -> dict[str, Question]:
                     levels=[
                         LevelSpec("No rain (0 mm)", "dry", {}, [], {"intervention": _forcing_water_iv(SCHEDULES_V06["dry"])}, []),
                         LevelSpec("One 12 mm storm", "single", {}, [], {"intervention": _forcing_water_iv(SCHEDULES_V06["single"])}, []),
-                        LevelSpec("Four 3 mm showers", "four", {}, [], {"intervention": _forcing_water_iv(SCHEDULES_V06["four"])}, []),
+                        LevelSpec(four_label, "four", {}, [], {"intervention": _forcing_water_iv(_four(four_days))}, []),
                         LevelSpec("Daily drizzle (12 mm total)", "daily", {}, [], {"intervention": _forcing_water_iv(SCHEDULES_V06["daily"])}, []),
                     ],
                 )
@@ -694,6 +707,7 @@ def _build_questions() -> dict[str, Question]:
 
 
 QUESTIONS: dict[str, Question] = _build_questions()
+QUESTIONS_V08: dict[str, Question] = _build_questions(FOUR_SHOWER_DAYS_V08)      # v0.8 reproduction
 
 
 def _rescale_intervention(iv: dict, scen: dict) -> dict:

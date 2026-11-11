@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from eq_biodt.v03.questions import QUESTIONS, evaluate
+from eq_biodt.v03.questions import QUESTIONS_V08 as QUESTIONS, evaluate
 from eq_biodt.v03.uq import design, inputs_for_spec, task_seed
 
 ROOT = Path(__file__).resolve().parents[1]

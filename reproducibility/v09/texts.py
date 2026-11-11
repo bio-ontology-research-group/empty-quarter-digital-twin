@@ -585,12 +585,12 @@ def _hedge_phrase(
         if hi <= 0.0 and lo < 0.0:
             if frac_neg is not None and float(frac_neg) < 1.0:
                 n_runs = min(99, max(1, round(100.0 * float(frac_neg))))
-                return f"goes down in about {n_runs} of every 100 model runs under the sampled assumptions"
+                return f"goes down in about {n_runs} of 100 model runs under the sampled assumptions"
             return "goes down in every model run under the sampled assumptions"
         if lo >= 0.0 and hi > 0.0:
             if frac_pos is not None and float(frac_pos) < 1.0:
                 n_runs = min(99, max(1, round(100.0 * float(frac_pos))))
-                return f"goes up in about {n_runs} of every 100 model runs under the sampled assumptions"
+                return f"goes up in about {n_runs} of 100 model runs under the sampled assumptions"
             return "goes up in every model run under the sampled assumptions"
     return "goes up in every model run under the sampled assumptions"
 
@@ -668,11 +668,11 @@ def render_question_texts(
         )
         driz_rng = format_change_pct_interval(driz_o.get("q05", -100.0), driz_o.get("q95", -51.32))
         headline_plain = (
-            f"Splitting one heavy rain into four smaller showers lowers hydrogen uptake over two weeks "
+            f"Splitting one heavy rain into four smaller showers (on days 1, 4, 8 and 11) lowers hydrogen uptake over two weeks "
             f"by about {core} %, and daily drizzle lowers it by {driz_str}, so uptake {hedge}."
         )
         answer_plain = (
-            f"Splitting one heavy downpour into four smaller showers lowers hydrogen uptake over two weeks "
+            f"Splitting one heavy downpour into four smaller showers (on days 1, 4, 8 and 11) lowers hydrogen uptake over two weeks "
             f"by about {core} % ({rng_plain}), so uptake {hedge}. "
             f"Splitting the same total rain into daily drizzle lowers uptake by {driz_str} ({driz_rng}). "
             f"One soaking keeps the soil wet enough for the microbes for several days, while small daily amounts "

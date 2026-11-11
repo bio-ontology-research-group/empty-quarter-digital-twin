@@ -571,11 +571,11 @@ def build_questions(
             if abstain_note:
                 pct = round(100 * abstain_note[0])
                 texts["headline_plain"] = (f"Under the evaporative demand measured around the sites the model gives no answer in "
-                                           f"{pct} of every 100 runs, because the salt in the drying soil water becomes too "
+                                           f"about {pct} of 100 model runs under the sampled assumptions, because the salt in the drying soil water becomes too "
                                            f"concentrated for its formulas. At the former fixed baseline: "
                                            + texts["headline_plain"])
                 texts["answer_plain"] = (f"With the evaporative demand of the sites, salty water concentrates in the drying soil "
-                                         f"beyond 0.1 mol/L NaCl in {pct} of every 100 model runs, so the model abstains there. "
+                                         f"beyond 0.1 mol/L NaCl in about {pct} of 100 model runs, so the model abstains there. "
                                          f"The rest of this answer is for the former fixed baseline (25 °C, 1 mm/day). "
                                          + texts["answer_plain"])
                 texts["answer_science"] = (f"Under the sampled scenario settings the twin abstains in {pct}% of runs at this level "

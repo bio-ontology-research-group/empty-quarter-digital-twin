@@ -87,9 +87,9 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
     "rain-pattern": {
         "title_science": "Rainfall partitioning and 14-day H₂ uptake",
         "answer_science": (
-            "Partitioning the same 12 mm of rain into four 3 mm events reduced 14-day H₂ uptake in "
+            "Partitioning the rain event into four equal events on days 1, 4, 8 and 11 reduced 14-day H₂ uptake in "
             "{rain-schedule/2:h2_uptake_change_pct:frac_neg|pneg} of model runs under the sampled assumptions. "
-            "Relative to a single 12 mm event, four 3 mm events reduced 14-day uptake by a median of "
+            "Relative to a single event, the four events reduced 14-day uptake by a median of "
             "{rain-schedule/2:h2_uptake_change_pct:median|pneg} (90 % interval "
             "{rain-schedule/2:h2_uptake_change_pct:ci90|pneg}; reference parameterisation "
             "{rain-schedule/2:h2_uptake_change_pct:central}), and daily drizzle reduced it in "
