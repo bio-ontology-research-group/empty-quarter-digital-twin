@@ -28,7 +28,7 @@ for p in (ROOT / "src", ROOT):
 
 from reproducibility.v08.paper_figures import READABLE_NAMES  # noqa: E402
 
-V09_NAMES = {"dry_activity_floor": "dry-activity floor $a_0$", "temp_c": "soil temperature",
+V09_NAMES = {"dry_activity_floor": "dry-activity floor $a_0$", "evaporable_water_stage2_mm": "critical evaporable water $W_c$", "temp_c": "soil temperature",
              "evaporation_mm": "evaporative demand", "psi_air_dry_mpa": "air-dry water potential",
              "surface_pressure_hpa": "surface pressure", "event_mm": "rain event depth",
              "event_mm_nasapower": "rain event depth (2nd product)"}

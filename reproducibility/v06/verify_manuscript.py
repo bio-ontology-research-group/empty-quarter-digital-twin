@@ -910,7 +910,7 @@ def build_registry_supplement():
         k=lambda d: d.v8_run["convergence_rerun"]["still_flagged_after_rerun"], l=lambda d: d.v8_total_outputs(),
         m=lambda d: min(d.v8_flagged_shifts_pct()), o=lambda d: max(d.v8_flagged_shifts_pct()))
     chk("at base sample size $N=[[a]]$) shows that absolute [[b]]-day hydrogen uptake on the single-pulse baseline spans an order of magnitude",
-        a=lambda d: d.v8_run["full_run"]["n"], b=_days)
+        a=lambda d: d.v8_run["designs"]["joint"]["n"] if "designs" in d.v8_run else d.v8_run["full_run"]["n"], b=_days)
     chk("Four [[a]] mm showers", a=lambda d: _tw(d) / 4)
     chk("daily [[a]] mm drizzle", a=lambda d: _tw(d) / 14)
     chk("soil-only heating by [[a]] $^\\circ$C at fixed moisture", a=lambda d: _lvl_x(d, "hotter", "warmer-soil-only", 3))

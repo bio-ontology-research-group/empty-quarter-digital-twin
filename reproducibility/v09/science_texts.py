@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 READABLE_INPUT_NAMES: dict[str, str] = {
     "dry_activity_floor": "the dry-activity floor a0",
+    "evaporable_water_stage2_mm": "the critical evaporable water W_c",
     "temp_c": "soil temperature",
     "evaporation_mm": "evaporative demand",
     "psi_air_dry_mpa": "the air-dry starting water potential",

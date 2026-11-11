@@ -83,6 +83,7 @@ READABLE_NAMES: dict[str, str] = {
     "psi_entry_mpa": r"air-entry potential $\psi_e$",
     "q10": r"temperature coefficient $Q_{10}$",
     "dry_activity_floor": r"dry-activity floor $a_0$",
+    "evaporable_water_stage2_mm": r"critical evaporable water $W_c$",
     "dry_threshold_mpa": r"activation threshold $\psi_d$",
     "psi_d": r"activation threshold $\psi_d$",
     "wet_activation_mpa": r"full-activation potential $\psi_w$",
