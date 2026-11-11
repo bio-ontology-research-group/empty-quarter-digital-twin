@@ -15,6 +15,9 @@ export EQ_BIODT_REASONER_WORKDIR="$TMPDIR"
 export EQ_BIODT_KM_CACHE="${BASE}/km-cache"
 export EQ_BIODT_KM_WORKERS="${SLURM_CPUS_PER_TASK}"
 cd "${BASE}/${TREE:-twin}"
+# one reasoner run at a time per tree (duplicate submissions to several partitions exit here)
+mkdir "${BASE}/locks/reason_${TREE:-twin}" 2>/dev/null || { echo "another reasoner run holds the lock"; exit 0; }
+trap 'rmdir "${BASE}/locks/reason_${TREE:-twin}"' EXIT
 echo "node $(hostname) cpus ${SLURM_CPUS_PER_TASK} start $(date -Is)"
 /usr/bin/time -v .venv/bin/python reproducibility/v09/reason.py
 echo "end $(date -Is)"

@@ -1,4 +1,4 @@
-# EQ-BioDT v0.8.0
+# EQ-BioDT v0.9.0
 
 EQ-BioDT is a causal–ontological digital twin of microbial processes in the
 Rub’ al-Khali, the world’s largest continuous sand desert. It connects primary
@@ -128,6 +128,28 @@ uv run python reproducibility/v08/reproduce.py --local -j 4 # recompute UQ local
 
 Two runs of the default reproduction command give byte-identical outputs;
 digests are recorded in `reviews/v08/reproducibility.json`.
+
+## Scenario settings, capacity states and dry-soil activity (v0.9)
+
+- **Scenario inputs.** The 14-day baseline of the questions samples soil temperature, evaporative demand, the air-dry
+  starting water (vapour equilibrium with the measured humidity, through each run's retention curve), pressure-scaled
+  H2/CO and the rain event depth from site measurements and reanalysis
+  (`data/external/twin_scenario_ranges.json`, `src/eq_biodt/v03/scenario.py`). Every question is answered at the v0.8
+  reference scenario, jointly over parameters and scenario settings, and per scenario stratum
+  (`reviews/v09/uq/<design>/`, `reviews/v09/questions/`, `reviews/v09/answers.json`). Shares are shares of model runs
+  under the sampled assumptions, not probabilities.
+- **Capacity states.** A CO or H2 gate is closed only where no carrier genome is mapped and the read-level marker is
+  zero; otherwise a MAG-empty sample is "capacity detected in reads, carrier genome unresolved" and its community factor
+  is an interval from zero (`community.state_of`, `community.gamma_interval`, `intervene(...)["capacity"]`).
+- **Dry soil** keeps a residual activity `a0` (`dry_activity_floor`), constrained by dry-to-wet bottle rate ratios.
+- **v0.8 special case.** `inputs_for_spec(spec, release="0.8")`, `evaluate(spec, closure="mag_only")` and no scenario
+  reproduce the v0.8.3 numbers (`tests/test_v09_v08_special_case.py`).
+
+```bash
+uv run python reproducibility/v09/reason.py        # reasoner stage only (after a TBox change)
+uv run python reproducibility/v09/uq.py tasks --n 1024 --out tasks.json   # then the Slurm array in reproducibility/v09/slurm
+uv run python reproducibility/v09/reproduce.py --raw RAW_DIR               # gather, question files, tables, figures
+```
 
 ## Install and open the tool
 
