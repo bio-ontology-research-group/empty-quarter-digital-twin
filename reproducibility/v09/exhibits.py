@@ -83,7 +83,7 @@ def gate_states() -> dict:
     counts = {cls: {comp: {st: int(((df["class"] == cls) & (df.compartment == comp) & (df.state == st)).sum())
                            for st in comm.STATES} for comp, _ in COMP} for cls in comm.READ_MARKER}
     totals = comm.state_counts()
-    fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 52 * MM), sharey=False)
+    fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 62 * MM), sharey=True)
     for ax, cls in zip(axes, comm.READ_MARKER):
         lab = df.loc[df["class"] == cls, "label"].iloc[0]
         x = np.arange(len(COMP))
@@ -95,12 +95,13 @@ def gate_states() -> dict:
                 if vi and st != "open":
                     ax.text(xi, bi + vi + 3, str(vi), ha="center", va="bottom", fontsize=6.2, color=INK)
             bottom += v
-        ax.set_xticks(x, [n for _, n in COMP], fontsize=6.4)
-        ax.set_title(f"{lab}: {totals[cls]['open']} open, {totals[cls]['unresolved']} unresolved, {totals[cls]['closed']} closed",
-                     fontsize=6.8, loc="left")
-        ax.set_ylabel("Samples")
-    fig.legend(loc="lower center", ncol=3, frameon=False, fontsize=6.4, bbox_to_anchor=(.5, -.02))
-    fig.subplots_adjust(bottom=.27, wspace=.35, top=.86)
+        ax.set_xticks(x, [n.replace(" ", "\n") for _, n in COMP], fontsize=6.2)
+        ax.set_title(f"{lab}\n{totals[cls]['open']} open, {totals[cls]['unresolved']} unresolved, {totals[cls]['closed']} closed",
+                     fontsize=6.6, loc="left")
+        ax.set_ylim(0, 300)
+    axes[0].set_ylabel("Samples")
+    fig.legend(loc="lower center", ncol=3, frameon=False, fontsize=6.0, bbox_to_anchor=(.5, 0))
+    fig.subplots_adjust(bottom=.26, wspace=.18, top=.84, left=.07, right=.98)
     _save(fig, "v09_gate_states")
     v08 = {cls: int((df.loc[df["class"] == cls, "state_v08"] == "closed").sum()) for cls in comm.READ_MARKER}
     return {"state_counts": totals, "by_compartment": counts, "closed_under_v08_rule": v08,
