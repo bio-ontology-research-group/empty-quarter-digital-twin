@@ -128,13 +128,14 @@ def summarise(values: list) -> dict:
 
 
 def _gather_docs(raw_dir: Path, boot: int = 500) -> dict:
+    # file names are <design>__<slug>__<series>__<level>__<chunk>.json; group by name, load one level at a time
     by_level: dict = {}
     for fp in sorted(Path(raw_dir).glob("*.json")):
-        d = json.loads(fp.read_text())
-        by_level.setdefault((d["design"], d["slug"], d["series"], int(d["level"])), []).append(d)
+        dname, slug, sid, li, _chunk = fp.stem.split("__")
+        by_level.setdefault((dname, slug, sid, int(li)), []).append(fp)
     docs: dict = {}
-    for (dname, slug, sid, li), chunks in sorted(by_level.items()):
-        chunks.sort(key=lambda c: c["rows"][0])
+    for (dname, slug, sid, li), paths in sorted(by_level.items()):
+        chunks = sorted((json.loads(fp.read_text()) for fp in paths), key=lambda c: c["rows"][0])
         n = int(chunks[0]["n"])
         spec = _spec(slug, sid, li)
         inps = inputs_for_spec(spec, design=dname)
