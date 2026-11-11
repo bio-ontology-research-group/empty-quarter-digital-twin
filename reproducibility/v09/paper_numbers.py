@@ -129,8 +129,11 @@ def _add_pct_level_macros(
         ref = (out.get("answers") or {}).get("reference_scenario") or {}
         macros.append((f"{prefix}RefusedPct", fmt_frac_pct(float(out.get("refusal_fraction", 1.0))),
                        f"{desc}: share of runs in which the twin abstains (%)"))
-        for k in ("Median", "Low", "High", "Ref", "Pneg", "Ppos"):
+        for k in ("Median", "Low", "High", "Pneg", "Ppos"):
             macros.append((f"{prefix}{k}", "abstains", f"{desc}: the twin abstains in every run"))
+        # the central prediction at the reference parameters lies in the domain and is reported
+        r = out.get("reference")
+        macros.append((f"{prefix}Ref", fmt_pct_value(float(r)) if r is not None else "abstains", f"{desc}: reference (%)"))
         _add_answer_macros(macros, prefix, out, desc)
         return
     med = float(out["median"])

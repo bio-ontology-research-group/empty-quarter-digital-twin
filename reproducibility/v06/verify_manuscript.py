@@ -1204,6 +1204,11 @@ V8_HEADLINES = {"QRainFour": "rain-pattern", "QDripTenDay": "drip-or-flood", "QC
                 "QAirHtwoDouble": "air-hydrogen", "QCarbonBound": "carbon-fixation"}
 
 
+V9_ANSWER_NAMES = {"reference_scenario": "RefScen", "joint_12mm": "JointTwelve", "joint_wc0": "JointWcZero", "joint_nasa": "JointNasa"}
+V9_STRATUM_NAMES = {"hot_fast": "HotFast", "mild_slow": "MildSlow", "dry_start": "DryStart", "wet_start": "WetStart",
+                    "small_event": "SmallEvent", "large_event": "LargeEvent"}
+
+
 def v8_macro_expectations(E):
     """Independent recomputation of the macros of paper/tables/v08_numbers.tex from reviews/v08/questions/*.json."""
     for prefix, (slug, series, lvl, key) in V8_PCT_LEVELS.items():
@@ -1214,6 +1219,12 @@ def v8_macro_expectations(E):
         E[prefix + "Ref"] = lambda d, o=o: pct_sig(o(d)["reference"])
         E[prefix + "Pneg"] = lambda d, o=o: ABSTAINS if o(d)["frac_neg"] is None else o(d)["frac_neg"] * 100
         E[prefix + "Ppos"] = lambda d, o=o: ABSTAINS if o(d)["frac_pos"] is None else o(d)["frac_pos"] * 100
+        # v0.9: answers of the other input designs and of the scenario strata (question JSON "answers" block)
+        for key, name in list(V9_ANSWER_NAMES.items()) + list(V9_STRATUM_NAMES.items()):
+            b = lambda d, o=o, k=key: (o(d).get("answers") or {}).get(k) or ((o(d).get("answers") or {}).get("strata") or {}).get(k)
+            E[prefix + name + "Median"] = lambda d, b=b: pct_sig(b(d)["median"])
+            E[prefix + name + "Pneg"] = lambda d, b=b: b(d)["frac_neg"] * 100
+            E[prefix + name + "Ppos"] = lambda d, b=b: b(d)["frac_pos"] * 100
     E["UQQuestions"] = lambda d: len(d.v8_idx["questions"])
     E["UQLevels"] = lambda d: d.v8_total_levels()
     E["UQOutputs"] = lambda d: d.v8_total_outputs()
@@ -1247,6 +1258,9 @@ def v8_macro_expectations(E):
     E["QAlfalfaSaMedian"] = lambda d: sig(alf(d)["median"], 3)
     E["QAlfalfaSaLow"] = lambda d: sig(alf(d)["q05"], 3)
     E["QAlfalfaSaHigh"] = lambda d: sig(alf(d)["q95"], 3)
+    for pre, src in (("QAlfalfaSa", alf), ("QCarbonBound", cf), ("QMissingCOOpen", co)):
+        E[pre + "Pneg"] = lambda d, f=src: f(d)["frac_neg"] * 100
+        E[pre + "Ppos"] = lambda d, f=src: f(d)["frac_pos"] * 100
     E["QAlfalfaVerifiedGroupST"] = lambda d: d.v8_q["alfalfa-bacterium"]["uncertainty"]["group_ST"]["verified_in_source"][0]
     E["QAlfalfaVerifiedGroupSTPct"] = lambda d: pct_sig(100.0 * d.v8_q["alfalfa-bacterium"]["uncertainty"]["group_ST"]["verified_in_source"][0])
     for prefix, slug in V8_HEADLINES.items():
