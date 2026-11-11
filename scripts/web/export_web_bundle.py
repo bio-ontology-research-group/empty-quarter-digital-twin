@@ -154,6 +154,8 @@ def build_samples() -> tuple[list, dict, dict]:
                      "H2AutotrophicCandidateMAG": r.total_h2_marker_ge}
             d["capacity_state"] = {c: comm.state_of(float(d["q"][c] or 0.0), None if pd.isna(reads[c]) else float(reads[c]))
                                    for c in reads}
+            res = comm.resolved_shares(comm.carrier_shares(str(r.sample))["shares"], comm.read_markers(str(r.sample)))
+            d["q_high"] = {c: rnd(res["high"][c], 8) for c in reads if res["state"][c] == "unresolved"}
             d["gamma"] = {m: {"h2": rnd(p[f"gamma_h2_{m}"]), "co": rnd(p[f"gamma_co_{m}"])} for m in MODES}
             d["uptake_umol_m2"] = {m: {g: [rnd(p[f"{g}_{m}_{s}"] * 1e6) for s in SCHEDULES] for g in ("h2", "co")} for m in MODES}
             d["effect_umol_m2"] = {m: {g: [rnd(p[f"{g}eff_{m}_{s}"] * 1e6) for s in SCHEDULES[1:]] for g in ("h2", "co")} for m in MODES}

@@ -295,6 +295,9 @@ def states_by_sample(cls: str, state: str, rule: str = "reads") -> list[str]:
 
 def describe(sample_id: str) -> dict:
     s = carrier_shares(sample_id)
+    res = resolved_shares(s["shares"], read_markers(sample_id))
     return {**s, "gamma": {m: gamma(s["shares"], m) for m in MODES}, "medians": medians(),
+            "read_markers": read_markers(sample_id), "capacity_state": res["state"],
+            "gamma_interval": {k: v for k, v in gamma_interval(sample_id, "gate").items() if k != "state"},
             "consistency": lifted_consistency(s["shares"]),
             "mapping_check": "shares from entailed memberships and CoverM mapped weights"}

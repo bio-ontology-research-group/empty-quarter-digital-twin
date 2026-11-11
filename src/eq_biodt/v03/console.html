@@ -190,7 +190,7 @@ footer{margin:50px 0 10px;color:var(--muted);font-size:.92rem}
 <dt><code>do()</code></dt><dd>Intervention operator: <code>do(X = x)</code> replaces the mechanism of X by a constant and leaves definitions, evidence and ontology untouched.</dd>
 <dt>Admissible</dt><dd>A target that is manipulable (an exogenous input, or the state W or N) and for which the resulting regime is physically feasible.</dd>
 <dt>Version</dt><dd>A concrete way to realise a constituted or aggregate intervention, such as a pulse schedule for a total water amount, or the matric versus osmotic realisation of ψ.</dd>
-<dt>zero_by_deduction</dt><dd>The selected community has no entailed carrier of a gas, so its uptake is zero in every admissible regime. This reflects missing annotation evidence, not proven biological absence.</dd>
+<dt>zero_by_deduction</dt><dd>The selected community has no entailed carrier genome of a gas AND its read-level marker was measured as zero (the closure premise), so its uptake is zero in every admissible regime. Without the read-level zero the capacity is unresolved: the community factor is an interval from zero to an upper bound.</dd>
 <dt>θ, ψ, W, N</dt><dd>Volumetric water content, total water potential (MPa), stored water (mm) and salt inventory (mol m⁻²).</dd>
 <dt>Pareto membership</dt><dd>A schedule is Pareto-optimal in a member if no other schedule is at least as good on all four objectives and better on one.</dd>
 <dt>RMSE</dt><dd>Root-mean-square error of held-out predictions, here in nmol H₂ m⁻² s⁻¹ unless noted.</dd>
@@ -277,8 +277,10 @@ try{const d=await api('/v3/community/'+encodeURIComponent(id));if(state.sample!=
 const med=d.medians||{};const tb=$('share-table').tBodies[0];tb.replaceChildren();for(const [c,v] of Object.entries(d.shares))tb.append(h('tr',{},h('td',{},h('code',{text:'rak:'+c})),h('td',{class:'num',text:pct(v)}),h('td',{class:'num',text:pct(med[c])})));
 const gt=$('gamma-table').tBodies[0];gt.replaceChildren();for(const gas of ['h2','co'])gt.append(h('tr',{},h('td',{text:gas==='h2'?'H₂':'CO'}),...['reference','gate','proportional'].map(m=>h('td',{class:'num',text:sig(d.gamma[m][gas])}))));
 const okAll=Object.values(d.consistency||{}).every(Boolean);const note=$('gamma-note');note.replaceChildren();
-if(d.shares.COCarrierMAG===0)note.append(h('div',{class:'callout warn'},h('b',{text:'CO gate closed. '}),`No genome mapped in ${id} is entailed as rak:COCarrierMAG, so γ_CO = 0 under gate coupling and CO uptake is zero in every admissible regime (zero by deduction). This reflects annotation evidence, not proven absence.`));
-if(d.shares.H2CarrierMAG===0)note.append(h('div',{class:'callout warn'},h('b',{text:'H₂ gate closed. '}),`No entailed H₂ carrier in ${id}; H₂ uptake is zero by deduction.`));
+const st=d.capacity_state||{};
+for(const [cls,lab] of [['COCarrierMAG','CO'],['H2CarrierMAG','H₂']]){if(d.shares[cls]!==0)continue;
+if(st[cls]==='closed')note.append(h('div',{class:'callout warn'},h('b',{text:`${lab} gate closed. `}),`No genome mapped in ${id} is entailed as rak:${cls} and the read-level marker is zero (closure premise), so ${lab} uptake is zero in every admissible regime.`));
+else note.append(h('div',{class:'callout warn'},h('b',{text:`${lab} capacity unresolved. `}),`No genome mapped in ${id} is entailed as rak:${cls}, but the read-level marker detects capacity outside the genome catalogue; the community factor is an interval from 0 to ${sig((d.gamma_interval||{})[lab==='CO'?'co':'h2']?.[1]??NaN)} under gate coupling.`));}
 note.append(h('p',{class:'mono',text:`Subsumption consistency of shares: ${okAll?'all hold':'VIOLATED'}. ${d.mapping_check}.`}));
 say('gamma-status',`Entailed shares for ${id} (${state.bySample[id].compartment}, site ${state.bySample[id].site}).`)}catch(e){if(state.sample===token){say('gamma-status',e.message,true);$('share-table').tBodies[0].replaceChildren();$('gamma-table').tBodies[0].replaceChildren()}}}
 

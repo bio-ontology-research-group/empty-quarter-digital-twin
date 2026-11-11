@@ -258,14 +258,22 @@ def run(payload: str) -> str:
               "co_daily": [None if x is None or y is None else y - x
                            for x, y in zip(baseline["co_umol_m2_day"], intervened["co_umol_m2_day"])]}
     nulls = {}
+    states = req.get("capacity_state") or {}
     for gas, cls in GAS_CLASS.items():
         if g[gas] == 0.:
             ok = effect[f"{gas}_umol_m2"] == 0. and all(v == 0. for v in intervened[f"{gas}_umol_m2_day"] if v is not None)
-            nulls[gas] = {"zero_by_deduction": True, "numerically_confirmed": bool(ok),
-                          "derivation": (f"No mapped {cls} genome in this community, so gamma_{gas} = 0. "
-                                         f"k_{gas} = k_ref * gamma * A * Q10^(..) = 0 in every regime, hence J_{gas} = 0 and "
-                                         f"every interventional contrast on {gas.upper()} uptake is zero. Deduced quantities "
-                                         "have no causal ancestors, so no do() on water, salt, temperature or pores can change them.")}
+            st = states.get(cls, "unresolved")
+            if st == "closed":
+                nulls[gas] = {"zero_by_deduction": True, "state": "closed", "numerically_confirmed": bool(ok),
+                              "derivation": (f"No mapped {cls} genome and no {gas.upper()} marker reads in this community "
+                                             f"(closure premise), so gamma_{gas} = 0, k_{gas} = 0 and J_{gas} = 0 in every regime.")}
+            else:
+                # v0.9: a MAG-empty class with marker reads is unresolved; this calculation shows the lower end (zero)
+                nulls[gas] = {"zero_by_deduction": False, "state": "unresolved", "lower_end_of_interval": True,
+                              "numerically_confirmed": bool(ok),
+                              "derivation": (f"No mapped {cls} genome in this community, but the read-level marker detects "
+                                             f"{gas.upper()} capacity outside the genome catalogue. The community factor is an "
+                                             f"interval from 0 to an upper bound; the uptake shown here is its lower end (0).")}
 
     members = None
     if req.get("members", True):
