@@ -208,6 +208,8 @@ def main(argv=None) -> int:
     a = sub.add_parser("tasks")
     a.add_argument("--n", type=int, default=1024)
     a.add_argument("--n-nasa", type=int, default=None)
+    a.add_argument("--n-process", type=int, default=None)
+    a.add_argument("--n-joint12", type=int, default=None)
     a.add_argument("--chunk-rows", type=int, default=1000)
     a.add_argument("--designs", default=",".join(ALL_DESIGNS))
     a.add_argument("--slugs", default=None)
@@ -222,7 +224,7 @@ def main(argv=None) -> int:
     g.add_argument("--boot", type=int, default=500)
     args = ap.parse_args(argv)
     if args.cmd == "tasks":
-        nbd = {"joint_nasa": args.n_nasa} if args.n_nasa else None
+        nbd = {k: v for k, v in (("joint_nasa", args.n_nasa), ("process", args.n_process), ("joint12", args.n_joint12)) if v}
         t = enumerate_tasks(args.n, args.chunk_rows, tuple(args.designs.split(",")), nbd)
         if args.slugs:
             keep = set(args.slugs.split(","))
