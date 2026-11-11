@@ -14,7 +14,7 @@ from eq_biodt.v03.uq import (
 )
 from eq_biodt.v03.uq_inputs import inputs_for
 
-INPUTS = inputs_for()
+INPUTS = inputs_for(release="0.8")
 
 
 def test_ishigami_indices():
@@ -31,10 +31,17 @@ def test_design_deterministic():
 
 def test_closed_gate_is_exact_zero():
     spec = level_of("carbon-fixation", sample="14PRr2")
-    res = run_level(spec, n=32)
+    res = run_level(spec, n=32, release="0.8", closure="mag_only")          # v0.8 closed-world rule
     out = res["outputs"]["c_fixed_upper_bound_g_m2_yr"]
     assert out["mode"] == "deduced" and out["q05"] == out["q95"] == 0.0
     assert out["frac_neg"] == 0.0 and out["frac_zero"] == 1.0 and out["frac_pos"] == 0.0
+
+
+def test_unresolved_candidate_gate_is_an_interval_from_zero():
+    spec = level_of("carbon-fixation", sample="14PRr2")
+    res = run_level(spec, n=8)
+    lo, hi = res["outputs"]["c_fixed_upper_bound_g_m2_yr_low"], res["outputs"]["c_fixed_upper_bound_g_m2_yr"]
+    assert lo["q95"] == 0.0 and hi["q95"] > 0.0
 
 
 def test_refusal_mode_switch():

@@ -146,7 +146,8 @@ BASELINE_PORTS = {f"baseline_{k}": Port(f"baseline_{k}", v.term, v.unit) for k, 
 
 
 def twin_request(forcing: list, *, initial: State | None = None, params: Parameters | None = None, community: dict | None = None,
-                 coupling: str | None = None, data: Path | None = None, intervention: dict | None = None) -> dict:
+                 coupling: str | None = None, data: Path | None = None, intervention: dict | None = None,
+                 closure: str | None = None) -> dict:
     """The twin side of a chain. Defaults reproduce the v0.6 analysis baseline (reproducibility/v06/analyse.py):
     Parameters(k_h2_s=.001, k_co_s=.001), State(1.8 mm, no salt). `intervention` is a base intervention (explicit
     do()s) merged under the values bound from upstream models."""
@@ -155,6 +156,8 @@ def twin_request(forcing: list, *, initial: State | None = None, params: Paramet
         iv["community"] = community
     if coupling is not None:
         iv["coupling"] = coupling
+    if closure is not None:                          # 'reads' (v0.9 default) or 'mag_only' (v0.8 rule)
+        iv["closure"] = closure
     return {"initial": initial or State(1.8), "forcing": forcing, "params": params or Parameters(k_h2_s=.001, k_co_s=.001),
             "data": Path(data or DATA), "intervention": iv}
 
@@ -185,9 +188,13 @@ def check_validity(model: ExternalModel, inputs: dict) -> dict | None:
     return None
 
 
-def gate_derivation(model: ExternalModel, shares: dict) -> str:
-    return (f"q_s({model.gate}) = 0 under the reasoner memberships of the chosen community, so the gate of {model.id} is closed and its "
-            "output is 0 in every admissible regime; absence of entailment is not read as biological absence.")
+def gate_derivation(model: ExternalModel, shares: dict, closure: str = "reads") -> str:
+    if closure == "mag_only":                     # v0.8 wording, kept so v0.7/v0.8 outputs reproduce
+        return (f"q_s({model.gate}) = 0 under the reasoner memberships of the chosen community, so the gate of {model.id} is closed and its "
+                "output is 0 in every admissible regime; absence of entailment is not read as biological absence.")
+    return (f"q_s({model.gate}) = 0 under the reasoner memberships of the chosen community and the closure premise holds (the "
+            f"read-level marker was measured and is zero), so the gate of {model.id} is closed and its output is 0 in every "
+            "admissible regime; absence of entailment is not read as biological absence.")
 
 
 def check_dag(upstream: list, downstream: list, bound: set | None = None) -> None:
@@ -351,7 +358,7 @@ def _evaluate(action: dict, upstream: list, req: dict, downstream: list, consts:
             if shares is None:
                 raise CompositionError(f"{m.id} has gate {m.gate} but the twin request has no community to evaluate it in")
             if shares[m.gate] == 0:
-                der = gate_derivation(m, shares)
+                der = gate_derivation(m, shares, req['intervention'].get('closure', 'reads'))
                 for o in m.outputs:
                     pool[o.name] = _entry(0.0, o, "deduced", (), m.id)
                     records[f"{m.id}:{o.name}"] = {"stage": m.id, "port": o.name, "value": 0.0, "unit": o.unit,
@@ -456,7 +463,7 @@ def run_chain(action: dict, upstream: list, twin_req: dict, downstream: list, sc
                        "intervention": twin["intervention"], "trace": twin["trace"],
                        "checks_passed": all(twin["checks"].values()), "twin_deduced": twin["deduced"],
                        "community": twin["community"], "inoculation": twin["inoculation"],
-                       "gas_uptake": twin["gas_uptake"]}
+                       "gas_uptake": twin["gas_uptake"], "capacity": twin.get("capacity")}
         if keep_twin_result:
             out["twin"]["result"] = twin
     return out

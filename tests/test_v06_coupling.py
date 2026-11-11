@@ -45,7 +45,8 @@ def test_gate_closes_co_for_zero_share_sample_and_contrast_is_exactly_zero():
     sample = closed['co_closed'][0]
     s = comm.carrier_shares(sample)
     assert s['shares']['COCarrierMAG'] == 0 and comm.gamma(s['shares'], 'gate')['co'] == 0
-    r = intervene(State(1.8), DRY, P, {'forcing': {'0': {'water_mm': 12}}, 'community': {'sample': sample}, 'coupling': 'gate'}, DATA)
+    r = intervene(State(1.8), DRY, P, {'forcing': {'0': {'water_mm': 12}}, 'community': {'sample': sample}, 'coupling': 'gate',
+                                       'closure': 'mag_only'}, DATA)          # v0.8 closed-world rule
     assert r['gas_uptake']['co_mol_m2']['baseline'] == 0 and r['gas_uptake']['co_mol_m2']['difference'] == 0
     assert r['gas_uptake']['h2_mol_m2']['difference'] > 0
     d, = r['deduced']
@@ -180,7 +181,7 @@ def test_treatment_versions_and_community_in_compare():
     assert tv['version_relevant'] is True and tv['effect_vs_control_range_mol_m2'][0] <= tv['effect_vs_control_range_mol_m2'][1]
     assert r['community']['mode'] == 'reference'
     closed = comm.closed_gates()['co_closed'][0]
-    gated = compare(State(1.8), scenarios, members, {'sample': closed}, 'gate')
+    gated = compare(State(1.8), scenarios, members, {'sample': closed}, 'gate', closure='mag_only')
     assert gated['community']['gamma']['co'] == 0 and all(p['gamma_co'] == 0 for p in gated['parameters'])
 
 
@@ -192,7 +193,7 @@ def test_api_graph_community_and_version_relevance():
     r = client.post('/v3/version-relevance', json={'target': 'psi', 'outcome': 'J_h2'}).json()
     assert r['relevant'] is True
     body = {'parameters': {'k_h2_s': .001, 'k_co_s': .001}, 'initial': {'water_mm': 1.8}, 'forcing': DRY,
-            'intervention': {'forcing': {'0': {'water_mm': 12}}}, 'community': {'sample': comm.closed_gates()['co_closed'][0]}, 'coupling': 'gate'}
+            'intervention': {'forcing': {'0': {'water_mm': 12}}, 'closure': 'mag_only'}, 'community': {'sample': comm.closed_gates()['co_closed'][0]}, 'coupling': 'gate'}
     out = client.post('/v3/intervene', json=body)
     assert out.status_code == 200 and out.json()['deduced'][0]['gas'] == 'co'
     bad = client.post('/v3/intervene', json={**body, 'intervention': {'forcing': {'0': {'theta': .2}}}, 'community': None, 'coupling': None})

@@ -286,7 +286,7 @@ def exp05_inoculation():
         for mode in ("gate", "proportional"):
             for s in shares:
                 rec, r = level(f"{name}; {mode}; share {s}", {"inoculum_mag_id": mag, "inoculum_share": s}, ["inoculant"],
-                               req(community={"sample": sample}, coupling=mode), [])
+                               req(community={"sample": sample}, coupling=mode, closure="mag_only"), [])
                 rec["case"] = name; rec["coupling"] = mode; rec["share"] = s; rec["sample"] = sample; rec["mag_id"] = mag
                 levels.append(rec); runs.append(r)
     pick = lambda c, m, s: next(l for l in levels if l["case"].startswith(c) and l["coupling"] == m and l["share"] == s)
@@ -339,7 +339,7 @@ def exp06_carbon_fixation_bound():
     levels, runs = [], []
     for sname, fc in scen.items():
         for sample in (zero, pos):
-            rec, r = level(f"{sname}; {sample}", {}, [], req(fc, community={"sample": sample}, coupling="gate"), downs)
+            rec, r = level(f"{sname}; {sample}", {}, [], req(fc, community={"sample": sample}, coupling="gate", closure="mag_only"), downs)
             k = rec["downstream"]["knallgas_carbon_fixation"]
             ann = lambda w: None if w is None else xm.annualise(w, DAYS)
             c_ug = k["c_fixed_upper_bound_ug_m2"]

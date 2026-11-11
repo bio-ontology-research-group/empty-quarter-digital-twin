@@ -28,7 +28,7 @@ def enumerate_tasks(n: int = 1024, chunk_rows: int = 2000) -> list[dict]:
     for slug, q in QUESTIONS.items():
         for s_idx, s in enumerate(q.series):
             for l_idx, spec in enumerate(s.levels):
-                inps = inputs_for_spec(spec)
+                inps = inputs_for_spec(spec, release="0.8")
                 d = len(inps)
                 total_rows = n * (d + 5)
                 chunk = 0

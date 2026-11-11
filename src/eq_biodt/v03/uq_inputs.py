@@ -26,12 +26,13 @@ _PARAM_CACHE: dict[str, dict[str, dict]] = {}
 @dataclass(frozen=True)
 class Input:
     name: str
-    kind: Literal["constant", "parameter"]
+    kind: Literal["constant", "parameter", "scenario"]
     dist: str
     low: float
     value: float
     high: float
     status: str
+    knots: tuple = ()          # empirical quantiles p05, p25, p50, p75, p95 (dist 'empirical' only)
 
 
 def load_parameter_ranges(path: Path | None = None) -> dict[str, dict]:

@@ -37,12 +37,12 @@ def run_task(tasks: list[dict] | Path | str, task_index: int, out_dir: Path | st
     q = QUESTIONS[slug]
     s = next(sr for sr in q.series if sr.id == series_id)
     spec = s.levels[level_idx]
-    inputs = inputs_for_spec(spec)
+    inputs = inputs_for_spec(spec, release="0.8")
     seed = task_seed(level_seed_key(slug, series_id, level_idx))
 
     all_rows = design(inputs, n, seed)
     chunk_rows = all_rows[start:stop]
-    outputs = evaluate_rows(spec, inputs, chunk_rows)
+    outputs = evaluate_rows(spec, inputs, chunk_rows, closure="mag_only")
 
     payload = {
         "key": t["key"],

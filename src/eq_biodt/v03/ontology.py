@@ -140,9 +140,9 @@ UNDECLARED_MAPS = {
 }
 
 COMPARTMENT_CLASSES = {
-    "SurfaceSoilCompartment": ("surface soil sampling compartment", "Surface soil sampled at the transect ('Surface' compartment in sample_evidence.tsv)."),
-    "DeepSoilCompartment": ("deep soil sampling compartment", "Deeper soil sampled at the transect ('Deep' compartment in sample_evidence.tsv)."),
-    "PlantRootCompartment": ("plant root sampling compartment", "Plant root and adhering rhizosphere material sampled at the transect ('PlantRoot' compartment in sample_evidence.tsv)."),
+    "SurfaceSoilCompartment": ("surface soil sampling compartment", "Bulk surface soil sampled at the transect (stable code 'Surface' in sample_evidence.tsv)."),
+    "DeepSoilCompartment": ("shallow subsurface soil sampling compartment", "Bulk subsurface soil at nominal 5-10 cm depth sampled at the transect (stable code 'Deep' in sample_evidence.tsv); 'shallow subsurface' in the companion data descriptor and ecology paper."),
+    "PlantRootCompartment": ("root-adjacent soil sampling compartment", "Subsurface soil (nominal 5-10 cm) collected near plant roots, distance to the root not recorded (stable code 'PlantRoot' in sample_evidence.tsv); not a defined rhizosphere, as in the companion data descriptor."),
 }
 
 # (rak term, relation, target local name (obo/sio), expected OLS label, namespace)
@@ -170,9 +170,8 @@ _MAPPINGS_RAW = [
     ("RAK_FLUX_CO_OXIDATION_POWER", "rak:measuredEntity", "CHEBI_16526", "carbon dioxide"),
     ("OsmoticPotentialAssumption", "skos:relatedMatch", "CHEBI_26710", "sodium chloride"),
     ("SurfaceSoilCompartment", "skos:relatedMatch", "ENVO_00001998", "soil"),
-    ("SurfaceSoilCompartment", "skos:relatedMatch", "ENVO_01000017", "sand"),
     ("DeepSoilCompartment", "skos:relatedMatch", "ENVO_00001998", "soil"),
-    ("PlantRootCompartment", "skos:relatedMatch", "ENVO_00005801", "rhizosphere"),
+    ("PlantRootCompartment", "skos:relatedMatch", "ENVO_00001998", "soil"),
     ("BulkDensityAssumption", "skos:relatedMatch", "ENVO_00010005", "soil bulk density"),
     ("VolumetricWaterContentEndpoint", "skos:relatedMatch", "ENVO_09000026", "concentration of liquid water in soil"),
     ("MeasuredQuantity", "SubClassOf", "SIO_000070", "measurement value"),
@@ -257,7 +256,18 @@ def class_annotations() -> dict:
         "ThreeGeneCBBMAG": ("three-gene CBB screen MAG", "A MAG encoding RuBisCO, phosphoribulokinase and K01602 (RuBisCO small subunit)."),
         "CBBCompleteMAG": ("complete CBB (11-step) MAG", "A MAG encoding at least one KO for each of the 11 CBB steps; a genomic-capacity screen, not evidence of operation."),
         "H2AutotrophicCandidateMAG": ("H2-autotrophic candidate MAG", "A MAG that is an H2 carrier and encodes all 11 CBB steps; a candidate defined by gene content, not demonstrated autotrophy."),
-        "HighQualityH2AutotrophicCandidateMAG": ("high-quality H2-autotrophic candidate MAG", "An H2-autotrophic candidate MAG with completeness >= 90% and contamination < 5%."),
+        "HighQualityH2AutotrophicCandidateMAG": ("H2-autotrophic candidate MAG with completeness >= 90% and contamination < 5%", "An H2-autotrophic candidate MAG with CheckM completeness >= 90% and contamination < 5% (stable IRI); a completeness/contamination screen only, not the MIMAG high-quality tier (rRNA and tRNA criteria are not applied)."),
+        "H2Group1lCarrierMAG": ("[NiFe] group 1l hydrogenase carrier MAG", "A MAG carrying a [NiFe] group 1l hydrogenase marker (genomic capacity only); subclass of H2 carrier MAG."),
+        "H2Group1hCarrierMAG": ("[NiFe] group 1h hydrogenase carrier MAG", "A MAG carrying a [NiFe] group 1h hydrogenase marker (genomic capacity only); subclass of H2 carrier MAG."),
+        "H2Group2aCarrierMAG": ("[NiFe] group 2a hydrogenase carrier MAG", "A MAG carrying a [NiFe] group 2a hydrogenase marker (genomic capacity only); subclass of H2 carrier MAG."),
+        "CommunityCapacityState": ("community capacity state", "State of a gated capacity (H2 or CO uptake) in one sampled community: open, closed or unresolved. Pairwise disjoint subclasses."),
+        "EntailedCarrierCommunity": ("community with an entailed carrier genome", "A community whose mapped reference MAGs include at least one reasoner-entailed member of the carrier class (open-world: entailment is positive evidence)."),
+        "NoEntailedCarrierCommunity": ("community without an entailed carrier genome", "A community in which no mapped reference MAG is entailed to be a carrier. Asserted from outside the reasoner by a closed-world count over its output; it says nothing about genomes outside the catalogue."),
+        "ReadMarkerDetectedCommunity": ("community with marker reads", "A community whose read-level marker screen (genome equivalents, 60% identity floor, independent of the MAG catalogue) is positive for the carrier marker."),
+        "ReadMarkerAbsentCommunity": ("community without marker reads", "A community whose read-level marker screen was measured and is zero. This is the closure premise: only with it may a capacity be set to exactly zero."),
+        "OpenCapacityGate": ("open capacity gate", "A carrier genome is entailed in the community; the community factor is positive."),
+        "ClosedCapacityGate": ("closed capacity gate", "No carrier genome is entailed AND the read-level marker was measured as zero (closure premise); the community factor and uptake are exactly zero."),
+        "UnresolvedCapacity": ("capacity detected in reads, carrier genome unresolved", "No carrier genome is entailed but marker reads are present; the community factor is an interval from zero to an upper bound from the cohort relation between read-level genome equivalents and the MAG-derived share. Absence of entailment is not absence of capacity."),
         "DualH2COAutotrophicCandidateMAG": ("dual H2/CO autotrophic candidate MAG", "An H2-autotrophic candidate MAG that also carries a form I CO dehydrogenase marker."),
         "ConflatedObservationProbe": ("conflated observation probe", "Test class used to show that two disjoint endpoints cannot be conflated (unsatisfiable by design)."),
     }
@@ -406,6 +416,31 @@ def _tbox_lines(annotations: bool = True) -> list[str]:
         "EquivalentClasses(rak:H2CarrierMAG ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_TOTAL_H2ASE))",
         "Declaration(Class(rak:COCarrierMAG))",
         "EquivalentClasses(rak:COCarrierMAG ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_COXL_FORMI))",
+        # v0.9: hydrogenase groups as carrier subclasses (one uptake pathway in the process model)
+        "Declaration(Class(rak:H2Group1lCarrierMAG))",
+        "EquivalentClasses(rak:H2Group1lCarrierMAG ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1L))",
+        "Declaration(Class(rak:H2Group1hCarrierMAG))",
+        "EquivalentClasses(rak:H2Group1hCarrierMAG ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_1H))",
+        "Declaration(Class(rak:H2Group2aCarrierMAG))",
+        "EquivalentClasses(rak:H2Group2aCarrierMAG ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_HYDB_2A))",
+        # v0.9: three-valued community capacity states. The zero (closed gate) needs a closure premise that is
+        # asserted only with read-level support; absence of entailment alone (open world) gives 'unresolved'.
+        "Declaration(Class(rak:CommunityCapacityState))",
+        "Declaration(Class(rak:EntailedCarrierCommunity))",
+        "Declaration(Class(rak:NoEntailedCarrierCommunity))",
+        "Declaration(Class(rak:ReadMarkerDetectedCommunity))",
+        "Declaration(Class(rak:ReadMarkerAbsentCommunity))",
+        "DisjointClasses(rak:EntailedCarrierCommunity rak:NoEntailedCarrierCommunity)",
+        "DisjointClasses(rak:ReadMarkerDetectedCommunity rak:ReadMarkerAbsentCommunity)",
+        "Declaration(Class(rak:OpenCapacityGate))",
+        "Declaration(Class(rak:ClosedCapacityGate))",
+        "Declaration(Class(rak:UnresolvedCapacity))",
+        "EquivalentClasses(rak:OpenCapacityGate rak:EntailedCarrierCommunity)",
+        "EquivalentClasses(rak:ClosedCapacityGate ObjectIntersectionOf(rak:NoEntailedCarrierCommunity rak:ReadMarkerAbsentCommunity))",
+        "EquivalentClasses(rak:UnresolvedCapacity ObjectIntersectionOf(rak:NoEntailedCarrierCommunity rak:ReadMarkerDetectedCommunity))",
+        "SubClassOf(rak:OpenCapacityGate rak:CommunityCapacityState)",
+        "SubClassOf(rak:ClosedCapacityGate rak:CommunityCapacityState)",
+        "SubClassOf(rak:UnresolvedCapacity rak:CommunityCapacityState)",
     ])
     for ko in ALL_CBB_KOS:
         lines.append(f"Declaration(Class(kegg:{ko}))")
@@ -512,17 +547,43 @@ def explain_mag_entailment(mag: pd.DataFrame, mag_id: str, target_class: str, tm
     lines = _tbox_lines(annotations=False)
     lines.extend(_mag_axiom_lines(row.iloc[0]))
     lines.append(")")
-    focal_path = tmp_dir / f"explain_{mag_id}_{target_class}.ofn"
-    focal_path.write_text("\n".join(lines) + "\n")
-    res = subprocess.run(
-        [
-            str(km), "explain", "--max-checks", "2048",
-            str(focal_path), "subclass",
-            f"{RAK}MAG_{mag_id}", f"{RAK}{target_class}",
-        ],
-        capture_output=True, text=True, check=True,
-    )
-    return json.loads(res.stdout)
+    text = "\n".join(lines) + "\n"
+    return _km_explain_cached(text, tmp_dir / f"explain_{mag_id}_{target_class}.ofn",
+                              ["explain", "--max-checks", "2048", "{path}", "subclass", f"{RAK}MAG_{mag_id}", f"{RAK}{target_class}"])
+
+
+def _km_explain_cached(text: str, path: Path, args: list[str], retries: int = 2) -> dict:
+    """Run `km explain` on `text` written to `path`; cache by content digest and surface stderr on failure.
+
+    EQ_BIODT_KM_CACHE (a directory) enables the content-addressed cache: the same focal ontology, arguments and pinned
+    reasoner give the same justification, so a rerun after an unchanged TBox costs no reasoner call. Transient
+    failures (for example 'Cannot allocate memory' on a loaded machine) are retried."""
+    key = hashlib.sha256((KM_SHA256 + "\0" + " ".join(args) + "\0" + text).encode()).hexdigest()
+    cache = os.environ.get("EQ_BIODT_KM_CACHE")
+    if cache:
+        hit = Path(cache) / f"{key}.json"
+        if hit.exists():
+            return json.loads(hit.read_text())
+    path.write_text(text)
+    cmd = [str(find_km()), *[a.replace("{path}", str(path)) for a in args]]
+    for attempt in range(retries + 1):
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0:
+            break
+        if attempt == retries:
+            raise RuntimeError(f"km explain failed ({res.returncode}) for {path.name}: {res.stderr.strip()[-2000:]}")
+        time.sleep(2 * (attempt + 1))
+    out = json.loads(res.stdout)
+    if cache:
+        Path(cache).mkdir(parents=True, exist_ok=True)
+        tmp = Path(cache) / f".{key}.{os.getpid()}.tmp"
+        tmp.write_text(res.stdout)
+        tmp.replace(Path(cache) / f"{key}.json")
+    try:
+        path.unlink()
+    except OSError:
+        pass
+    return out
 
 
 def explain_endpoint_conflict(endpoint_a: str, endpoint_b: str, tmp_dir: Path) -> dict:
@@ -744,6 +805,9 @@ def evaluate_ontology_reasoning(mag: pd.DataFrame, panel: pd.DataFrame, ofn_path
         "CBBCompleteMAG": entailed_mags("CBBCompleteMAG"),
         "H2CarrierMAG": entailed_mags("H2CarrierMAG"),
         "COCarrierMAG": entailed_mags("COCarrierMAG"),
+        "H2Group1lCarrierMAG": entailed_mags("H2Group1lCarrierMAG"),
+        "H2Group1hCarrierMAG": entailed_mags("H2Group1hCarrierMAG"),
+        "H2Group2aCarrierMAG": entailed_mags("H2Group2aCarrierMAG"),
         "H2AutotrophicCandidateMAG": entailed_mags("H2AutotrophicCandidateMAG"),
         "HighQualityH2AutotrophicCandidateMAG": entailed_mags("HighQualityH2AutotrophicCandidateMAG"),
         "DualH2COAutotrophicCandidateMAG": entailed_mags("DualH2COAutotrophicCandidateMAG"),
@@ -757,6 +821,9 @@ def evaluate_ontology_reasoning(mag: pd.DataFrame, panel: pd.DataFrame, ofn_path
         "CBBCompleteMAG": set(mag.loc[mag.cbb_all_steps_detected, "rep"]),
         "H2CarrierMAG": set(mag.loc[mag.h2_carrier_union, "rep"]),
         "COCarrierMAG": set(mag.loc[mag.co_form1, "rep"]),
+        "H2Group1lCarrierMAG": set(mag.loc[mag.h2_1l, "rep"]),
+        "H2Group1hCarrierMAG": set(mag.loc[mag.h2_1h, "rep"]),
+        "H2Group2aCarrierMAG": set(mag.loc[mag.h2_2a, "rep"]),
         "H2AutotrophicCandidateMAG": set(mag.loc[mag.h2_cbb_all_steps, "rep"]),
         "HighQualityH2AutotrophicCandidateMAG": set(mag.loc[mag.h2_cbb_quality_90_5, "rep"]),
         "DualH2COAutotrophicCandidateMAG": set(mag.loc[mag.h2_cbb_all_steps & mag.co_form1, "rep"]),
@@ -767,7 +834,7 @@ def evaluate_ontology_reasoning(mag: pd.DataFrame, panel: pd.DataFrame, ofn_path
 
     # Extract subset-minimal explanation on the first candidate MAG in lexical order
     first_candidate = sorted(entailed["H2AutotrophicCandidateMAG"])[0]
-    with tempfile.TemporaryDirectory(prefix="reason-", dir=ofn_path.parent) as work:
+    with tempfile.TemporaryDirectory(prefix="reason-", dir=os.environ.get("EQ_BIODT_REASONER_WORKDIR") or ofn_path.parent) as work:
         mag_exp = explain_mag_entailment(mag, first_candidate, "H2AutotrophicCandidateMAG", Path(work))
         conflict_exp = explain_endpoint_conflict("GenomicCapacityEndpoint", "MappedReadCompositionEndpoint", Path(work))
 
@@ -778,10 +845,15 @@ def evaluate_ontology_reasoning(mag: pd.DataFrame, panel: pd.DataFrame, ofn_path
 
     just = mag_exp["justifications"][0]
     conflict_just = conflict_exp["justifications"][0]
-    with tempfile.TemporaryDirectory(prefix="reason-", dir=ofn_path.parent) as work:
+    # EQ_BIODT_REASONER_WORKDIR puts the reasoner's scratch files on fast (node-local) storage; the justification step
+    # spawns km once per candidate and is disk-bound on shared spinning disks. EQ_BIODT_KM_WORKERS sets its threads.
+    workdir = os.environ.get("EQ_BIODT_REASONER_WORKDIR") or str(ofn_path.parent)
+    Path(workdir).mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="reason-", dir=workdir) as work:
         observation = build_observation_table(Path(work))
-        # Exhaustive justification extraction (~3 min with 8 workers) only for the shipped data/ontology layout.
-        justifications = extract_justifications(mag, entailed, Path(work)) if ofn_path.parent.name == "ontology" else None
+        # Exhaustive justification extraction only for the shipped data/ontology layout.
+        justifications = (extract_justifications(mag, entailed, Path(work), workers=int(os.environ.get("EQ_BIODT_KM_WORKERS", "8")))
+                          if ofn_path.parent.name == "ontology" else None)
 
     # Semantic ablations & genome-linkage vs marginal interval analysis on the 551 samples
     rbcl_h2_mags = entailed["RuBisCOMAG"] & entailed["H2CarrierMAG"]

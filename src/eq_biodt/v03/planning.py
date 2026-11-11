@@ -58,8 +58,9 @@ def parameter_ensemble(base: Parameters) -> list[Parameters]:
 
 
 def compare(initial: State, scenarios: list[dict], members: list[Parameters],
-            community: dict | None = None, coupling: str | None = None) -> dict:
-    factors = community_factors(community, coupling)
+            community: dict | None = None, coupling: str | None = None, closure: str = "reads") -> dict:
+    """Unresolved capacity (no carrier MAG, marker reads present) is evaluated at the upper end of its interval."""
+    factors = community_factors(community, coupling, closure)
     if factors["community"]:
         members = [replace(m, gamma_h2=factors["gamma"]["h2"], gamma_co=factors["gamma"]["co"]) for m in members]
     if not scenarios or not members:

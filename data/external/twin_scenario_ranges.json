@@ -1,0 +1,167 @@
+{
+ "schema": "eq-biodt twin scenario ranges v1",
+ "note": "Scenario settings of the 14-day question baseline as sampled inputs (v0.9). Ranges are p05-p95 of site-visit measurements or reanalysis at the sampled sites; reference_value is the v0.8 setting.",
+ "source_sha256": "b6e981b16bc0107bc7b01b2874f194c84eba5a941be37c3230c848bc22f9bd5d",
+ "inputs": [
+  {
+   "id": "temp_c",
+   "dist": "empirical",
+   "unit": "degC",
+   "low": 17.025,
+   "value": 30.3,
+   "high": 39.4,
+   "quantiles": {
+    "p05": 17.025,
+    "p25": 23.3,
+    "p50": 30.3,
+    "p75": 35.7,
+    "p95": 39.4
+   },
+   "status": "reanalysis_at_sites",
+   "reference_value": 25.0,
+   "meaning": "Soil temperature of the 14-day scenario (constant over the window)",
+   "source": {
+    "registry": "data/external/scenario_ranges.json",
+    "id": "temp_c_reanalysis_daily_mean_2m",
+    "detail": "companion metadata/climate/daily_weather_canonical.tsv, column Mean_Temp_C (Open-Meteo archive variable temperature_2m_mean per metadata/climate/climate_acquisition_frozen.json); DP citation: openmeteo, 'Open-Meteo: free weather API', https://open-meteo.com/, 2024 (sn-bibliography.bib); descriptor 02_methods.tex:202"
+   },
+   "note": "Sampled from temp_c_reanalysis_daily_mean_2m (year-round daily series; visit air temperatures are daytime and are a check only). Open-Meteo archive DAILY MEAN 2 m air temperature (24 h mean, day and night) over 66 sites x full years 2022-2025 (site-days pooled, not independent). The model behind Open-Meteo is not recorded in the file (climate_acquisition_frozen.json 'unrecoverable': model/dataset version); a sibling file outside this repo and the companion repo states the frozen record is Open-Meteo 'best_match', which blends ERA5 with ECMWF IFS (INFERRED, /home/leechuck/Documents/papers/empty-quarter-mags/lifeonair/code/fetch_era5_2025.py). So this is NOT pure ERA5. Air, not soil; daily mean (lower than daytime visit values)."
+  },
+  {
+   "id": "evaporation_mm",
+   "dist": "empirical",
+   "unit": "mm/day",
+   "low": 1.0,
+   "value": 1.0,
+   "high": 1.0,
+   "quantiles": {
+    "p05": 1.0,
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 1.0,
+    "p95": 1.0
+   },
+   "status": "not_available",
+   "reference_value": 1.0,
+   "meaning": "Prescribed evaporative demand (placeholder until a reanalysis ET0 entry exists)",
+   "source": {
+    "registry": "data/external/scenario_ranges.json",
+    "id": "evaporation_mm_day",
+    "detail": ""
+   },
+   "note": "PLACEHOLDER: no evaporation entry is available yet; held at the v0.8 value and not sampled."
+  },
+  {
+   "id": "psi_air_dry_mpa",
+   "dist": "empirical",
+   "unit": "MPa",
+   "low": -301.4947058304201,
+   "value": -227.29137965860076,
+   "high": -125.95608846009924,
+   "quantiles": {
+    "p05": -301.4947058304201,
+    "p25": -258.02218415741714,
+    "p50": -227.29137965860076,
+    "p75": -190.9079083499394,
+    "p95": -125.95608846009924
+   },
+   "status": "derived_from_measurement",
+   "reference_value": null,
+   "meaning": "Water potential of air at the measured relative humidity and temperature (Kelvin); the soil starts in vapour equilibrium with it, converted to water through the run's own retention curve",
+   "source": {
+    "registry": "data/external/scenario_ranges.json",
+    "id": "psi_air_dry_mpa",
+    "detail": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; columns temperature_c, relative_humidity_pct; formula constants R from src/eq_biodt/v03/process.py:212, Vw=1.8e-5 m3/mol"
+   },
+   "note": "reference_value null: the v0.8 reference starts from a fixed 1.8 mm instead. psi = (R*T/Vw)*ln(RH/100), per visit with that visit's air temperature (T in K), in MPa; visits having both T and RH. Equilibrium water potential of the air, used as an air-dry soil potential (matric+osmotic total) ONLY IF the soil equilibrates with ambient air (INFERRED, not measured; soil moisture was not measured). Vw is a physical constant not read from a file (sensitivity +-0.4 % for 18.0-18.07 cm3/mol). Model dry threshold is -70 to -100 MPa, i.e. RH about 61-50 % at 35 C. 'low' is the most negative."
+  },
+  {
+   "id": "surface_pressure_hpa",
+   "dist": "empirical",
+   "unit": "hPa",
+   "low": 920.0,
+   "value": 972.0,
+   "high": 994.0,
+   "quantiles": {
+    "p05": 920.0,
+    "p25": 948.0,
+    "p50": 972.0,
+    "p75": 986.0,
+    "p95": 994.0
+   },
+   "status": "measured_at_site_visits",
+   "reference_value": null,
+   "meaning": "Station air pressure; atmospheric H2 and CO concentrations scale as P/T at constant mole fraction",
+   "source": {
+    "registry": "data/external/scenario_ranges.json",
+    "id": "surface_pressure_hpa",
+    "detail": "companion empty-quarter-ecology-data/metadata/environmental/environmental_measurements_curated.tsv ; DP citation: descriptor 02_methods.tex:64 (no instrument named; 'We recorded air temperature, atmospheric pressure, and relative humidity during site visits'); Table env_table.tex; column pressure_mbar (field logs in hPa = mbar; DP multiplies by 100 to Pa)"
+   },
+   "note": "reference_value null: the v0.8 concentrations correspond to 996.2 hPa at 25 C. Station air pressure at visits, Trips 1, 3, 5 only (Trips 2 and 4 missing, so no coverage of the hottest campaigns); instrument unnamed. Pressure depends on altitude (73-975 m)."
+  },
+  {
+   "id": "event_mm",
+   "dist": "empirical",
+   "unit": "mm",
+   "low": 2.5,
+   "value": 5.4,
+   "high": 25.9,
+   "quantiles": {
+    "p05": 2.5,
+    "p25": 3.5,
+    "p50": 5.4,
+    "p75": 9.2,
+    "p95": 25.9
+   },
+   "status": "reanalysis_at_sites",
+   "reference_value": 12.0,
+   "meaning": "Depth of the single rain event on day 1, from observed wet days at or above 2.34 mm (the depth that lifts the reference layer above the activation threshold)",
+   "source": {
+    "registry": "data/external/scenario_ranges.json",
+    "id": "rain_daily_mm_openmeteo",
+    "detail": "companion metadata/climate/daily_weather_canonical.tsv, column Precip_mm (identical to Rain_mm in all rows); dataset citation (descriptor): openmeteo, https://open-meteo.com/ (2024); descriptor 02_methods.tex:202"
+   },
+   "note": "Wet-day amounts >= 2.34 mm, Open-Meteo archive precipitation_sum (all 66 sites). Daily precipitation, Open-Meteo archive, 66 sites x 2022-2025 (site-days pooled; spatially and serially correlated). Reanalysis grid-cell value, not gauge; a desert point value differs from the site by km-scale convective rain. value is the median over ALL days (zero), so use extra.wet_day_amount quantiles for the event-size distribution. Model/version unrecoverable and the default best-match model changes over time (re-query not reproducible, per the sibling file named in temp_c_reanalysis_daily_mean_2m). Proxy for event depth and frequency feeding the 12 mm baseline event.",
+   "occurrence": {
+    "fraction_of_site_days_ge_12mm": 0.0013585547466450957,
+    "fraction_of_site_days_ge_2p34mm": 0.008306888183684899,
+    "site_days_ge_12mm": 131,
+    "site_days": 96426,
+    "product": "Open-Meteo archive precipitation_sum (all 66 sites)"
+   },
+   "role": "primary"
+  },
+  {
+   "id": "event_mm_nasapower",
+   "dist": "empirical",
+   "unit": "mm",
+   "low": 2.4655,
+   "value": 3.885,
+   "high": 9.18,
+   "quantiles": {
+    "p05": 2.4655,
+    "p25": 2.96,
+    "p50": 3.885,
+    "p75": 5.26,
+    "p95": 9.18
+   },
+   "status": "reanalysis_at_sites",
+   "reference_value": 12.0,
+   "meaning": "Depth of the single rain event on day 1, from observed wet days at or above 2.34 mm (the depth that lifts the reference layer above the activation threshold)",
+   "source": {
+    "registry": "data/external/scenario_ranges.json",
+    "id": "rain_daily_mm_nasapower",
+    "detail": "companion metadata/climate/nasa_power_daily_precipitation.tsv.gz column Precip_mm (manifest: parameter PRECTOTCORR, mm/day); descriptor 02_methods.tex:204; NASA POWER dataset citation: NOT given in the descriptor text or its bibliography (grep of sn-bibliography.bib finds no POWER entry); pointer only: https://power.larc.nasa.gov/ (from rain_event_product_exposures.manifest.json)"
+   },
+   "note": "Wet-day amounts >= 2.34 mm, NASA POWER PRECTOTCORR (sites 1-60). Daily bias-corrected precipitation (PRECTOTCORR; IMERG/MERRA-2 based, INFERRED from product name, not stated in files) at sites 1-60 for 2022-2025. Request metadata not preserved (manifest: original_request_metadata_status not_preserved_with_source_csv).",
+   "occurrence": {
+    "fraction_of_site_days_ge_12mm": 0.0003992699064567648,
+    "fraction_of_site_days_ge_2p34mm": 0.01587953456536619,
+    "site_days_ge_12mm": 35,
+    "site_days": 87660,
+    "product": "NASA POWER PRECTOTCORR (sites 1-60)"
+   },
+   "role": "sensitivity (second rain product)"
+  }
+ ]
+}

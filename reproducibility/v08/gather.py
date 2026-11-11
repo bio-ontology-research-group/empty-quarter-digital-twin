@@ -59,7 +59,7 @@ def _gather_docs(raw_dir: Path | str, boot: int = 500) -> dict[str, dict]:
         q = QUESTIONS[slug]
         s = next(sr for sr in q.series if sr.id == series_id)
         spec = s.levels[level_idx]
-        inputs = inputs_for_spec(spec)
+        inputs = inputs_for_spec(spec, release="0.8")
         d = len(inputs)
         expected_total = n * (d + 5)
 
@@ -83,7 +83,7 @@ def _gather_docs(raw_dir: Path | str, boot: int = 500) -> dict[str, dict]:
         all_keys = [k for k in full_outputs[0] if not k.startswith("__")] if full_outputs else list(q.headline)
         headline = list(dict.fromkeys([*q.headline, *all_keys]))
         analysed = analyse(inputs, n, full_outputs, headline, boot=boot, seed=seed)
-        central = evaluate(spec, keep_twin_result=False)
+        central = evaluate(spec, closure="mag_only", keep_twin_result=False)
 
         by_slug.setdefault(slug, {})[(series_id, level_idx)] = {
             "level": level_idx,

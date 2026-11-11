@@ -121,7 +121,7 @@ def _spy(calls):
 
 def test_closed_gate_gives_deduced_zero_and_does_not_call_fn():
     calls = []
-    req = twin_request(WET, community={"sample": "51PRr3"}, coupling="gate")      # H2 autotroph share is 0 in this sample
+    req = twin_request(WET, community={"sample": "51PRr3"}, coupling="gate", closure="mag_only")      # H2 autotroph share is 0 in this sample
     assert comm.carrier_shares("51PRr3")["shares"]["H2AutotrophicCandidateMAG"] == 0
     r = run_chain({}, [], req, [_spy(calls)])
     o = r["outputs"]["knallgas_carbon_fixation:co2_fixed_upper_bound_mol_m2"]
@@ -274,7 +274,7 @@ def test_inoculate_validation_and_zero_share():
 
 
 def test_intervene_with_inoculation_shows_gate_opening():
-    r = intervene(State(1.8), WET, P, {"community": {"sample": "51PRr3"}, "coupling": "gate",
+    r = intervene(State(1.8), WET, P, {"community": {"sample": "51PRr3"}, "coupling": "gate", "closure": "mag_only",
                                        "inoculation": {"mag_id": CO_MAG, "share": 0.01}}, DATA)
     assert r["inoculation"]["gate_opened"] == {"h2": False, "co": True}
     assert r["gas_uptake"]["co_mol_m2"]["baseline"] == 0.0 and r["gas_uptake"]["co_mol_m2"]["intervened"] > 0
@@ -282,11 +282,17 @@ def test_intervene_with_inoculation_shows_gate_opening():
     assert all(r["checks"].values()) and not any(d["gas"] == "co" for d in r["deduced"])
     with pytest.raises(ValueError, match="needs a community"):
         intervene(State(1.8), WET, P, {"inoculation": {"mag_id": CO_MAG, "share": 0.01}}, DATA)
+    # v0.9: 51PRr3 has form-I coxL reads, so its CO capacity is unresolved; the baseline is the interval [0, upper]
+    r9 = intervene(State(1.8), WET, P, {"community": {"sample": "51PRr3"}, "coupling": "gate",
+                                        "inoculation": {"mag_id": CO_MAG, "share": 0.01}}, DATA)
+    lo, hi = r9["capacity"]["co"]["uptake_mol_m2"]["baseline"]
+    assert r9["capacity"]["co"]["state"] == "unresolved" and lo == 0.0 and hi > 0.0
+    assert r9["capacity"]["co"]["uptake_mol_m2"]["difference"][0] > 0.0      # low end: the inoculum opens the gate
 
 
 def test_inoculation_chain_and_already_open_sample():
     r = run_chain({"inoculum_mag_id": CO_MAG, "inoculum_share": 0.01}, [M["inoculant"]],
-                  twin_request(WET, community={"sample": "51PRr3"}, coupling="gate"), [M["co_oxidation_carbon_balance"]])
+                  twin_request(WET, community={"sample": "51PRr3"}, coupling="gate", closure="mag_only"), [M["co_oxidation_carbon_balance"]])
     assert r["twin"]["inoculation"]["gate_opened"]["co"] is True
     assert r["outputs"]["twin:co_uptake_mol_m2"]["value"] > 0
     assert r["outputs"]["co_oxidation_carbon_balance:net_atmospheric_c_change_mol_m2"]["value"] == 0.0

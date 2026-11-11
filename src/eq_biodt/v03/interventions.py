@@ -22,7 +22,7 @@ from .process import Parameters, State, simulate
 FORCING_TARGETS = {'water_mm', 'nacl_mol_l', 'evaporation_mm', 'temp_c', 'h2_mol_m3', 'co_mol_m3'}
 PARAMETER_TARGETS = {'porosity', 'psi_entry_mpa', 'retention_b'}
 STATE_TARGETS = {'water_mm', 'nacl_mol_m2', 'theta', 'psi_mpa'}
-TOP_KEYS = {'forcing', 'parameters', 'state', 'community', 'coupling', 'inoculation'}
+TOP_KEYS = {'forcing', 'parameters', 'state', 'community', 'coupling', 'inoculation', 'closure'}
 
 
 def fingerprint(value):
@@ -108,21 +108,61 @@ def _arm_checks(arm: str, result: dict, p: Parameters) -> dict:
     }
 
 
-def community_factors(community: dict | None, coupling: str | None) -> dict:
-    """Resolve the evidence-selecting community and coupling mode to gamma (conditioning, not intervention)."""
+def community_factors(community: dict | None, coupling: str | None, closure: str = 'reads', end: str = 'high') -> dict:
+    """Resolve the evidence-selecting community and coupling mode to gamma (conditioning, not intervention).
+
+    Every gated class has a three-valued capacity state (community.state_of). For an 'unresolved' class the share is an
+    interval [0, upper]; `end` selects the end used for gamma ('high' or 'low'). 'low' is the MAG-level share."""
     if community is None:
         if coupling not in (None, 'reference'):
             raise ValueError(f'Coupling mode {coupling!r} needs a community (sample or site visit)')
-        return {'mode': 'reference', 'community': None, 'gamma': {'h2': 1., 'co': 1.}, 'shares': None, 'samples': [], 'provenance': None}
+        return {'mode': 'reference', 'community': None, 'gamma': {'h2': 1., 'co': 1.}, 'shares': None, 'samples': [],
+                'provenance': None, 'state': None, 'closure': closure, 'end': end, 'mag_shares': None}
     mode = coupling or 'gate'
     s = comm.carrier_shares(community=community)
-    return {'mode': mode, 'community': community, 'gamma': comm.gamma(s['shares'], mode), 'shares': s['shares'],
-            'samples': s['samples'],
+    res = comm.resolved_shares(s['shares'], comm.read_markers(community=community), closure)
+    shares = res[end]
+    return {'mode': mode, 'community': community, 'gamma': comm.gamma(shares, mode), 'shares': shares,
+            'mag_shares': s['shares'], 'samples': s['samples'], 'state': res['state'], 'closure': closure, 'end': end,
             'provenance': {k: s[k] for k in ('evidence_sha256', 'ontology_sha256', 'read_mapping_sha256')}}
 
 
 def intervene(initial: State, forcing: list[dict], p: Parameters, intervention: dict, data: Path) -> dict:
-    """Replace selected inputs, prescribed soil properties or causal states in the intervened arm only."""
+    """Replace selected inputs, prescribed soil properties or causal states in the intervened arm only.
+
+    With a community whose gated class is 'unresolved' (no carrier MAG entailed, marker reads present) the twin is
+    evaluated at both ends of the community-factor interval; the returned regimes are the upper end and the block
+    'capacity' gives the [low, high] uptake per gas. Closed gates (closure premise licensed) give the deduced zero."""
+    if not isinstance(intervention, dict):
+        raise ValueError('Intervention must be an object')
+    closure = intervention.get('closure', 'reads')
+    if closure not in comm.CLOSURE_RULES:
+        raise ValueError(f'closure must be one of {list(comm.CLOSURE_RULES)}')
+    high = _intervene_end(initial, forcing, p, intervention, data, closure, 'high')
+    states = high['community']['state']
+    if not states:
+        high['capacity'] = None
+        return high
+    unresolved = sorted(cls for cls, st in states.items() if st == 'unresolved')
+    low = _intervene_end(initial, forcing, p, intervention, data, closure, 'low') if unresolved else high
+    cap = {}
+    for g, cls in comm.GAS_CLASS.items():
+        key = g + '_mol_m2'
+        cap[g] = {'state': states[cls], 'label': comm.STATE_LABELS[states[cls]], 'class': cls,
+                  'gamma': [low['community']['gamma'][g], high['community']['gamma'][g]],
+                  'uptake_mol_m2': {arm: [low['gas_uptake'][key][arm], high['gas_uptake'][key][arm]]
+                                    for arm in ('baseline', 'intervened', 'difference')}}
+    cap['states'] = dict(states)
+    cap['closure_rule'] = closure
+    cap['interval_method'] = comm.cohort_relation('COCarrierMAG')['interval'] if unresolved else None
+    high['capacity'] = cap
+    high['capacity_low_end'] = ({'gas_uptake': low['gas_uptake'], 'community': low['community'],
+                                 'inoculation': low['inoculation']} if unresolved else None)
+    return high
+
+
+def _intervene_end(initial: State, forcing: list[dict], p: Parameters, intervention: dict, data: Path,
+                   closure: str, end: str) -> dict:
     if not forcing:
         raise ValueError('At least one forcing day is required')
     if not isinstance(intervention, dict) or set(intervention) - TOP_KEYS:
@@ -153,7 +193,7 @@ def intervene(initial: State, forcing: list[dict], p: Parameters, intervention: 
         targets.extend(f'forcing[{key}].{k}' for k in sorted(replacements))
     targets.extend('parameters.'+k for k in sorted(changes))
     # community selects evidence; it conditions both arms identically
-    factors = community_factors(intervention.get('community'), intervention.get('coupling'))
+    factors = community_factors(intervention.get('community'), intervention.get('coupling'), closure, end)
     base = replace(p, gamma_h2=factors['gamma']['h2'], gamma_co=factors['gamma']['co']) if factors['community'] else p
     # inoculation is a constitutive intervention on the community of the intervened arm only: K and E are unchanged,
     # D_K is recomputed for the counterfactual unit (community.inoculate); the baseline arm keeps the observed community
@@ -164,7 +204,8 @@ def intervene(initial: State, forcing: list[dict], p: Parameters, intervention: 
             raise ValueError('Inoculation needs a community (sample or site visit) to add the organism to')
         if not isinstance(spec, dict) or set(spec) != {'mag_id', 'share'}:
             raise ValueError("inoculation must be {'mag_id': ..., 'share': ...}")
-        inoc = comm.inoculate(factors['samples'], spec['mag_id'], spec['share'], mode=factors['mode'])
+        inoc = comm.inoculate(factors['samples'], spec['mag_id'], spec['share'], mode=factors['mode'],
+                              base_shares=factors['shares'])
         targets.append('community.inoculation')
     changed_p = replace(base, **changes)
     if inoc:
@@ -197,17 +238,22 @@ def intervene(initial: State, forcing: list[dict], p: Parameters, intervention: 
     # deduced block: gamma = 0 closes the gas in every admissible regime
     deduced = []
     for gas, cls in comm.GAS_CLASS.items():
-        if factors['community'] and factors['gamma'][gas] == 0 and (inoc is None or inoc['gamma'][gas] == 0):
+        if (factors['community'] and factors['state'][cls] == 'closed' and factors['gamma'][gas] == 0
+                and (inoc is None or inoc['gamma'][gas] == 0)):
             d = uptake[gas+'_mol_m2']['difference']
             deduced.append({'gas': gas, 'effect': 'zero_by_deduction', 'class': cls, 'share': factors['shares'][cls],
                             'samples': factors['samples'], 'simulated_contrast_mol_m2': d,
-                            'derivation': f'q_s({cls}) = 0 under the reasoner memberships, so gamma_{gas} = 0, k_{gas} = 0 and J_{gas} = 0 '
-                                          'in every admissible regime; absence of entailment is not read as biological absence.'})
+                            **({} if closure == 'mag_only' else {'closure_premise': 'read-level marker measured and zero'}),
+                            'derivation': (f'q_s({cls}) = 0 under the reasoner memberships, so gamma_{gas} = 0, k_{gas} = 0 and J_{gas} = 0 '
+                                           'in every admissible regime; absence of entailment is not read as biological absence.'
+                                           if closure == 'mag_only' else
+                                           f'q_s({cls}) = 0 under the reasoner memberships and the closure premise holds (no marker '
+                                           f'reads), so gamma_{gas} = 0, k_{gas} = 0 and J_{gas} = 0 in every admissible regime.')})
     # invariance checks, recomputed per arm
     arms = {}
     for arm in ('baseline', 'intervened'):
         arm_class = load_classification(data)
-        arm_factors = community_factors(intervention.get('community'), intervention.get('coupling'))
+        arm_factors = community_factors(intervention.get('community'), intervention.get('coupling'), closure, end)
         arms[arm] = {'digest': fingerprint(arm_class['classes_by_mag']), 'shares': arm_factors['shares'], 'gamma': arm_factors['gamma'],
                      'classes': arm_class['classes_by_mag']}
     checks = {'memberships_digest_equal_across_arms': arms['baseline']['digest'] == arms['intervened']['digest'],
@@ -241,7 +287,8 @@ def intervene(initial: State, forcing: list[dict], p: Parameters, intervention: 
     return {'baseline': baseline, 'intervened': changed, 'difference': delta,
             'intervention': deepcopy(intervention),
             'gas_uptake': uptake, 'deduced': deduced,
-            'community': {k: factors[k] for k in ('mode', 'community', 'gamma', 'shares', 'samples', 'provenance')},
+            'community': {k: factors[k] for k in ('mode', 'community', 'gamma', 'shares', 'samples', 'provenance',
+                                                  'state', 'closure', 'end', 'mag_shares')},
             'inoculation': None if inoc is None else {
                 'spec': intervention['inoculation'], 'mag_classes': inoc['mag_classes'], 'shares': inoc['shares'],
                 'baseline_gamma': inoc['baseline_gamma'], 'gamma': inoc['gamma'],

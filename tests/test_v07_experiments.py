@@ -30,10 +30,24 @@ def test_all_experiments_complete_and_follow_the_spec(docs):
             assert h["provenance"].split(":")[0] in ("twin", "external", "deduced")
 
 
+# Digests of code and TBox files recorded in the traces change with every later release (v0.9 extends process.py,
+# the contract and the ontology); every number and every other field of the committed v0.7 results must reproduce.
+CODE_DIGESTS = ("process_code_sha256", "contract_sha256", "ontology_sha256")
+
+
+def _mask(x):
+    if isinstance(x, dict):
+        return {k: ("<digest>" if k in CODE_DIGESTS else _mask(v)) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_mask(v) for v in x]
+    return x
+
+
 def test_committed_results_are_reproduced_exactly(docs):
     for d in docs.values():
-        txt = json.dumps(EXP.rnd(d), indent=2, sort_keys=True, allow_nan=False) + "\n"
-        assert txt == (ROOT / "reviews/v07/composition" / f"{d['id']}.json").read_text()
+        new = _mask(json.loads(json.dumps(EXP.rnd(d), sort_keys=True, allow_nan=False)))
+        old = _mask(json.loads((ROOT / "reviews/v07/composition" / f"{d['id']}.json").read_text()))
+        assert new == old
 
 
 def test_registry_mirror_of_the_digitised_ratio():

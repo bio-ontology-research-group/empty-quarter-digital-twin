@@ -295,7 +295,7 @@ def _compute_oat(
                 c_override[name] = bound
             else:
                 p_override[name] = bound
-            res = evaluate(spec, constants=c_override, params=p_override, keep_twin_result=False)
+            res = evaluate(spec, constants=c_override, params=p_override, closure="mag_only", keep_twin_result=False)
             _augment_central_pct(res)
             v = res.get(out_key) if res.get("__refused__") is None else None
             vals.append(float(v) if isinstance(v, (int, float)) else None)
@@ -390,7 +390,7 @@ def build_questions(
                     total_levels += 1
                     total_outputs += len(uq_lvl.get("outputs", {}))
                     total_evals_n1024 += 1024 * (int(uq_lvl.get("d", 0)) + 5)
-                    central_res = evaluate(spec, keep_twin_result=True)
+                    central_res = evaluate(spec, closure="mag_only", keep_twin_result=True)
                     _augment_central_pct(central_res)
                     tw = central_res.get("__twin__")
                     base_sim = tw["result"]["baseline"] if (tw and tw.get("result")) else None

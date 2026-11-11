@@ -15,6 +15,8 @@ from .community import DATA, carrier_shares
 from .composition import load_constants, run_chain, twin_request
 from .external_models import MODELS
 from .process import Parameters, State
+from . import community as _comm
+from . import scenario as _scen
 
 Theme = Literal["water", "salt", "heat", "soil", "microbes"]
 LevelKind = Literal["numeric", "categorical", "sample"]
@@ -692,17 +694,42 @@ def _build_questions() -> dict[str, Question]:
 QUESTIONS: dict[str, Question] = _build_questions()
 
 
+def _rescale_intervention(iv: dict, scen: dict) -> dict:
+    """Level interventions are written for the reference scenario (12 mm event, 25 C). Under a sampled scenario, rain
+    schedules keep their shape and total relative to the event (x event/12) and clamped temperatures keep their offset
+    from the scenario temperature (+ (T - 25))."""
+    k = scen["event_mm"] / _scen.REFERENCE["event_mm"]
+    dt = scen["temp_c"] - _scen.REFERENCE["temp_c"]
+    for day in iv.get("forcing", {}).values():
+        if "water_mm" in day:
+            day["water_mm"] = float(day["water_mm"]) * k
+        if "temp_c" in day:
+            day["temp_c"] = float(day["temp_c"]) + dt
+    return iv
+
+
+def _scenario_forcing(forcing: list[dict], built: dict) -> list[dict]:
+    """Explicit level forcing (e.g. the 36 mm storm) keeps its water and takes the scenario temperature and demand."""
+    ref = built["forcing"][0]
+    return [{**f, "temp_c": ref["temp_c"], "evaporation_mm": ref["evaporation_mm"]} for f in forcing]
+
+
 def evaluate(
     spec: LevelSpec,
     constants: dict[str, float] | None = None,
     params: dict[str, float] | None = None,
     *,
+    scenario: dict[str, float] | None = None,
+    closure: str = "reads",
     keep_twin_result: bool = False,
 ) -> dict:
-    """Evaluate one LevelSpec at the given constants and twin parameters (with envelope=False).
+    """Evaluate one LevelSpec at the given constants, twin parameters and scenario settings (with envelope=False).
 
+    `scenario` maps scenario inputs (scenario.REFERENCE keys) to values; None is the v0.8 reference scenario.
+    `closure` is the gate rule: 'reads' (v0.9: closure needs a zero read-level marker) or 'mag_only' (v0.8).
     Returns a flat dictionary mapping output port names (plus derived contrasts and annualised bounds)
-    to float | None, along with `"__refused__": str | None` and `"__deduced__": list[str]`.
+    to float | None, along with `"__refused__": str | None`, `"__deduced__": list[str]` and, for community levels,
+    `"__capacity__": {class: state}` with `<gas>_uptake_{low,high}_umol_m2` interval ends.
     """
     base_kw: dict[str, float] = {"k_h2_s": 0.001, "k_co_s": 0.001}
     if params:
@@ -730,26 +757,37 @@ def evaluate(
         *extra_ports,
     ]
 
+    sample = spec.sample or spec.twin.get("sample")
+    if sample:
+        all_output_keys += [f"{g}_uptake_{e}_umol_m2" for g in ("h2", "co") for e in ("low", "high")]
+        all_output_keys += [f"{g}_uptake_contrast_{e}_umol_m2" for g in ("h2", "co") for e in ("low", "high")]
+        all_output_keys += [f"{k}_low" for k in (*downstream_ports, *extra_ports)]
     try:
         p_obj = Parameters(**base_kw)
+        built = _scen.build(scenario, p_obj)
     except ValueError as exc:
         out = {k: None for k in all_output_keys}
         out["__refused__"] = str(exc)
         out["__deduced__"] = []
         return out
 
-    sample = spec.sample or spec.twin.get("sample")
     comm = spec.twin.get("community") or ({"sample": sample} if sample else None)
     coupling = spec.twin.get("coupling")
     iv = deepcopy(spec.twin.get("intervention", {}))
     if "params" in spec.twin:
         iv.setdefault("parameters", {}).update(spec.twin["params"])
-    forcing = deepcopy(spec.twin.get("forcing", DEFAULT_FORCING))
+    if scenario is None:
+        forcing = deepcopy(spec.twin.get("forcing", DEFAULT_FORCING))
+    else:
+        forcing = _scenario_forcing(spec.twin["forcing"], built) if "forcing" in spec.twin else built["forcing"]
+        iv = _rescale_intervention(iv, built)
+    if closure != "reads" or comm is not None:
+        iv["closure"] = closure
 
     t_req = twin_request(
         forcing,
-        initial=State(1.8, 0.0),
-        params=p_obj,
+        initial=built["initial"],
+        params=built["params"],
         community=comm,
         coupling=coupling,
         intervention=iv if iv else None,
@@ -769,6 +807,7 @@ def evaluate(
 
     out: dict = {k: None for k in all_output_keys}
     deduced: list[str] = []
+    capacity_states: dict | None = None
 
     if r["twin"] is not None:
         t_out = r["twin"]["outputs"]
@@ -792,6 +831,17 @@ def evaluate(
         out["final_water_mm"] = t_out["final_water_mm"]["value"]
         out["final_salt_mol_m2"] = t_out["final_salt_mol_m2"]["value"]
         out["mean_nacl_mol_l"] = t_out["mean_nacl_mol_l"]["value"]
+        cap = r["twin"].get("capacity")
+        if sample and cap:
+            for g in ("h2", "co"):
+                u = cap[g]["uptake_mol_m2"]
+                lo, hi = u["intervened"]
+                out[f"{g}_uptake_low_umol_m2"] = None if lo is None else 1e6 * float(lo)
+                out[f"{g}_uptake_high_umol_m2"] = None if hi is None else 1e6 * float(hi)
+                d_lo, d_hi = u["difference"]
+                out[f"{g}_uptake_contrast_low_umol_m2"] = None if d_lo is None else 1e6 * float(d_lo)
+                out[f"{g}_uptake_contrast_high_umol_m2"] = None if d_hi is None else 1e6 * float(d_hi)
+            capacity_states = dict(cap["states"])
         iv_por = r["twin"]["intervention"].get("parameters", {}).get("porosity")
         out["porosity"] = float(iv_por) if iv_por is not None else float(p_obj.porosity)
 
@@ -838,6 +888,16 @@ def evaluate(
         out["__refused__"] = None
 
     out["__deduced__"] = deduced
+    if sample:
+        # interval ends of gated downstream outputs: an unresolved gate class is closed at the low end
+        for d_id in spec.downstream:
+            gate = MODELS[d_id].gate
+            ports = [o.name for o in MODELS[d_id].outputs] + (extra_ports if d_id == "knallgas_carbon_fixation" else [])
+            st = (capacity_states or {}).get(gate) if gate else None
+            for k in ports:
+                if f"{k}_low" in out:
+                    out[f"{k}_low"] = 0.0 if (gate and st in ("unresolved", "closed")) else out.get(k)
+    out["__capacity__"] = capacity_states
     if keep_twin_result:
         out["__twin__"] = r["twin"]
         out["__chain__"] = r

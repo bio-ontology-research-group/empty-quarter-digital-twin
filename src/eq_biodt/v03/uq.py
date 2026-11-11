@@ -26,10 +26,34 @@ from .uq_inputs import Input, inputs_for
 GROUP_STATUSES: tuple[str, ...] = ("verified_in_source", "modeller_assumption", "source_not_checked")
 
 
-def inputs_for_spec(spec: LevelSpec) -> list[Input]:
-    """Return the sorted `Input` list for a `LevelSpec` (`inputs_for(constant_ids, spec.intervened_params)`)."""
+# Input designs (v0.9). 'process': scenario fixed at the v0.8 reference (process parameters and constants sampled);
+# 'joint12': plus temperature, evaporation, air-dry potential and pressure with the 12 mm reference event;
+# 'joint': plus the event depth from the primary rain product; 'joint_nasa': event depth from the second product.
+DESIGNS = {"process": (), "joint12": ("temp_c", "evaporation_mm", "psi_air_dry_mpa", "surface_pressure_hpa"),
+           "joint": ("temp_c", "evaporation_mm", "psi_air_dry_mpa", "surface_pressure_hpa", "event_mm"),
+           "joint_nasa": ("temp_c", "evaporation_mm", "psi_air_dry_mpa", "surface_pressure_hpa", "event_mm_nasapower")}
+
+
+def inputs_for_spec(spec: LevelSpec, release: str | None = None, design: str = "process") -> list[Input]:
+    """Sorted `Input` list for a `LevelSpec`: constants of its chain, non-intervened twin parameters (of `release`, None =
+    current registry) and, for joint designs, the sampled scenario settings."""
     cids = [c for mid in (*spec.upstream, *spec.downstream) for c in MODELS[mid].constants]
-    return inputs_for(cids, spec.intervened_params)
+    items = inputs_for(cids, spec.intervened_params, release=release)
+    if DESIGNS[design]:
+        from .scenario import scenario_inputs
+        items = sorted(items + list(scenario_inputs(DESIGNS[design]).values()), key=lambda x: x.name)
+    return items
+
+
+def groups_for(inputs: list[Input]) -> tuple[str, ...]:
+    """Grouped re-sampling blocks: the three audit statuses (v0.8), further statuses of sampled parameters (v0.9:
+    'derived_from_measurement') and 'scenario' when scenario inputs are present. v0.8 input lists give the v0.8 blocks."""
+    extra = sorted({i.status for i in inputs if i.kind != "scenario"} - set(GROUP_STATUSES))
+    return GROUP_STATUSES + tuple(extra) + (("scenario",) if any(i.kind == "scenario" for i in inputs) else ())
+
+
+def _in_group(inp: Input, g: str) -> bool:
+    return inp.kind == "scenario" if g == "scenario" else (inp.kind != "scenario" and inp.status == g)
 
 
 def task_seed(key: str) -> int:
@@ -44,6 +68,9 @@ def _icdf(u: np.ndarray, inp: Input) -> np.ndarray:
         return np.full_like(u, lo, dtype=float)
     if inp.dist == "uniform":
         return lo + u * (hi - lo)
+    if inp.dist == "empirical":
+        # piecewise linear through (0.05, p05) ... (0.95, p95); u in [0, 1) is mapped onto [0.05, 0.95]
+        return np.interp(0.05 + 0.9 * u, (0.05, 0.25, 0.50, 0.75, 0.95), inp.knots)
     if inp.dist == "loguniform":
         if lo > 0.0 and hi > 0.0:
             return np.exp(np.log(lo) + u * (np.log(hi) - np.log(lo)))
@@ -79,8 +106,9 @@ def design(inputs: list[Input], n: int, seed: int) -> np.ndarray:
     - Blocks d+2 .. d+4: AB_G for each status in GROUP_STATUSES (A with all columns of that status from B)
     """
     d = len(inputs)
+    groups = groups_for(inputs)
     if d == 0:
-        return np.empty((5 * n, 0), dtype=float)
+        return np.empty(((2 + len(groups)) * n, 0), dtype=float)
     sampler = qmc.Sobol(d=2 * d, scramble=True, seed=seed)
     u = sampler.random(n)
     u_a, u_b = u[:, :d], u[:, d:]
@@ -92,24 +120,29 @@ def design(inputs: list[Input], n: int, seed: int) -> np.ndarray:
         ab_j = a.copy()
         ab_j[:, j] = b[:, j]
         blocks.append(ab_j)
-    for status in GROUP_STATUSES:
+    for g in groups:
         ab_g = a.copy()
         for j, inp in enumerate(inputs):
-            if inp.status == status:
+            if _in_group(inp, g):
                 ab_g[:, j] = b[:, j]
         blocks.append(ab_g)
     return np.vstack(blocks)
 
 
-def evaluate_rows(spec: LevelSpec, inputs: list[Input], rows: np.ndarray) -> list[dict]:
-    """Evaluate `spec` on each row of `rows` (`shape = (m, len(inputs))`)."""
+def evaluate_rows(spec: LevelSpec, inputs: list[Input], rows: np.ndarray, *, closure: str = "reads",
+                  fixed_params: dict | None = None) -> list[dict]:
+    """Evaluate `spec` on each row of `rows` (`shape = (m, len(inputs))`). `closure='mag_only'` is the v0.8 gate rule;
+    `fixed_params` are held at the given values in every row (unless sampled)."""
     const_idx = [(j, inp.name) for j, inp in enumerate(inputs) if inp.kind == "constant"]
     param_idx = [(j, inp.name) for j, inp in enumerate(inputs) if inp.kind == "parameter"]
+    scen_idx = [(j, inp.name) for j, inp in enumerate(inputs) if inp.kind == "scenario"]
     results: list[dict] = []
     for row in rows:
         consts = {name: float(row[j]) for j, name in const_idx}
-        params = {name: float(row[j]) for j, name in param_idx}
-        results.append(evaluate(spec, constants=consts, params=params, keep_twin_result=False))
+        params = {**(fixed_params or {}), **{name: float(row[j]) for j, name in param_idx}}
+        scen = {name: float(row[j]) for j, name in scen_idx} or None
+        results.append(evaluate(spec, constants=consts, params=params, scenario=scen, closure=closure,
+                                keep_twin_result=False))
     return results
 
 
@@ -119,12 +152,14 @@ def _sobol_block_estimates(
     names: list[str],
     boot: int,
     seed: int,
+    groups: tuple[str, ...] | None = None,
 ) -> tuple[dict[str, list[float]], dict[str, list[float]], dict[str, list[float]], dict[str, list[float]]]:
     """Compute Saltelli 2010 S1 and Jansen 1999 ST with bootstrap 95% CIs on `mat` of shape `(d + 5, m)`."""
     zero_s1 = {name: [0.0, 0.0, 0.0] for name in names}
     zero_st = {name: [0.0, 0.0, 0.0] for name in names}
-    zero_gs1 = {g: [0.0, 0.0, 0.0] for g in GROUP_STATUSES}
-    zero_gst = {g: [0.0, 0.0, 0.0] for g in GROUP_STATUSES}
+    groups = groups if groups is not None else GROUP_STATUSES
+    zero_gs1 = {g: [0.0, 0.0, 0.0] for g in groups}
+    zero_gst = {g: [0.0, 0.0, 0.0] for g in groups}
 
     m = mat.shape[1]
     if m < 2:
@@ -172,11 +207,11 @@ def _sobol_block_estimates(
     st = {names[j]: [float(st_est[j]), float(st_lo[j]), float(st_hi[j])] for j in range(d)}
     gs1 = {
         g: [float(s1_est[d + k]), float(s1_lo[d + k]), float(s1_hi[d + k])]
-        for k, g in enumerate(GROUP_STATUSES)
+        for k, g in enumerate(groups)
     }
     gst = {
         g: [float(st_est[d + k]), float(st_lo[d + k]), float(st_hi[d + k])]
-        for k, g in enumerate(GROUP_STATUSES)
+        for k, g in enumerate(groups)
     }
     return s1, st, gs1, gst
 
@@ -195,7 +230,9 @@ def analyse(
     """
     d = len(inputs)
     names = [inp.name for inp in inputs]
-    expected = n * (d + 5)
+    groups = groups_for(inputs)
+    nb = d + 2 + len(groups)
+    expected = n * nb
     if len(outputs) != expected:
         raise ValueError(f"Expected {expected} output rows for n={n}, d={d}, got {len(outputs)}")
 
@@ -218,15 +255,15 @@ def analyse(
                 "mode": "deduced",
                 "S1": {name: [0.0, 0.0, 0.0] for name in names},
                 "ST": {name: [0.0, 0.0, 0.0] for name in names},
-                "group_S1": {g: [0.0, 0.0, 0.0] for g in GROUP_STATUSES},
-                "group_ST": {g: [0.0, 0.0, 0.0] for g in GROUP_STATUSES},
+                "group_S1": {g: [0.0, 0.0, 0.0] for g in groups},
+                "group_ST": {g: [0.0, 0.0, 0.0] for g in groups},
                 "convergence": {"half_n_shift_frac": 0.0, "flagged": False},
             }
             continue
 
         raw_blocks = [
             [outputs[b * n + i].get(key) for i in range(n)]
-            for b in range(d + 5)
+            for b in range(nb)
         ]
         base_vals = raw_blocks[0] + raw_blocks[1]
         refused_base = sum(1 for v in base_vals if v is None)
@@ -260,7 +297,7 @@ def analyse(
                 [[1.0 if v is None else 0.0 for v in block] for block in raw_blocks],
                 dtype=float,
             )
-            s1, st, gs1, gst = _sobol_block_estimates(ind_mat, d, names, boot, seed)
+            s1, st, gs1, gst = _sobol_block_estimates(ind_mat, d, names, boot, seed, groups)
         elif admitted_full.size > 0 and float(np.max(admitted_full) - np.min(admitted_full)) <= 1e-9 * max(
             1.0, abs(float(np.mean(admitted_full)))
         ):
@@ -272,19 +309,19 @@ def analyse(
         else:
             mode = "variance"
             valid_cols = [
-                i for i in range(n) if all(raw_blocks[b][i] is not None for b in range(d + 5))
+                i for i in range(n) if all(raw_blocks[b][i] is not None for b in range(nb))
             ]
             if len(valid_cols) >= 2:
                 val_mat = np.array(
-                    [[float(raw_blocks[b][i]) for i in valid_cols] for b in range(d + 5)],
+                    [[float(raw_blocks[b][i]) for i in valid_cols] for b in range(nb)],
                     dtype=float,
                 )
-                s1, st, gs1, gst = _sobol_block_estimates(val_mat, d, names, boot, seed)
+                s1, st, gs1, gst = _sobol_block_estimates(val_mat, d, names, boot, seed, groups)
             else:
                 s1 = {name: [0.0, 0.0, 0.0] for name in names}
                 st = {name: [0.0, 0.0, 0.0] for name in names}
-                gs1 = {g: [0.0, 0.0, 0.0] for g in GROUP_STATUSES}
-                gst = {g: [0.0, 0.0, 0.0] for g in GROUP_STATUSES}
+                gs1 = {g: [0.0, 0.0, 0.0] for g in groups}
+                gst = {g: [0.0, 0.0, 0.0] for g in groups}
 
         if admitted_full.size == 0:
             frac_neg = frac_zero = frac_pos = None
@@ -379,11 +416,15 @@ def run_level(
     headline: list[str] | None = None,
     boot: int = 200,
     seed: int = 0,
+    *,
+    release: str | None = None,
+    closure: str = "reads",
+    input_design: str = "process",
 ) -> dict:
-    """Design, evaluate, and analyse a single `LevelSpec` at sample size `n`."""
-    inps = inputs_for_spec(spec)
+    """Design, evaluate, and analyse a single `LevelSpec` at sample size `n` (release='0.8', closure='mag_only' is v0.8)."""
+    inps = inputs_for_spec(spec, release=release, design=input_design)
     rows = design(inps, n, seed)
-    raw = evaluate_rows(spec, inps, rows)
+    raw = evaluate_rows(spec, inps, rows, closure=closure)
     hl = headline or [k for k in raw[0] if not k.startswith("__")]
     return {
         "n": n,
