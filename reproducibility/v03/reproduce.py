@@ -240,6 +240,7 @@ def main():
             "dry_threshold_mpa": r"Dry activation threshold $\psi_d$ (MPa)",
             "wet_activation_mpa": r"Full-activation endpoint $\psi_w$ (MPa)",
             "activation_shape": r"Activation shape exponent $a$",
+            "dry_activity_floor": r"Dry-soil activity floor $a_0$ (residual activation below the dry threshold)",
             "q10": r"Temperature response $Q_{10}$",
             "reference_temp_c": r"Reference temperature $T_{\mathrm{ref}}$ ($^\circ\mathrm{C}$)",
             "d_h2_m2_s": r"$\mathrm{H_2}$ free-air diffusivity $D_{0,\mathrm{H_2}}$ ($\mathrm{m}^2\,\mathrm{s}^{-1}$)",
