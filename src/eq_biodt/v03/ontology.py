@@ -549,7 +549,7 @@ def explain_mag_entailment(mag: pd.DataFrame, mag_id: str, target_class: str, tm
     lines.append(")")
     text = "\n".join(lines) + "\n"
     return _km_explain_cached(text, tmp_dir / f"explain_{mag_id}_{target_class}.ofn",
-                              ["explain", "--max-checks", "2048", "{path}", "subclass", f"{RAK}MAG_{mag_id}", f"{RAK}{target_class}"])
+                              ["explain", "--max-axioms", "1024", "--max-checks", "2048", "{path}", "subclass", f"{RAK}MAG_{mag_id}", f"{RAK}{target_class}"])
 
 
 def _km_explain_cached(text: str, path: Path, args: list[str], retries: int = 2) -> dict:
@@ -600,7 +600,7 @@ def explain_endpoint_conflict(endpoint_a: str, endpoint_b: str, tmp_dir: Path) -
     probe_path.write_text("\n".join(lines) + "\n")
     res = subprocess.run(
         [
-            str(km), "explain", "--max-checks", "1024",
+            str(km), "explain", "--max-axioms", "1024", "--max-checks", "1024",
             str(probe_path), "unsatisfiable",
             f"{RAK}ConflatedObservationProbe",
         ],
@@ -648,7 +648,7 @@ def build_observation_table(tmp_dir: Path) -> dict:
         one.write_text("\n".join(_tbox_lines(annotations=False) + [
             f"Declaration(Class(rak:ObsProbe_{k}))", f"SubClassOf(rak:ObsProbe_{k} rak:{a})",
             f"SubClassOf(rak:ObsProbe_{k} rak:{b})", ")"]) + "\n")
-        res = _km_json(["explain", "--max-checks", "1024", str(one), "unsatisfiable", f"{RAK}ObsProbe_{k}"])
+        res = _km_json(["explain", "--max-axioms", "1024", "--max-checks", "1024", str(one), "unsatisfiable", f"{RAK}ObsProbe_{k}"])
         if res.get("status") != "entailed" or not res.get("justifications"):
             raise RuntimeError(f"No disjointness justification for {a}/{b}")
         j = res["justifications"][0]
