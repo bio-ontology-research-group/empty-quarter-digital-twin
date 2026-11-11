@@ -198,8 +198,14 @@ def test_live_closed_gate_is_zero_by_deduction(live, bundle):
     sample = next(s for s in bundle["samples"] if s["id"] == "51PRr3")
     r = json.loads(live.run(json.dumps({"mode": "gate", "shares": sample["q"], "medians": bundle["medians"], "members": False,
                                         "intervention": {"water": {"total_mm": 12, "version": "single_pulse"}}})))
-    assert r["nulls"]["co"]["zero_by_deduction"] and r["nulls"]["co"]["numerically_confirmed"]
+    # v0.9: 51PRr3 has form-I coxL reads, so its CO capacity is unresolved and the zero is only the lower end
+    assert r["nulls"]["co"]["state"] == "unresolved" and not r["nulls"]["co"]["zero_by_deduction"]
+    assert r["nulls"]["co"]["numerically_confirmed"]
     assert r["effect"]["co_umol_m2"] == 0 and r["effect"]["h2_umol_m2"] == pytest.approx(1102.3, abs=0.05)
+    r = json.loads(live.run(json.dumps({"mode": "gate", "shares": sample["q"], "medians": bundle["medians"], "members": False,
+                                        "capacity_state": {"COCarrierMAG": "closed"},
+                                        "intervention": {"water": {"total_mm": 12, "version": "single_pulse"}}})))
+    assert r["nulls"]["co"]["zero_by_deduction"] and r["nulls"]["co"]["state"] == "closed"
 
 
 def test_live_equals_precomputed_sample_regimes(live, bundle):
