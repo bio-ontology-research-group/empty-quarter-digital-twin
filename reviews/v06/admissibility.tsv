@@ -19,7 +19,7 @@ D0	Free-air diffusivities	exogenous_fixed	False	refused	D0 is an exogenous fixed
 k_ref	Reference reaction coefficients	exogenous_fixed	False	refused	k_ref is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 Q10	Temperature response	exogenous_fixed	False	refused	Q10 is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 act_par	Activation thresholds, shape and dry-activity floor	exogenous_fixed	False	refused	act_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
-drain_par	Drainage and field-capacity constants	exogenous_fixed	False	refused	drain_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
+drain_par	Drainage, field-capacity and evaporation-stage constants	exogenous_fixed	False	refused	drain_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 osm_par	Osmotic coefficient, gas constant	exogenous_fixed	False	refused	osm_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 O2	Oxygen supply limit	exogenous_fixed	False	refused	O2 is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 capture	Energy capture fraction	exogenous_fixed	False	refused	capture is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	

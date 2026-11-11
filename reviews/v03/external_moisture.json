@@ -9,144 +9,144 @@
       "soil": "Forest",
       "heldout_replicate": 1,
       "model": "diffusion_only",
-      "amplitude": 0.10407891724826257,
-      "rmse_per_min": 0.057752707782656294,
+      "amplitude": 0.1040789172423213,
+      "rmse_per_min": 0.05775270778325968,
       "test_bottles": 7
     },
     {
       "soil": "Forest",
       "heldout_replicate": 1,
       "model": "activation_diffusion",
-      "amplitude": 0.7287282031960556,
-      "rmse_per_min": 0.02181884225754516,
+      "amplitude": 0.7287282031580676,
+      "rmse_per_min": 0.021818842258728013,
       "test_bottles": 7
     },
     {
       "soil": "Forest",
       "heldout_replicate": 2,
       "model": "diffusion_only",
-      "amplitude": 0.1042001694507184,
-      "rmse_per_min": 0.05714751701162421,
+      "amplitude": 0.10420016944923076,
+      "rmse_per_min": 0.05714751700940806,
       "test_bottles": 7
     },
     {
       "soil": "Forest",
       "heldout_replicate": 2,
       "model": "activation_diffusion",
-      "amplitude": 0.7226038516342087,
-      "rmse_per_min": 0.019523629960130764,
+      "amplitude": 0.7226038516219454,
+      "rmse_per_min": 0.019523629963206637,
       "test_bottles": 7
     },
     {
       "soil": "Forest",
       "heldout_replicate": 3,
       "model": "diffusion_only",
-      "amplitude": 0.09783490417792484,
-      "rmse_per_min": 0.05915266227109494,
+      "amplitude": 0.0978349041730613,
+      "rmse_per_min": 0.05915266226916568,
       "test_bottles": 7
     },
     {
       "soil": "Forest",
       "heldout_replicate": 3,
       "model": "activation_diffusion",
-      "amplitude": 0.7270689135722408,
-      "rmse_per_min": 0.01828076766540223,
+      "amplitude": 0.7270689135462475,
+      "rmse_per_min": 0.01828076766536806,
       "test_bottles": 7
     },
     {
       "soil": "Meadow",
       "heldout_replicate": 1,
       "model": "diffusion_only",
-      "amplitude": 0.033273962270890314,
-      "rmse_per_min": 0.014765174023388573,
+      "amplitude": 0.03327396227056266,
+      "rmse_per_min": 0.014765173995066739,
       "test_bottles": 8
     },
     {
       "soil": "Meadow",
       "heldout_replicate": 1,
       "model": "activation_diffusion",
-      "amplitude": 0.17413221692719355,
-      "rmse_per_min": 0.0022397679124657203,
+      "amplitude": 0.17413221692673417,
+      "rmse_per_min": 0.002239767905252115,
       "test_bottles": 8
     },
     {
       "soil": "Meadow",
       "heldout_replicate": 2,
       "model": "diffusion_only",
-      "amplitude": 0.030616099599465683,
-      "rmse_per_min": 0.015639795841723245,
+      "amplitude": 0.03061609958076948,
+      "rmse_per_min": 0.015639795842100766,
       "test_bottles": 8
     },
     {
       "soil": "Meadow",
       "heldout_replicate": 2,
       "model": "activation_diffusion",
-      "amplitude": 0.1682718755058296,
-      "rmse_per_min": 0.0040737252417364506,
+      "amplitude": 0.16827187537115462,
+      "rmse_per_min": 0.004073725244976155,
       "test_bottles": 8
     },
     {
       "soil": "Meadow",
       "heldout_replicate": 3,
       "model": "diffusion_only",
-      "amplitude": 0.031794740458913354,
-      "rmse_per_min": 0.015411120103897455,
+      "amplitude": 0.03179474043965701,
+      "rmse_per_min": 0.015411120104056411,
       "test_bottles": 8
     },
     {
       "soil": "Meadow",
       "heldout_replicate": 3,
       "model": "activation_diffusion",
-      "amplitude": 0.171342599910282,
-      "rmse_per_min": 0.0026530295130216004,
+      "amplitude": 0.17134259977174984,
+      "rmse_per_min": 0.002653029512894044,
       "test_bottles": 8
     },
     {
       "soil": "PB_sand",
       "heldout_replicate": 1,
       "model": "diffusion_only",
-      "amplitude": 0.08103583303245135,
-      "rmse_per_min": 0.0226639725915163,
+      "amplitude": 0.08103583299550211,
+      "rmse_per_min": 0.022663972590132437,
       "test_bottles": 11
     },
     {
       "soil": "PB_sand",
       "heldout_replicate": 1,
       "model": "activation_diffusion",
-      "amplitude": 0.32128460874707293,
-      "rmse_per_min": 0.011740478907864964,
+      "amplitude": 0.32128460855527785,
+      "rmse_per_min": 0.011740478905322885,
       "test_bottles": 11
     },
     {
       "soil": "PB_sand",
       "heldout_replicate": 2,
       "model": "diffusion_only",
-      "amplitude": 0.07509450289315432,
-      "rmse_per_min": 0.023364302294910884,
+      "amplitude": 0.07509450287480045,
+      "rmse_per_min": 0.023364302278350936,
       "test_bottles": 11
     },
     {
       "soil": "PB_sand",
       "heldout_replicate": 2,
       "model": "activation_diffusion",
-      "amplitude": 0.31793508004548965,
-      "rmse_per_min": 0.010283121109751546,
+      "amplitude": 0.317935079949716,
+      "rmse_per_min": 0.010283121105437632,
       "test_bottles": 11
     },
     {
       "soil": "PB_sand",
       "heldout_replicate": 3,
       "model": "diffusion_only",
-      "amplitude": 0.07622120229369266,
-      "rmse_per_min": 0.024824321719670823,
+      "amplitude": 0.07622120227159394,
+      "rmse_per_min": 0.024824321709635163,
       "test_bottles": 10
     },
     {
       "soil": "PB_sand",
       "heldout_replicate": 3,
       "model": "activation_diffusion",
-      "amplitude": 0.3094341198067158,
-      "rmse_per_min": 0.010270210576380322,
+      "amplitude": 0.3094341196916283,
+      "rmse_per_min": 0.0102702105814532,
       "test_bottles": 10
     }
   ],

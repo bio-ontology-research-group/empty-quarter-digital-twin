@@ -1,6 +1,6 @@
 {
-  "answer_plain": "Full solar-panel cover raises hydrogen uptake over two weeks by about 15 % (from 11 % lower to 50 % higher), and uptake may go up or down. Less evaporation under the panels and water from panel washing keep the soil moist longer. This outweighs the slowing of microbes by shade.",
-  "answer_science": "Full panel cover raised 14-day H\u2082 uptake in 80 % of model runs under the sampled assumptions, by a median of 15 % (90 % interval \u221211 to +50 %; reference parameterisation +16 %). The panels act on the soil in three ways in the chain: they reduce evaporation and add washing water, both of which lengthen the wet period, and they cool the soil, which slows the reaction through Q10. At half cover the dry-activity floor a0 explains the largest share of the variance (S_T = 0.29); at full cover the panel evaporation reduction does (S_T = 0.29).",
+  "answer_plain": "Full solar-panel cover raises hydrogen uptake over two weeks by about 21 % (from 6.4 % lower to 61 % higher), and uptake may go up or down. Less evaporation under the panels and water from panel washing keep the soil moist longer. This outweighs the slowing of microbes by shade.",
+  "answer_science": "Full panel cover raised 14-day H\u2082 uptake in 89 % of model runs under the sampled assumptions, by a median of 21 % (90 % interval \u22126.4 to +61 %; reference parameterisation +14 %). The panels act on the soil in three ways in the chain: they reduce evaporation and add washing water, both of which lengthen the wet period, and they cool the soil, which slows the reaction through Q10. At half cover the dry-activity floor a0 explains the largest share of the variance (S_T = 0.24); at full cover the panel evaporation reduction does (S_T = 0.27).",
   "baseline_label": "Open desert soil outside panels",
   "chain": [
     {
@@ -34,10 +34,10 @@
     "x": 1.0
   },
   "headline_output": "h2_uptake_change_pct",
-  "headline_plain": "Full solar-panel cover raises hydrogen uptake over two weeks by about 15 %, and uptake may go up or down.",
-  "headline_reference": 16.116462508527242,
-  "headline_science": "Full panel cover raised 14-day H\u2082 uptake in 80 % of model runs under the sampled assumptions, by a median of 15 % (90 % interval \u221211 to +50 %; reference parameterisation +16 %).",
-  "headline_value": 14.5202,
+  "headline_plain": "Full solar-panel cover raises hydrogen uptake over two weeks by about 21 %, and uptake may go up or down.",
+  "headline_reference": 14.204678906807413,
+  "headline_science": "Full panel cover raised 14-day H\u2082 uptake in 89 % of model runs under the sampled assumptions, by a median of 21 % (90 % interval \u22126.4 to +61 %; reference parameterisation +14 %).",
+  "headline_value": 20.6972,
   "level_kind": "numeric",
   "limits_plain": "The range shows how much the answer moves when uncertain numbers in the models are varied; the models themselves could also be wrong. Wind shifts under panel rows and runoff strips along panel edges are simplified to an even average.",
   "limits_science": "The soil cooling and evaporation reduction come from studies at temperate sites (Armstrong et al. 2016; Hassanpour Adeh et al. 2018), and the washing volume and interval are scenario values; all three are modeller assumptions for the Rub' al Khali.",
@@ -208,8 +208,8 @@
     ],
     "digests": {
       "constants_sha256": "d3ffce8f565b35c6b166557cceabcc3332b6a92321f4a2f8a71a54b82ccc0578",
-      "parameter_ranges_sha256": "2934f03ea46a80e90ceb6042a23c7d4b99ab4e02ffc151a5fc80022a8f59c1d0",
-      "uq_sha256": "bedfa48312ec77c36cb9cc1ee8aa11baefdaa50f34bed690f398d68d7aab905b"
+      "parameter_ranges_sha256": "42d5f4e9dae823e453357b60083d5df3349581453569179890e43a508a8d75fe",
+      "uq_sha256": "655eafe7bd2ec2a83f6cab91307c748a20b131b655d31371f40348a1909acb57"
     },
     "files": [
       "src/eq_biodt/v03/questions.py",
@@ -218,6 +218,7 @@
       "reproducibility/v09/questions.py",
       "reviews/v09/uq/process/solar-park.json",
       "reviews/v09/uq/joint12/solar-park.json",
+      "reviews/v09/uq/joint_wc0/solar-park.json",
       "reviews/v09/uq/joint/solar-park.json",
       "reviews/v09/uq/joint_nasa/solar-park.json"
     ],
@@ -278,6 +279,20 @@
                   "q95": 0.0,
                   "refused": 0
                 },
+                "joint_wc0": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.0,
+                  "frac_pos": 0.0,
+                  "frac_zero": 1.0,
+                  "median": 0.0,
+                  "n": 2048,
+                  "q05": 0.0,
+                  "q25": 0.0,
+                  "q75": 0.0,
+                  "q95": 0.0,
+                  "refused": 0
+                },
                 "reference_scenario": {
                   "determined": false,
                   "direction": "not determined",
@@ -453,6 +468,20 @@
                   "q95": 0.0,
                   "refused": 0
                 },
+                "joint_wc0": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.0,
+                  "frac_pos": 0.0,
+                  "frac_zero": 1.0,
+                  "median": 0.0,
+                  "n": 2048,
+                  "q05": 0.0,
+                  "q25": 0.0,
+                  "q75": 0.0,
+                  "q95": 0.0,
+                  "refused": 0
+                },
                 "reference_scenario": {
                   "determined": false,
                   "direction": "not determined",
@@ -592,12 +621,12 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 91.5606,
+                  "median": 126.333,
                   "n": 2048,
-                  "q05": 7.05403,
-                  "q25": 29.2756,
-                  "q75": 280.866,
-                  "q95": 830.097,
+                  "q05": 9.92038,
+                  "q25": 43.6638,
+                  "q75": 372.734,
+                  "q95": 1133.27,
                   "refused": 0
                 },
                 "joint_12mm": {
@@ -606,12 +635,12 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 188.793,
+                  "median": 223.504,
                   "n": 1024,
-                  "q05": 24.055,
-                  "q25": 73.1696,
-                  "q75": 462.465,
-                  "q95": 1074.03,
+                  "q05": 28.9701,
+                  "q25": 84.1376,
+                  "q75": 560.753,
+                  "q95": 1308.63,
                   "refused": 0
                 },
                 "joint_nasa": {
@@ -620,12 +649,26 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 62.1675,
+                  "median": 90.2397,
                   "n": 512,
-                  "q05": 4.44099,
-                  "q25": 18.2402,
-                  "q75": 172.606,
-                  "q95": 619.981,
+                  "q05": 8.47142,
+                  "q25": 29.6436,
+                  "q75": 253.321,
+                  "q95": 836.686,
+                  "refused": 0
+                },
+                "joint_wc0": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0,
+                  "frac_pos": 1.0,
+                  "frac_zero": 0.0,
+                  "median": 91.5606,
+                  "n": 2048,
+                  "q05": 7.05403,
+                  "q25": 29.2756,
+                  "q75": 280.866,
+                  "q95": 830.097,
                   "refused": 0
                 },
                 "reference_scenario": {
@@ -634,12 +677,12 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 968.533,
+                  "median": 994.041,
                   "n": 1024,
-                  "q05": 128.79,
-                  "q25": 351.892,
-                  "q75": 2326.01,
-                  "q95": 4916.9,
+                  "q05": 123.979,
+                  "q25": 365.64,
+                  "q75": 2396.68,
+                  "q95": 5254.3,
                   "refused": 0
                 },
                 "strata": {
@@ -649,12 +692,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 90.2164,
+                    "median": 128.279,
                     "n": 1024,
-                    "q05": 6.81301,
-                    "q25": 29.3787,
-                    "q75": 278.288,
-                    "q95": 844.491,
+                    "q05": 8.69937,
+                    "q25": 40.2042,
+                    "q75": 369.342,
+                    "q95": 1045.87,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -664,12 +707,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 88.3283,
+                    "median": 130.422,
                     "n": 512,
-                    "q05": 6.45643,
-                    "q25": 32.3012,
-                    "q75": 260.375,
-                    "q95": 749.454,
+                    "q05": 10.6261,
+                    "q25": 46.9468,
+                    "q75": 373.118,
+                    "q95": 1054.31,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
@@ -679,12 +722,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 168.752,
+                    "median": 196.809,
                     "n": 1024,
-                    "q05": 14.4978,
-                    "q25": 57.5914,
-                    "q75": 416.03,
-                    "q95": 980.391,
+                    "q05": 18.823,
+                    "q25": 70.961,
+                    "q75": 498.891,
+                    "q95": 1388.47,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -694,12 +737,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 88.6916,
+                    "median": 133.942,
                     "n": 512,
-                    "q05": 6.89909,
-                    "q25": 26.5273,
-                    "q75": 250.173,
-                    "q95": 772.284,
+                    "q05": 9.67197,
+                    "q25": 38.5397,
+                    "q75": 360.825,
+                    "q95": 1164.69,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
@@ -709,12 +752,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 49.9989,
+                    "median": 82.343,
                     "n": 1024,
-                    "q05": 5.0615,
-                    "q25": 17.2156,
-                    "q75": 151.83,
-                    "q95": 642.448,
+                    "q05": 6.55703,
+                    "q25": 25.1208,
+                    "q75": 236.131,
+                    "q95": 820.809,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -724,12 +767,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 94.5817,
+                    "median": 124.496,
                     "n": 1024,
-                    "q05": 7.41783,
-                    "q25": 29.2756,
-                    "q75": 281.89,
-                    "q95": 816.63,
+                    "q05": 10.8936,
+                    "q25": 45.1741,
+                    "q75": 382.703,
+                    "q95": 1225.16,
                     "refused": 0,
                     "share_of_runs": 0.5
                   }
@@ -738,31 +781,31 @@
               "convergence": {
                 "discrete": false,
                 "flagged": false,
-                "half_n_shift_frac": 0.0128364
+                "half_n_shift_frac": 0.0114906
               },
               "frac_neg": 0.0,
               "frac_pos": 1.0,
               "frac_zero": 0.0,
               "label_plain": "Hydrogen taken up over 14 days",
               "label_science": "14-day cumulative H\u2082 uptake",
-              "median": 91.5606,
+              "median": 126.333,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": 7.05403,
-              "q25": 29.2756,
-              "q75": 280.866,
-              "q95": 830.097,
-              "reference": 1109.68,
+              "q05": 9.92038,
+              "q25": 43.6638,
+              "q75": 372.734,
+              "q95": 1133.27,
+              "reference": 1128.26,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 91.5606
+              "value": 126.333
             }
           },
           "sample": null,
           "scene": {
-            "active_days": 12,
+            "active_days": 13,
             "activity_by_day": [
               0.9999999999999986,
               0.9828314154578791,
@@ -773,16 +816,16 @@
               0.6758678769507589,
               0.5889647244494898,
               0.4869383504165001,
-              0.36336846441568554,
-              0.20658114340712924,
-              0.03182668426855983,
-              0.007099999999999989,
+              0.3651736006597638,
+              0.23445572862372074,
+              0.10361112481006085,
+              0.010793112333075137,
               0.007099999999999989
             ],
             "porosity": 0.4,
             "salt_mol_l": 0.0,
             "temp_c": 25.0,
-            "theta": 0.06314285714285922,
+            "theta": 0.06583331318374276,
             "water_mm": 12.0
           },
           "trajectories": {
@@ -797,10 +840,10 @@
                 0.6758678769507589,
                 0.5889647244494898,
                 0.4869383504165001,
-                0.36336846441568554,
-                0.20658114340712924,
-                0.03182668426855983,
-                0.007099999999999989,
+                0.3651736006597638,
+                0.23445572862372074,
+                0.10361112481006085,
+                0.010793112333075137,
                 0.007099999999999989
               ],
               "J_co": [
@@ -813,11 +856,11 @@
                 14.40938182352527,
                 13.559760851769688,
                 12.153952933914121,
-                9.90414556048773,
-                6.221880559079723,
-                1.0578674334892735,
-                0.24555506178590503,
-                0.2456385549862452
+                9.943948776931482,
+                6.9634921109232915,
+                3.3347849272791144,
+                0.3708388148663766,
+                0.2455117926381879
               ],
               "J_h2": [
                 121.85795797717799,
@@ -829,11 +872,11 @@
                 104.72283240912898,
                 94.30764040600235,
                 80.50426194760372,
-                62.030050349821046,
-                36.44970631143885,
-                5.785056138862589,
-                1.3051074141850143,
-                1.305228930664222
+                62.3188788682995,
+                41.18986358214346,
+                18.657881947022542,
+                1.9803645875207903,
+                1.3050444151464475
               ],
               "N": [
                 0.0,
@@ -861,11 +904,11 @@
                 6.800000000000296,
                 5.800000000000267,
                 4.800000000000239,
-                3.800000000000219,
-                2.8000000000002334,
-                1.8000000000002432,
-                0.8000000000002383,
-                0.0
+                3.8517278553553917,
+                3.0842225596396013,
+                2.4696523624232434,
+                1.9775430187941467,
+                1.5834926610254887
               ],
               "psi": [
                 -0.08220162538818894,
@@ -877,11 +920,11 @@
                 -0.9156995402788064,
                 -1.6596641919102622,
                 -3.3424818822094986,
-                -7.835254091289373,
-                -23.321137630102214,
-                -107.44428570225978,
-                -1520.2086938985067,
-                -85.0
+                -7.709903386216617,
+                -18.74301380994129,
+                -45.59098388135788,
+                -110.89666967901294,
+                -269.747882122912
               ]
             },
             "intervened": {
@@ -895,10 +938,10 @@
                 0.6758678769507589,
                 0.5889647244494898,
                 0.4869383504165001,
-                0.36336846441568554,
-                0.20658114340712924,
-                0.03182668426855983,
-                0.007099999999999989,
+                0.3651736006597638,
+                0.23445572862372074,
+                0.10361112481006085,
+                0.010793112333075137,
                 0.007099999999999989
               ],
               "J_co": [
@@ -911,11 +954,11 @@
                 14.40938182352527,
                 13.559760851769688,
                 12.153952933914121,
-                9.90414556048773,
-                6.221880559079723,
-                1.0578674334892735,
-                0.24555506178590503,
-                0.2456385549862452
+                9.943948776931482,
+                6.9634921109232915,
+                3.3347849272791144,
+                0.3708388148663766,
+                0.2455117926381879
               ],
               "J_h2": [
                 121.85795797717799,
@@ -927,11 +970,11 @@
                 104.72283240912898,
                 94.30764040600235,
                 80.50426194760372,
-                62.030050349821046,
-                36.44970631143885,
-                5.785056138862589,
-                1.3051074141850143,
-                1.305228930664222
+                62.3188788682995,
+                41.18986358214346,
+                18.657881947022542,
+                1.9803645875207903,
+                1.3050444151464475
               ],
               "N": [
                 0.0,
@@ -959,11 +1002,11 @@
                 6.800000000000296,
                 5.800000000000267,
                 4.800000000000239,
-                3.800000000000219,
-                2.8000000000002334,
-                1.8000000000002432,
-                0.8000000000002383,
-                0.0
+                3.8517278553553917,
+                3.0842225596396013,
+                2.4696523624232434,
+                1.9775430187941467,
+                1.5834926610254887
               ],
               "psi": [
                 -0.08220162538818894,
@@ -975,11 +1018,11 @@
                 -0.9156995402788064,
                 -1.6596641919102622,
                 -3.3424818822094986,
-                -7.835254091289373,
-                -23.321137630102214,
-                -107.44428570225978,
-                -1520.2086938985067,
-                -85.0
+                -7.709903386216617,
+                -18.74301380994129,
+                -45.59098388135788,
+                -110.89666967901294,
+                -269.747882122912
               ]
             }
           },
@@ -995,6 +1038,48 @@
                 "joint": {
                   "determined": false,
                   "direction": "not determined",
+                  "frac_neg": 0.155273,
+                  "frac_pos": 0.844727,
+                  "frac_zero": 0.0,
+                  "median": 7.53435,
+                  "n": 2048,
+                  "q05": -4.37544,
+                  "q25": 2.42548,
+                  "q75": 12.6625,
+                  "q95": 20.6628,
+                  "refused": 0
+                },
+                "joint_12mm": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0458984,
+                  "frac_pos": 0.954102,
+                  "frac_zero": 0.0,
+                  "median": 10.0556,
+                  "n": 1024,
+                  "q05": 0.165485,
+                  "q25": 5.64074,
+                  "q75": 14.6184,
+                  "q95": 21.3029,
+                  "refused": 0
+                },
+                "joint_nasa": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.21875,
+                  "frac_pos": 0.78125,
+                  "frac_zero": 0.0,
+                  "median": 5.76822,
+                  "n": 512,
+                  "q05": -5.87998,
+                  "q25": 0.576721,
+                  "q75": 11.3555,
+                  "q95": 21.1075,
+                  "refused": 0
+                },
+                "joint_wc0": {
+                  "determined": false,
+                  "direction": "not determined",
                   "frac_neg": 0.242188,
                   "frac_pos": 0.757812,
                   "frac_zero": 0.0,
@@ -1006,136 +1091,108 @@
                   "q95": 18.0803,
                   "refused": 0
                 },
-                "joint_12mm": {
-                  "determined": false,
-                  "direction": "not determined",
-                  "frac_neg": 0.0634766,
-                  "frac_pos": 0.936523,
-                  "frac_zero": 0.0,
-                  "median": 9.45863,
-                  "n": 1024,
-                  "q05": -0.506302,
-                  "q25": 5.33354,
-                  "q75": 13.4446,
-                  "q95": 20.4463,
-                  "refused": 0
-                },
-                "joint_nasa": {
-                  "determined": false,
-                  "direction": "not determined",
-                  "frac_neg": 0.326172,
-                  "frac_pos": 0.673828,
-                  "frac_zero": 0.0,
-                  "median": 3.0676,
-                  "n": 512,
-                  "q05": -7.4698,
-                  "q25": -1.60674,
-                  "q75": 8.82833,
-                  "q95": 16.8123,
-                  "refused": 0
-                },
                 "reference_scenario": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0263672,
-                  "frac_pos": 0.973633,
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.105469,
+                  "frac_pos": 0.894531,
                   "frac_zero": 0.0,
-                  "median": 11.5475,
+                  "median": 9.21496,
                   "n": 1024,
-                  "q05": 1.89618,
-                  "q25": 7.77031,
-                  "q75": 16.0264,
-                  "q95": 22.7537,
+                  "q05": -2.60594,
+                  "q25": 4.43482,
+                  "q75": 14.1895,
+                  "q95": 21.5492,
                   "refused": 0
                 },
                 "strata": {
                   "dry_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.242188,
-                    "frac_pos": 0.757812,
+                    "frac_neg": 0.170898,
+                    "frac_pos": 0.829102,
                     "frac_zero": 0.0,
-                    "median": 5.38314,
+                    "median": 7.36979,
                     "n": 1024,
-                    "q05": -6.29904,
-                    "q25": 0.331128,
-                    "q75": 10.5657,
-                    "q95": 18.0954,
+                    "q05": -4.53436,
+                    "q25": 2.1687,
+                    "q75": 12.3489,
+                    "q95": 20.1185,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "hot_fast": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.292969,
-                    "frac_pos": 0.707031,
+                    "frac_neg": 0.201172,
+                    "frac_pos": 0.798828,
                     "frac_zero": 0.0,
-                    "median": 3.54163,
+                    "median": 6.80056,
                     "n": 512,
-                    "q05": -6.90093,
-                    "q25": -0.902254,
-                    "q75": 9.56256,
-                    "q95": 17.4412,
+                    "q05": -4.74074,
+                    "q25": 1.34475,
+                    "q75": 12.3887,
+                    "q95": 20.8586,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "large_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.0957031,
-                    "frac_pos": 0.904297,
+                    "frac_neg": 0.0722656,
+                    "frac_pos": 0.927734,
                     "frac_zero": 0.0,
-                    "median": 8.43725,
+                    "median": 9.46175,
                     "n": 1024,
-                    "q05": -2.38787,
-                    "q25": 3.74182,
-                    "q75": 12.9599,
-                    "q95": 19.6359,
+                    "q05": -1.37751,
+                    "q25": 4.77833,
+                    "q75": 14.1328,
+                    "q95": 21.066,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "mild_slow": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.214844,
-                    "frac_pos": 0.785156,
+                    "frac_neg": 0.126953,
+                    "frac_pos": 0.873047,
                     "frac_zero": 0.0,
-                    "median": 6.03159,
+                    "median": 8.24829,
                     "n": 512,
-                    "q05": -6.30335,
-                    "q25": 0.840054,
-                    "q75": 11.235,
-                    "q95": 18.2145,
+                    "q05": -3.06676,
+                    "q25": 3.57584,
+                    "q75": 13.134,
+                    "q95": 19.8988,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "small_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.388672,
-                    "frac_pos": 0.611328,
+                    "frac_neg": 0.238281,
+                    "frac_pos": 0.761719,
                     "frac_zero": 0.0,
-                    "median": 2.21014,
+                    "median": 5.48432,
                     "n": 1024,
-                    "q05": -7.62493,
-                    "q25": -2.30935,
-                    "q75": 7.4877,
-                    "q95": 15.1779,
+                    "q05": -6.01885,
+                    "q25": 0.274252,
+                    "q75": 10.7665,
+                    "q95": 20.0337,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "wet_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.242188,
-                    "frac_pos": 0.757812,
+                    "frac_neg": 0.139648,
+                    "frac_pos": 0.860352,
                     "frac_zero": 0.0,
-                    "median": 5.77101,
+                    "median": 7.85888,
                     "n": 1024,
-                    "q05": -6.31644,
-                    "q25": 0.281371,
-                    "q75": 11.1208,
-                    "q95": 18.0222,
+                    "q05": -4.22245,
+                    "q25": 2.69502,
+                    "q75": 12.8358,
+                    "q95": 21.3723,
                     "refused": 0,
                     "share_of_runs": 0.5
                   }
@@ -1144,30 +1201,72 @@
               "convergence": {
                 "discrete": false,
                 "flagged": false,
-                "half_n_shift_frac": 0.00466015
+                "half_n_shift_frac": 0.00234421
               },
-              "frac_neg": 0.242188,
-              "frac_pos": 0.757812,
+              "frac_neg": 0.155273,
+              "frac_pos": 0.844727,
               "frac_zero": 0.0,
               "label_plain": "Percentage change in hydrogen uptake over 14 days",
               "label_science": "14-day relative H\u2082 uptake change vs baseline",
-              "median": 5.53527,
+              "median": 7.53435,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": -6.31507,
-              "q25": 0.315189,
-              "q75": 10.8977,
-              "q95": 18.0803,
-              "reference": 9.126054358013121,
+              "q05": -4.37544,
+              "q25": 2.42548,
+              "q75": 12.6625,
+              "q95": 20.6628,
+              "reference": 8.987886689539582,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "%",
               "unit_plain": "%",
-              "value": 5.53527
+              "value": 7.53435
             },
             "h2_uptake_contrast_umol_m2": {
               "answers": {
                 "joint": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.155273,
+                  "frac_pos": 0.844727,
+                  "frac_zero": 0.0,
+                  "median": 6.93208,
+                  "n": 2048,
+                  "q05": -6.24484,
+                  "q25": 0.940285,
+                  "q75": 26.7061,
+                  "q95": 118.752,
+                  "refused": 0
+                },
+                "joint_12mm": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0458984,
+                  "frac_pos": 0.954102,
+                  "frac_zero": 0.0,
+                  "median": 18.2042,
+                  "n": 1024,
+                  "q05": 0.209155,
+                  "q25": 5.59693,
+                  "q75": 49.1069,
+                  "q95": 159.331,
+                  "refused": 0
+                },
+                "joint_nasa": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.21875,
+                  "frac_pos": 0.78125,
+                  "frac_zero": 0.0,
+                  "median": 2.75562,
+                  "n": 512,
+                  "q05": -10.8092,
+                  "q25": 0.142462,
+                  "q75": 15.0589,
+                  "q95": 64.7087,
+                  "refused": 0
+                },
+                "joint_wc0": {
                   "determined": false,
                   "direction": "not determined",
                   "frac_neg": 0.242188,
@@ -1181,136 +1280,108 @@
                   "q95": 67.7964,
                   "refused": 0
                 },
-                "joint_12mm": {
-                  "determined": false,
-                  "direction": "not determined",
-                  "frac_neg": 0.0634766,
-                  "frac_pos": 0.936523,
-                  "frac_zero": 0.0,
-                  "median": 13.8082,
-                  "n": 1024,
-                  "q05": -0.578602,
-                  "q25": 4.29184,
-                  "q75": 39.0583,
-                  "q95": 106.368,
-                  "refused": 0
-                },
-                "joint_nasa": {
-                  "determined": false,
-                  "direction": "not determined",
-                  "frac_neg": 0.326172,
-                  "frac_pos": 0.673828,
-                  "frac_zero": 0.0,
-                  "median": 0.705843,
-                  "n": 512,
-                  "q05": -19.8832,
-                  "q25": -0.394421,
-                  "q75": 5.43789,
-                  "q95": 24.1924,
-                  "refused": 0
-                },
                 "reference_scenario": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0263672,
-                  "frac_pos": 0.973633,
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.105469,
+                  "frac_pos": 0.894531,
                   "frac_zero": 0.0,
-                  "median": 95.9272,
+                  "median": 62.7885,
                   "n": 1024,
-                  "q05": 4.9523,
-                  "q25": 31.0458,
-                  "q75": 262.13,
-                  "q95": 658.657,
+                  "q05": -41.6506,
+                  "q25": 17.849,
+                  "q75": 189.234,
+                  "q95": 530.186,
                   "refused": 0
                 },
                 "strata": {
                   "dry_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.242188,
-                    "frac_pos": 0.757812,
+                    "frac_neg": 0.170898,
+                    "frac_pos": 0.829102,
                     "frac_zero": 0.0,
-                    "median": 2.87173,
+                    "median": 5.88473,
                     "n": 1024,
-                    "q05": -9.03075,
-                    "q25": 0.0624132,
-                    "q75": 13.7087,
-                    "q95": 69.9058,
+                    "q05": -5.52816,
+                    "q25": 0.873752,
+                    "q75": 23.7333,
+                    "q95": 114.865,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "hot_fast": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.292969,
-                    "frac_pos": 0.707031,
+                    "frac_neg": 0.201172,
+                    "frac_pos": 0.798828,
                     "frac_zero": 0.0,
-                    "median": 2.19264,
+                    "median": 5.42963,
                     "n": 512,
-                    "q05": -17.1962,
-                    "q25": -0.322494,
-                    "q75": 10.2212,
-                    "q95": 54.4978,
+                    "q05": -10.7519,
+                    "q25": 0.656887,
+                    "q75": 22.0263,
+                    "q95": 99.2321,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "large_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.0957031,
-                    "frac_pos": 0.904297,
+                    "frac_neg": 0.0722656,
+                    "frac_pos": 0.927734,
                     "frac_zero": 0.0,
-                    "median": 10.1505,
+                    "median": 14.1295,
                     "n": 1024,
-                    "q05": -2.43531,
-                    "q25": 2.56823,
-                    "q75": 31.6701,
-                    "q95": 103.923,
+                    "q05": -1.02789,
+                    "q25": 4.17506,
+                    "q75": 43.6686,
+                    "q95": 154.421,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "mild_slow": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.214844,
-                    "frac_pos": 0.785156,
+                    "frac_neg": 0.126953,
+                    "frac_pos": 0.873047,
                     "frac_zero": 0.0,
-                    "median": 3.35547,
+                    "median": 8.04228,
                     "n": 512,
-                    "q05": -11.4842,
-                    "q25": 0.222223,
-                    "q75": 15.1008,
-                    "q95": 75.3162,
+                    "q05": -3.18744,
+                    "q25": 1.29025,
+                    "q75": 31.8055,
+                    "q95": 120.033,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "small_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.388672,
-                    "frac_pos": 0.611328,
+                    "frac_neg": 0.238281,
+                    "frac_pos": 0.761719,
                     "frac_zero": 0.0,
-                    "median": 0.467759,
+                    "median": 2.34625,
                     "n": 1024,
-                    "q05": -15.3345,
-                    "q25": -1.14704,
-                    "q75": 3.4085,
-                    "q95": 19.4653,
+                    "q05": -9.84474,
+                    "q25": 0.0681404,
+                    "q75": 12.4004,
+                    "q95": 61.3887,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "wet_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.242188,
-                    "frac_pos": 0.757812,
+                    "frac_neg": 0.139648,
+                    "frac_pos": 0.860352,
                     "frac_zero": 0.0,
-                    "median": 3.0598,
+                    "median": 7.60678,
                     "n": 1024,
-                    "q05": -11.5346,
-                    "q25": 0.0385778,
-                    "q75": 13.9599,
-                    "q95": 66.3163,
+                    "q05": -6.47283,
+                    "q25": 1.04588,
+                    "q75": 29.8667,
+                    "q95": 123.258,
                     "refused": 0,
                     "share_of_runs": 0.5
                   }
@@ -1319,30 +1390,72 @@
               "convergence": {
                 "discrete": false,
                 "flagged": true,
-                "half_n_shift_frac": 0.0820049
+                "half_n_shift_frac": 0.0900886
               },
-              "frac_neg": 0.242188,
-              "frac_pos": 0.757812,
+              "frac_neg": 0.155273,
+              "frac_pos": 0.844727,
               "frac_zero": 0.0,
               "label_plain": "Change in hydrogen uptake over 14 days",
               "label_science": "14-day H\u2082 uptake contrast vs baseline",
-              "median": 2.99939,
+              "median": 6.93208,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": -10.4245,
-              "q25": 0.039829,
-              "q75": 13.7741,
-              "q95": 67.7964,
-              "reference": 101.27,
+              "q05": -6.24484,
+              "q25": 0.940285,
+              "q75": 26.7061,
+              "q95": 118.752,
+              "reference": 101.407,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 2.99939
+              "value": 6.93208
             },
             "h2_uptake_umol_m2": {
               "answers": {
                 "joint": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0,
+                  "frac_pos": 1.0,
+                  "frac_zero": 0.0,
+                  "median": 139.676,
+                  "n": 2048,
+                  "q05": 9.97821,
+                  "q25": 45.9096,
+                  "q75": 399.693,
+                  "q95": 1224.22,
+                  "refused": 0
+                },
+                "joint_12mm": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0,
+                  "frac_pos": 1.0,
+                  "frac_zero": 0.0,
+                  "median": 248.863,
+                  "n": 1024,
+                  "q05": 34.4974,
+                  "q25": 83.1684,
+                  "q75": 603.995,
+                  "q95": 1448.85,
+                  "refused": 0
+                },
+                "joint_nasa": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0,
+                  "frac_pos": 1.0,
+                  "frac_zero": 0.0,
+                  "median": 91.2079,
+                  "n": 512,
+                  "q05": 6.10719,
+                  "q25": 30.2966,
+                  "q75": 309.711,
+                  "q95": 855.187,
+                  "refused": 0
+                },
+                "joint_wc0": {
                   "determined": true,
                   "direction": "increase",
                   "frac_neg": 0.0,
@@ -1356,46 +1469,18 @@
                   "q95": 963.509,
                   "refused": 0
                 },
-                "joint_12mm": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0,
-                  "frac_pos": 1.0,
-                  "frac_zero": 0.0,
-                  "median": 211.359,
-                  "n": 1024,
-                  "q05": 28.7917,
-                  "q25": 76.4515,
-                  "q75": 513.979,
-                  "q95": 1134.2,
-                  "refused": 0
-                },
-                "joint_nasa": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0,
-                  "frac_pos": 1.0,
-                  "frac_zero": 0.0,
-                  "median": 63.6978,
-                  "n": 512,
-                  "q05": 4.60559,
-                  "q25": 19.6035,
-                  "q75": 190.444,
-                  "q95": 591.41,
-                  "refused": 0
-                },
                 "reference_scenario": {
                   "determined": true,
                   "direction": "increase",
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 1071.96,
+                  "median": 1100.71,
                   "n": 1024,
-                  "q05": 135.944,
-                  "q25": 399.412,
-                  "q75": 2637.22,
-                  "q95": 5439.52,
+                  "q05": 142.395,
+                  "q25": 391.859,
+                  "q75": 2597.23,
+                  "q95": 5504.44,
                   "refused": 0
                 },
                 "strata": {
@@ -1405,12 +1490,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 100.56,
+                    "median": 128.256,
                     "n": 1024,
-                    "q05": 6.68669,
-                    "q25": 29.0775,
-                    "q75": 279.119,
-                    "q95": 964.529,
+                    "q05": 9.8683,
+                    "q25": 44.4366,
+                    "q75": 389.532,
+                    "q95": 1200.06,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -1420,12 +1505,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 105.512,
+                    "median": 148.019,
                     "n": 512,
-                    "q05": 7.92448,
-                    "q25": 34.852,
-                    "q75": 296.647,
-                    "q95": 1008.29,
+                    "q05": 10.1789,
+                    "q25": 49.2501,
+                    "q75": 400.793,
+                    "q95": 1224.21,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
@@ -1435,12 +1520,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 170.918,
+                    "median": 215.476,
                     "n": 1024,
-                    "q05": 17.5376,
-                    "q25": 66.0765,
-                    "q75": 438.773,
-                    "q95": 1223.36,
+                    "q05": 21.4696,
+                    "q25": 76.1471,
+                    "q75": 550.683,
+                    "q95": 1374.78,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -1450,12 +1535,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 101.393,
+                    "median": 136.016,
                     "n": 512,
-                    "q05": 7.00969,
-                    "q25": 32.2634,
-                    "q75": 279.109,
-                    "q95": 898.979,
+                    "q05": 10.4323,
+                    "q25": 41.729,
+                    "q75": 391.556,
+                    "q95": 1161.52,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
@@ -1465,12 +1550,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 60.8433,
+                    "median": 85.0654,
                     "n": 1024,
-                    "q05": 4.92382,
-                    "q25": 16.5565,
-                    "q75": 174.791,
-                    "q95": 497.977,
+                    "q05": 7.19558,
+                    "q25": 26.62,
+                    "q75": 252.072,
+                    "q95": 850.717,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -1480,12 +1565,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 104.961,
+                    "median": 151.204,
                     "n": 1024,
-                    "q05": 6.19273,
-                    "q25": 31.2566,
-                    "q75": 282.663,
-                    "q95": 949.361,
+                    "q05": 10.5539,
+                    "q25": 48.264,
+                    "q75": 408.295,
+                    "q95": 1245.58,
                     "refused": 0,
                     "share_of_runs": 0.5
                   }
@@ -1493,27 +1578,27 @@
               },
               "convergence": {
                 "discrete": false,
-                "flagged": true,
-                "half_n_shift_frac": 0.0648304
+                "flagged": false,
+                "half_n_shift_frac": 0.0357511
               },
               "frac_neg": 0.0,
               "frac_pos": 1.0,
               "frac_zero": 0.0,
               "label_plain": "Hydrogen taken up over 14 days",
               "label_science": "14-day cumulative H\u2082 uptake",
-              "median": 101.86,
+              "median": 139.676,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": 6.49137,
-              "q25": 30.0497,
-              "q75": 281.539,
-              "q95": 963.509,
-              "reference": 1210.95,
+              "q05": 9.97821,
+              "q25": 45.9096,
+              "q75": 399.693,
+              "q95": 1224.22,
+              "reference": 1229.67,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 101.86
+              "value": 139.676
             }
           },
           "sample": null,
@@ -1530,15 +1615,15 @@
               0.6860039103944756,
               0.6143299423499226,
               0.5326899068609855,
-              0.43785059724845865,
-              0.3246890005483924,
-              0.18434527355125754,
-              0.1151054315339445
+              0.4378513251394485,
+              0.32931795694913585,
+              0.2181000437075268,
+              0.19626172895649277
             ],
             "porosity": 0.4,
             "salt_mol_l": 0.0,
             "temp_c": 23.5,
-            "theta": 0.0746071428571387,
+            "theta": 0.07526699667474865,
             "water_mm": 12.5
           },
           "trajectories": {
@@ -1553,10 +1638,10 @@
                 0.6758678769507589,
                 0.5889647244494898,
                 0.4869383504165001,
-                0.36336846441568554,
-                0.20658114340712924,
-                0.03182668426855983,
-                0.007099999999999989,
+                0.3651736006597638,
+                0.23445572862372074,
+                0.10361112481006085,
+                0.010793112333075137,
                 0.007099999999999989
               ],
               "J_co": [
@@ -1569,11 +1654,11 @@
                 14.40938182352527,
                 13.559760851769688,
                 12.153952933914121,
-                9.90414556048773,
-                6.221880559079723,
-                1.0578674334892735,
-                0.24555506178590503,
-                0.2456385549862452
+                9.943948776931482,
+                6.9634921109232915,
+                3.3347849272791144,
+                0.3708388148663766,
+                0.2455117926381879
               ],
               "J_h2": [
                 121.85795797717799,
@@ -1585,11 +1670,11 @@
                 104.72283240912898,
                 94.30764040600235,
                 80.50426194760372,
-                62.030050349821046,
-                36.44970631143885,
-                5.785056138862589,
-                1.3051074141850143,
-                1.305228930664222
+                62.3188788682995,
+                41.18986358214346,
+                18.657881947022542,
+                1.9803645875207903,
+                1.3050444151464475
               ],
               "N": [
                 0.0,
@@ -1617,11 +1702,11 @@
                 6.800000000000296,
                 5.800000000000267,
                 4.800000000000239,
-                3.800000000000219,
-                2.8000000000002334,
-                1.8000000000002432,
-                0.8000000000002383,
-                0.0
+                3.8517278553553917,
+                3.0842225596396013,
+                2.4696523624232434,
+                1.9775430187941467,
+                1.5834926610254887
               ],
               "psi": [
                 -0.08220162538818894,
@@ -1633,11 +1718,11 @@
                 -0.9156995402788064,
                 -1.6596641919102622,
                 -3.3424818822094986,
-                -7.835254091289373,
-                -23.321137630102214,
-                -107.44428570225978,
-                -1520.2086938985067,
-                -85.0
+                -7.709903386216617,
+                -18.74301380994129,
+                -45.59098388135788,
+                -110.89666967901294,
+                -269.747882122912
               ]
             },
             "intervened": {
@@ -1652,10 +1737,10 @@
                 0.6860039103944756,
                 0.6143299423499226,
                 0.5326899068609855,
-                0.43785059724845865,
-                0.3246890005483924,
-                0.18434527355125754,
-                0.1151054315339445
+                0.4378513251394485,
+                0.32931795694913585,
+                0.2181000437075268,
+                0.19626172895649277
               ],
               "J_co": [
                 12.93873333290506,
@@ -1668,10 +1753,10 @@
                 13.526985368095191,
                 12.885092713459562,
                 11.906151410196454,
-                10.464240185495003,
-                8.345694826995093,
-                5.141116282019513,
-                3.322194588816279
+                10.464253653102686,
+                8.444473525349187,
+                5.983471478627997,
+                5.453780776744419
               ],
               "J_h2": [
                 112.97622447153742,
@@ -1684,10 +1769,10 @@
                 96.89628101776877,
                 89.0529956247279,
                 79.18271910893566,
-                66.71924806174965,
-                50.73462805618544,
-                29.5650004512881,
-                18.652372972573144
+                66.7193505688641,
+                51.41832161985488,
+                34.80430909018705,
+                31.444005421888246
               ],
               "N": [
                 0.0,
@@ -1716,10 +1801,10 @@
                 6.999999999999464,
                 6.14999999999947,
                 5.299999999999476,
-                4.4499999999994815,
-                3.599999999999487,
-                2.749999999999493,
-                2.3999999999994985
+                4.450276751822138,
+                3.684288388850508,
+                3.050143101024195,
+                2.9390871029550576
               ],
               "psi": [
                 -0.08026513986534571,
@@ -1732,10 +1817,10 @@
                 -0.8515365737127216,
                 -1.3890432789391434,
                 -2.427359874203709,
-                -4.649210345298004,
-                -10.124962055871503,
-                -26.755004082414988,
-                -43.376385120715305
+                -4.649178440903379,
+                -9.750753107412354,
+                -20.75734332742624,
+                -24.077023769330143
               ]
             }
           },
@@ -1751,6 +1836,48 @@
                 "joint": {
                   "determined": false,
                   "direction": "not determined",
+                  "frac_neg": 0.11377,
+                  "frac_pos": 0.88623,
+                  "frac_zero": 0.0,
+                  "median": 20.6972,
+                  "n": 2048,
+                  "q05": -6.37105,
+                  "q25": 8.30291,
+                  "q75": 34.5535,
+                  "q95": 60.961,
+                  "refused": 0
+                },
+                "joint_12mm": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0322266,
+                  "frac_pos": 0.967773,
+                  "frac_zero": 0.0,
+                  "median": 25.8911,
+                  "n": 1024,
+                  "q05": 2.3377,
+                  "q25": 15.261,
+                  "q75": 39.1199,
+                  "q95": 59.8368,
+                  "refused": 0
+                },
+                "joint_nasa": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.173828,
+                  "frac_pos": 0.826172,
+                  "frac_zero": 0.0,
+                  "median": 16.4188,
+                  "n": 512,
+                  "q05": -9.4589,
+                  "q25": 4.49822,
+                  "q75": 32.6236,
+                  "q95": 60.9326,
+                  "refused": 0
+                },
+                "joint_wc0": {
+                  "determined": false,
+                  "direction": "not determined",
                   "frac_neg": 0.198242,
                   "frac_pos": 0.801758,
                   "frac_zero": 0.0,
@@ -1762,136 +1889,108 @@
                   "q95": 49.8244,
                   "refused": 0
                 },
-                "joint_12mm": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0498047,
-                  "frac_pos": 0.950195,
-                  "frac_zero": 0.0,
-                  "median": 24.0107,
-                  "n": 1024,
-                  "q05": 0.0881992,
-                  "q25": 13.6238,
-                  "q75": 34.8836,
-                  "q95": 55.4207,
-                  "refused": 0
-                },
-                "joint_nasa": {
-                  "determined": false,
-                  "direction": "not determined",
-                  "frac_neg": 0.292969,
-                  "frac_pos": 0.707031,
-                  "frac_zero": 0.0,
-                  "median": 8.68295,
-                  "n": 512,
-                  "q05": -13.1869,
-                  "q25": -1.1927,
-                  "q75": 22.1359,
-                  "q95": 43.6909,
-                  "refused": 0
-                },
                 "reference_scenario": {
                   "determined": false,
                   "direction": "not determined",
-                  "frac_neg": 0.0546875,
-                  "frac_pos": 0.945312,
+                  "frac_neg": 0.147461,
+                  "frac_pos": 0.852539,
                   "frac_zero": 0.0,
-                  "median": 21.3819,
+                  "median": 18.2852,
                   "n": 1024,
-                  "q05": -0.431355,
-                  "q25": 12.4287,
-                  "q75": 32.0015,
-                  "q95": 48.7332,
+                  "q05": -7.90613,
+                  "q25": 6.00372,
+                  "q75": 29.2879,
+                  "q95": 47.3378,
                   "refused": 0
                 },
                 "strata": {
                   "dry_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.199219,
-                    "frac_pos": 0.800781,
+                    "frac_neg": 0.124023,
+                    "frac_pos": 0.875977,
                     "frac_zero": 0.0,
-                    "median": 14.0041,
+                    "median": 20.2451,
                     "n": 1024,
-                    "q05": -10.2366,
-                    "q25": 1.95854,
-                    "q75": 27.3065,
-                    "q95": 48.9887,
+                    "q05": -6.37558,
+                    "q25": 7.7636,
+                    "q75": 33.1348,
+                    "q95": 62.335,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "hot_fast": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.208984,
-                    "frac_pos": 0.791016,
+                    "frac_neg": 0.128906,
+                    "frac_pos": 0.871094,
                     "frac_zero": 0.0,
-                    "median": 13.3791,
+                    "median": 19.8886,
                     "n": 512,
-                    "q05": -9.57302,
-                    "q25": 2.1082,
-                    "q75": 27.1303,
-                    "q95": 47.0691,
+                    "q05": -7.57825,
+                    "q25": 6.8734,
+                    "q75": 31.4114,
+                    "q95": 63.6532,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "large_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.0839844,
-                    "frac_pos": 0.916016,
+                    "frac_neg": 0.0605469,
+                    "frac_pos": 0.939453,
                     "frac_zero": 0.0,
-                    "median": 21.6178,
+                    "median": 24.8977,
                     "n": 1024,
-                    "q05": -3.58952,
-                    "q25": 10.6328,
-                    "q75": 33.3998,
-                    "q95": 54.3174,
+                    "q05": -1.80196,
+                    "q25": 13.3463,
+                    "q75": 38.3402,
+                    "q95": 60.6281,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "mild_slow": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.158203,
-                    "frac_pos": 0.841797,
+                    "frac_neg": 0.0878906,
+                    "frac_pos": 0.912109,
                     "frac_zero": 0.0,
-                    "median": 17.8632,
+                    "median": 21.8906,
                     "n": 512,
-                    "q05": -11.4695,
-                    "q25": 5.64822,
-                    "q75": 29.9581,
-                    "q95": 53.1655,
+                    "q05": -5.06639,
+                    "q25": 9.73861,
+                    "q75": 34.6238,
+                    "q95": 60.6452,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "small_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.3125,
-                    "frac_pos": 0.6875,
+                    "frac_neg": 0.166992,
+                    "frac_pos": 0.833008,
                     "frac_zero": 0.0,
-                    "median": 6.88617,
+                    "median": 15.9037,
                     "n": 1024,
-                    "q05": -14.4011,
-                    "q25": -2.48844,
-                    "q75": 20.1475,
-                    "q95": 41.951,
+                    "q05": -9.50027,
+                    "q25": 3.78832,
+                    "q75": 29.2649,
+                    "q95": 62.5363,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "wet_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.197266,
-                    "frac_pos": 0.802734,
+                    "frac_neg": 0.103516,
+                    "frac_pos": 0.896484,
                     "frac_zero": 0.0,
-                    "median": 14.8482,
+                    "median": 21.0641,
                     "n": 1024,
-                    "q05": -11.469,
-                    "q25": 3.60106,
-                    "q75": 28.1264,
-                    "q95": 50.2495,
+                    "q05": -6.22957,
+                    "q25": 8.70057,
+                    "q75": 35.9204,
+                    "q95": 60.6281,
                     "refused": 0,
                     "share_of_runs": 0.5
                   }
@@ -1900,30 +1999,72 @@
               "convergence": {
                 "discrete": false,
                 "flagged": false,
-                "half_n_shift_frac": 0.00925487
+                "half_n_shift_frac": 0.00149763
               },
-              "frac_neg": 0.198242,
-              "frac_pos": 0.801758,
+              "frac_neg": 0.11377,
+              "frac_pos": 0.88623,
               "frac_zero": 0.0,
               "label_plain": "Percentage change in hydrogen uptake over 14 days",
               "label_science": "14-day relative H\u2082 uptake change vs baseline",
-              "median": 14.5202,
+              "median": 20.6972,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": -10.7033,
-              "q25": 2.60118,
-              "q75": 27.6069,
-              "q95": 49.8244,
-              "reference": 16.116462508527242,
+              "q05": -6.37105,
+              "q25": 8.30291,
+              "q75": 34.5535,
+              "q95": 60.961,
+              "reference": 14.204678906807413,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "%",
               "unit_plain": "%",
-              "value": 14.5202
+              "value": 20.6972
             },
             "h2_uptake_contrast_umol_m2": {
               "answers": {
                 "joint": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.11377,
+                  "frac_pos": 0.88623,
+                  "frac_zero": 0.0,
+                  "median": 19.9388,
+                  "n": 2048,
+                  "q05": -6.58008,
+                  "q25": 3.531,
+                  "q75": 78.1881,
+                  "q95": 335.834,
+                  "refused": 0
+                },
+                "joint_12mm": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0322266,
+                  "frac_pos": 0.967773,
+                  "frac_zero": 0.0,
+                  "median": 49.2999,
+                  "n": 1024,
+                  "q05": 2.30717,
+                  "q25": 16.779,
+                  "q75": 133.785,
+                  "q95": 470.8,
+                  "refused": 0
+                },
+                "joint_nasa": {
+                  "determined": false,
+                  "direction": "not determined",
+                  "frac_neg": 0.173828,
+                  "frac_pos": 0.826172,
+                  "frac_zero": 0.0,
+                  "median": 9.97217,
+                  "n": 512,
+                  "q05": -11.0549,
+                  "q25": 1.31094,
+                  "q75": 42.81,
+                  "q95": 236.625,
+                  "refused": 0
+                },
+                "joint_wc0": {
                   "determined": false,
                   "direction": "not determined",
                   "frac_neg": 0.198242,
@@ -1937,136 +2078,108 @@
                   "q95": 196.198,
                   "refused": 0
                 },
-                "joint_12mm": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0498047,
-                  "frac_pos": 0.950195,
-                  "frac_zero": 0.0,
-                  "median": 37.8001,
-                  "n": 1024,
-                  "q05": 0.212914,
-                  "q25": 12.0041,
-                  "q75": 103.205,
-                  "q95": 294.945,
-                  "refused": 0
-                },
-                "joint_nasa": {
-                  "determined": false,
-                  "direction": "not determined",
-                  "frac_neg": 0.292969,
-                  "frac_pos": 0.707031,
-                  "frac_zero": 0.0,
-                  "median": 2.6928,
-                  "n": 512,
-                  "q05": -27.9553,
-                  "q25": -0.482771,
-                  "q75": 15.0088,
-                  "q95": 71.8551,
-                  "refused": 0
-                },
                 "reference_scenario": {
                   "determined": false,
                   "direction": "not determined",
-                  "frac_neg": 0.0546875,
-                  "frac_pos": 0.945312,
+                  "frac_neg": 0.147461,
+                  "frac_pos": 0.852539,
                   "frac_zero": 0.0,
-                  "median": 162.746,
+                  "median": 107.333,
                   "n": 1024,
-                  "q05": -3.92362,
-                  "q25": 54.3777,
-                  "q75": 442.122,
-                  "q95": 1028.05,
+                  "q05": -194.476,
+                  "q25": 26.9288,
+                  "q75": 342.861,
+                  "q95": 989.408,
                   "refused": 0
                 },
                 "strata": {
                   "dry_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.199219,
-                    "frac_pos": 0.800781,
+                    "frac_neg": 0.124023,
+                    "frac_pos": 0.875977,
                     "frac_zero": 0.0,
-                    "median": 7.97514,
+                    "median": 19.1539,
                     "n": 1024,
-                    "q05": -18.5365,
-                    "q25": 0.569515,
-                    "q75": 33.1364,
-                    "q95": 195.278,
+                    "q05": -7.74443,
+                    "q25": 3.00769,
+                    "q75": 74.2429,
+                    "q95": 313.033,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "hot_fast": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.208984,
-                    "frac_pos": 0.791016,
+                    "frac_neg": 0.128906,
+                    "frac_pos": 0.871094,
                     "frac_zero": 0.0,
-                    "median": 6.50959,
+                    "median": 17.9904,
                     "n": 512,
-                    "q05": -22.5485,
-                    "q25": 0.59194,
-                    "q75": 31.3364,
-                    "q95": 158.083,
+                    "q05": -8.56333,
+                    "q25": 3.51966,
+                    "q75": 70.7523,
+                    "q95": 283.528,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "large_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.0839844,
-                    "frac_pos": 0.916016,
+                    "frac_neg": 0.0605469,
+                    "frac_pos": 0.939453,
                     "frac_zero": 0.0,
-                    "median": 25.447,
+                    "median": 39.2541,
                     "n": 1024,
-                    "q05": -3.6669,
-                    "q25": 6.91633,
-                    "q75": 83.4865,
-                    "q95": 291.174,
+                    "q05": -0.566871,
+                    "q25": 11.2249,
+                    "q75": 126.355,
+                    "q95": 436.682,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "mild_slow": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.158203,
-                    "frac_pos": 0.841797,
+                    "frac_neg": 0.0878906,
+                    "frac_pos": 0.912109,
                     "frac_zero": 0.0,
-                    "median": 9.74033,
+                    "median": 22.3411,
                     "n": 512,
-                    "q05": -10.8717,
-                    "q25": 1.17163,
-                    "q75": 46.1187,
-                    "q95": 232.846,
+                    "q05": -2.38395,
+                    "q25": 4.28543,
+                    "q75": 75.3688,
+                    "q95": 329.983,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
                   "small_event": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.3125,
-                    "frac_pos": 0.6875,
+                    "frac_neg": 0.166992,
+                    "frac_pos": 0.833008,
                     "frac_zero": 0.0,
-                    "median": 1.69382,
+                    "median": 8.00373,
                     "n": 1024,
-                    "q05": -28.7765,
-                    "q25": -0.629107,
-                    "q75": 10.0953,
-                    "q95": 50.6003,
+                    "q05": -13.9448,
+                    "q25": 1.11319,
+                    "q75": 33.9096,
+                    "q95": 178.022,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
                   "wet_start": {
                     "determined": false,
                     "direction": "not determined",
-                    "frac_neg": 0.197266,
-                    "frac_pos": 0.802734,
+                    "frac_neg": 0.103516,
+                    "frac_pos": 0.896484,
                     "frac_zero": 0.0,
-                    "median": 9.51229,
+                    "median": 20.9977,
                     "n": 1024,
-                    "q05": -16.53,
-                    "q25": 0.867805,
-                    "q75": 42.0163,
-                    "q95": 199.266,
+                    "q05": -5.62106,
+                    "q25": 4.12201,
+                    "q75": 81.3018,
+                    "q95": 377.856,
                     "refused": 0,
                     "share_of_runs": 0.5
                   }
@@ -2075,30 +2188,72 @@
               "convergence": {
                 "discrete": false,
                 "flagged": false,
-                "half_n_shift_frac": 0.00677721
+                "half_n_shift_frac": 0.00386178
               },
-              "frac_neg": 0.198242,
-              "frac_pos": 0.801758,
+              "frac_neg": 0.11377,
+              "frac_pos": 0.88623,
               "frac_zero": 0.0,
               "label_plain": "Change in hydrogen uptake over 14 days",
               "label_science": "14-day H\u2082 uptake contrast vs baseline",
-              "median": 8.67667,
+              "median": 19.9388,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": -17.858,
-              "q25": 0.64304,
-              "q75": 37.1362,
-              "q95": 196.198,
-              "reference": 178.841,
+              "q05": -6.58008,
+              "q25": 3.531,
+              "q75": 78.1881,
+              "q95": 335.834,
+              "reference": 160.265,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 8.67667
+              "value": 19.9388
             },
             "h2_uptake_umol_m2": {
               "answers": {
                 "joint": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0,
+                  "frac_pos": 1.0,
+                  "frac_zero": 0.0,
+                  "median": 157.412,
+                  "n": 2048,
+                  "q05": 11.2983,
+                  "q25": 50.3598,
+                  "q75": 459.263,
+                  "q95": 1354.77,
+                  "refused": 0
+                },
+                "joint_12mm": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0,
+                  "frac_pos": 1.0,
+                  "frac_zero": 0.0,
+                  "median": 269.261,
+                  "n": 1024,
+                  "q05": 36.595,
+                  "q25": 108.62,
+                  "q75": 716.23,
+                  "q95": 1891.46,
+                  "refused": 0
+                },
+                "joint_nasa": {
+                  "determined": true,
+                  "direction": "increase",
+                  "frac_neg": 0.0,
+                  "frac_pos": 1.0,
+                  "frac_zero": 0.0,
+                  "median": 106.726,
+                  "n": 512,
+                  "q05": 8.75318,
+                  "q25": 32.9534,
+                  "q75": 308.307,
+                  "q95": 1029.91,
+                  "refused": 0
+                },
+                "joint_wc0": {
                   "determined": true,
                   "direction": "increase",
                   "frac_neg": 0.0,
@@ -2112,46 +2267,18 @@
                   "q95": 1044.45,
                   "refused": 0
                 },
-                "joint_12mm": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0,
-                  "frac_pos": 1.0,
-                  "frac_zero": 0.0,
-                  "median": 237.676,
-                  "n": 1024,
-                  "q05": 32.9265,
-                  "q25": 90.7792,
-                  "q75": 578.737,
-                  "q95": 1337.33,
-                  "refused": 0
-                },
-                "joint_nasa": {
-                  "determined": true,
-                  "direction": "increase",
-                  "frac_neg": 0.0,
-                  "frac_pos": 1.0,
-                  "frac_zero": 0.0,
-                  "median": 68.9081,
-                  "n": 512,
-                  "q05": 5.76113,
-                  "q25": 21.015,
-                  "q75": 197.461,
-                  "q95": 580.701,
-                  "refused": 0
-                },
                 "reference_scenario": {
                   "determined": true,
                   "direction": "increase",
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 1157.12,
+                  "median": 1174.61,
                   "n": 1024,
-                  "q05": 161.321,
-                  "q25": 426.339,
-                  "q75": 2846.87,
-                  "q95": 5569.13,
+                  "q05": 165.047,
+                  "q25": 434.125,
+                  "q75": 2884.44,
+                  "q95": 5554.51,
                   "refused": 0
                 },
                 "strata": {
@@ -2161,12 +2288,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 111.229,
+                    "median": 153.427,
                     "n": 1024,
-                    "q05": 7.97218,
-                    "q25": 33.6019,
-                    "q75": 302.363,
-                    "q95": 1053.05,
+                    "q05": 10.1614,
+                    "q25": 49.2862,
+                    "q75": 482.531,
+                    "q95": 1229.76,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -2176,12 +2303,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 109.36,
+                    "median": 156.659,
                     "n": 512,
-                    "q05": 8.27423,
-                    "q25": 30.9856,
-                    "q75": 287.748,
-                    "q95": 967.874,
+                    "q05": 12.2815,
+                    "q25": 56.7006,
+                    "q75": 471.403,
+                    "q95": 1250.24,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
@@ -2191,12 +2318,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 187.857,
+                    "median": 252.396,
                     "n": 1024,
-                    "q05": 18.3208,
-                    "q25": 70.4452,
-                    "q75": 511.244,
-                    "q95": 1428.81,
+                    "q05": 24.3858,
+                    "q25": 84.2101,
+                    "q75": 646.976,
+                    "q95": 1701.85,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -2206,12 +2333,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 105.557,
+                    "median": 161.611,
                     "n": 512,
-                    "q05": 7.1656,
-                    "q25": 29.7138,
-                    "q75": 293.019,
-                    "q95": 1029.42,
+                    "q05": 12.7585,
+                    "q25": 49.1715,
+                    "q75": 431.867,
+                    "q95": 1443.0,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
@@ -2221,12 +2348,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 58.4724,
+                    "median": 93.9628,
                     "n": 1024,
-                    "q05": 5.1667,
-                    "q25": 16.8761,
-                    "q75": 178.394,
-                    "q95": 516.771,
+                    "q05": 7.59976,
+                    "q25": 30.2895,
+                    "q75": 276.691,
+                    "q95": 879.309,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -2236,12 +2363,12 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 111.607,
+                    "median": 161.473,
                     "n": 1024,
-                    "q05": 7.47166,
-                    "q25": 33.7097,
-                    "q75": 321.911,
-                    "q95": 1028.34,
+                    "q05": 14.2385,
+                    "q25": 51.5039,
+                    "q75": 439.21,
+                    "q95": 1545.94,
                     "refused": 0,
                     "share_of_runs": 0.5
                   }
@@ -2250,26 +2377,26 @@
               "convergence": {
                 "discrete": false,
                 "flagged": false,
-                "half_n_shift_frac": 0.0155445
+                "half_n_shift_frac": 0.00487728
               },
               "frac_neg": 0.0,
               "frac_pos": 1.0,
               "frac_zero": 0.0,
               "label_plain": "Hydrogen taken up over 14 days",
               "label_science": "14-day cumulative H\u2082 uptake",
-              "median": 111.354,
+              "median": 157.412,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": 7.61979,
-              "q25": 33.683,
-              "q75": 309.299,
-              "q95": 1044.45,
+              "q05": 11.2983,
+              "q25": 50.3598,
+              "q75": 459.263,
+              "q95": 1354.77,
               "reference": 1288.52,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 111.354
+              "value": 157.412
             }
           },
           "sample": null,
@@ -2309,10 +2436,10 @@
                 0.6758678769507589,
                 0.5889647244494898,
                 0.4869383504165001,
-                0.36336846441568554,
-                0.20658114340712924,
-                0.03182668426855983,
-                0.007099999999999989,
+                0.3651736006597638,
+                0.23445572862372074,
+                0.10361112481006085,
+                0.010793112333075137,
                 0.007099999999999989
               ],
               "J_co": [
@@ -2325,11 +2452,11 @@
                 14.40938182352527,
                 13.559760851769688,
                 12.153952933914121,
-                9.90414556048773,
-                6.221880559079723,
-                1.0578674334892735,
-                0.24555506178590503,
-                0.2456385549862452
+                9.943948776931482,
+                6.9634921109232915,
+                3.3347849272791144,
+                0.3708388148663766,
+                0.2455117926381879
               ],
               "J_h2": [
                 121.85795797717799,
@@ -2341,11 +2468,11 @@
                 104.72283240912898,
                 94.30764040600235,
                 80.50426194760372,
-                62.030050349821046,
-                36.44970631143885,
-                5.785056138862589,
-                1.3051074141850143,
-                1.305228930664222
+                62.3188788682995,
+                41.18986358214346,
+                18.657881947022542,
+                1.9803645875207903,
+                1.3050444151464475
               ],
               "N": [
                 0.0,
@@ -2373,11 +2500,11 @@
                 6.800000000000296,
                 5.800000000000267,
                 4.800000000000239,
-                3.800000000000219,
-                2.8000000000002334,
-                1.8000000000002432,
-                0.8000000000002383,
-                0.0
+                3.8517278553553917,
+                3.0842225596396013,
+                2.4696523624232434,
+                1.9775430187941467,
+                1.5834926610254887
               ],
               "psi": [
                 -0.08220162538818894,
@@ -2389,11 +2516,11 @@
                 -0.9156995402788064,
                 -1.6596641919102622,
                 -3.3424818822094986,
-                -7.835254091289373,
-                -23.321137630102214,
-                -107.44428570225978,
-                -1520.2086938985067,
-                -85.0
+                -7.709903386216617,
+                -18.74301380994129,
+                -45.59098388135788,
+                -110.89666967901294,
+                -269.747882122912
               ]
             },
             "intervened": {
@@ -2508,9 +2635,9 @@
   "uncertainty": {
     "S1": {
       "activation_shape": [
-        0.00692479,
-        -0.00728339,
-        0.0215493
+        0.0231111,
+        -0.00146106,
+        0.0480621
       ],
       "d_co_m2_s": [
         0.0,
@@ -2518,39 +2645,44 @@
         0.0
       ],
       "d_h2_m2_s": [
-        -0.000176407,
-        -0.000939871,
-        0.000528626
+        0.000211921,
+        -0.000473168,
+        0.000972876
       ],
       "drainage_fraction_day": [
-        0.000322615,
-        -3.12685e-05,
-        0.000757741
+        5.85077e-05,
+        -0.000275238,
+        0.000365376
       ],
       "dry_activity_floor": [
-        0.226005,
-        0.168973,
-        0.290195
+        0.175457,
+        0.12206,
+        0.236676
       ],
       "dry_threshold_mpa": [
-        0.00105754,
-        -0.000258733,
-        0.00244279
+        0.000194653,
+        -0.00393477,
+        0.00436584
+      ],
+      "evaporable_water_stage2_mm": [
+        0.0167725,
+        -0.00270549,
+        0.0357497
       ],
       "evaporation_mm": [
-        0.0141777,
-        0.00159282,
-        0.0279889
+        0.0147657,
+        -0.00192604,
+        0.0305236
       ],
       "event_mm": [
-        0.182344,
-        0.127433,
-        0.241506
+        0.0435611,
+        0.00333291,
+        0.0824521
       ],
       "field_capacity_fraction": [
-        0.000131319,
-        -0.0013097,
-        0.00153558
+        -0.000580288,
+        -0.0018495,
+        0.000749417
       ],
       "k_co_s": [
         0.0,
@@ -2558,76 +2690,76 @@
         0.0
       ],
       "k_h2_s": [
-        -0.00489535,
-        -0.0149745,
-        0.00446248
+        -0.00257931,
+        -0.0137178,
+        0.00746114
       ],
       "panel_wash_interval_days": [
-        -0.000365434,
-        -0.00855461,
-        0.0074083
+        0.0631323,
+        0.017029,
+        0.115742
       ],
       "panel_wash_l_m2_per_wash": [
-        -0.00124456,
-        -0.00609753,
-        0.0027522
+        0.0256674,
+        0.00418719,
+        0.0483546
       ],
       "porosity": [
-        0.00158299,
-        -0.0021643,
-        0.00530422
+        0.000899037,
+        -0.0064021,
+        0.00769884
       ],
       "psi_air_dry_mpa": [
-        -0.000365071,
-        -0.00331801,
-        0.00260312
+        -0.00377716,
+        -0.014139,
+        0.00746202
       ],
       "psi_entry_mpa": [
-        0.0219842,
-        0.0031611,
-        0.03963
+        0.0388039,
+        0.0109882,
+        0.067315
       ],
       "q10": [
-        0.150238,
-        0.102696,
-        0.19211
+        0.117198,
+        0.0687458,
+        0.162936
       ],
       "retention_b": [
-        0.0246737,
-        0.00522471,
-        0.0454781
+        0.0505582,
+        0.00763672,
+        0.099966
       ],
       "solar_panel_evap_reduction_frac": [
-        0.234303,
-        0.160385,
-        0.306889
+        0.238273,
+        0.178108,
+        0.304851
       ],
       "solar_panel_soil_temp_reduction_c": [
-        0.0506236,
-        0.0227374,
-        0.0773694
+        0.0476677,
+        0.0178627,
+        0.0749621
       ],
       "surface_pressure_hpa": [
-        3.69857e-16,
-        -3.71719e-16,
-        1.11903e-15
+        -2.1783e-16,
+        -4.58458e-16,
+        1.04236e-17
       ],
       "temp_c": [
-        0.00116785,
-        -0.00134577,
-        0.00390796
+        -0.00132152,
+        -0.00412929,
+        0.000936119
       ],
       "wet_activation_mpa": [
-        0.00315019,
-        -0.00200052,
-        0.00800018
+        0.00226437,
+        -0.00399494,
+        0.00784693
       ]
     },
     "ST": {
       "activation_shape": [
-        0.0164707,
-        0.0137175,
-        0.0196879
+        0.0397868,
+        0.0330026,
+        0.0468085
       ],
       "d_co_m2_s": [
         0.0,
@@ -2635,39 +2767,44 @@
         0.0
       ],
       "d_h2_m2_s": [
-        4.38683e-05,
-        3.4192e-05,
-        5.64133e-05
+        3.73926e-05,
+        2.74729e-05,
+        4.93856e-05
       ],
       "drainage_fraction_day": [
-        1.22732e-05,
-        5.8576e-06,
-        2.15298e-05
+        8.48356e-06,
+        4.46303e-06,
+        1.33624e-05
       ],
       "dry_activity_floor": [
-        0.265113,
-        0.237177,
-        0.297768
+        0.223155,
+        0.191736,
+        0.255477
       ],
       "dry_threshold_mpa": [
-        0.000205888,
-        0.000130745,
-        0.000306106
+        0.00137807,
+        0.00110268,
+        0.00171097
+      ],
+      "evaporable_water_stage2_mm": [
+        0.0256611,
+        0.0207237,
+        0.0315704
       ],
       "evaporation_mm": [
-        0.0149546,
-        0.0129565,
-        0.0174668
+        0.0124442,
+        0.0106811,
+        0.0142967
       ],
       "event_mm": [
-        0.221659,
-        0.193502,
-        0.250049
+        0.10908,
+        0.0916417,
+        0.126959
       ],
       "field_capacity_fraction": [
-        0.000216163,
-        0.000128845,
-        0.0003195
+        0.000139772,
+        7.96162e-05,
+        0.000213378
       ],
       "k_co_s": [
         0.0,
@@ -2675,73 +2812,115 @@
         0.0
       ],
       "k_h2_s": [
-        0.00906358,
-        0.00761897,
-        0.0110684
+        0.00566651,
+        0.00470573,
+        0.00670676
       ],
       "panel_wash_interval_days": [
-        0.00484558,
-        0.00213645,
-        0.00815748
+        0.142099,
+        0.111602,
+        0.174368
       ],
       "panel_wash_l_m2_per_wash": [
-        0.00297023,
-        0.00110044,
-        0.00583205
+        0.034868,
+        0.0254158,
+        0.0455445
       ],
       "porosity": [
-        0.00132168,
-        0.00102845,
-        0.00173037
+        0.00302053,
+        0.00249989,
+        0.00368073
       ],
       "psi_air_dry_mpa": [
-        0.000736726,
-        0.000568932,
-        0.000929437
+        0.00771144,
+        0.00566647,
+        0.0101711
       ],
       "psi_entry_mpa": [
-        0.0258652,
-        0.0220236,
-        0.0304357
+        0.0582254,
+        0.0479654,
+        0.0693535
       ],
       "q10": [
-        0.142382,
-        0.126671,
-        0.158586
+        0.124311,
+        0.111343,
+        0.139995
       ],
       "retention_b": [
-        0.0328251,
-        0.0253508,
-        0.0418028
+        0.0897825,
+        0.0721429,
+        0.108367
       ],
       "solar_panel_evap_reduction_frac": [
-        0.291638,
-        0.261692,
-        0.320772
+        0.27285,
+        0.243659,
+        0.307675
       ],
       "solar_panel_soil_temp_reduction_c": [
-        0.0560617,
-        0.0492764,
-        0.0631005
+        0.0482987,
+        0.0421199,
+        0.0554975
       ],
       "surface_pressure_hpa": [
-        4.0593e-29,
-        3.4311e-29,
-        4.74132e-29
+        3.86395e-30,
+        3.25518e-30,
+        4.50651e-30
       ],
       "temp_c": [
-        0.000416583,
-        0.000323439,
-        0.000530484
+        0.000526574,
+        0.000383165,
+        0.000699606
       ],
       "wet_activation_mpa": [
-        0.00241221,
-        0.00201423,
-        0.00284696
+        0.0021437,
+        0.0018515,
+        0.00248214
       ]
     },
     "answers": {
       "joint": {
+        "determined": false,
+        "direction": "not determined",
+        "frac_neg": 0.11377,
+        "frac_pos": 0.88623,
+        "frac_zero": 0.0,
+        "median": 20.6972,
+        "n": 2048,
+        "q05": -6.37105,
+        "q25": 8.30291,
+        "q75": 34.5535,
+        "q95": 60.961,
+        "refused": 0
+      },
+      "joint_12mm": {
+        "determined": true,
+        "direction": "increase",
+        "frac_neg": 0.0322266,
+        "frac_pos": 0.967773,
+        "frac_zero": 0.0,
+        "median": 25.8911,
+        "n": 1024,
+        "q05": 2.3377,
+        "q25": 15.261,
+        "q75": 39.1199,
+        "q95": 59.8368,
+        "refused": 0
+      },
+      "joint_nasa": {
+        "determined": false,
+        "direction": "not determined",
+        "frac_neg": 0.173828,
+        "frac_pos": 0.826172,
+        "frac_zero": 0.0,
+        "median": 16.4188,
+        "n": 512,
+        "q05": -9.4589,
+        "q25": 4.49822,
+        "q75": 32.6236,
+        "q95": 60.9326,
+        "refused": 0
+      },
+      "joint_wc0": {
         "determined": false,
         "direction": "not determined",
         "frac_neg": 0.198242,
@@ -2755,136 +2934,108 @@
         "q95": 49.8244,
         "refused": 0
       },
-      "joint_12mm": {
-        "determined": true,
-        "direction": "increase",
-        "frac_neg": 0.0498047,
-        "frac_pos": 0.950195,
-        "frac_zero": 0.0,
-        "median": 24.0107,
-        "n": 1024,
-        "q05": 0.0881992,
-        "q25": 13.6238,
-        "q75": 34.8836,
-        "q95": 55.4207,
-        "refused": 0
-      },
-      "joint_nasa": {
-        "determined": false,
-        "direction": "not determined",
-        "frac_neg": 0.292969,
-        "frac_pos": 0.707031,
-        "frac_zero": 0.0,
-        "median": 8.68295,
-        "n": 512,
-        "q05": -13.1869,
-        "q25": -1.1927,
-        "q75": 22.1359,
-        "q95": 43.6909,
-        "refused": 0
-      },
       "reference_scenario": {
         "determined": false,
         "direction": "not determined",
-        "frac_neg": 0.0546875,
-        "frac_pos": 0.945312,
+        "frac_neg": 0.147461,
+        "frac_pos": 0.852539,
         "frac_zero": 0.0,
-        "median": 21.3819,
+        "median": 18.2852,
         "n": 1024,
-        "q05": -0.431355,
-        "q25": 12.4287,
-        "q75": 32.0015,
-        "q95": 48.7332,
+        "q05": -7.90613,
+        "q25": 6.00372,
+        "q75": 29.2879,
+        "q95": 47.3378,
         "refused": 0
       },
       "strata": {
         "dry_start": {
           "determined": false,
           "direction": "not determined",
-          "frac_neg": 0.199219,
-          "frac_pos": 0.800781,
+          "frac_neg": 0.124023,
+          "frac_pos": 0.875977,
           "frac_zero": 0.0,
-          "median": 14.0041,
+          "median": 20.2451,
           "n": 1024,
-          "q05": -10.2366,
-          "q25": 1.95854,
-          "q75": 27.3065,
-          "q95": 48.9887,
+          "q05": -6.37558,
+          "q25": 7.7636,
+          "q75": 33.1348,
+          "q95": 62.335,
           "refused": 0,
           "share_of_runs": 0.5
         },
         "hot_fast": {
           "determined": false,
           "direction": "not determined",
-          "frac_neg": 0.208984,
-          "frac_pos": 0.791016,
+          "frac_neg": 0.128906,
+          "frac_pos": 0.871094,
           "frac_zero": 0.0,
-          "median": 13.3791,
+          "median": 19.8886,
           "n": 512,
-          "q05": -9.57302,
-          "q25": 2.1082,
-          "q75": 27.1303,
-          "q95": 47.0691,
+          "q05": -7.57825,
+          "q25": 6.8734,
+          "q75": 31.4114,
+          "q95": 63.6532,
           "refused": 0,
           "share_of_runs": 0.25
         },
         "large_event": {
           "determined": false,
           "direction": "not determined",
-          "frac_neg": 0.0839844,
-          "frac_pos": 0.916016,
+          "frac_neg": 0.0605469,
+          "frac_pos": 0.939453,
           "frac_zero": 0.0,
-          "median": 21.6178,
+          "median": 24.8977,
           "n": 1024,
-          "q05": -3.58952,
-          "q25": 10.6328,
-          "q75": 33.3998,
-          "q95": 54.3174,
+          "q05": -1.80196,
+          "q25": 13.3463,
+          "q75": 38.3402,
+          "q95": 60.6281,
           "refused": 0,
           "share_of_runs": 0.5
         },
         "mild_slow": {
           "determined": false,
           "direction": "not determined",
-          "frac_neg": 0.158203,
-          "frac_pos": 0.841797,
+          "frac_neg": 0.0878906,
+          "frac_pos": 0.912109,
           "frac_zero": 0.0,
-          "median": 17.8632,
+          "median": 21.8906,
           "n": 512,
-          "q05": -11.4695,
-          "q25": 5.64822,
-          "q75": 29.9581,
-          "q95": 53.1655,
+          "q05": -5.06639,
+          "q25": 9.73861,
+          "q75": 34.6238,
+          "q95": 60.6452,
           "refused": 0,
           "share_of_runs": 0.25
         },
         "small_event": {
           "determined": false,
           "direction": "not determined",
-          "frac_neg": 0.3125,
-          "frac_pos": 0.6875,
+          "frac_neg": 0.166992,
+          "frac_pos": 0.833008,
           "frac_zero": 0.0,
-          "median": 6.88617,
+          "median": 15.9037,
           "n": 1024,
-          "q05": -14.4011,
-          "q25": -2.48844,
-          "q75": 20.1475,
-          "q95": 41.951,
+          "q05": -9.50027,
+          "q25": 3.78832,
+          "q75": 29.2649,
+          "q95": 62.5363,
           "refused": 0,
           "share_of_runs": 0.5
         },
         "wet_start": {
           "determined": false,
           "direction": "not determined",
-          "frac_neg": 0.197266,
-          "frac_pos": 0.802734,
+          "frac_neg": 0.103516,
+          "frac_pos": 0.896484,
           "frac_zero": 0.0,
-          "median": 14.8482,
+          "median": 21.0641,
           "n": 1024,
-          "q05": -11.469,
-          "q25": 3.60106,
-          "q75": 28.1264,
-          "q95": 50.2495,
+          "q05": -6.22957,
+          "q25": 8.70057,
+          "q75": 35.9204,
+          "q95": 60.6281,
           "refused": 0,
           "share_of_runs": 0.5
         }
@@ -2893,64 +3044,64 @@
     "convergence": {
       "discrete": false,
       "flagged": false,
-      "half_n_shift_frac": 0.00925487
+      "half_n_shift_frac": 0.00149763
     },
-    "d": 23,
-    "frac_neg": 0.198242,
-    "frac_pos": 0.801758,
+    "d": 24,
+    "frac_neg": 0.11377,
+    "frac_pos": 0.88623,
     "frac_zero": 0.0,
     "group_S1": {
       "derived_from_measurement": [
-        0.226005,
-        0.168973,
-        0.290195
+        0.175457,
+        0.12206,
+        0.236676
       ],
       "modeller_assumption": [
-        0.511703,
-        0.405577,
-        0.613967
+        0.62633,
+        0.491344,
+        0.755782
       ],
       "scenario": [
-        0.197549,
-        0.145269,
-        0.262667
+        0.0529384,
+        0.0126202,
+        0.0960382
       ],
       "source_not_checked": [
-        -0.00124456,
-        -0.00609753,
-        0.0027522
+        0.0256674,
+        0.00418719,
+        0.0483546
       ],
       "verified_in_source": [
-        0.0,
-        0.0,
-        0.0
+        0.0167725,
+        -0.00270549,
+        0.0357497
       ]
     },
     "group_ST": {
       "derived_from_measurement": [
-        0.265113,
-        0.237177,
-        0.297768
+        0.223155,
+        0.191736,
+        0.255477
       ],
       "modeller_assumption": [
-        0.570672,
-        0.522881,
-        0.622558
+        0.744422,
+        0.675669,
+        0.820844
       ],
       "scenario": [
-        0.233228,
-        0.205858,
-        0.262756
+        0.128321,
+        0.110484,
+        0.147501
       ],
       "source_not_checked": [
-        0.00297023,
-        0.00110044,
-        0.00583205
+        0.034868,
+        0.0254158,
+        0.0455445
       ],
       "verified_in_source": [
-        0.0,
-        0.0,
-        0.0
+        0.0256611,
+        0.0207237,
+        0.0315704
       ]
     },
     "headline_label": "panel cover 1",
@@ -3077,6 +3228,26 @@
         "status": "modeller_assumption",
         "unit": "MPa",
         "value": -85.0
+      },
+      {
+        "dist": "triangular",
+        "high": 10.0,
+        "kind": "parameter",
+        "knots": [],
+        "low": 0.0,
+        "meaning": "Evaporable water W_c (above air-dry) at which soil evaporation falls below the evaporative demand (start of FAO-56 stage 2); W_c = TEW - REW",
+        "name": "evaporable_water_stage2_mm",
+        "note": "FAO-56 two-stage evaporation: stage 1 (energy-limited, Kr = 1) until the cumulative depletion reaches REW; stage 2 (falling rate) with evaporation proportional to the water remaining, Kr = (TEW - De)/(TEW - REW). With W_e = TEW - De the evaporable water above air-dry, stage 2 starts at W_e = W_c = TEW - REW and Kr = W_e/W_c. Table 19 gives TEW for Ze = 0.10 m, the model's layer depth (Parameters.depth_m = 0.1), so no depth scaling is needed. Sand: TEW 6-12 mm, REW 2-7 mm; the table does not pair the ranges, so the bounds are the extreme combinations max(0, 6 - 7) = 0 and 12 - 2 = 10 mm with the mode at the midpoints, 9 - 4.5 = 4.5 mm (triangular). Demand is reference evapotranspiration ET0; FAO-56 bounds evaporation plus transpiration by Kc max = 1.05-1.30 times ET0, which the twin does not model (demand = ET0). reference_value 0 reproduces v0.8.",
+        "source": {
+          "authors": "Allen RG, Pereira LS, Raes D, Smith M",
+          "doi_or_url": "https://www.fao.org/4/x0490e/x0490e0c.htm",
+          "page_or_table": "Chapter 7 (ETc - dual crop coefficient), Table 19 'Typical soil water characteristics for different soil types', row Sand: REW 2-7 mm, TEW (Ze = 0.10 m) 6-12 mm; Eq. 73 (TEW), Eq. 74 (Kr); page number not shown in the HTML edition read on 2026-11-11",
+          "title": "Crop evapotranspiration - Guidelines for computing crop water requirements. FAO Irrigation and Drainage Paper 56",
+          "year": 1998
+        },
+        "status": "verified_in_source",
+        "unit": "mm",
+        "value": 4.5
       },
       {
         "dist": "empirical",
@@ -3439,130 +3610,135 @@
         "value": -0.1
       }
     ],
-    "median": 14.5202,
+    "median": 20.6972,
     "mode": "variance",
     "n": 1024,
     "oat": {
       "activation_shape": {
-        "high": 0.2952436920865093,
-        "low": 10.51440611535428,
-        "span": 10.21916242326777
+        "high": 3.3017791829681484,
+        "low": 27.602412211789346,
+        "span": 24.3006330288212
       },
       "d_co_m2_s": {
-        "high": 6.9424425324773775,
-        "low": 6.9424425324773775,
+        "high": 15.306847966502323,
+        "low": 15.306847966502323,
         "span": 0.0
       },
       "d_h2_m2_s": {
-        "high": 6.844099157876525,
-        "low": 7.0522956019793,
-        "span": 0.20819644410277505
+        "high": 15.080162053562654,
+        "low": 15.605414634665088,
+        "span": 0.5252525811024338
       },
       "drainage_fraction_day": {
-        "high": 6.9424425324773775,
-        "low": 6.9424425324773775,
+        "high": 15.306847966502323,
+        "low": 15.306847966502323,
         "span": 0.0
       },
       "dry_activity_floor": {
-        "high": -10.499427452197448,
-        "low": 17.069241882872475,
-        "span": 27.568669335069924
+        "high": -5.389883890466335,
+        "low": 24.138439277030077,
+        "span": 29.52832316749641
       },
       "dry_threshold_mpa": {
-        "high": 6.5503693841979755,
-        "low": 7.254754369701224,
-        "span": 0.704384985503248
+        "high": 12.521826563357498,
+        "low": 17.99735971429259,
+        "span": 5.475533150935091
+      },
+      "evaporable_water_stage2_mm": {
+        "high": 20.376020762758664,
+        "low": 8.278242147069438,
+        "span": 12.097778615689226
       },
       "evaporation_mm": {
-        "high": 3.902605064183483,
-        "low": 11.658687403238496,
-        "span": 7.756082339055013
+        "high": 12.266688970175942,
+        "low": 19.66645700894885,
+        "span": 7.399768038772908
       },
       "event_mm": {
-        "high": 19.987243900113334,
-        "low": -7.189925354153833,
-        "span": 27.177169254267167
+        "high": 21.40513190533079,
+        "low": 11.521859634324032,
+        "span": 9.883272271006758
       },
       "field_capacity_fraction": {
-        "high": 6.9424425324773775,
-        "low": 6.9424425324773775,
+        "high": 15.306847966502323,
+        "low": 15.306847966502323,
         "span": 0.0
       },
       "k_co_s": {
-        "high": 6.9424425324773775,
-        "low": 6.9424425324773775,
+        "high": 15.306847966502323,
+        "low": 15.306847966502323,
         "span": 0.0
       },
       "k_h2_s": {
-        "high": 4.58239988075984,
-        "low": 6.069986120215108,
-        "span": 1.4875862394552684
+        "high": 16.884418105509408,
+        "low": 13.725489519575934,
+        "span": 3.1589285859334737
       },
       "panel_wash_interval_days": {
-        "high": 6.942463740831737,
-        "low": 6.9424213241230195,
-        "span": 4.241670871785175e-05
+        "high": 9.927135581312948,
+        "low": 20.747241700388305,
+        "span": 10.820106119075357
       },
       "panel_wash_l_m2_per_wash": {
-        "high": 6.942375686371573,
-        "low": 6.942458523564468,
-        "span": 8.283719289448044e-05
+        "high": 35.425998797957334,
+        "low": 9.927076247806848,
+        "span": 25.498922550150485
       },
       "porosity": {
-        "high": 4.985785328154584,
-        "low": 8.053515256373386,
-        "span": 3.0677299282188013
+        "high": 10.473904551037464,
+        "low": 18.505516053207433,
+        "span": 8.03161150216997
       },
       "psi_air_dry_mpa": {
-        "high": 7.785709595451717,
-        "low": 6.562650248864464,
-        "span": 1.2230593465872532
+        "high": 24.53604300506697,
+        "low": 12.422999156224012,
+        "span": 12.113043848842956
       },
       "psi_entry_mpa": {
-        "high": 10.628573430229162,
-        "low": 1.7404646180284018,
-        "span": 8.88810881220076
+        "high": 27.41603184247766,
+        "low": 4.606151371302813,
+        "span": 22.80988047117485
       },
       "q10": {
-        "high": 6.9424425324773775,
-        "low": 29.38163771606011,
-        "span": 22.439195183582733
+        "high": 15.306847966502323,
+        "low": 39.3839495169872,
+        "span": 24.077101550484876
       },
       "retention_b": {
-        "high": 2.7380587254259843,
-        "low": 21.62041864252015,
-        "span": 18.882359917094167
+        "high": 5.537028202113453,
+        "low": 45.26589870322708,
+        "span": 39.728870501113626
       },
       "solar_panel_evap_reduction_frac": {
-        "high": 39.041312714016456,
-        "low": -7.217152951860257,
-        "span": 46.25846566587671
+        "high": 53.63574902688305,
+        "low": -1.602170090691615,
+        "span": 55.23791911757466
       },
       "solar_panel_soil_temp_reduction_c": {
-        "high": -11.466799315206984,
-        "low": 21.083451517940276,
-        "span": 32.55025083314726
+        "high": -4.744260595981569,
+        "low": 30.757158302067353,
+        "span": 35.501418898048925
       },
       "surface_pressure_hpa": {
-        "high": 6.942442532477409,
-        "low": 6.942442532477482,
-        "span": 7.37188088351104e-14
+        "high": 15.306847966502389,
+        "low": 15.306847966502492,
+        "span": 1.0302869668521453e-13
       },
       "temp_c": {
-        "high": 7.177413768180521,
-        "low": 6.445497313407797,
-        "span": 0.7319164547727235
+        "high": 16.17580188294202,
+        "low": 14.325117758178331,
+        "span": 1.8506841247636903
       },
       "wet_activation_mpa": {
-        "high": 5.4633807246782045,
-        "low": 8.50913632807961,
-        "span": 3.045755603401405
+        "high": 13.742100202702499,
+        "low": 16.950186203939914,
+        "span": 3.2080860012374153
       }
     },
-    "q05": -10.7033,
-    "q25": 2.60118,
-    "q75": 27.6069,
-    "q95": 49.8244,
+    "q05": -6.37105,
+    "q25": 8.30291,
+    "q75": 34.5535,
+    "q95": 60.961,
     "refusal_fraction": 0.0,
     "wording": "direction shares are shares of model runs under the sampled assumptions, not probabilities"
   },

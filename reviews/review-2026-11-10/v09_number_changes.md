@@ -6,245 +6,251 @@ regeneration. The v0.9 macros keep the v0.8 names and live in `paper/tables/v09_
 Direction values are shares of model runs under the sampled assumptions; the primary v0.9 answer is the
 joint analysis (process parameters and scenario settings, observed event depths).
 
-## Macros of v08_numbers.tex (233 changed, 0 without a v0.9 value)
+## Macros of v08_numbers.tex (239 changed, 0 without a v0.9 value)
 
 | Macro | v0.8.3 | v0.9 | Meaning |
 |---|---|---|---|
-| `\QAddingFivePctHigh` | 3.1 | 4.8 |  |
-| `\QAddingFivePctLow` | 2.7 | 2.9 |  |
-| `\QAddingFivePctMedian` | 2.7 | 3.7 |  |
-| `\QAddingFivePctRef` | 2.7 | 2.8 |  |
-| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.57 |  |
-| `\QAddingOnePctHigh` | 0.63 | 0.97 |  |
-| `\QAddingOnePctLow` | 0.55 | 0.58 |  |
-| `\QAddingOnePctMedian` | 0.55 | 0.75 |  |
+| `\QAddingFivePctHigh` | 3.1 | 4.6 |  |
+| `\QAddingFivePctLow` | 2.7 | 2.8 |  |
+| `\QAddingFivePctMedian` | 2.7 | 3.5 |  |
+| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.68 |  |
+| `\QAddingOnePctHigh` | 0.63 | 0.93 |  |
+| `\QAddingOnePctLow` | 0.55 | 0.57 |  |
+| `\QAddingOnePctMedian` | 0.55 | 0.70 |  |
 | `\QAddingOnePctRef` | 0.55 | 0.56 |  |
-| `\QAddingOnePctSTOne` | 0.91 | 0.48 |  |
-| `\QAddingOnePctSTTwo` | 0.08 | 0.39 |  |
-| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.71 |  |
-| `\QAirHtwoDoubleSTOne` | 0.88 | 0.72 |  |
-| `\QAirHtwoDoubleSTTwo` | 0.13 | 0.28 |  |
-| `\QAlfalfaModelBPctMedian` | 101 | 67.3 |  |
-| `\QAlfalfaSaSTOne` | 0.51 | 0.52 |  |
-| `\QAlfalfaSaSTTwo` | 0.36 | 0.37 |  |
-| `\QAlfalfaVerifiedGroupST` | 0.96 | 1.00 |  |
-| `\QAlfalfaVerifiedGroupSTPct` | 96.1 | 100 |  |
-| `\QBaseHtwoHigh` | 4{,}670 | 871 |  |
-| `\QBaseHtwoLow` | 121 | 6.27 |  |
-| `\QBaseHtwoMedian` | 926 | 102 |  |
-| `\QBaseHtwoRef` | 1{,}102 | 1{,}110 |  |
-| `\QBaseHtwoSTb` | 0.13 | 0.02 |  |
-| `\QBaseHtwoSTkHtwo` | 0.86 | 0.76 |  |
-| `\QBiocharFiveGroupSTAssum` | 0.96 | 0.36 |  |
-| `\QBiocharFiveHigh` | 4.1 | 4.7 |  |
-| `\QBiocharFiveLow` | -12.8 | -13.8 |  |
-| `\QBiocharFiveMedian` | -2.0 | -3.0 |  |
-| `\QBiocharFivePneg` | 70.2 | 80.1 |  |
-| `\QBiocharFivePpos` | 29.8 | 19.9 |  |
-| `\QBiocharFiveRef` | -2.3 | -2.2 |  |
-| `\QBiocharFiveSTOne` | 0.42 | 0.51 |  |
-| `\QBiocharFiveSTTwo` | 0.27 | 0.24 |  |
-| `\QBiocharOneHigh` | 0.87 | 1.1 |  |
-| `\QBiocharOneLow` | -2.5 | -3.0 |  |
-| `\QBiocharOneMedian` | -0.35 | -0.62 |  |
-| `\QBiocharOnePneg` | 67.1 | 78.8 |  |
-| `\QBiocharOnePpos` | 32.9 | 21.2 |  |
-| `\QBiocharOneRef` | -0.37 | -0.36 |  |
-| `\QBiocharTwoHigh` | 1.8 | 2.1 |  |
-| `\QBiocharTwoLow` | -5.3 | -5.7 |  |
-| `\QBiocharTwoMedian` | -0.76 | -1.3 |  |
-| `\QBiocharTwoPneg` | 68.8 | 79.2 |  |
-| `\QBiocharTwoPpos` | 31.2 | 20.8 |  |
-| `\QBiocharTwoRef` | -0.78 | -0.76 |  |
-| `\QCarbonBoundGroupSTAssum` | 0.96 | 0.77 |  |
-| `\QCarbonBoundHigh` | 0.27 | 0.047 |  |
-| `\QCarbonBoundLow` | 0.0062 | 0.00039 |  |
-| `\QCarbonBoundMedian` | 0.050 | 0.0051 |  |
-| `\QCarbonBoundPctTen` | 0.50 | 0.051 |  |
-| `\QCarbonBoundSTOne` | 0.83 | 0.81 |  |
-| `\QCarbonBoundSTTwo` | 0.13 | 0.27 |  |
-| `\QCloudFiveHigh` | 15.7 | 11.1 |  |
+| `\QAddingOnePctSTOne` | 0.91 | 0.54 |  |
+| `\QAddingOnePctSTTwo` | 0.08 | 0.28 |  |
+| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.82 |  |
+| `\QAirHtwoDoubleSTOne` | 0.88 | 0.77 |  |
+| `\QAirHtwoDoubleSTTwo` | 0.13 | 0.16 |  |
+| `\QAlfalfaModelAPctMedian` | 32 | 31.9 |  |
+| `\QAlfalfaModelBPctMedian` | 101 | 66.5 |  |
+| `\QAlfalfaVerifiedGroupST` | 0.96 | 0.98 |  |
+| `\QAlfalfaVerifiedGroupSTPct` | 96.1 | 97.8 |  |
+| `\QBaseHtwoHigh` | 4{,}670 | 1{,}140 |  |
+| `\QBaseHtwoLow` | 121 | 9.15 |  |
+| `\QBaseHtwoMedian` | 926 | 129 |  |
+| `\QBaseHtwoRef` | 1{,}102 | 1{,}128 |  |
+| `\QBaseHtwoSTb` | 0.13 | 0.08 |  |
+| `\QBaseHtwoSTkHtwo` | 0.86 | 0.69 |  |
+| `\QBiocharFiveGroupSTAssum` | 0.96 | 0.32 |  |
+| `\QBiocharFiveHigh` | 4.1 | 3.0 |  |
+| `\QBiocharFiveLow` | -12.8 | -21 |  |
+| `\QBiocharFiveMedian` | -2.0 | -6.3 |  |
+| `\QBiocharFivePneg` | 70.2 | 89.0 |  |
+| `\QBiocharFivePpos` | 29.8 | 11.0 |  |
+| `\QBiocharFiveRef` | -2.3 | -2.6 |  |
+| `\QBiocharFiveSTOne` | 0.42 | 0.52 |  |
+| `\QBiocharFiveSTTwo` | 0.27 | 0.28 |  |
+| `\QBiocharOneHigh` | 0.87 | 0.53 |  |
+| `\QBiocharOneLow` | -2.5 | -4.8 |  |
+| `\QBiocharOneMedian` | -0.35 | -1.3 |  |
+| `\QBiocharOnePneg` | 67.1 | 87.6 |  |
+| `\QBiocharOnePpos` | 32.9 | 12.4 |  |
+| `\QBiocharOneRef` | -0.37 | -0.45 |  |
+| `\QBiocharTwoHigh` | 1.8 | 1.2 |  |
+| `\QBiocharTwoLow` | -5.3 | -9.2 |  |
+| `\QBiocharTwoMedian` | -0.76 | -2.6 |  |
+| `\QBiocharTwoPneg` | 68.8 | 88.5 |  |
+| `\QBiocharTwoPpos` | 31.2 | 11.5 |  |
+| `\QBiocharTwoRef` | -0.78 | -0.94 |  |
+| `\QCarbonBoundGroupSTAssum` | 0.96 | 0.80 |  |
+| `\QCarbonBoundHigh` | 0.27 | 0.061 |  |
+| `\QCarbonBoundLow` | 0.0062 | 0.00054 |  |
+| `\QCarbonBoundMedian` | 0.050 | 0.0067 |  |
+| `\QCarbonBoundPctTen` | 0.50 | 0.067 |  |
+| `\QCarbonBoundRef` | 0.058 | 0.059 |  |
+| `\QCarbonBoundRefPctTen` | 0.58 | 0.59 |  |
+| `\QCarbonBoundSTOne` | 0.83 | 0.67 |  |
+| `\QCarbonBoundSTTwo` | 0.13 | 0.18 |  |
+| `\QCloudFiveHigh` | 15.7 | 9.1 |  |
 | `\QCloudFiveLow` | 2.0 | 0.73 |  |
-| `\QCloudFiveMedian` | 6.5 | 4.1 |  |
-| `\QCloudFiveRef` | 6.4 | 6.3 |  |
-| `\QCloudTenGroupSTAssum` | 0.98 | 0.55 |  |
-| `\QCloudTenHigh` | 31.2 | 22.4 |  |
+| `\QCloudFiveMedian` | 6.5 | 3.4 |  |
+| `\QCloudFivePneg` | 0.0 | 0.05 |  |
+| `\QCloudFivePpos` | 100.0 | 99.95 |  |
+| `\QCloudFiveRef` | 6.4 | 6.2 |  |
+| `\QCloudTenGroupSTAssum` | 0.98 | 0.66 |  |
+| `\QCloudTenHigh` | 31.2 | 17.2 |  |
 | `\QCloudTenLow` | 3.6 | 1.4 |  |
-| `\QCloudTenMedian` | 12.8 | 8.3 |  |
-| `\QCloudTenRef` | 12.7 | 12.5 |  |
+| `\QCloudTenMedian` | 12.8 | 6.6 |  |
+| `\QCloudTenRef` | 12.7 | 12.3 |  |
 | `\QCloudTenSTOne` | 0.43 | 0.45 |  |
-| `\QCloudTenSTTwo` | 0.29 | 0.41 |  |
-| `\QCloudTwentyHigh` | 64.7 | 46.8 |  |
+| `\QCloudTenSTTwo` | 0.29 | 0.32 |  |
+| `\QCloudTwentyHigh` | 64.7 | 36.5 |  |
 | `\QCloudTwentyLow` | 5.5 | 2.7 |  |
-| `\QCloudTwentyMedian` | 22.9 | 16.1 |  |
+| `\QCloudTwentyMedian` | 22.9 | 12.9 |  |
 | `\QCloudTwentyPneg` | 0.7 | 0.0 |  |
 | `\QCloudTwentyPpos` | 99.3 | 100.0 |  |
-| `\QCloudTwentyRef` | 24.7 | 24.3 |  |
-| `\QCompactionDirectHigh` | 39.7 | 56.6 |  |
-| `\QCompactionDirectLow` | -19.2 | -24 |  |
-| `\QCompactionDirectMedian` | -0.18 | 9.98 |  |
-| `\QCompactionDirectPneg` | 50.6 | 28.1 |  |
-| `\QCompactionDirectPpos` | 49.4 | 71.9 |  |
-| `\QCompactionDirectRef` | -2.1 | -2.3 |  |
-| `\QCompactionFiftyGroupSTAssum` | 0.99 | 0.39 |  |
-| `\QCompactionFiftyHigh` | 40.3 | 58.5 |  |
-| `\QCompactionFiftyLow` | -19 | -21.9 |  |
-| `\QCompactionFiftyMedian` | 0.21 | 8.9 |  |
-| `\QCompactionFiftyPneg` | 49.3 | 28.1 |  |
-| `\QCompactionFiftyPpos` | 50.7 | 71.9 |  |
-| `\QCompactionFiftyRef` | -1.5 | -1.7 |  |
-| `\QCompactionFiftySTOne` | 0.36 | 0.56 |  |
-| `\QCompactionFiftySTTwo` | 0.34 | 0.29 |  |
-| `\QCompactionOneHigh` | 6.7 | 8.0 |  |
-| `\QCompactionOneLow` | -2.4 | -2.9 |  |
-| `\QCompactionOneMedian` | 0.69 | 1.6 |  |
-| `\QCompactionOnePneg` | 36.0 | 22.7 |  |
-| `\QCompactionOnePpos` | 64.0 | 77.3 |  |
-| `\QCompactionOneRef` | 0.80 | 0.77 |  |
-| `\QCompactionTenHigh` | 31.3 | 46.7 |  |
-| `\QCompactionTenLow` | -15 | -17.7 |  |
-| `\QCompactionTenMedian` | 1.9 | 7.6 |  |
-| `\QCompactionTenPneg` | 44.1 | 26.3 |  |
-| `\QCompactionTenPpos` | 55.9 | 73.7 |  |
-| `\QCompactionTenRef` | -0.31 | -0.46 |  |
-| `\QDripDailyHigh` | 136 | 4{,}000 |  |
-| `\QDripDailyLow` | -72.6 | 133 |  |
-| `\QDripDailyMedian` | -28.9 | 719 |  |
-| `\QDripDailyPneg` | 71.2 | 0.0 |  |
-| `\QDripDailyPpos` | 28.8 | 100.0 |  |
-| `\QDripDailyRef` | -38.4 | -38.8 |  |
-| `\QDripTenDayGroupSTAssum` | 0.98 | 0.32 |  |
-| `\QDripTenDayHigh` | 175 | 2{,}980 |  |
-| `\QDripTenDayLow` | -47.9 | 97.2 |  |
-| `\QDripTenDayMedian` | 2.5 | 564 |  |
+| `\QCloudTwentyRef` | 24.7 | 23.4 |  |
+| `\QCompactionDirectHigh` | 39.7 | 497 |  |
+| `\QCompactionDirectLow` | -19.2 | -4.2 |  |
+| `\QCompactionDirectMedian` | -0.18 | 65.9 |  |
+| `\QCompactionDirectPneg` | 50.6 | 6.4 |  |
+| `\QCompactionDirectPpos` | 49.4 | 93.6 |  |
+| `\QCompactionDirectRef` | -2.1 | 0.50 |  |
+| `\QCompactionFiftyGroupSTAssum` | 0.99 | 0.53 |  |
+| `\QCompactionFiftyHigh` | 40.3 | 463 |  |
+| `\QCompactionFiftyLow` | -19 | -4.2 |  |
+| `\QCompactionFiftyMedian` | 0.21 | 51.5 |  |
+| `\QCompactionFiftyPneg` | 49.3 | 7.3 |  |
+| `\QCompactionFiftyPpos` | 50.7 | 92.7 |  |
+| `\QCompactionFiftyRef` | -1.5 | 0.91 |  |
+| `\QCompactionFiftySTOne` | 0.36 | 0.59 |  |
+| `\QCompactionFiftySTTwo` | 0.34 | 0.28 |  |
+| `\QCompactionOneHigh` | 6.7 | 13.8 |  |
+| `\QCompactionOneLow` | -2.4 | -1.4 |  |
+| `\QCompactionOneMedian` | 0.69 | 3.6 |  |
+| `\QCompactionOnePneg` | 36.0 | 12.8 |  |
+| `\QCompactionOnePpos` | 64.0 | 87.2 |  |
+| `\QCompactionOneRef` | 0.80 | 1.1 |  |
+| `\QCompactionTenHigh` | 31.3 | 265 |  |
+| `\QCompactionTenLow` | -15 | -6.3 |  |
+| `\QCompactionTenMedian` | 1.9 | 29.8 |  |
+| `\QCompactionTenPneg` | 44.1 | 9.8 |  |
+| `\QCompactionTenPpos` | 55.9 | 90.2 |  |
+| `\QCompactionTenRef` | -0.31 | 1.6 |  |
+| `\QDripDailyHigh` | 136 | 3{,}400 |  |
+| `\QDripDailyLow` | -72.6 | 180 |  |
+| `\QDripDailyMedian` | -28.9 | 888 |  |
+| `\QDripDailyPneg` | 71.2 | 0.2 |  |
+| `\QDripDailyPpos` | 28.8 | 99.8 |  |
+| `\QDripDailyRef` | -38.4 | -39.8 |  |
+| `\QDripTenDayGroupSTAssum` | 0.98 | 0.53 |  |
+| `\QDripTenDayHigh` | 175 | 2{,}020 |  |
+| `\QDripTenDayLow` | -47.9 | 87.1 |  |
+| `\QDripTenDayMedian` | 2.5 | 404 |  |
 | `\QDripTenDayPneg` | 48.0 | 0.0 |  |
 | `\QDripTenDayPpos` | 52.0 | 100.0 |  |
-| `\QDripTenDayRef` | -5.5 | -6.2 |  |
-| `\QDripTenDaySTOne` | 0.61 | 0.55 |  |
+| `\QDripTenDayRef` | -5.5 | -7.7 |  |
+| `\QDripTenDaySTOne` | 0.61 | 0.59 |  |
 | `\QDripTenDaySTTwo` | 0.40 | 0.47 |  |
-| `\QDripThreeDayHigh` | 129 | 4{,}960 |  |
-| `\QDripThreeDayLow` | -68.3 | 211 |  |
-| `\QDripThreeDayMedian` | -26.6 | 997 |  |
-| `\QDripThreeDayPneg` | 69.8 | 0.0 |  |
-| `\QDripThreeDayPpos` | 30.2 | 100.0 |  |
-| `\QDripThreeDayRef` | -37.3 | -37.7 |  |
-| `\QHotterFourGroupSTAssum` | 0.85 | 0.66 |  |
-| `\QHotterFourHigh` | 9.97 | 22.1 |  |
-| `\QHotterFourLow` | -13.2 | -9.1 |  |
-| `\QHotterFourMedian` | -2.6 | 4.7 |  |
-| `\QHotterFourPneg` | 63.3 | 32.5 |  |
-| `\QHotterFourPpos` | 36.7 | 67.5 |  |
-| `\QHotterFourRef` | 7.2 | 7.5 |  |
-| `\QHotterFourSTOne` | 0.75 | 0.60 |  |
-| `\QHotterFourSTTwo` | 0.15 | 0.17 |  |
-| `\QHotterSoilFourHigh` | 26.3 | 28.1 |  |
+| `\QDripThreeDayHigh` | 129 | 3{,}640 |  |
+| `\QDripThreeDayLow` | -68.3 | 204 |  |
+| `\QDripThreeDayMedian` | -26.6 | 826 |  |
+| `\QDripThreeDayPneg` | 69.8 | 0.1 |  |
+| `\QDripThreeDayPpos` | 30.2 | 99.9 |  |
+| `\QDripThreeDayRef` | -37.3 | -38.7 |  |
+| `\QHotterFourGroupSTAssum` | 0.85 | 0.72 |  |
+| `\QHotterFourHigh` | 9.97 | 19.8 |  |
+| `\QHotterFourLow` | -13.2 | -10 |  |
+| `\QHotterFourMedian` | -2.6 | 3.3 |  |
+| `\QHotterFourPneg` | 63.3 | 37.0 |  |
+| `\QHotterFourPpos` | 36.7 | 63.0 |  |
+| `\QHotterFourRef` | 7.2 | 7.6 |  |
+| `\QHotterFourSTOne` | 0.75 | 0.63 |  |
+| `\QHotterFourSTTwo` | 0.15 | 0.14 |  |
+| `\QHotterSoilFourHigh` | 26.3 | 28 |  |
 | `\QHotterSoilFourLow` | 1.5 | 1.8 |  |
-| `\QHotterSoilFourMedian` | 13.2 | 14.8 |  |
-| `\QHotterSoilTenHigh` | 77.8 | 84.9 |  |
-| `\QHotterSoilTenLow` | 3.8 | 4.3 |  |
-| `\QHotterSoilTenMedian` | 35.5 | 40.7 |  |
-| `\QHotterSoilTenRef` | 69.1 | 69.2 |  |
+| `\QHotterSoilFourMedian` | 13.2 | 15 |  |
+| `\QHotterSoilFourRef` | 24.3 | 24.4 |  |
+| `\QHotterSoilTenHigh` | 77.8 | 83.6 |  |
+| `\QHotterSoilTenLow` | 3.8 | 4.5 |  |
+| `\QHotterSoilTenMedian` | 35.5 | 41.3 |  |
+| `\QHotterSoilTenRef` | 69.1 | 69.6 |  |
 | `\QMissingCOClosedSamples` | 5 | 0 |  |
-| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.74 |  |
-| `\QMissingCOOpenHigh` | 501 | 113 |  |
-| `\QMissingCOOpenLow` | 21.1 | 1.25 |  |
-| `\QMissingCOOpenMedian` | 126 | 14.1 |  |
-| `\QMissingCOOpenRef` | 144 | 146 |  |
-| `\QMissingCOOpenSTOne` | 0.84 | 0.69 |  |
-| `\QMissingCOOpenSTTwo` | 0.14 | 0.29 |  |
+| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.80 |  |
+| `\QMissingCOOpenHigh` | 501 | 143 |  |
+| `\QMissingCOOpenLow` | 21.1 | 1.85 |  |
+| `\QMissingCOOpenMedian` | 126 | 20.1 |  |
+| `\QMissingCOOpenRef` | 144 | 149 |  |
+| `\QMissingCOOpenSTOne` | 0.84 | 0.71 |  |
+| `\QMissingCOOpenSTTwo` | 0.14 | 0.16 |  |
 | `\QMissingCOOpenSamples` | 2 | 7 |  |
-| `\QMulchFullGroupSTAssum` | 0.98 | 0.36 |  |
-| `\QMulchFullHigh` | 91.8 | 104 |  |
-| `\QMulchFullLow` | 11.2 | 9.5 |  |
-| `\QMulchFullMedian` | 50.1 | 55.7 |  |
+| `\QMulchFullGroupSTAssum` | 0.98 | 0.49 |  |
+| `\QMulchFullHigh` | 91.8 | 109 |  |
+| `\QMulchFullLow` | 11.2 | 16.8 |  |
+| `\QMulchFullMedian` | 50.1 | 63 |  |
 | `\QMulchFullPneg` | 0.9 | 0.0 |  |
 | `\QMulchFullPpos` | 99.1 | 100.0 |  |
-| `\QMulchFullRef` | 50.1 | 49.2 |  |
-| `\QMulchFullSTOne` | 0.59 | 0.41 |  |
-| `\QMulchFullSTTwo` | 0.25 | 0.30 |  |
-| `\QMulchHalfHigh` | 37 | 33.2 |  |
-| `\QMulchHalfLow` | 13.6 | 3.3 |  |
-| `\QMulchHalfMedian` | 27.1 | 19.7 |  |
+| `\QMulchFullRef` | 50.1 | 46.8 |  |
+| `\QMulchFullSTOne` | 0.59 | 0.37 |  |
+| `\QMulchFullSTTwo` | 0.25 | 0.34 |  |
+| `\QMulchHalfHigh` | 37 | 34.2 |  |
+| `\QMulchHalfLow` | 13.6 | 5.5 |  |
+| `\QMulchHalfMedian` | 27.1 | 22.1 |  |
 | `\QMulchHalfPneg` | 0.05 | 0.0 |  |
 | `\QMulchHalfPpos` | 99.95 | 100.0 |  |
-| `\QMulchHalfRef` | 31.1 | 30.6 |  |
-| `\QMulchShadeFullHigh` | 70.2 | 82.2 |  |
-| `\QMulchShadeFullLow` | -6.2 | -13.7 |  |
-| `\QMulchShadeFullMedian` | 28.2 | 31 |  |
-| `\QMulchShadeFullPneg` | 9.9 | 14.8 |  |
-| `\QMulchShadeFullPpos` | 90.1 | 85.2 |  |
-| `\QMulchShadeFullRef` | 14.1 | 13.5 |  |
-| `\QRainDrizzleHigh` | -50.9 | -11.5 |  |
-| `\QRainDrizzleLow` | -100 | -95.9 |  |
-| `\QRainDrizzleMedian` | -99.9 | -66.8 |  |
-| `\QRainDrizzlePneg` | 99.98 | 100.0 |  |
-| `\QRainDrizzlePpos` | 0.02 | 0.0 |  |
-| `\QRainDrizzleRef` | -99.7 | -98.1 |  |
-| `\QRainFourGroupSTAssum` | 1.00 | 0.27 |  |
-| `\QRainFourHigh` | -2.8 | -8.8 |  |
-| `\QRainFourLow` | -100 | -87.7 |  |
-| `\QRainFourMedian` | -68.7 | -54.3 |  |
-| `\QRainFourPneg` | 96.3 | 99.5 |  |
-| `\QRainFourPpos` | 3.7 | 0.5 |  |
-| `\QRainFourRef` | -63.2 | -62.2 |  |
-| `\QRainFourSTOne` | 0.69 | 0.56 |  |
-| `\QRainFourSTTwo` | 0.26 | 0.35 |  |
-| `\QSaltyEightAlfalfaHigh` | 0.933 | 0.772 |  |
-| `\QSaltyEightAlfalfaLow` | 0.826 | 0.341 |  |
-| `\QSaltyEightAlfalfaMedian` | 0.887 | 0.557 |  |
-| `\QSaltyEightHigh` | 95.3 | \textemdash{} |  |
-| `\QSaltyEightLow` | -74.9 | \textemdash{} |  |
-| `\QSaltyEightMedian` | -37.1 | \textemdash{} |  |
-| `\QSaltyEightPneg` | 76.6 | \textemdash{} |  |
-| `\QSaltyEightPpos` | 23.4 | \textemdash{} |  |
-| `\QSaltyEightRef` | -43.9 | \textemdash{} |  |
+| `\QMulchHalfRef` | 31.1 | 28.6 |  |
+| `\QMulchShadeFullHigh` | 70.2 | 84.6 |  |
+| `\QMulchShadeFullLow` | -6.2 | -7.2 |  |
+| `\QMulchShadeFullMedian` | 28.2 | 38.1 |  |
+| `\QMulchShadeFullPneg` | 9.9 | 8.6 |  |
+| `\QMulchShadeFullPpos` | 90.1 | 91.4 |  |
+| `\QMulchShadeFullRef` | 14.1 | 11.6 |  |
+| `\QRainDrizzleHigh` | -50.9 | 64.2 |  |
+| `\QRainDrizzleLow` | -100 | -92.4 |  |
+| `\QRainDrizzleMedian` | -99.9 | -51.1 |  |
+| `\QRainDrizzlePneg` | 99.98 | 87.0 |  |
+| `\QRainDrizzlePpos` | 0.02 | 13.0 |  |
+| `\QRainDrizzleRef` | -99.7 | -53.7 |  |
+| `\QRainFourGroupSTAssum` | 1.00 | 0.66 |  |
+| `\QRainFourHigh` | -2.8 | 44.1 |  |
+| `\QRainFourLow` | -100 | -73.3 |  |
+| `\QRainFourMedian` | -68.7 | -26.3 |  |
+| `\QRainFourPneg` | 96.3 | 81.2 |  |
+| `\QRainFourPpos` | 3.7 | 18.8 |  |
+| `\QRainFourRef` | -63.2 | -42.3 |  |
+| `\QRainFourSTOne` | 0.69 | 0.34 |  |
+| `\QRainFourSTTwo` | 0.26 | 0.34 |  |
+| `\QSaltyEightAlfalfaHigh` | 0.933 | 0.701 |  |
+| `\QSaltyEightAlfalfaLow` | 0.826 | 0.355 |  |
+| `\QSaltyEightAlfalfaMedian` | 0.887 | 0.550 |  |
+| `\QSaltyEightGroupSTAssum` | 0.98 | 0.95 |  |
+| `\QSaltyEightHigh` | 95.3 | abstains |  |
+| `\QSaltyEightLow` | -74.9 | abstains |  |
+| `\QSaltyEightMedian` | -37.1 | abstains |  |
+| `\QSaltyEightPneg` | 76.6 | abstains |  |
+| `\QSaltyEightPpos` | 23.4 | abstains |  |
+| `\QSaltyEightRef` | -43.9 | abstains |  |
 | `\QSaltyEightRefusalPct` | 0.78 | 100 |  |
-| `\QSaltyEightSTOne` | 0.52 | 0.57 |  |
-| `\QSaltyEightSTTwo` | 0.41 | 0.43 |  |
-| `\QSaltyFourHigh` | 112 | 3{,}960 |  |
-| `\QSaltyFourLow` | -73.2 | 44.6 |  |
-| `\QSaltyFourMedian` | -32.9 | 434 |  |
-| `\QSaltyFourPneg` | 74.1 | 1.7 |  |
-| `\QSaltyFourPpos` | 25.9 | 98.3 |  |
-| `\QSaltyFourRef` | -40.7 | -41.1 |  |
-| `\QSaltyFreshDailyHigh` | 133 | 5{,}480 |  |
-| `\QSaltyFreshDailyLow` | -71.8 | 132 |  |
-| `\QSaltyFreshDailyMedian` | -29.3 | 1{,}060 |  |
-| `\QSaltyFreshDailyPneg` | 70.4 | 0.3 |  |
-| `\QSaltyFreshDailyPpos` | 29.6 | 99.7 |  |
-| `\QSaltyFreshDailyRef` | -38.4 | -38.8 |  |
-| `\QSaltyTwoHigh` | 132 | 4{,}060 |  |
-| `\QSaltyTwoLow` | -72.4 | 88.5 |  |
-| `\QSaltyTwoMedian` | -30.7 | 771 |  |
-| `\QSaltyTwoPneg` | 71.5 | 0.0 |  |
-| `\QSaltyTwoPpos` | 28.5 | 100.0 |  |
-| `\QSaltyTwoRef` | -38.6 | -39 |  |
+| `\QSaltyEightSTOne` | 0.52 | 0.84 |  |
+| `\QSaltyEightSTTwo` | 0.41 | 0.54 |  |
+| `\QSaltyFourHigh` | 112 | 2{,}220 |  |
+| `\QSaltyFourLow` | -73.2 | 14.2 |  |
+| `\QSaltyFourMedian` | -32.9 | 173 |  |
+| `\QSaltyFourPneg` | 74.1 | 3.4 |  |
+| `\QSaltyFourPpos` | 25.9 | 96.6 |  |
+| `\QSaltyFourRef` | -40.7 | -42.1 |  |
+| `\QSaltyFreshDailyHigh` | 133 | 3{,}460 |  |
+| `\QSaltyFreshDailyLow` | -71.8 | 137 |  |
+| `\QSaltyFreshDailyMedian` | -29.3 | 775 |  |
+| `\QSaltyFreshDailyPneg` | 70.4 | 0.2 |  |
+| `\QSaltyFreshDailyPpos` | 29.6 | 99.8 |  |
+| `\QSaltyFreshDailyRef` | -38.4 | -39.8 |  |
+| `\QSaltyTwoHigh` | 132 | 3{,}160 |  |
+| `\QSaltyTwoLow` | -72.4 | 57.4 |  |
+| `\QSaltyTwoMedian` | -30.7 | 508 |  |
+| `\QSaltyTwoPneg` | 71.5 | 0.7 |  |
+| `\QSaltyTwoPpos` | 28.5 | 99.3 |  |
+| `\QSaltyTwoRef` | -38.6 | -40 |  |
 | `\QShadeFullHigh` | -1.7 | -2.0 |  |
-| `\QShadeFullLow` | -27.9 | -29.9 |  |
-| `\QShadeFullMedian` | -13.7 | -15.2 |  |
+| `\QShadeFullLow` | -27.9 | -29.5 |  |
+| `\QShadeFullMedian` | -13.7 | -15.1 |  |
+| `\QShadeFullRef` | -24.8 | -24.9 |  |
 | `\QShadeHalfHigh` | -0.90 | -1.0 |  |
-| `\QShadeHalfLow` | -15.4 | -16.2 |  |
+| `\QShadeHalfLow` | -15.4 | -15.9 |  |
 | `\QShadeHalfMedian` | -7.0 | -7.8 |  |
-| `\QSolarFullGroupSTAssum` | 1.05 | 0.57 |  |
-| `\QSolarFullHigh` | 51.8 | 49.8 |  |
-| `\QSolarFullLow` | 0.35 | -10.7 |  |
-| `\QSolarFullMedian` | 23.4 | 14.5 |  |
-| `\QSolarFullPneg` | 4.7 | 19.8 |  |
-| `\QSolarFullPpos` | 95.3 | 80.2 |  |
-| `\QSolarFullRef` | 16.6 | 16.1 |  |
-| `\QSolarFullSTOne` | 0.41 | 0.29 |  |
-| `\QSolarFullSTTwo` | 0.29 | 0.27 |  |
-| `\QSolarHalfHigh` | 23.6 | 18.1 |  |
-| `\QSolarHalfLow` | 2.1 | -6.3 |  |
-| `\QSolarHalfMedian` | 12.5 | 5.5 |  |
-| `\QSolarHalfPneg` | 2.1 | 24.2 |  |
-| `\QSolarHalfPpos` | 97.9 | 75.8 |  |
-| `\QSolarHalfRef` | 9.4 | 9.1 |  |
-| `\UQEvaluations` | 2{,}285{,}568 | 6{,}790{,}656 |  |
+| `\QShadeHalfRef` | -13.1 | -13.2 |  |
+| `\QSolarFullGroupSTAssum` | 1.05 | 0.74 |  |
+| `\QSolarFullHigh` | 51.8 | 61 |  |
+| `\QSolarFullLow` | 0.35 | -6.4 |  |
+| `\QSolarFullMedian` | 23.4 | 20.7 |  |
+| `\QSolarFullPneg` | 4.7 | 11.4 |  |
+| `\QSolarFullPpos` | 95.3 | 88.6 |  |
+| `\QSolarFullRef` | 16.6 | 14.2 |  |
+| `\QSolarFullSTOne` | 0.41 | 0.27 |  |
+| `\QSolarFullSTTwo` | 0.29 | 0.22 |  |
+| `\QSolarHalfHigh` | 23.6 | 20.7 |  |
+| `\QSolarHalfLow` | 2.1 | -4.4 |  |
+| `\QSolarHalfMedian` | 12.5 | 7.5 |  |
+| `\QSolarHalfPneg` | 2.1 | 15.5 |  |
+| `\QSolarHalfPpos` | 97.9 | 84.5 |  |
+| `\QSolarHalfRef` | 9.4 | 9.0 |  |
+| `\UQEvaluations` | 2{,}285{,}568 | 7{,}046{,}400 |  |
 | `\UQHeadlinesAssumGeEightyFive` | 13 | 1 |  |
 | `\UQOutputs` | 1{,}383 | 1{,}639 |  |
 
-New v0.9 macros: 889 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
+New v0.9 macros: 1022 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
 
 ## v03_numbers.tex (0 changed)
 
@@ -320,15 +326,47 @@ New v0.9 macros: 889 (reference scenario, joint 12 mm, second rain product and p
 ## Manuscript verifier (reproducibility/v06/verify_manuscript.py) on the regenerated outputs
 
 ```
-prose/caption literals verified against outputs: 642
-literals allow-listed (design inputs, definitions, constants): 98
-value macros used in the text recomputed from outputs: 138 of 138
+prose/caption literals verified against outputs: 618
+literals allow-listed (design inputs, definitions, constants): 122
+value macros used in the text recomputed from outputs: 150 of 153
 generated table cells cross-checked: 581
 derived claims (directions, counts, orderings) checked: 25
 
-FAILED: 4 problem(s)
- - MISMATCH main.tex: text says 13 (13), source gives 14 rounded to 0 decimals  [context: common [[a]]-day baseline of a single [[b]] mm rain event. We sampled the [[c]] twin proce]
- - MISMATCH main.tex: text says 13 (13), source gives 14 rounded to 0 decimals  [context: and the [[a]] twin process parameters, all of which are modeller assumptions]
- - MISMATCH supplementary.tex: text says 13 (13), source gives 14 rounded to 0 decimals  [context: lists all [[a]] uncertain twin process parameters]
- - MISMATCH supplementary.tex: text says 13 (13), source gives 14 rounded to 0 decimals  [context: All [[a]] parameters carry the verification status]
+FAILED: 36 problem(s)
+ - MISMATCH supplementary.tex: text says 25 (25), source gives 914 rounded to 0 decimals  [context: In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floatin]
+ - supplementary.tex: cannot compute expected value for '20,011' in 'In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floating-point values differed between workstations at a maximum relative difference of $[[e]]\\times [[f]]$, and all published summaries are rounded to [[g]] significant digits.': KeyError('comparison_with_ws')
+ - supplementary.tex: cannot compute expected value for '315' in 'In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floating-point values differed between workstations at a maximum relative difference of $[[e]]\\times [[f]]$, and all published summaries are rounded to [[g]] significant digits.': KeyError('comparison_with_ws')
+ - supplementary.tex: cannot compute expected value for '2.0' in 'In a [[a]]-task cross-machine verification check ([[b]] scalar outputs), [[c]] raw floating-point values differed between workstations at a maximum relative difference of $[[e]]\\times [[f]]$, and all published summaries are rounded to [[g]] significant digits.': KeyError('comparison_with_ws')
+ - MISMATCH supplementary.tex: text says 1,383 (1,383), source gives 1639 rounded to 0 decimals  [context: evaluate [[a]] management and community questions across [[b]] scenario levels and [[c]] o]
+ - MISMATCH supplementary.tex: text says 1,102.3 (1,102.3), source gives 1128.26 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
+ - MISMATCH supplementary.tex: text says 937.7 (937.7), source gives 130.081 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
+ - MISMATCH supplementary.tex: text says 122.6 (122.6), source gives 10.2639 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
+ - MISMATCH supplementary.tex: text says 4,768.4 (4,768.4), source gives 1126.17 rounded to 1 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
+ - MISMATCH supplementary.tex: text says 0.882 (0.882), source gives 0.771498 rounded to 3 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
+ - MISMATCH supplementary.tex: text says 0.130 (0.130), source gives 0.0698404 rounded to 3 decimals  [context: for the headline level and output of each of the [[a]] questions. For the doubling of atmo]
+ - supplementary.tex: cannot compute expected value for '1,024' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('n')
+ - supplementary.tex: cannot compute expected value for '1,219' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('tasks')
+ - supplementary.tex: cannot compute expected value for '2,285,568' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('evaluations')
+ - supplementary.tex: cannot compute expected value for '1,024' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('n')
+ - supplementary.tex: cannot compute expected value for '2,048' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
+ - supplementary.tex: cannot compute expected value for '171' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
+ - supplementary.tex: cannot compute expected value for '2,048' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
+ - supplementary.tex: cannot compute expected value for '7' in "The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' confidence intervals, [[c]] Slurm array tasks and [[e]] model evaluations) was checked for sample-size convergence by comparing the 5--95% interval endpoints between the first $N/2=512$ base samples and all $N=[[f]]$ base samples. Seven non-discrete levels exceeded the [[g]] interval-width shift threshold and were rerun at $N=[[h]]$ ([[i]] array tasks). After the $N=[[j]]$ rerun, [[k]] of the [[l]] evaluated outputs remain flagged with half-$N$ endpoint shifts of [[m]] to [[o]] of the interval width": KeyError('convergence_rerun')
+ - MISMATCH supplementary.tex: text says 1,383 (1,383), source gives 1639 rounded to 0 decimals  [context: The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' con]
+ - MISMATCH supplementary.tex: text says 5.5% (5.5%), source gives 5.01821 rounded to 1 decimals  [context: The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' con]
+ - MISMATCH supplementary.tex: text says 10.3% (10.3%), source gives 60.0224 rounded to 1 decimals  [context: The full Saltelli design ($N=[[a]]$ base samples, [[b]] bootstrap draws for 95% Sobol' con]
+ - MISMATCH supplementary.tex: text says 0 (0), source gives 20.6635 rounded to 0 decimals  [context: while closed-gate samples remain identically [[a]] $\mu$mol m$^{-2}$ (interval [[b]] to [[]
+ - MISMATCH supplementary.tex: text says 0 (0), source gives 1.84062 rounded to 0 decimals  [context: while closed-gate samples remain identically [[a]] $\mu$mol m$^{-2}$ (interval [[b]] to [[]
+ - MISMATCH supplementary.tex: text says 0 (0), source gives 143.305 rounded to 0 decimals  [context: while closed-gate samples remain identically [[a]] $\mu$mol m$^{-2}$ (interval [[b]] to [[]
+ - MISMATCH macro \QMissingCOClosedSamples: tables/*.tex defines 0, source gives 5
+ - MISMATCH macro \QMissingCOOpenSamples: tables/*.tex defines 7, source gives 2
+ - MISMATCH macro \QSaltyEightRef: tables/*.tex defines abstains, source gives -45.1
+ - DERIVED claim not supported by the outputs: four 3 mm showers changes uptake in the stated direction in at least 95% of draws (share 0.8120)
+ - DERIVED claim not supported by the outputs: daily drizzle changes uptake in the stated direction in at least 95% of draws (share 0.8701)
+ - DERIVED claim not supported by the outputs: full solar-panel cover changes uptake in the stated direction in at least 95% of draws (share 0.8862)
+ - DERIVED claim not supported by the outputs: daily irrigation has no direction shared by 95% of draws (shares 0.00195312, 0.998047; None = the twin abstains)
+ - DERIVED claim not supported by the outputs: irrigation every ten days has no direction shared by 95% of draws (shares 0.0, 1.0; None = the twin abstains)
+ - DERIVED claim not supported by the outputs: brackish daily irrigation at 8 dS/m has no direction shared by 95% of draws (shares None, None; None = the twin abstains)
+ - DERIVED claim not supported by the outputs: the alfalfa yield is the only headline output with a modeller-assumption group index below 0.85
+ - DERIVED claim not supported by the outputs: five samples of the CO question have a closed gate
 ```

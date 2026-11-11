@@ -11,6 +11,8 @@
     "wet_activation_mpa": -0.1,
     "activation_shape": 1.0,
     "dry_activity_floor": 0.0,
+    "evaporable_water_stage2_mm": 0.0,
+    "air_dry_water_mm": 0.0,
     "q10": 2.0,
     "reference_temp_c": 25.0,
     "d_h2_m2_s": 7.7e-05,

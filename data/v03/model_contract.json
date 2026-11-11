@@ -90,7 +90,7 @@
     {
       "id": "C8",
       "kind": "causal assumption",
-      "statement": "Each day adds and mixes water and NaCl and removes proportional overflow. Within-day steps drain water above field capacity with proportional salt and evaporate water only. The substep drainage fraction is 1-(1-d)^(1/n), where d is the daily fraction and n defaults to 96. Gas uptake integrates midpoint rates over substeps. Pore capacity is 1000 L porosity mm."
+      "statement": "Each day adds and mixes water and NaCl and removes proportional overflow. Within-day steps drain water above field capacity with proportional salt and evaporate water only: evaporation removes the prescribed demand while the evaporable water above the air-dry water W_res exceeds W_c and a share W_e/W_c of it below (two-stage model of FAO-56; W_c = 0 removes the full demand down to W_res), integrated analytically within each step. The substep drainage fraction is 1-(1-d)^(1/n), where d is the daily fraction and n defaults to 96. Gas uptake integrates midpoint rates over substeps. Pore capacity is 1000 L porosity mm."
     },
     {
       "id": "C9",
@@ -169,6 +169,8 @@
     "wet_activation_mpa": -0.1,
     "activation_shape": 1.0,
     "dry_activity_floor": 0.0,
+    "evaporable_water_stage2_mm": 0.0,
+    "air_dry_water_mm": 0.0,
     "q10": 2.0,
     "reference_temp_c": 25.0,
     "d_h2_m2_s": 7.7e-05,

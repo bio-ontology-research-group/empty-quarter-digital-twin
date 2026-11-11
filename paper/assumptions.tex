@@ -56,7 +56,7 @@ $\mathrm{H_2}$ and CO oxidation each consume half a mole of $\mathrm{O_2}$ per m
 Chemical power uses fixed apparent energy yields of 202 and 243 kJ/mol $\mathrm{H_2}$ and CO. Captured power is a supplied fraction. Maintenance coverage is unavailable unless independent area-based demand is supplied; no biomass is inferred.
 
 \subsection*{C8: causal assumption}
-Each day adds and mixes water and NaCl and removes proportional overflow. Within-day steps drain water above field capacity with proportional salt and evaporate water only. The substep drainage fraction is 1-(1-d)\textasciicircum{}(1/n), where d is the daily fraction and n defaults to 96. Gas uptake integrates midpoint rates over substeps. Pore capacity is $1000\,L\phi$~mm.
+Each day adds and mixes water and NaCl and removes proportional overflow. Within-day steps drain water above field capacity with proportional salt and evaporate water only: evaporation removes the prescribed demand while the evaporable water above the air-dry water W\_res exceeds W\_c and a share W\_e/W\_c of it below (two-stage model of FAO-56; W\_c = 0 removes the full demand down to W\_res), integrated analytically within each step. The substep drainage fraction is 1-(1-d)\textasciicircum{}(1/n), where d is the daily fraction and n defaults to 96. Gas uptake integrates midpoint rates over substeps. Pore capacity is $1000\,L\phi$~mm.
 
 \subsection*{C9: causal assumption}
 Salt is conservative NaCl formula units, not conductivity-derived salinity. Dilute osmotic potential is $-2\varphi c R T$; the specified coefficient is a sensitivity parameter. Above 0.1 mol/L or in dry saline soil, gas outputs abstain pending nonideal speciation. Salt inventory remains conserved.
@@ -120,6 +120,10 @@ Full-activation endpoint $\psi_w$ (MPa) & $-0.1$ \\
 Activation shape exponent $a$ & $1$ \\
 
 Dry-soil activity floor $a_0$ (residual activation below the dry threshold) & $0$ \\
+
+Evaporable water at the start of falling-rate evaporation $W_c$ (mm) & $0$ \\
+
+Air-dry water held against evaporation $W_{\mathrm{res}}$ (mm) & $0$ \\
 
 Temperature response $Q_{10}$ & $2$ \\
 
@@ -186,3 +190,7 @@ Ribulose epimerase & K01783 \\
 Phosphoribulokinase & K00855, K28462 \\
 
 \bottomrule\end{longtable}
+
+\section{Taxonomy snapshot}
+
+MAG taxonomy is the legacy analytical GTDB snapshot of the companion data descriptor (EQ-TAX-LEGACY-ANALYTICAL-v0), not the canonical GTDB R232 table; the two differ on 1,898 of the 5,438 representatives. The legacy snapshot lists 52 phyla (44 bacterial, 8 archaeal) where R232 lists 51, because it splits Desulfobacterota into Desulfobacterota\_B and Desulfobacterota\_I; the other differences are renamed taxa. The phyla used by the twin (Actinomycetota, Thermoplasmatota, Halobacteriota and the remainder) are not affected.

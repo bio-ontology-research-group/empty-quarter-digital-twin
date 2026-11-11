@@ -13,31 +13,31 @@
     "src/eq_biodt/v03/composition.py": "66d0cf70f8b4004b587a7effa9393c0f9284c469fdd5b65c119cabda5c0ec2b5",
     "src/eq_biodt/v03/external_models.py": "47ad7ea0a95f0d892786e5a7b1e53999442490e7577a47f0e00fbdf793d861c8",
     "src/eq_biodt/v03/interventions.py": "e107a1a653385d811c456a3aa9f25590c65085295716968a5970f8d8dab45a1c",
-    "src/eq_biodt/v03/process.py": "4a6bd0af165d9b59fe71b2741d356f1e182dda978a41b2cfdc791159ea6f1c2f"
+    "src/eq_biodt/v03/process.py": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f"
   },
   "note": "All outputs are deterministic and byte-identical across runs (timings only here). reproduce.py itself is listed under inputs.",
   "outputs": {
     "paper/figures/v07_composition.pdf": "6c0d682e408ae50dc0e544aaa408c19114115479d6df999593982541103a0da0",
     "paper/figures/v07_composition.png": "e65dd7301eba00564ea2f8fcaea59149e8caac55ee6afbddd1017890f0bf3809",
     "paper/tables/v07_composition.tex": "b0bfa1845e0956ee73e08857a60af3febe382d38df621ac019750dce700c47a5",
-    "reviews/v07/composition/biochar.json": "65456ed62755a4e506be312a4f4e2ca9448394b4d9611e4089a82424d1cd17b4",
-    "reviews/v07/composition/brackish_irrigation.json": "077e4a3df784dc3202a0322bc503715a62b2c274a26a344a2dced5b90e2777c4",
-    "reviews/v07/composition/carbon_fixation_bound.json": "bd9b054dc3a09f20baeeb699e46493dec6eb860891209e67613a1ae2f9a05279",
-    "reviews/v07/composition/cloud_seeding.json": "0f231635fdbf758a9051c4be6d040a4f4f3552f7fd0c6e5cad4b8996c057d449",
-    "reviews/v07/composition/compaction.json": "c8d914b837457253e4ff4ff9780dd1b71cf99e6f57574773dc6998de1500a0f1",
-    "reviews/v07/composition/drip_vs_flood.json": "e186b2de2b5e5cca64c2be66885c202fb5fd60cf6f7753926fd847f2f5d0971f",
-    "reviews/v07/composition/h2_leakage.json": "1879a443d37cc37ca775bb54c98f92ab508b75115bd97849e208186706a4cfb6",
-    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "1fc22f0627316c64fa483b4ba028782810b47b9f6178e817c63a08ad3b712a63",
-    "reviews/v07/composition/inoculation.json": "b694cee011e890e6cbfbc24ec1d3d45649a8e4ce00bfcb6dbc6e5ec76b26ac31",
-    "reviews/v07/composition/mulch_shade.json": "f1d182d87260257cbc17f78b7f0df613cf729bb1b61dfdc76ccb914cf36f2502",
-    "reviews/v07/composition/solar_park.json": "16d14cd11ae3662658653f5647a3916c59d9f0c3c85ec32919ae06301c090c0c",
+    "reviews/v07/composition/biochar.json": "d67ef83b97ef59fa2c7ea3d0ea5c094ed725b853682088f313621cbeed7f51b5",
+    "reviews/v07/composition/brackish_irrigation.json": "b15b82dd85be12fd37d221e7eb3b2c76b567f6de8265ad2c9714c8565ed6e46f",
+    "reviews/v07/composition/carbon_fixation_bound.json": "9bd1414a64189f91aa0ecc1bf8e0434c25d6e8e149e78fe33ec556457860741e",
+    "reviews/v07/composition/cloud_seeding.json": "9bdbaa14928dec1c6df67a99756994174ec7205da99ae7e0cba3ac1de809388a",
+    "reviews/v07/composition/compaction.json": "0613bc976604fed82577a60d14ccc0e71de3bbaaabc20e18b679f70903540887",
+    "reviews/v07/composition/drip_vs_flood.json": "f8f256da0c3481681eb7555ec2636f158b9c837cc0b9a4ea7961486438ae24ee",
+    "reviews/v07/composition/h2_leakage.json": "d0c28f868be283f14e7a712e777f775930349d28788ea37b69201926e6983bd7",
+    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "033eb58a44fce8a9d5180a9973a22267c9576b76d65c4b5b03a7956bc1848ed9",
+    "reviews/v07/composition/inoculation.json": "1632e2e1105dd09d88dfae22a744f783f2a0262f39ca46cc07068d04bc7f4e7f",
+    "reviews/v07/composition/mulch_shade.json": "b3cad5c27aab63933d3e3c78e22c27c55b8014c37a28db6fbc2aa4b5fb2a1672",
+    "reviews/v07/composition/solar_park.json": "55540eb0c9a57102d8ab9d189eb14021ecefbba7e712598a245c268c733294df",
     "reviews/v07/composition/summary.json": "8ae27d9d2411794504a1a96c904f7ae3fd21e299f5abaa14bc3738cd62ecb9cb",
-    "reviews/v07/composition/warming.json": "3b601eded727fe48c67768926ba9e9713ba1abee26bdd415216667b7e18885be"
+    "reviews/v07/composition/warming.json": "e8229b58ec00c888f9aba092578ecc2e7e2be9a305c2f95e8cdb0c8df96aac55"
   },
   "release": "0.7.0-dev",
   "timings_seconds": {
-    "composition": 4.4,
-    "digitise_fig1": 0.2,
-    "figures": 1.4
+    "composition": 54.2,
+    "digitise_fig1": 2.9,
+    "figures": 80.4
   }
 }
