@@ -1,0 +1,41 @@
+{
+  "release": "0.5.0",
+  "commit": "6a20cb7e9d43cf51b6d6ae19534a251f73accf08",
+  "assets": [
+    {
+      "asset": "eq-biodt-v0.5.0-manuscript.pdf",
+      "bytes": 467965,
+      "sha256": "4ca22aaf58fba0c2fa0ce0afa62836ae8e895461d7f80e8a4e59dc7ea35cc2c7",
+      "anonymous_download": "passed"
+    },
+    {
+      "asset": "eq-biodt-v0.5.0-supplementary.pdf",
+      "bytes": 283858,
+      "sha256": "20173616a24c5254cd2bfafd23b99914280bc6398d259b044aa8f045944d594e",
+      "anonymous_download": "passed"
+    },
+    {
+      "asset": "eq_biodt-0.5.0-py3-none-any.whl",
+      "bytes": 15567642,
+      "sha256": "6f85892d24fb615305a9fe1a8662bafa9efe3a02af60b4c414f712174ccbbad8",
+      "anonymous_download": "passed"
+    },
+    {
+      "asset": "eq_biodt-0.5.0.tar.gz",
+      "bytes": 27918481,
+      "sha256": "a37027aeb2ec86620ac5fb50a66cee88569273475d0f27e9eba39e3ff8215bcf",
+      "anonymous_download": "passed"
+    }
+  ],
+  "anonymous_source_json": "passed",
+  "ci_runs": [
+    {
+      "id": 40873474340,
+      "status": "success"
+    },
+    {
+      "id": 40873474804,
+      "status": "success"
+    }
+  ]
+}

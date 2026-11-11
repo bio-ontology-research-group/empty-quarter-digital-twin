@@ -332,7 +332,8 @@ def exp06_carbon_fixation_bound():
     zero = sorted(tab.index[tab["H2AutotrophicCandidateMAG"] == 0])[0]
     med = comm.medians()["H2AutotrophicCandidateMAG"]
     pos_pool = tab[tab["H2AutotrophicCandidateMAG"] > 0]["H2AutotrophicCandidateMAG"]
-    pos = (pos_pool - med).abs().sort_values().index[0]
+    # the median of an even count lies midway between two samples; break the tie by name, not by floating-point noise
+    pos = min(pos_pool.index, key=lambda s: (round(abs(float(pos_pool[s]) - med), 12), s))
     scen = {"baseline (12 mm pulse)": FORCING,
             "wet (36 mm pulse)": [{**f, "water_mm": 36. if d == 0 else 0.} for d, f in enumerate(FORCING)]}
     downs = ["knallgas_carbon_fixation", "co_oxidation_carbon_balance"]

@@ -1,0 +1,82 @@
+{
+  "objective": "Develop the paper around causal-ontological connection, primary Rub al-Khali data, geographical/ecological contribution, and independent cross-desert prediction and comparison.",
+  "working_title": "A causal\u2013ontological digital twin of the world\u2019s largest continuous sand desert",
+  "requirements": [
+    {
+      "id": "A",
+      "requirement": "Define and implement the connection of invariant ontology/measurement semantics with causal interventions; demonstrate changed admission or biological interpretation with controlled comparisons.",
+      "status": "complete",
+      "proof": [
+        "paper/main.tex: ontological deduction and formal coupling",
+        "reviews/v05/deduction_causal_trace.json",
+        "reviews/v05/capacity_overlap_bounds.tsv"
+      ]
+    },
+    {
+      "id": "B",
+      "requirement": "Trace primary sampling and measurements through the actual twin representation and predictions, with a reproducible cohort and provenance account.",
+      "status": "complete",
+      "proof": [
+        "reviews/v05/primary_connection.json",
+        "reviews/v05/primary_field_coordinate_audit.tsv",
+        "data/sources/trip1-field-ledger.tsv",
+        "ENA PRJEB125153 confirmed by author; public release late November 2026"
+      ]
+    },
+    {
+      "id": "C",
+      "requirement": "Establish the Rub al-Khali geographical and ecological contribution, distinguish sampled coverage from extrapolation, and verify geographical/priority statements.",
+      "status": "complete",
+      "proof": [
+        "reviews/v05/novelty-positioning.md",
+        "reviews/v05/primary_sites.tsv",
+        "NASA Earth Observatory geographical source; primary Ghent project page"
+      ]
+    },
+    {
+      "id": "D",
+      "requirement": "Establish and evaluate independent cross-desert predictions and contrasting-environment comparisons, with explicit transfer targets, baselines, uncertainty, exclusions and failures.",
+      "status": "complete",
+      "proof": [
+        "reviews/v05/external-evaluation-protocol.md",
+        "reviews/v05/external_transfer.json",
+        "reviews/v05/independent_audit.json",
+        "data/external/pmc-supplement-manifest.json"
+      ]
+    },
+    {
+      "id": "E",
+      "requirement": "Rewrite the paper around the four connected arguments with the requested title, new principal Results section and appropriate figures/tables; render and inspect the manuscript and supplement.",
+      "status": "complete",
+      "proof": [
+        "paper/main.tex",
+        "paper/supplementary.tex",
+        "paper/figures/v05_primary_twin.pdf",
+        "paper/figures/v05_deduction.pdf",
+        "paper/figures/v05_external_transfer.pdf",
+        "Rendered main PDF (14 pages) and supplement (8 pages) inspected; no overfull boxes or unresolved references",
+        "reviews/v05/scientific-supervision.md"
+      ]
+    },
+    {
+      "id": "F",
+      "requirement": "Release reproducible analysis inputs/code and verify fresh-checkout execution, scientific tests, numerical consistency and public availability.",
+      "status": "complete",
+      "proof": [
+        "reviews/v05/clean-verification.json: 38 tests; 21 byte-identical analysis outputs; independent numerical audit; installed wheel check",
+        "reviews/v05/public-release-verification.json: anonymous asset downloads and SHA-256 checks",
+        "https://github.com/bio-ontology-research-group/empty-quarter-digital-twin/releases/tag/v0.5.0",
+        "https://github.com/bio-ontology-research-group/empty-quarter-digital-twin/actions/runs/40873474340",
+        "Release commit 6a20cb7e9d43cf51b6d6ae19534a251f73accf08"
+      ]
+    }
+  ],
+  "scope_rules": [
+    "Do not replace cross-desert prediction with literature-range overlap.",
+    "Separate source-informed calibration from independent validation.",
+    "Preserve unsuccessful transfer results and distinguish assay-specific estimands.",
+    "Do not infer whole-desert empirical coverage from transect observations.",
+    "Qualify priority by the implemented scope and documented search; do not present a non-exhaustive search as proof of universal priority."
+  ],
+  "completion": "All six requirements completed on 2026-10-29. Raw-read release is scheduled for late November; manuscript reproduction uses the already released derived inputs."
+}

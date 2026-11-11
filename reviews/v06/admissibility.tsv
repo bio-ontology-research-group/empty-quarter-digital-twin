@@ -18,7 +18,7 @@ C_a	Atmospheric gas concentrations	exogenous_fixed	False	refused	C_a is an exoge
 D0	Free-air diffusivities	exogenous_fixed	False	refused	D0 is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 k_ref	Reference reaction coefficients	exogenous_fixed	False	refused	k_ref is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 Q10	Temperature response	exogenous_fixed	False	refused	Q10 is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
-act_par	Activation thresholds and shape	exogenous_fixed	False	refused	act_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
+act_par	Activation thresholds, shape and dry-activity floor	exogenous_fixed	False	refused	act_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 drain_par	Drainage and field-capacity constants	exogenous_fixed	False	refused	drain_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 osm_par	Osmotic coefficient, gas constant	exogenous_fixed	False	refused	osm_par is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
 O2	Oxygen supply limit	exogenous_fixed	False	refused	O2 is an exogenous fixed constant of this release (zone exogenous_fixed); it has no physical handle in the intervention interface	
@@ -27,15 +27,15 @@ W	Water storage	causal	True	admissible		wet or dry the soil to a set-point (stat
 N	Salt inventory	causal	True	admissible		add or leach salt to a set-point (state intervention)
 W_max	Pore storage	constitutive	False	refused	W_max is constitutive (W_max = 1000 L phi); intervene on its constituents 	
 theta	Volumetric water content	constitutive	False	refused	theta is constitutive (theta = W/(1000 L)); intervene on water storage W instead, or use a theta state target which is translated	
-psi_m	Matric potential	constitutive	False	refused	psi_m is constitutive (psi_m = psi_e (theta/phi)^(-b)); intervene on its constituents W	
-psi_o	Osmotic potential	constitutive	False	refused	psi_o is constitutive (psi_o = -2 varphi (N/W) R T 1e-3); intervene on its constituents N, W	
+psi_m	Matric potential (Campbell retention, assumed)	causal	False	refused	psi_m is a causal outcome mechanism without physical handle; intervene on its inputs	
+psi_o	Osmotic potential (ideal dilute NaCl, assumed)	causal	False	refused	psi_o is a causal outcome mechanism without physical handle; intervene on its inputs	
 psi	Total water potential	constitutive	False	refused	psi is constitutive (psi = psi_m + psi_o); use a psi state target with an explicit version ('matric' or 'osmotic'), which is translated to W or N	
-D_h2	Effective H2 diffusivity	constitutive	False	refused	D_h2 is constitutive (D_g = D_0,g (phi - theta)^(10/3) / phi^2); intervene on its constituents W	
-D_co	Effective CO diffusivity	constitutive	False	refused	D_co is constitutive (D_g = D_0,g (phi - theta)^(10/3) / phi^2); intervene on its constituents W	
+D_h2	Effective H2 diffusivity (Millington-Quirk, assumed)	causal	False	refused	D_h2 is a causal outcome mechanism without physical handle; intervene on its inputs	
+D_co	Effective CO diffusivity (Millington-Quirk, assumed)	causal	False	refused	D_co is a causal outcome mechanism without physical handle; intervene on its inputs	
 A	Activation	causal	False	refused	A is a causal outcome mechanism without physical handle; intervene on its inputs	
 k_h2	H2 reaction coefficient	causal	False	refused	k_h2 is a causal outcome mechanism without physical handle; intervene on its inputs	
 k_co	CO reaction coefficient	causal	False	refused	k_co is a causal outcome mechanism without physical handle; intervene on its inputs	
 J_h2	H2 uptake	causal	False	refused	J_h2 is a causal outcome mechanism without physical handle; intervene on its inputs	
 J_co	CO uptake	causal	False	refused	J_co is a causal outcome mechanism without physical handle; intervene on its inputs	
-P	Chemical power	constitutive	False	refused	P is constitutive (P = 202000 J_h2 + 243000 J_co); intervene on its constituents N, W	
-P_cap	Captured power	constitutive	False	refused	P_cap is constitutive (P_cap = eta P); intervene on its constituents N, W	
+P	Chemical power (assumed energy yields)	causal	False	refused	P is a causal outcome mechanism without physical handle; intervene on its inputs	
+P_cap	Captured power (assumed capture fraction)	causal	False	refused	P_cap is a causal outcome mechanism without physical handle; intervene on its inputs	

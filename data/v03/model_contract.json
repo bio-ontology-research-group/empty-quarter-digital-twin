@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.9.0",
   "method": "ontological-causal reasoning with separate observation and prediction layers",
   "clauses": [
     {
@@ -50,7 +50,7 @@
     {
       "id": "M5",
       "kind": "observation",
-      "statement": "The strict quality sensitivity subset requires completeness at least 90 percent and contamination below 5 percent; it is a declared numerical screen, not a complete MIMAG high-quality assignment."
+      "statement": "The strict quality sensitivity subset requires completeness at least 90 percent and contamination below 5 percent. The rRNA and tRNA criteria are not applied, so it is a declared numerical screen, not the MIMAG high-quality tier."
     },
     {
       "id": "C1",
@@ -60,7 +60,7 @@
     {
       "id": "C2",
       "kind": "causal assumption",
-      "statement": "Activity rises from zero at the dry water-potential threshold to one at the wet activation threshold as a clipped logarithmic ramp raised to a shape exponent. The -70 to -100 MPa threshold range comes from Reji et al.; the ramp, wet endpoint and local transfer are assumptions."
+      "statement": "Activation is A = a0 + (1 - a0) ramp(psi): the ramp rises from zero at the dry water-potential threshold to one at the wet activation threshold as a clipped logarithmic ramp raised to a shape exponent, and a0 >= 0 is the residual activity of dry soil (a0 = 0 gives zero activity below the threshold). The -70 to -100 MPa threshold range comes from Reji et al.; the a0 range comes from dry-to-wet bottle rate ratios (Jordaan et al. 2020; Tribbia et al. 2026); the ramp, wet endpoint and local transfer are assumptions."
     },
     {
       "id": "C3",
@@ -168,6 +168,7 @@
     "dry_threshold_mpa": -85.0,
     "wet_activation_mpa": -0.1,
     "activation_shape": 1.0,
+    "dry_activity_floor": 0.0,
     "q10": 2.0,
     "reference_temp_c": 25.0,
     "d_h2_m2_s": 7.7e-05,
