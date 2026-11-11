@@ -85,7 +85,27 @@ def main() -> int:
     if so:
         m = so["loco"]["models"]
         L.append(f"- out-of-fold R2: calibrated {m['calibrated_retention']['r2_oof']:.2f}, training mean {m['training_mean']['r2_oof']:.2f}")
-    L += ["", "## 6. Regeneration", ""]
+    L += ["", "## 6. Data reconciliation with the companion descriptor (D7)", "",
+          "- KO count 11,395 vs 11,386: the twin's `rep_ko_v2.tsv.gz` is byte-identical to the descriptor's "
+          "`EQ-KO-LEGACY-ANALYTICAL-v0` (uncompressed SHA-256 equals the manifest's original_sha256) and has 11,395 "
+          "well-formed KOs; 11,386 was measured on the Bakta release product and copied to the legacy product in the "
+          "descriptor's manifest builder (marked UNVERIFIED_REMOTE). Descriptor-side; no twin change.",
+          "- 48Dr2__self_SemiBin_25 completeness 94.22 vs 64.61: the descriptor's own CheckM2 report and representative "
+          "tables give 94.22/10.0, as the twin; 64.61 is a hard-coded literal in the descriptor's manifest builder. "
+          "Descriptor-side; the MAG is outside the 90/5 screen either way (contamination 10).",
+          "- 52 vs 51 phyla: the twin carries the legacy GTDB snapshot (EQ-TAX-LEGACY-ANALYTICAL-v0; identical for all "
+          "5,438 genomes), in which canonical R232 Desulfobacterota is split into Desulfobacterota_B (4 MAGs) and "
+          "Desulfobacterota_I (3 MAGs); other differences are renames. A twin-side choice of snapshot, not an error in "
+          "the numbers the twin uses; no phylum the twin reasons over changes. Not changed in v0.9; to be stated in the "
+          "text or switched to R232 by decision.",
+          "- 'HQ' label: `quality_tier == HQ` (2,259) differs from the twin's own 90/5 screen (2,258; one genome at "
+          "contamination exactly 5.0). The web bundle now exports the screen with its thresholds instead of the tier.",
+          "- Darwin Core eMoF: 2,160 XRF rows asserted 'percent' (UO_0000187); now 'instrument-reported; unit undocumented "
+          "in the source' without a unit IRI (generator legacy/src/eq_biodt/standards/dwc_emof_exporter.py). Other "
+          "mis-typed IRIs in that legacy export (pH type, Shannon type, sample classes as protocol, MAP unit) are listed "
+          "but not changed: the export is legacy and not read by v0.9 code.",
+          ""]
+    L += ["", "## 7. Regeneration", ""]
     for k, v in (rr or {}).items():
         L.append(f"- {k}: {v}")
     OUT.write_text("\n".join(L) + "\n")
