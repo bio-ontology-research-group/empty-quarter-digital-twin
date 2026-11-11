@@ -127,46 +127,59 @@ def summarise(values: list) -> dict:
             "direction": "decrease" if fn >= DETERMINED else "increase" if fp >= DETERMINED else "not determined"}
 
 
-def _gather_docs(raw_dir: Path, boot: int = 500) -> dict:
+def _gather_level(item) -> tuple:
+    (dname, slug, sid, li), paths, boot = item
+    chunks = sorted((json.loads(fp.read_text()) for fp in paths), key=lambda c: c["rows"][0])
+    n = int(chunks[0]["n"])
+    spec = _spec(slug, sid, li)
+    inps = inputs_for_spec(spec, design=dname)
+    nb = len(inps) + 2 + len(groups_for(inps))
+    rows, pos = [], 0
+    for c in chunks:
+        if c["rows"][0] != pos:
+            raise ValueError(f"gap in {dname}|{slug}|{sid}|{li} at row {pos}")
+        rows.extend(c["outputs"])
+        pos = c["rows"][1]
+    if pos != n * nb:
+        raise ValueError(f"incomplete {dname}|{slug}|{sid}|{li}: {pos} of {n * nb}")
+    _add_relative_changes(rows)
+    q = QUESTIONS[slug]
+    keys = list(dict.fromkeys([*q.headline, *(k for k in rows[0] if not k.startswith("__"))]))
+    seed = task_seed(level_key(dname, slug, sid, li))
+    analysed = analyse(inps, n, rows, keys, boot=boot, seed=seed)
+    strata = {}
+    if dname != "process":
+        base = design(inps, n, seed)[: 2 * n]
+        for sname, m in strata_masks(inps, base).items():
+            strata[sname] = {"share_of_runs": float(m.mean()),
+                             "outputs": {k: summarise([rows[i].get(k) for i in np.flatnonzero(m)]) for k in keys}}
+    lvl = {"level": li, "label": spec.label, "x": spec.x, "n": n, "d": len(inps), "level_seed": seed,
+           "inputs": [asdict(i) for i in inps], "outputs": analysed, "strata": strata,
+           "joint": {k: summarise([r.get(k) for r in rows[: 2 * n]]) for k in keys}}
+    if dname == "process":
+        cen = evaluate(spec, params=central_params())
+        lvl.update({"central": {k: v for k, v in cen.items() if not k.startswith("__")},
+                    "central_refused": cen.get("__refused__"), "central_deduced": cen.get("__deduced__", []),
+                    "central_capacity": cen.get("__capacity__")})
+    return dname, slug, sid, lvl
+
+
+def _gather_docs(raw_dir: Path, boot: int = 500, jobs: int = 1) -> dict:
     # file names are <design>__<slug>__<series>__<level>__<chunk>.json; group by name, load one level at a time
     by_level: dict = {}
     for fp in sorted(Path(raw_dir).glob("*.json")):
         dname, slug, sid, li, _chunk = fp.stem.split("__")
         by_level.setdefault((dname, slug, sid, int(li)), []).append(fp)
     docs: dict = {}
-    for (dname, slug, sid, li), paths in sorted(by_level.items()):
-        chunks = sorted((json.loads(fp.read_text()) for fp in paths), key=lambda c: c["rows"][0])
-        n = int(chunks[0]["n"])
-        spec = _spec(slug, sid, li)
-        inps = inputs_for_spec(spec, design=dname)
-        nb = len(inps) + 2 + len(groups_for(inps))
-        rows, pos = [], 0
-        for c in chunks:
-            if c["rows"][0] != pos:
-                raise ValueError(f"gap in {dname}|{slug}|{sid}|{li} at row {pos}")
-            rows.extend(c["outputs"])
-            pos = c["rows"][1]
-        if pos != n * nb:
-            raise ValueError(f"incomplete {dname}|{slug}|{sid}|{li}: {pos} of {n * nb}")
-        _add_relative_changes(rows)
+    items = [(k, v, boot) for k, v in sorted(by_level.items())]
+    if jobs > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=jobs) as pool:
+            results = list(pool.map(_gather_level, items, chunksize=1))
+    else:
+        results = [_gather_level(it) for it in items]
+    for dname, slug, sid, lvl in results:
         q = QUESTIONS[slug]
-        keys = list(dict.fromkeys([*q.headline, *(k for k in rows[0] if not k.startswith("__"))]))
-        seed = task_seed(level_key(dname, slug, sid, li))
-        analysed = analyse(inps, n, rows, keys, boot=boot, seed=seed)
-        strata = {}
-        if dname != "process":
-            base = design(inps, n, seed)[: 2 * n]
-            for sname, m in strata_masks(inps, base).items():
-                strata[sname] = {"share_of_runs": float(m.mean()),
-                                 "outputs": {k: summarise([rows[i].get(k) for i in np.flatnonzero(m)]) for k in keys}}
-        lvl = {"level": li, "label": spec.label, "x": spec.x, "n": n, "d": len(inps), "level_seed": seed,
-               "inputs": [asdict(i) for i in inps], "outputs": analysed, "strata": strata,
-               "joint": {k: summarise([r.get(k) for r in rows[: 2 * n]]) for k in keys}}
-        if dname == "process":
-            cen = evaluate(spec, params=central_params())
-            lvl.update({"central": {k: v for k, v in cen.items() if not k.startswith("__")},
-                        "central_refused": cen.get("__refused__"), "central_deduced": cen.get("__deduced__", []),
-                        "central_capacity": cen.get("__capacity__")})
         doc = docs.setdefault(dname, {}).setdefault(slug, {"slug": slug, "theme": q.theme, "design": dname,
                                                            "headline": list(q.headline), "series": {}})
         doc["series"].setdefault(sid, {"id": sid, "label_plain": next(s.label_plain for s in q.series if s.id == sid),
@@ -184,8 +197,8 @@ def _gather_docs(raw_dir: Path, boot: int = 500) -> dict:
     return docs
 
 
-def gather(raw_dir: Path, out_dir: Path = DEFAULT_OUT, boot: int = 500) -> list[Path]:
-    docs = _round_floats(_gather_docs(raw_dir, boot))
+def gather(raw_dir: Path, out_dir: Path = DEFAULT_OUT, boot: int = 500, jobs: int = 1) -> list[Path]:
+    docs = _round_floats(_gather_docs(raw_dir, boot, jobs))
     written = []
     for dname, by_slug in docs.items():
         for slug, doc in by_slug.items():
@@ -223,6 +236,7 @@ def main(argv=None) -> int:
     g.add_argument("--raw", type=Path, required=True)
     g.add_argument("--out", type=Path, default=DEFAULT_OUT)
     g.add_argument("--boot", type=int, default=500)
+    g.add_argument("-j", "--jobs", type=int, default=1)
     args = ap.parse_args(argv)
     if args.cmd == "tasks":
         nbd = {k: v for k, v in (("joint_nasa", args.n_nasa), ("process", args.n_process), ("joint12", args.n_joint12)) if v}
@@ -236,7 +250,7 @@ def main(argv=None) -> int:
     elif args.cmd == "run":
         print(run_task(args.tasks, args.task_index, args.out))
     else:
-        w = gather(args.raw, args.out, args.boot)
+        w = gather(args.raw, args.out, args.boot, args.jobs)
         print(f"gathered {len(w)} files; raw digest {raw_digest(args.raw)}")
     return 0
 
