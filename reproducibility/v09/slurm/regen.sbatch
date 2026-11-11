@@ -22,8 +22,11 @@ uv sync --locked
 PY=.venv/bin/python
 t() { local s=$(date +%s); echo "[$(date -Is)] start $*"; /usr/bin/time -f "%e s wall, %M kB max RSS" "$@"; echo "[$(date -Is)] done $1 $2 ($(( $(date +%s) - s )) s)"; }
 echo "node $(hostname) cpus ${SLURM_CPUS_PER_TASK} start $(date -Is)"
-t $PY reproducibility/v06/reproduce.py
-t $PY reproducibility/v07/reproduce.py
+if [ -z "${SKIP_CHAIN:-}" ]; then
+  t $PY reproducibility/v06/reproduce.py
+  t $PY reproducibility/v07/reproduce.py
+fi
+[ -n "${ONLY_CHAIN:-}" ] && { echo "chain only: end $(date -Is)"; exit 0; }
 t $PY reproducibility/v09/reproduce.py ${RAW:+--raw "$RAW"}
 t $PY scripts/web/export_web_bundle.py --out "${BASE}/web_bundle"
 set +e
