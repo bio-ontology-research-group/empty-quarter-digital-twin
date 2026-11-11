@@ -217,7 +217,7 @@ def _non_severable(base: str) -> bool:
 
 
 def closure(observed: dict, coupling: str = "gate", graph: DAG | None = None,
-            dry_threshold_mpa: float = -85.0) -> dict:
+            dry_threshold_mpa: float = -85.0, dry_activity_floor: float = 0.0) -> dict:
     """Deductive value closure Cl_O(observed).
 
     Cl collects the nodes whose value is entailed by the observed values together with the invariant core:
@@ -290,7 +290,11 @@ def closure(observed: dict, coupling: str = "gate", graph: DAG | None = None,
         for t in times:
             psi, A = nm("psi", t), nm("A", t)
             if psi in val and isinstance(val[psi], (int, float)) and val[psi] <= dry_threshold_mpa and A in G.nodes:
-                changed |= close(A, 0.0, f"(c) psi <= psi_d = {dry_threshold_mpa} MPa => A = 0", [psi])
+                if dry_activity_floor == 0.0:
+                    changed |= close(A, 0.0, f"(c) psi <= psi_d = {dry_threshold_mpa} MPa => A = 0", [psi])
+                else:                                  # v0.9 dry floor: A = a0 below the threshold, so k and J stay open
+                    changed |= close(A, float(dry_activity_floor),
+                                     f"(c) psi <= psi_d = {dry_threshold_mpa} MPa => A = a0 = {dry_activity_floor}", [psi])
             P, Pc = nm("P", t), nm("P_cap", t)
             if all(val.get(nm(f"J_{g}", t)) == 0.0 for g in GAS) and P in G.nodes:
                 changed |= close(P, 0.0, "(b) J_h2 = J_co = 0 => P = 0", [nm("J_h2", t), nm("J_co", t)])

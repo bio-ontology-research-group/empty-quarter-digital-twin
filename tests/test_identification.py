@@ -171,3 +171,12 @@ def test_api_and_cli():
     import sys
     sys.argv = ["eq-biodt", "identify", "--query", "deductive_null"]
     assert cli.main() == 0
+
+
+def test_dry_floor_keeps_activation_open_in_the_closure():
+    from eq_biodt.v03.identification import closure
+    r0 = closure({"psi@0": -200.0}, "gate")
+    r1 = closure({"psi@0": -200.0}, "gate", dry_activity_floor=.007)
+    v0, v1 = r0["closed"], r1["closed"]
+    assert v0["A@0"] == 0.0 and v1["A@0"] == .007
+    assert "k_h2@0" not in v1 or v1["k_h2@0"] != 0.0
