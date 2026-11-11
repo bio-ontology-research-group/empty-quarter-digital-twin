@@ -79,29 +79,31 @@ def _forcing_temp_iv(temp_c: float) -> dict:
     return {"forcing": {str(d): {"temp_c": float(temp_c)} for d in range(14)}}
 
 
-def co_gate_label(sample: str) -> str:
-    """Return 'CO gate open' or 'CO gate closed' from the reasoner-entailed COCarrierMAG share."""
-    shares = carrier_shares(sample)["shares"]
-    return "CO gate open" if float(shares["COCarrierMAG"]) > 0.0 else "CO gate closed"
+def co_gate_label(sample: str, rule: str = "reads") -> str:
+    """Three-valued CO capacity label of a sample: 'CO gate open' (carrier MAG entailed), 'CO gate closed' (no carrier
+    MAG and no form-I coxL reads: closure premise licensed) or 'CO capacity unresolved' (no carrier MAG, coxL reads)."""
+    q = float(carrier_shares(sample)["shares"]["COCarrierMAG"])
+    st = _comm.state_of(q, _comm.read_markers(sample)["COCarrierMAG"], rule)
+    return {"open": "CO gate open", "closed": "CO gate closed", "unresolved": "CO capacity unresolved"}[st]
 
 
 def _adding_microbes_labels(sample: str, mode: str, *, control: bool = False) -> tuple[str, str, str]:
-    """Derive plain series label, science series label, and level case name from deduced carrier shares."""
+    """Derive plain series label, science series label, and level case name from the capacity state."""
     gate_lbl = co_gate_label(sample)
     open_gate = gate_lbl == "CO gate open"
     mode_plain = "yes/no presence" if mode == "gate" else "scaled by amount"
     if control:
         return (
-            f"Negative control: microbe without carbon-monoxide-eating genes ({mode_plain})",
+            f"Negative control: microbe without carbon-monoxide-oxidising genes ({mode_plain})",
             f"{sample} + non-carrier MAG (negative control), {mode} coupling",
             f"{sample} + non-carrier MAG (negative control)",
         )
     plain_lbl = (
-        f"Sample {'already having' if open_gate else 'lacking'} carbon-monoxide-eating microbes "
+        f"Sample {'with mapped' if open_gate else 'without mapped'} carbon-monoxide-oxidising genomes "
         f"+ carrier microbe ({mode_plain})"
     )
     sci_lbl = f"{sample} ({gate_lbl}) + COCarrierMAG, {mode} coupling"
-    case_name = f"{sample} ({'CO gate already open' if open_gate else 'CO gate closed'}) + CO carrier"
+    case_name = f"{sample} ({'CO gate already open' if open_gate else gate_lbl}) + CO carrier"
     return plain_lbl, sci_lbl, case_name
 
 
@@ -288,8 +290,8 @@ def _build_questions() -> dict[str, Question]:
                     ),
                     (
                         "B_twin_physics",
-                        "Desert sand water-and-salt balance (twin)",
-                        "Model B: Twin bare-sand salt balance + FAO-29 conversion",
+                        "Desert soil water-and-salt balance (twin)",
+                        "Model B: Twin bare-soil salt balance + FAO-29 conversion",
                         ["ec_to_nacl", "crop_water_demand_alfalfa", "irrigation_schedule"],
                         ["twin_solution_to_ece", "maas_hoffman_alfalfa", "sa187_benefit"],
                     ),
@@ -365,7 +367,7 @@ def _build_questions() -> dict[str, Question]:
             level_kind="numeric",
             x_label_plain="Share of ground covered (0 = none, 1 = all)",
             x_label_science="Mulch or shade-net cover fraction (0–1)",
-            baseline_label="Bare unshaded sand (one 12 mm rain on day 1)",
+            baseline_label="Bare unshaded soil (one 12 mm rain on day 1)",
             headline=["h2_uptake_umol_m2", "h2_uptake_contrast_umol_m2"],
             series=[
                 Series(
@@ -427,7 +429,7 @@ def _build_questions() -> dict[str, Question]:
             level_kind="numeric",
             x_label_plain="Solar panel cover (0 = none, 1 = whole area)",
             x_label_science="Panel cover fraction (0–1)",
-            baseline_label="Open desert sand outside panels",
+            baseline_label="Open desert soil outside panels",
             headline=["h2_uptake_umol_m2", "h2_uptake_contrast_umol_m2"],
             series=[
                 Series(
@@ -452,12 +454,12 @@ def _build_questions() -> dict[str, Question]:
         Question(
             slug="compaction",
             theme="soil",
-            title_plain="What if vehicles compact the sand?",
+            title_plain="What if vehicles compact the soil?",
             title_science="Off-road vehicle compaction curve and direct porosity clamp (v0.6 + exp10)",
             level_kind="numeric",
             x_label_plain="Vehicle passes",
             x_label_science="Off-road vehicle passes (count)",
-            baseline_label="Uncompacted sand (pore space 40 % of volume)",
+            baseline_label="Uncompacted soil (pore space 40 % of volume)",
             headline=["h2_uptake_umol_m2", "h2_uptake_contrast_umol_m2", "porosity"],
             series=[
                 Series(
@@ -479,7 +481,7 @@ def _build_questions() -> dict[str, Question]:
                 ),
                 Series(
                     id="direct-porosity-v06",
-                    label_plain="Heavily packed sand (pore space 30 % of volume)",
+                    label_plain="Heavily packed soil (pore space 30 % of volume)",
                     label_science="Direct porosity reduction to 0.30 (v0.6 scenario)",
                     levels=[
                         LevelSpec(
@@ -504,7 +506,7 @@ def _build_questions() -> dict[str, Question]:
             level_kind="numeric",
             x_label_plain="Biochar added (% by weight)",
             x_label_science="Biochar dose (% w/w)",
-            baseline_label="Unamended sand (0 % biochar, pore space 40 % of volume)",
+            baseline_label="Unamended soil (0 % biochar, pore space 40 % of volume)",
             headline=["h2_uptake_umol_m2", "h2_uptake_contrast_umol_m2", "porosity"],
             series=[
                 Series(
@@ -530,8 +532,8 @@ def _build_questions() -> dict[str, Question]:
         Question(
             slug="missing-co-genes",
             theme="microbes",
-            title_plain="What if the soil lacks carbon-monoxide-eating genes?",
-            title_science="Deductive zero CO uptake under closed COCarrierMAG gate across field samples (v0.6)",
+            title_plain="What if no mapped genome can oxidise carbon monoxide?",
+            title_science="CO uptake where no COCarrierMAG is mapped: deduced zero only with read-level closure, otherwise an interval",
             level_kind="sample",
             x_label_plain="Soil sample",
             x_label_science="Metagenomic sample ID",
@@ -541,7 +543,7 @@ def _build_questions() -> dict[str, Question]:
                 Series(
                     id="co-gate-samples",
                     label_plain="Desert soil samples",
-                    label_science="Closed-gate vs open-gate metagenomic communities (gate coupling)",
+                    label_science="CO capacity states (open, closed, unresolved) of metagenomic communities (gate coupling)",
                     levels=[
                         LevelSpec(
                             label=f"{s} ({co_gate_label(s)})",

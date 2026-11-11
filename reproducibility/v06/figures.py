@@ -24,9 +24,11 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.spines.
 INK = "#26323A"
 ZONE_COLOUR = {"ontological": "#8E7CB3", "evidence": "#4E8FA6", "deduced": "#4F9A82", "exogenous_manipulable": "#D9A441",
                "exogenous_fixed": "#BDB6A6", "constitutive": "#6C8EBF", "causal": "#D2693C"}
-BAND = [("ontological", "evidence"), ("deduced",), ("exogenous_manipulable",), ("constitutive",), ("causal",)]
+BAND = [("ontological", "evidence"), ("deduced",), ("exogenous_manipulable",), ("constitutive",), ("causal",), ("causal",)]
 BAND_TITLE = {0: "Ontology $K$ and\nevidence $E$", 1: "Deduced\n$D_K(E)$", 2: "Exogenous\ninputs",
-              3: "Constitutive\nmaps $\\Phi$", 4: "Causal\nmechanisms"}
+              3: "Definitions\n$\\Phi$", 4: "Assumed\nrelations", 5: "Causal\nmechanisms"}
+# v0.9: retention, osmotic potential, diffusivity and power are assumed mechanisms (causal zone, contract C1, C3, C7, C9)
+ASSUMED_RELATIONS = {"psi_m", "psi_o", "D_h2", "D_co", "P", "P_cap"}
 SYMBOL = {"K": "K", "E": "E", "D_K": "D_K(E)", "q_h2": "q_{\\mathrm{H}_2}", "q_co": "q_{\\mathrm{CO}}",
           "gamma_h2": "\\gamma_{\\mathrm{H}_2}", "gamma_co": "\\gamma_{\\mathrm{CO}}", "I": "I_t", "c": "c_t", "Evap": "\\mathrm{Ev}_t",
           "T": "T_t", "phi": "\\phi", "psi_e": "\\psi_e", "b": "b", "L": "L", "C_a": "C_a", "D0": "D_0", "k_ref": "k_{\\mathrm{ref}}",
@@ -45,18 +47,20 @@ def save(fig, name):
 
 
 # ------------------------------------------------------------------ Fig: stratified graph
-ROWS = 5
-ROW_OF = {"ontological": 0, "evidence": 0, "deduced": 1, "exogenous_manipulable": 2, "constitutive": 3, "causal": 4}
+ROWS = 6
+ROW_OF = {"ontological": 0, "evidence": 0, "deduced": 1, "exogenous_manipulable": 2, "constitutive": 3, "causal": 5}
 # Hand-tuned x positions (fixed constants are omitted from the figure; see the caption).
 XPOS = {"K": 36, "E": 68,
         "gamma_h2": 20, "q_h2": 36, "D_K": 52, "q_co": 68, "gamma_co": 84,
         "Evap": 8, "I": 19, "c": 30, "T": 41, "psi_e": 53, "b": 64, "phi": 76,
-        "W_max": 10, "theta": 20.5, "psi_o": 31, "psi": 42, "psi_m": 53, "P_cap": 64, "P": 75, "D_h2": 86, "D_co": 98,
+        "W_max": 20, "theta": 42, "psi": 64,
+        "psi_o": 20, "psi_m": 42, "D_h2": 58, "D_co": 71, "P_cap": 86, "P": 98,
         "W": 13, "N": 29, "A": 42, "k_h2": 58, "k_co": 71, "J_h2": 86, "J_co": 98}
 
 
 def layout(g):
-    return {n["id"]: (XPOS[n["id"]], ROW_OF[n["zone"]]) for n in g["nodes"] if n["zone"] != "exogenous_fixed"}
+    return {n["id"]: (XPOS[n["id"]], 4 if n["id"] in ASSUMED_RELATIONS else ROW_OF[n["zone"]])
+            for n in g["nodes"] if n["zone"] != "exogenous_fixed"}
 
 
 def draw_graph():
@@ -65,7 +69,7 @@ def draw_graph():
     g = v06_graph.graph(theory)
     POS = layout(g)
     nodes = {n["id"]: n for n in g["nodes"] if n["id"] in POS}
-    fig, ax = plt.subplots(figsize=(7.0, 6.9))
+    fig, ax = plt.subplots(figsize=(7.0, 7.9))
     ax.set_xlim(-15, 103)
     ax.set_ylim(ROWS - 0.42, -0.55)
     ax.axis("off")
@@ -144,7 +148,7 @@ def draw_graph():
 
 # ------------------------------------------------------------------ Fig: scenarios
 COL = ["#196B75", "#D27A36", "#72618C", "#677B40"]
-COMP = [("Surface", "Surface"), ("Deep", "Subsurface"), ("PlantRoot", "Root-adjacent")]
+COMP = [("Surface", "Surface"), ("Deep", "Shallow subsurface"), ("PlantRoot", "Root-adjacent")]
 
 
 def jitter(n, width=.34):
@@ -289,7 +293,7 @@ def draw_primary():
     counts = pd.crosstab(panel.trip_num, panel.compartment)
     bottom = np.zeros(5)
     for i, c in enumerate(["Surface", "Deep", "PlantRoot"]):
-        ax_b.bar(np.arange(5), counts[c], bottom=bottom, label={"PlantRoot": "Root-adjacent", "Deep": "Subsurface", "Surface": "Surface"}[c], color=COL[i])
+        ax_b.bar(np.arange(5), counts[c], bottom=bottom, label={"PlantRoot": "Root-adjacent", "Deep": "Shallow subsurface", "Surface": "Surface"}[c], color=COL[i])
         bottom += counts[c].to_numpy()
     ax_b.set(xticks=np.arange(5), xticklabels=["Mar ’23", "Jul ’23", "Feb ’24", "Aug ’24", "Oct ’25"], ylabel="Metagenomes")
     ax_b.tick_params(axis="x", rotation=25)
@@ -308,9 +312,9 @@ def draw_primary():
     box(ax, .255, .75, .20, .15, "Ontology $K$\nOWL TBox,\ncarrier classes", "#FFFFFF", fs=6.8)
     box(ax, .03, .54, .425, .14, "Deduced memberships $D_K(E)$\ncarrier shares $q_s(C)$", "#D8EBE5", fs=7)
     box(ax, .03, .37, .425, .11, "Community factor $\\gamma_g$", "#BFE0D6", fs=7.4, bold=True)
-    box(ax, .03, .03, .425, .26, "Constitutive maps $\\Phi$\n(invariant definitions)\n$\\theta{=}W/1000L$, $\\psi$, $D_g$, $P$", "#E3E9F4", fs=6.8)
+    box(ax, .03, .03, .425, .26, "Definitions $\\Phi$ (invariant)\n$\\theta{=}W/1000L$, $W_{\\max}$,\n$\\psi{=}\\psi_m{+}\\psi_o$, shares $q_s$", "#E3E9F4", fs=6.8)
     box(ax, .545, .75, .41, .15, "Exogenous inputs $u$\nwater, salt, $T$, evaporation, soil", "#FBE5B8", fs=6.8)
-    box(ax, .545, .22, .41, .42, "Mechanisms\n$W_t,\\,N_t \\rightarrow A_t \\rightarrow k_g \\rightarrow J_g$\n$\\gamma_g$ enters $k_g$", "#F1C3AB", fs=7.4, bold=True)
+    box(ax, .545, .22, .41, .42, "Mechanisms\n$W_t,\\,N_t \\rightarrow A_t \\rightarrow k_g \\rightarrow J_g$\nassumed relations: $\\psi_m$, $\\psi_o$, $D_g$, $P$\n$\\gamma_g$ enters $k_g$", "#F1C3AB", fs=7.0, bold=True)
     box(ax, .545, .02, .41, .12, "do$(u,W,N)$ regimes: paired effects on $J_g$", "#FFFFFF", ec="#A8431F", fs=6.6, lw=1.2)
     arrow(ax, (.13, .75), (.13, .68)); arrow(ax, (.355, .75), (.30, .68))
     arrow(ax, (.2425, .54), (.2425, .48))

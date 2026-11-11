@@ -32,7 +32,7 @@ def test_all_experiments_complete_and_follow_the_spec(docs):
 
 # Digests of code and TBox files recorded in the traces change with every later release (v0.9 extends process.py,
 # the contract and the ontology); every number and every other field of the committed v0.7 results must reproduce.
-CODE_DIGESTS = ("process_code_sha256", "contract_sha256", "ontology_sha256")
+CODE_DIGESTS = ("process_code_sha256", "contract_sha256", "ontology_sha256", "graph_sha256")
 
 
 def _mask(x):

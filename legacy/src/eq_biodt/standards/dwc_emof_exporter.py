@@ -148,12 +148,13 @@ class DwCEMoFExporter:
                         "measurementID": f"{event_id}_XRF_{el}",
                         "eventID": event_id,
                         "occurrenceID": "",
-                        "measurementType": f"XRF concentration of {el}",
+                        "measurementType": f"XRF instrument-reported value of {el}",
                         "measurementTypeID": q_iri,
                         "measurementValue": str(round(float(row[el]), 6)),
                         "measurementValueID": chebi_iri or v_iri,
-                        "measurementUnit": "percent",
-                        "measurementUnitID": uo_percent,
+                        # the data descriptor stores XRF values with undocumented units; no unit is asserted
+                        "measurementUnit": "instrument-reported; unit undocumented in the source",
+                        "measurementUnitID": "",
                     }
                 )
 

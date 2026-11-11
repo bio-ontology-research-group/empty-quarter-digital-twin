@@ -28,12 +28,13 @@ DATA = ROOT / "data" / "v03"
 V05 = ROOT / "reviews" / "v05"
 V06 = ROOT / "reviews" / "v06"
 V07 = ROOT / "reviews" / "v07" / "composition"
-V08_QUESTIONS = ROOT / "reviews" / "v08" / "questions"
+V08_QUESTIONS = ROOT / "reviews" / "v09" / "questions"      # v0.9 question files (name kept for the CLI default)
+COMPARTMENT_LABEL = {"Surface": "surface soil", "Deep": "shallow subsurface soil", "PlantRoot": "root-adjacent soil"}
 REGISTRY = ROOT / "data" / "external" / "composition_constants.json"
 PAPER_TABLES = ROOT / "paper" / "tables"
 sys.path.insert(0, str(SRC))
 
-from eq_biodt.v03 import theory  # noqa: E402
+from eq_biodt.v03 import community as comm, theory  # noqa: E402
 
 DEFAULT_OUT = ROOT.parent / "empty-quarter" / "website" / "frontend" / "public" / "twin-data" / "eq_biodt_v06"
 VERBATIM = ("v03/process.py", "v03/theory.py")
@@ -141,13 +142,18 @@ def build_samples() -> tuple[list, dict, dict]:
     medians = {"H2CarrierMAG": float(paired.q_h2.median()), "COCarrierMAG": float(paired.q_co.median())}
     samples = []
     for r in ev.itertuples(index=False):
-        d = {"id": str(r.sample), "site": int(r.site), "compartment": r.compartment, "trip": int(r.trip_num),
+        d = {"id": str(r.sample), "site": int(r.site), "compartment": r.compartment,
+             "compartment_label": COMPARTMENT_LABEL.get(r.compartment, r.compartment), "trip": int(r.trip_num),
              "date": str(r.collection_date), "lat": rnd(r.lat, 8), "lon": rnd(r.lon, 8), "mapped": r.sample in paired.index}
         if d["mapped"]:
             p = paired.loc[r.sample]
             d["q"] = {"H2CarrierMAG": rnd(p.q_h2, 8), "COCarrierMAG": rnd(p.q_co, 8),
                       "H2AutotrophicCandidateMAG": rnd(r.h2_cbb_all_steps_share_mapped, 8),
                       "CBBCompleteMAG": rnd(r.cbb_all_steps_detected_share_mapped, 8)}
+            reads = {"H2CarrierMAG": r.total_h2_marker_ge, "COCarrierMAG": r.coxL_formI,
+                     "H2AutotrophicCandidateMAG": r.total_h2_marker_ge}
+            d["capacity_state"] = {c: comm.state_of(float(d["q"][c] or 0.0), None if pd.isna(reads[c]) else float(reads[c]))
+                                   for c in reads}
             d["gamma"] = {m: {"h2": rnd(p[f"gamma_h2_{m}"]), "co": rnd(p[f"gamma_co_{m}"])} for m in MODES}
             d["uptake_umol_m2"] = {m: {g: [rnd(p[f"{g}_{m}_{s}"] * 1e6) for s in SCHEDULES] for g in ("h2", "co")} for m in MODES}
             d["effect_umol_m2"] = {m: {g: [rnd(p[f"{g}eff_{m}_{s}"] * 1e6) for s in SCHEDULES[1:]] for g in ("h2", "co")} for m in MODES}
@@ -222,7 +228,10 @@ def build_mags() -> dict:
         d = {"id": r.rep, "domain": r.domain, "phylum": r.phylum if isinstance(r.phylum, str) else "",
              "order": r.order if isinstance(r.order, str) else "", "family": r.family if isinstance(r.family, str) else "",
              "genus": r.genus if isinstance(r.genus, str) else "", "completeness": rnd(r.completeness, 4),
-             "contamination": rnd(r.contamination, 4), "quality": r.quality_tier, "steps": steps,
+             "contamination": rnd(r.contamination, 4),
+             "quality": ">=90 % complete, <5 % contaminated" if bool(r.quality_90_5) else "below the 90/5 screen",
+             "quality_note": "completeness/contamination screen only; rRNA and tRNA criteria not applied (not MIMAG high quality)",
+             "steps": steps,
              "steps_present": int(sum(s["present"] for s in steps.values())),
              "regeneration_routes": [x for x in route if x],
              "hydrogenase": [g for g, f in (("1l", r.h2_1l), ("1h", r.h2_1h), ("2a", r.h2_2a)) if bool(f)],

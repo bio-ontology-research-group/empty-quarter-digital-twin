@@ -105,6 +105,16 @@ def tex_default(value) -> str:
     return tex(value)
 
 
+# Display names of the compartments (stable data codes Surface / Deep / PlantRoot), as in the companion papers.
+COMPARTMENT_DISPLAY = {"Surface": "surface", "Deep": "shallow subsurface", "PlantRoot": "root-adjacent"}
+
+
+def display_contrast(code: str) -> str:
+    a, b = code.split(" minus ")
+    first = COMPARTMENT_DISPLAY.get(a, a)
+    return f"{first[0].upper()}{first[1:]} minus {COMPARTMENT_DISPLAY.get(b, b)}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--paper", type=Path)
@@ -271,7 +281,7 @@ def main():
         for r in audit_result["matched_compartment_contrasts"]:
             endpoint = "CBB" if r["endpoint"].startswith("cbb_") else r"$\mathrm{H_2}$ + CBB"
             lo, hi = r["site_bootstrap_95_percentile"]
-            contrast_rows.append(f"{endpoint} & {r['contrast'].replace('PlantRoot', 'Root')} & {r['matched_site_campaigns']} & {r['mean_difference_percentage_points']:.2f} & [{lo:.2f}, {hi:.2f}]" + r" \\")
+            contrast_rows.append(f"{endpoint} & {display_contrast(r['contrast'])} & {r['matched_site_campaigns']} & {r['mean_difference_percentage_points']:.2f} & [{lo:.2f}, {hi:.2f}]" + r" \\")
         (dest / "tables/v04_contrasts.tex").write_text("\n".join(contrast_rows)+"\n")
         paired_rows = []
         for r in audit_result["forecast_paired_comparisons"]:

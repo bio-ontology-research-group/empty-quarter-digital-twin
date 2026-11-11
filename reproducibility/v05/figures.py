@@ -23,7 +23,7 @@ def primary():
  ax.text(.01,.03,'551 samples · 61 sites · five campaigns\nPoint area: sample count; outlined points: auxiliary sites',transform=ax.transAxes,fontsize=8)
  ax=fig.add_subplot(gs[1,0]);panel=pd.read_csv(ROOT/'data/v03/sample_evidence.tsv',sep='\t');counts=pd.crosstab(panel.trip_num,panel.compartment)
  bottom=np.zeros(5)
- for i,c in enumerate(['Surface','Deep','PlantRoot']):ax.bar(np.arange(5),counts[c],bottom=bottom,label={'PlantRoot':'Root-adjacent','Deep':'Subsurface','Surface':'Surface'}[c],color=COL[i]);bottom+=counts[c].to_numpy()
+ for i,c in enumerate(['Surface','Deep','PlantRoot']):ax.bar(np.arange(5),counts[c],bottom=bottom,label={'PlantRoot':'Root-adjacent','Deep':'Shallow subsurface','Surface':'Surface'}[c],color=COL[i]);bottom+=counts[c].to_numpy()
  ax.set(xticks=np.arange(5),xticklabels=['Mar ’23','Jul ’23','Feb ’24','Aug ’24','Oct ’25'],ylabel='Metagenomes');ax.tick_params(axis='x',rotation=25);ax.legend(frameon=False,fontsize=8);label(ax,'B  Repeated biological observations')
  ax=fig.add_subplot(gs[1,1]);ax.axis('off');label(ax,'C  From observations to intervention effects')
  boxes=[(.5,.9,'Field specimens → sequences'),(.5,.65,'Genomes → deduced pathway support'),(.5,.4,'Admitted reactions + physical mechanisms'),(.5,.15,'Specified intervention → conditional effect')]

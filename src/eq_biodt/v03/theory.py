@@ -2,7 +2,8 @@
 
 See docs/causal-ontological-theory.md. Zones: ontological (K), evidence (E), deduced
 (D_K(E), q, gamma), exogenous_manipulable / exogenous_fixed (V_ex), constitutive
-(V_const, definitions) and causal (V_caus, mechanisms). Temporal edges (W_t -> W_{t+1},
+(V_const, definitions only: unit conversions, sums and shares) and causal (V_caus, mechanisms, including the
+assumed empirical closures for retention, osmotic potential, diffusivity and energy yields; v0.9). Temporal edges (W_t -> W_{t+1},
 N_t -> N_{t+1}) carry lag=1 and are excluded from the within-slice acyclicity check.
 """
 from __future__ import annotations
@@ -58,7 +59,7 @@ def _nodes() -> list[dict]:
         _n("D0", "Free-air diffusivities", fx, "m2 s-1", "D_0,g"),
         _n("k_ref", "Reference reaction coefficients", fx, "s-1", "k_g,ref"),
         _n("Q10", "Temperature response", fx, "-", "Q10, T_ref"),
-        _n("act_par", "Activation thresholds and shape", fx, "MPa", "psi_dry, psi_wet, shape"),
+        _n("act_par", "Activation thresholds, shape and dry-activity floor", fx, "MPa", "psi_dry, psi_wet, shape, a0"),
         _n("drain_par", "Drainage and field-capacity constants", fx, "-", "f_fc, f_d"),
         _n("osm_par", "Osmotic coefficient, gas constant", fx, "-", "varphi, R"),
         _n("O2", "Oxygen supply limit", fx, "mol m-2 s-1", "S_O2"),
@@ -71,16 +72,16 @@ def _nodes() -> list[dict]:
            manipulable=True, action="add or leach salt to a set-point (state intervention)", lag=["N"]),
         _n("W_max", "Pore storage", "constitutive", "mm", "W_max = 1000 L phi", ["L", "phi"]),
         _n("theta", "Volumetric water content", "constitutive", "m3 m-3", "theta = W/(1000 L)", ["W", "L"]),
-        _n("psi_m", "Matric potential", "constitutive", "MPa", "psi_m = psi_e (theta/phi)^(-b)",
+        _n("psi_m", "Matric potential (Campbell retention, assumed)", "causal", "MPa", "psi_m = psi_e (theta/phi)^(-b)",
            ["theta", "phi", "psi_e", "b"]),
-        _n("psi_o", "Osmotic potential", "constitutive", "MPa", "psi_o = -2 varphi (N/W) R T 1e-3",
+        _n("psi_o", "Osmotic potential (ideal dilute NaCl, assumed)", "causal", "MPa", "psi_o = -2 varphi (N/W) R T 1e-3",
            ["N", "W", "T", "osm_par"]),
         _n("psi", "Total water potential", "constitutive", "MPa", "psi = psi_m + psi_o", ["psi_m", "psi_o"]),
-        _n("D_h2", "Effective H2 diffusivity", "constitutive", "m2 s-1",
+        _n("D_h2", "Effective H2 diffusivity (Millington-Quirk, assumed)", "causal", "m2 s-1",
            "D_g = D_0,g (phi - theta)^(10/3) / phi^2", ["D0", "phi", "theta"]),
-        _n("D_co", "Effective CO diffusivity", "constitutive", "m2 s-1",
+        _n("D_co", "Effective CO diffusivity (Millington-Quirk, assumed)", "causal", "m2 s-1",
            "D_g = D_0,g (phi - theta)^(10/3) / phi^2", ["D0", "phi", "theta"]),
-        _n("A", "Activation", "causal", "-", "A_t = A(psi_t)", ["psi", "act_par"]),
+        _n("A", "Activation", "causal", "-", "A_t = a0 + (1 - a0) ramp(psi_t)", ["psi", "act_par"]),
         _n("k_h2", "H2 reaction coefficient", "causal", "s-1",
            "k_g,t = k_g,ref gamma_g A_t Q10^((T_t - T_ref)/10)", ["k_ref", "gamma_h2", "A", "Q10", "T"]),
         _n("k_co", "CO reaction coefficient", "causal", "s-1",
@@ -89,8 +90,8 @@ def _nodes() -> list[dict]:
            "J_g = C_a sqrt(D_g k_g) tanh(L sqrt(k_g/D_g)), proportional oxygen limit (shared demand couples both gases)", ["C_h2", "D_h2", "k_h2", "D_co", "k_co", "L", "O2"]),
         _n("J_co", "CO uptake", "causal", "mol m-2 s-1",
            "J_g = C_a sqrt(D_g k_g) tanh(L sqrt(k_g/D_g)), proportional oxygen limit (shared demand couples both gases)", ["C_co", "D_co", "k_co", "D_h2", "k_h2", "L", "O2"]),
-        _n("P", "Chemical power", "constitutive", "W m-2", "P = 202000 J_h2 + 243000 J_co", ["J_h2", "J_co"]),
-        _n("P_cap", "Captured power", "constitutive", "W m-2", "P_cap = eta P", ["P", "capture"]),
+        _n("P", "Chemical power (assumed energy yields)", "causal", "W m-2", "P = 202000 J_h2 + 243000 J_co", ["J_h2", "J_co"]),
+        _n("P_cap", "Captured power (assumed capture fraction)", "causal", "W m-2", "P_cap = eta P", ["P", "capture"]),
     ]
 
 
