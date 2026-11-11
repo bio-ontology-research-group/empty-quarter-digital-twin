@@ -151,6 +151,13 @@ uv run python reproducibility/v09/uq.py tasks --n 1024 --out tasks.json   # then
 uv run python reproducibility/v09/reproduce.py --raw RAW_DIR               # gather, question files, tables, figures
 ```
 
+Expected wall time (v0.9 regeneration, 11 November 2026): reasoner stage 6 min on 16 cores with the km temporary
+files on node-local memory (`EQ_BIODT_REASONER_WORKDIR`; on a shared network filesystem the justification step is
+disk-bound and takes hours); the v0.3-v0.7 chain 5 min; the sweep (6,977 tasks, 6.8 million design rows) about
+2 h on ~60-90 cores (AMD Threadripper PRO 5965WX nodes; about 0.05-0.2 s per evaluation per core); gathering 6 min on
+16 cores; question files, tables and figures under a minute; pytest 36 min on one core. Do not run pytest in a tree
+where a reproduction is running: the reasoner stage rewrites `data/v03/manifest.json`.
+
 ## Install and open the tool
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
