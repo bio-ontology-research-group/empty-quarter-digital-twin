@@ -9,7 +9,7 @@
 \title{Supplementary information: from genome-resolved observations to interventions: a causal model of microbial atmospheric hydrogen uptake in the Rub' al-Khali}
 \input{tables/v03_numbers}
 \input{tables/v06_numbers}
-\input{tables/v08_numbers}
+\input{tables/v09_numbers}
 \makeatletter
 \newcommand{\BacktestRows}{\@@input tables/v03_backtest.tex }
 \newcommand{\ContrastRows}{\@@input tables/v04_contrasts.tex }
@@ -58,14 +58,28 @@ Campaign & Samples & Sites & First date & Last date\\\midrule
 \bottomrule\end{tabular}\end{table}
 
 \subsection{Evidence for the carbon-fixation pathway}
-A screen for Rubisco alone admits 1,078 MAGs, and Rubisco together with phosphoribulokinase admits 416. Complete support for the KEGG M00165 module narrows the admitted set to \CBBFull{}. Of the \HtwoCBB{} hydrogenase-plus-CBB candidates, \HtwoCBBStrict{} meet the declared completeness and contamination screen, and \DualHtwoCO{} also carry a form-I CO-dehydrogenase marker. These distinctions specify the biological evidence used in the calculations of the main text.
+A screen for Rubisco alone admits 1,078 MAGs, and Rubisco together with phosphoribulokinase admits 416. Complete support for the KEGG M00165 module narrows the admitted set to \CBBFull{}. Of the \HtwoCBB{} hydrogenase-plus-CBB candidates, \HtwoCBBStrict{} are at least 90\% complete and under 5\% contaminated, and \DualHtwoCO{} also carry a form-I CO-dehydrogenase marker. These distinctions specify the biological evidence used in the calculations of the main text.
+
+Two optional gates test this evidence (Table~\ref{tab:candidate_gates}). A GUNC gate removes representative genomes with evidence of chimerism, and a RuBisCO gate requires a carboxylating form I or II RuBisCO with phosphoribulokinase; the main Methods describe both. The RuBisCO gate gives a range, because some candidates carry only RuBisCO proteins of unresolved form, mostly truncated gene models; counting them as failing gives the lower and counting them as passing the upper end. The remaining candidates that fail the RuBisCO gate carry only form IV RuBisCO-like proteins. Every gate leaves the shallow subsurface excess in mapped CBB carrier share positive, with a site-bootstrap interval that excludes zero, and leaves the number of samples with an unresolved candidate gate unchanged.
+
+\begin{table}[ht]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Carbon-fixation candidates under optional quality gates. Columns give the number of representative MAGs with complete KEGG M00165 support, of hydrogenase carriers among them, of these hydrogenase-plus-CBB candidates that are at least 90\% complete and under 5\% contaminated, and of candidates that also carry a form-I CO dehydrogenase. Ranges give the lower and upper counts when RuBisCO proteins of unresolved form count as failing or passing. Unresolved samples have hydrogenase marker reads but no mapped candidate MAG. The contrast is the mean difference in mapped CBB carrier share (gated class, lower count), shallow subsurface minus root-adjacent soil, over matched site--campaign groups, with its site-bootstrap 95\% interval.}\label{tab:candidate_gates}
+\resizebox{\textwidth}{!}{\input{tables/v09_candidate_gates}}
+\end{table}
 
 \subsection{Compartment contrasts}
 The inferred carrier sets allow a comparison of biological capacity across the sampled soil compartments. Median mapped CBB carrier share is 8.61\% in shallow subsurface soil, 6.00\% in surface soil and 5.30\% in root-adjacent soil. To account for uneven site and campaign coverage, we averaged replicates within site--campaign--compartment groups and compared matched compartments (Table~\ref{tab:contrasts}). Shallow subsurface soil exceeds root-adjacent soil by 4.38 percentage points across 107 matched groups, with a site-bootstrap 95\% interval of 2.91--6.00 points. The hydrogenase-plus-CBB intersection shows the same ordering. These associations locate the greatest relative mapping share of the candidate capacities below the surface.
 
+The hydrogenase carriers divide into carriers of groups 1h, 1l and 2a (Table~\ref{tab:hydrogenase_groups}). The excess of all hydrogenase carriers in shallow subsurface over root-adjacent soil comes from group 1l carriers, and almost entirely from MAGs that carry group 1l alone; the contrasts of groups 1h and 2a have intervals that include zero. Surface soil has a lower share than shallow subsurface soil in every group, with the largest difference again in group 1l. Under the assumed proportional coupling, these carrier-share differences are the source of the compartment differences in hydrogen uptake of Section~\ref{sec:invariance}.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Hydrogenase carrier classes by group. MAGs counts representative genomes in each class; a MAG that carries more than one group belongs to each of their classes and to the class of multiple carriers. Contrasts are mean differences in mapped carrier share in percentage points over matched site--campaign groups (\ContrastDeepRootVisits{} for shallow subsurface minus root-adjacent, \ContrastDeepSurfaceVisits{} for surface minus shallow subsurface), with site-bootstrap 95\% intervals.}\label{tab:hydrogenase_groups}
+\resizebox{\textwidth}{!}{\input{tables/v09_hydrogenase_groups}}
+\end{table}
+
 \begin{table}[ht]
 \centering\small
-\caption{Matched compartment differences in percentage points of mapped reads. Replicates are averaged within site and campaign; intervals resample sites with all paired visits (2,000 draws). In the row labels, Deep denotes shallow subsurface soil and Root denotes root-adjacent soil.}
+\caption{Matched compartment differences in percentage points of mapped reads. Replicates are averaged within site and campaign; intervals resample sites with all paired visits (2,000 draws).}
 \label{tab:contrasts}
 \begin{tabular}{llrrr}\toprule
 Endpoint & Contrast & Pairs & Mean difference & 95\% interval\\\midrule
@@ -218,11 +232,17 @@ Model~B runs the twin's bare-sand water and salt balance under daily irrigation 
 Model~C fits $f$ in $\mathrm{EC_e}=f\,\mathrm{EC_w}$ so that the Maas--Hoffman mock yield ratio between 7.81 and 3.12~dS~m$^{-1}$ matches the digitised first-season mock ratio, yielding $f=0.614$ (0.582 to 0.648) for fresh weight and $f=0.557$ (0.510 to 0.604) for dry biomass. At $\mathrm{EC_w}=3.12$~dS~m$^{-1}$, these fitted factors imply root-zone $\mathrm{EC_e}=1.92$~dS~m$^{-1}$ (1.82 to 2.02~dS~m$^{-1}$, fresh) and $1.74$~dS~m$^{-1}$ (1.59 to 1.88~dS~m$^{-1}$, dry), which matches the measured site soil conductivity of 1.95~dS~m$^{-1}$, and predict inoculated relative yields at 7.81~dS~m$^{-1}$ of 0.915 (0.891 to 0.936) for fresh weight and 0.952 (0.922 to 0.984) for dry biomass. With the fitted fresh-weight leaching factor and the 15\% (12 to 17\%) SA187 yield multiplier, the predicted inoculated relative yield at 7.81~dS~m$^{-1}$ is 0.915 (one-at-a-time envelope 0.891 to 0.936). A single trial at two salinities identifies the SA187 benefit only as a constant multiplier across the tested 3.12 to 7.81~dS~m$^{-1}$ range.
 
 \section{Uncertainty quantification}\label{sec:uq}
-Joint parameter-uncertainty propagation and global sensitivity analysis evaluate 14 management and community questions across 111 scenario levels and 1,383 output series. Table~\ref{tab:v08_parameters} lists all 13 uncertain twin process parameters, each carrying the verification status modeller assumption. For each scenario level, the active input vector combines these twin parameters (excluding $\phi$ when porosity is directly set by the biochar or compaction upstream model) with the constants referenced by the level's upstream and downstream models from the registry of Section~\ref{sec:composition} (42 constants in total, each assigned a triangular distribution over its low, central and high values).
+Joint parameter-uncertainty propagation and global sensitivity analysis evaluate 14 management and community questions across 111 scenario levels and 1,383 output series. Table~\ref{tab:parameters} lists the uncertain twin process parameters with their distributions, ranges and verification statuses, and Table~\ref{tab:scenario_ranges} lists the scenario settings sampled from site measurements and reanalysis. For each scenario level, the active input vector combines these twin parameters (excluding $\phi$ when porosity is directly set by the biochar or compaction upstream model) with the constants referenced by the level's upstream and downstream models from the registry of Section~\ref{sec:composition} (42 constants in total, each assigned a triangular distribution over its low, central and high values).
 
 \begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Twin process-parameter uncertainty registry. All 13 parameters carry the verification status modeller assumption; porosity is excluded from sampling in levels where the intervention directly clamps soil porosity.}\label{tab:v08_parameters}
-\input{tables/v08_parameters}
+\caption{Twin process-parameter uncertainty registry. Each parameter has a reference value, a sampling range and a verification status. The range of the dry-state activation floor $a_0$ is derived from the dry-to-wet hydrogen oxidation ratios of Jordaan et al. (2020) and Tribbia et al. (2026); the other ranges are modeller assumptions. Porosity is excluded from sampling in levels where the intervention directly clamps soil porosity.}\label{tab:parameters}
+% PENDING-D8: the critical evaporable water W_c (FAO-56 Table 19, sand; status verified in source) joins this generated table after the D8 regeneration; update the caption sentence on statuses then
+\input{tables/v09_parameters}
+\end{table}
+
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Scenario settings sampled from site measurements and reanalysis at the sampled sites. Each setting is drawn independently from the empirical distribution of its site values between the 5th and 95th percentiles; the median splits the runs into the scenario strata of the main Methods. Soil temperature (daily mean, 0--7~cm), evaporative demand (daily FAO-56 reference evapotranspiration) and the primary rain product are from the Open-Meteo archive for 2022--2025; the second rain product is NASA POWER precipitation at the core sites. Rain event depths are daily amounts of wet days deep enough to raise the reference layer above the activation threshold. The air-dry water potential is computed by the Kelvin relation from relative humidity and air temperature recorded at site visits, and surface pressure is recorded at site visits. The last column gives the source status and, in parentheses, the reference value used by the design with a fixed scenario.}\label{tab:scenario_ranges}
+\resizebox{\textwidth}{!}{\input{tables/v09_scenario_ranges}}
 \end{table}
 
 Table~\ref{tab:v08_uq} and Fig.~\ref{fig:v08_sensitivity} report the central prediction, median, joint 5--95\% parameter-uncertainty interval, top two individual total-order Sobol' contributors ($S_T$) and modeller-assumption group total-order index ($S_T^{\mathrm{assum}}$) for the headline level and output of each of the 14 questions. For the doubling of atmospheric hydrogen ($2\times$ background H$_2$), the relative H$_2$ uptake change is $+100\%$ across every parameter draw (5--95\% interval $100\%$ to $100\%$) because the first-order reaction--diffusion equation is linear in surface concentration. The Sobol' indices in Table~\ref{tab:v08_uq} and Fig.~\ref{fig:v08_sensitivity} for this question are therefore reported on the paired 14-day H$_2$ uptake contrast (central $1,102.3~\mu$mol~m$^{-2}$, median $937.7$, 5--95\% interval $122.6$ to $4,768.4~\mu$mol~m$^{-2}$, where the H$_2$ rate constant has $S_T=0.882$ and the retention exponent has $S_T=0.130$). In the questions on missing CO genes and carbon fixation, samples with a closed deductive gate return exact 0 with interval $[0,0]$ and deduced provenance.
