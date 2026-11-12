@@ -1,0 +1,245 @@
+section	gas	study	subset	temperature_c	predictor	n	statistic	estimate	ci_low	ci_high	p_two_sided	p_one_sided_positive	p_method	note
+model	h2	EQ panel				550	gamma_H2 per GE = ratio_median/median(q_H2CarrierMAG)	1.45744						ratio_median=0.34924, median q=0.23963
+model	co	EQ panel				542	gamma_CO per GE = ratio_median/median(q_COCarrierMAG)	12.5691						ratio_median=0.30915, median q=0.02460
+data	h2	Hutchinson2026	BH	17.0			region optimum (grid, mean normalised rate, metagenome soils)	17						
+data	h2	Hutchinson2026	DML	25.0			region optimum (grid, mean normalised rate, metagenome soils)	25						
+data	h2	Hutchinson2026	RR	25.0			region optimum (grid, mean normalised rate, metagenome soils)	25						
+data	co	Hutchinson2026	BH	25.0			region optimum (grid, mean normalised rate, metagenome soils)	25						
+data	co	Hutchinson2026	DML	30.0			region optimum (grid, mean normalised rate, metagenome soils)	30						
+data	co	Hutchinson2026	RR	25.0			region optimum (grid, mean normalised rate, metagenome soils)	25						
+data	h2	Hutchinson2026	8 soils			8	authors' cells per g / 16S copies per g (from bulk / cell-specific rates), range	1.03417	1.00661	1.04268				estimate = median over soils; ci columns = min and max; 1 means no copy-number correction
+rank	h2	Hutchinson2026	all 8 soils	10	(a) gamma_H2 (model)	8	Spearman rho	-0.119048			0.793006	0.623983	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	10	(b) gamma_H2 x cells per g	8	Spearman rho	0.928571			0.00223214	0.00111607	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	10	(c) 16S copies per g (null)	8	Spearman rho	0.928571			0.00223214	0.00111607	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	10	(d) group 1l GE	8	Spearman rho	-0.761905			0.036756	0.986037	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	10	(d) group 1h GE	8	Spearman rho	0.761905			0.036756	0.018378	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	excluding BH (5 soils)	10	(a) gamma_H2 (model)	5	Spearman rho	0			1	0.525	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	10	(b) gamma_H2 x cells per g	5	Spearman rho	0.9			0.0833333	0.0416667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	10	(c) 16S copies per g (null)	5	Spearman rho	0.9			0.0833333	0.0416667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	10	(d) group 1l GE	5	Spearman rho	-0.8			0.133333	0.958333	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	10	(d) group 1h GE	5	Spearman rho	0.8			0.133333	0.0666667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	all 8 soils	region optimum: BH 17, DML 25, RR 25	(a) gamma_H2 (model)	8	Spearman rho	-0.238095			0.582143	0.731796	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	region optimum: BH 17, DML 25, RR 25	(b) gamma_H2 x cells per g	8	Spearman rho	0.714286			0.0575893	0.0287946	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	region optimum: BH 17, DML 25, RR 25	(c) 16S copies per g (null)	8	Spearman rho	0.714286			0.0575893	0.0287946	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	region optimum: BH 17, DML 25, RR 25	(d) group 1l GE	8	Spearman rho	-0.666667			0.0830853	0.965303	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	all 8 soils	region optimum: BH 17, DML 25, RR 25	(d) group 1h GE	8	Spearman rho	0.571429			0.151141	0.0755704	exact enumeration (40320 permutations)	
+rank	h2	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 17, DML 25, RR 25	(a) gamma_H2 (model)	5	Spearman rho	0			1	0.525	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 17, DML 25, RR 25	(b) gamma_H2 x cells per g	5	Spearman rho	0.9			0.0833333	0.0416667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 17, DML 25, RR 25	(c) 16S copies per g (null)	5	Spearman rho	0.9			0.0833333	0.0416667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 17, DML 25, RR 25	(d) group 1l GE	5	Spearman rho	-0.8			0.133333	0.958333	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	h2	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 17, DML 25, RR 25	(d) group 1h GE	5	Spearman rho	0.8			0.133333	0.0666667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	co	Hutchinson2026	all 8 soils	10	(a) gamma_CO (model)	8	Spearman rho	0.857143			0.0107143	0.00535714	exact enumeration (40320 permutations)	
+rank	co	Hutchinson2026	all 8 soils	10	(b) gamma_CO x cells per g	8	Spearman rho	0.880952			0.00724206	0.00362103	exact enumeration (40320 permutations)	
+rank	co	Hutchinson2026	all 8 soils	10	(c) 16S copies per g (null)	8	Spearman rho	0.809524			0.0217758	0.0108879	exact enumeration (40320 permutations)	
+rank	co	Hutchinson2026	excluding BH (5 soils)	10	(a) gamma_CO (model)	5	Spearman rho	0.9			0.0833333	0.0416667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	co	Hutchinson2026	excluding BH (5 soils)	10	(b) gamma_CO x cells per g	5	Spearman rho	0.7			0.233333	0.116667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	co	Hutchinson2026	excluding BH (5 soils)	10	(c) 16S copies per g (null)	5	Spearman rho	0.7			0.233333	0.116667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	co	Hutchinson2026	all 8 soils	region optimum: BH 25, DML 30, RR 25	(a) gamma_CO (model)	8	Spearman rho	0.880952			0.00724206	0.00362103	exact enumeration (40320 permutations)	
+rank	co	Hutchinson2026	all 8 soils	region optimum: BH 25, DML 30, RR 25	(b) gamma_CO x cells per g	8	Spearman rho	0.904762			0.00456349	0.00228175	exact enumeration (40320 permutations)	
+rank	co	Hutchinson2026	all 8 soils	region optimum: BH 25, DML 30, RR 25	(c) 16S copies per g (null)	8	Spearman rho	0.833333			0.015377	0.00768849	exact enumeration (40320 permutations)	
+rank	co	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 25, DML 30, RR 25	(a) gamma_CO (model)	5	Spearman rho	0.8			0.133333	0.0666667	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	co	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 25, DML 30, RR 25	(b) gamma_CO x cells per g	5	Spearman rho	0.6			0.35	0.175	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+rank	co	Hutchinson2026	excluding BH (5 soils)	region optimum: BH 25, DML 30, RR 25	(c) 16S copies per g (null)	5	Spearman rho	0.6			0.35	0.175	exact enumeration (120 permutations)	BH sample-to-run mapping medium-low confidence
+data	h2+co	Ortiz2021	H2 and CO replicates	10		58	max relative deviation, our k*C*V/m vs published bulk rate	4.44089e-15						non-detect pattern mismatches: 0 of 64 rows
+rank	h2	Ortiz2021	16 soils	10	(a) gamma_H2 (model)	16	Spearman rho	0.194118			0.470057	0.235029	exact null distribution over all 16! permutations (dynamic programme)	
+rank	h2	Ortiz2021	16 soils	10	(b) gamma_H2 x cells per g	16	Spearman rho	-0.305882			0.248703	0.878015	exact null distribution over all 16! permutations (dynamic programme)	
+rank	h2	Ortiz2021	16 soils	10	(c) 16S copies per g (null)	16	Spearman rho	-0.376471			0.151389	0.925998	exact null distribution over all 16! permutations (dynamic programme)	
+rank	h2	Ortiz2021	16 soils	10	(d) group 1l GE	16	Spearman rho	0.0823529			0.762951	0.381476	exact null distribution over all 16! permutations (dynamic programme)	
+rank	h2	Ortiz2021	16 soils	10	(d) group 1h GE	16	Spearman rho	-0.0794118			0.771302	0.618524	exact null distribution over all 16! permutations (dynamic programme)	
+rank	co	Ortiz2021	16 soils (3 below detection tied lowest)	10	(a) gamma_CO (model)	16	Spearman rho	0.188791			0.482669	0.241098	Monte Carlo permutation (1000000, ties present, seed 20261112)	
+rank	co	Ortiz2021	16 soils (3 below detection tied lowest)	10	(b) gamma_CO x cells per g	16	Spearman rho	-0.0501477			0.85642	0.575892	Monte Carlo permutation (1000000, ties present, seed 20261112)	
+rank	co	Ortiz2021	16 soils (3 below detection tied lowest)	10	(c) 16S copies per g (null)	16	Spearman rho	-0.0176992			0.951826	0.528158	Monte Carlo permutation (1000000, ties present, seed 20261112)	
+rank	co	Ortiz2021	13 soils (below detection excluded)	10	(a) gamma_CO (model)	13	Spearman rho	0.274725			0.363258	0.181629	exact null distribution over all 13! permutations (dynamic programme)	
+rank	co	Ortiz2021	13 soils (below detection excluded)	10	(b) gamma_CO x cells per g	13	Spearman rho	-0.291209			0.334182	0.83767	exact null distribution over all 13! permutations (dynamic programme)	
+rank	co	Ortiz2021	13 soils (below detection excluded)	10	(c) 16S copies per g (null)	13	Spearman rho	-0.406593			0.169531	0.918264	exact null distribution over all 13! permutations (dynamic programme)	
+rank	h2	Ray2022	6 site means	10	(a) gamma_H2 (model)	6	Spearman rho	0.771429			0.102778	0.0513889	exact enumeration (720 permutations)	
+rank	h2	Ray2022	6 site means	10	(b) gamma_H2 x cells per g	6	Spearman rho	0.542857			0.297222	0.148611	exact enumeration (720 permutations)	
+rank	h2	Ray2022	6 site means	10	(c) 16S copies per g (null)	6	Spearman rho	-0.314286			0.563889	0.751389	exact enumeration (720 permutations)	
+rank	h2	Ray2022	6 site means	10	(d) group 1l GE	6	Spearman rho	0.6			0.241667	0.120833	exact enumeration (720 permutations)	
+rank	h2	Ray2022	6 site means	10	(d) group 1h GE	6	Spearman rho	0.714286			0.136111	0.0680556	exact enumeration (720 permutations)	
+rank	h2	Ray2022	6 site means, Ridge/Svalbard rates swapped	10	(a) gamma_H2 (model)	6	Spearman rho	0.0857143			0.919444	0.459722	exact enumeration (720 permutations)	Results text assigns 9.4 to The Ridge; caption and Supplementary 18 time courses assign it to Svalbard
+rank	h2	Ray2022	6 site means, Ridge/Svalbard rates swapped	10	(b) gamma_H2 x cells per g	6	Spearman rho	0.0285714			1	0.5	exact enumeration (720 permutations)	Results text assigns 9.4 to The Ridge; caption and Supplementary 18 time courses assign it to Svalbard
+rank	h2	Ray2022	6 site means, Ridge/Svalbard rates swapped	10	(c) 16S copies per g (null)	6	Spearman rho	0.0285714			1	0.5	exact enumeration (720 permutations)	Results text assigns 9.4 to The Ridge; caption and Supplementary 18 time courses assign it to Svalbard
+rank	h2	Ray2022	6 site means, Ridge/Svalbard rates swapped	10	(d) group 1l GE	6	Spearman rho	-0.257143			0.658333	0.718056	exact enumeration (720 permutations)	Results text assigns 9.4 to The Ridge; caption and Supplementary 18 time courses assign it to Svalbard
+rank	h2	Ray2022	6 site means, Ridge/Svalbard rates swapped	10	(d) group 1h GE	6	Spearman rho	0.371429			0.497222	0.248611	exact enumeration (720 permutations)	Results text assigns 9.4 to The Ridge; caption and Supplementary 18 time courses assign it to Svalbard
+data	h2	Ray2022		10		6	headspace mol used to convert nmol/mol/h/g to nmol/h/g	0.00490676						114 mL, 1 atm, 283.15 K, soil volume neglected; interpretation of the reported unit
+pooled	h2	pooled within-study ranks (H+O+R)	all	10	(a) gamma_H2 (model)	30	correlation of within-study scaled ranks	0.224526			0.249494	0.124792	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	all	10	(b) gamma_H2 x cells per g	30	correlation of within-study scaled ranks	0.189037			0.333754	0.167079	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	all	10	(c) 16S copies per g (null)	30	correlation of within-study scaled ranks	-0.0175685			0.9291	0.535524	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	all	10	(d) group 1l GE	30	correlation of within-study scaled ranks	-0.0400562			0.839108	0.581183	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	all	10	(d) group 1h GE	30	correlation of within-study scaled ranks	0.300246			0.120677	0.0603999	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	excluding BH	10	(a) gamma_H2 (model)	27	correlation of within-study scaled ranks	0.285793			0.165121	0.0828079	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	excluding BH	10	(b) gamma_H2 x cells per g	27	correlation of within-study scaled ranks	0.0982907			0.637111	0.318751	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	excluding BH	10	(c) 16S copies per g (null)	27	correlation of within-study scaled ranks	-0.132225			0.525611	0.737039	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	excluding BH	10	(d) group 1l GE	27	correlation of within-study scaled ranks	0.0366003			0.861012	0.430731	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	h2	pooled within-study ranks (H+O+R)	excluding BH	10	(d) group 1h GE	27	correlation of within-study scaled ranks	0.253701			0.219033	0.109328	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	all	10	(a) gamma_CO (model)	24	correlation of within-study scaled ranks	0.410257			0.0536219	0.026828	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	all	10	(b) gamma_CO x cells per g	24	correlation of within-study scaled ranks	0.258383			0.234147	0.117027	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	all	10	(c) 16S copies per g (null)	24	correlation of within-study scaled ranks	0.256411			0.237672	0.11866	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	below detection excluded	10	(a) gamma_CO (model)	21	correlation of within-study scaled ranks	0.495252			0.027986	0.013882	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	below detection excluded	10	(b) gamma_CO x cells per g	21	correlation of within-study scaled ranks	0.152619			0.517193	0.258586	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	below detection excluded	10	(c) 16S copies per g (null)	21	correlation of within-study scaled ranks	0.0538782			0.819414	0.409445	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	excluding BH	10	(a) gamma_CO (model)	21	correlation of within-study scaled ranks	0.353784			0.12623	0.0633629	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	excluding BH	10	(b) gamma_CO x cells per g	21	correlation of within-study scaled ranks	0.123879			0.599736	0.299995	stratified Monte Carlo permutation (1000000, seed 20261112)	
+pooled	co	pooled within-study ranks (H+O)	excluding BH	10	(c) 16S copies per g (null)	21	correlation of within-study scaled ranks	0.1488			0.527614	0.263791	stratified Monte Carlo permutation (1000000, seed 20261112)	
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median ratio predicted/measured	2.8274						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	min ratio predicted/measured	1.66098						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	max ratio predicted/measured	23.0488						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median log10 ratio	0.451387						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median implied k_ref (s-1) for ratio 1	0.000353813						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	soils with implied k_ref inside prior [0.0001, 0.01]	7						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median ratio predicted/measured	0.0757698						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	min ratio predicted/measured	0.0111472						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	max ratio predicted/measured	1.00376						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median log10 ratio	-1.1205						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median implied k_ref (s-1) for ratio 1	0.0135309						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	soils with implied k_ref inside prior [0.0001, 0.01]	3						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median ratio predicted/measured	6.98757						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	min ratio predicted/measured	2.27265						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	max ratio predicted/measured	167.799						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median log10 ratio	0.844326						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median implied k_ref (s-1) for ratio 1	0.000143111						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	soils with implied k_ref inside prior [0.0001, 0.01]	7						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median ratio predicted/measured	0.378637						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	min ratio predicted/measured	0.123357						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	max ratio predicted/measured	74.8989						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median log10 ratio	-0.421776						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median implied k_ref (s-1) for ratio 1	0.00264277						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	soils with implied k_ref inside prior [0.0001, 0.01]	15						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median ratio predicted/measured	0.142736						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	min ratio predicted/measured	0.0238424						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	max ratio predicted/measured	0.387235						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median log10 ratio	-0.845465						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median implied k_ref (s-1) for ratio 1	0.00711096						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	soils with implied k_ref inside prior [0.0001, 0.01]	4						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+temperature	h2	Hutchinson2026	BH1			6	Q10 fit below optimum (0C_to_Topt)	1.48367	1.11159	1.9803				temperatures [4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	BH1			8	Q10 fit below optimum (all_sub_Topt)	2.02306	1.38927	2.94598				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	BH1				topt	37						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	BH1				t_below_10pct	60						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	BH1				frac42	0.338444						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	BH1				frac50	0.26994						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	BH1				ratio_rak	0.485118						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	BH2			3	Q10 fit below optimum (0C_to_Topt)	1.75255	0.00289178	1062.13				temperatures [4.0, 10.0, 17.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	BH2			5	Q10 fit below optimum (all_sub_Topt)	3.23149	1.71626	6.08449				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	BH2				topt	17						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	BH2				t_below_10pct	50						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	BH2				frac42	0.320737						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	BH2				frac50	0.00564757						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	BH2				ratio_rak	0.386187						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	BH3			3	Q10 fit below optimum (0C_to_Topt)	19.8013	9.40557e-07	4.16872e+08				temperatures [4.0, 10.0, 17.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	BH3			4	Q10 fit below optimum (all_sub_Topt)	5.90369	0.311662	111.831				temperatures [-8.0, 4.0, 10.0, 17.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	BH3				topt	17						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	BH3				t_below_10pct	37						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	BH3				frac42	0.0122459						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	BH3				frac50	8.69387e-05						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	BH3				ratio_rak	0.0202229						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	DML1			4	Q10 fit below optimum (0C_to_Topt)	1.49381	0.318271	7.01119				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	DML1			6	Q10 fit below optimum (all_sub_Topt)	2.21637	1.12485	4.36708				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	DML1				topt	25						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	DML1				t_below_10pct	37						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	DML1				frac42	0.0944083						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	DML1				frac50	0.00133615						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	DML1				ratio_rak	0.154645						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	DML2			5	Q10 fit below optimum (0C_to_Topt)	1.72601	0.975695	3.05332				temperatures [4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	DML2			7	Q10 fit below optimum (all_sub_Topt)	2.30346	1.66227	3.19197				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	DML2				topt	30						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	DML2				t_below_10pct	37						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	DML2				frac42	0						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	DML2				frac50	0.00103103						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	DML2				ratio_rak	0.00142325						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	DML3			6	Q10 fit below optimum (0C_to_Topt)	1.5881	0.432531	5.8309				temperatures [4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	DML3			8	Q10 fit below optimum (all_sub_Topt)	2.23968	1.24118	4.04145				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	DML3				topt	37						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	DML3				t_below_10pct	42						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	DML3				frac42	0.0205614						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	DML3				frac50	0.0011223						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	DML3				ratio_rak	1.02092						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	RR1			4	Q10 fit below optimum (0C_to_Topt)	2.02222	1.05437	3.87852				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	RR1			6	Q10 fit below optimum (all_sub_Topt)	2.79185	1.28488	6.06627				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	RR1				topt	25						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	RR1				t_below_10pct	60						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	RR1				frac42	0.156282						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	RR1				frac50	0.322147						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	RR1				ratio_rak	0.236886						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	RR2			6	Q10 fit below optimum (0C_to_Topt)	1.50917	1.26473	1.80085				temperatures [4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	RR2			8	Q10 fit below optimum (all_sub_Topt)	2.03964	1.40759	2.95552				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	RR2				topt	37						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	RR2				t_below_10pct	60						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	RR2				frac42	0.237864						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	RR2				frac50	0.26618						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	RR2				ratio_rak	0.479615						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	RR3			4	Q10 fit below optimum (0C_to_Topt)	1.93359	0.984847	3.79631				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	RR3			6	Q10 fit below optimum (all_sub_Topt)	2.97291	1.56912	5.63257				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	h2	Hutchinson2026	RR3				topt	25						grid temperature of maximum measured rate
+temperature	h2	Hutchinson2026	RR3				t_below_10pct	60						first grid temperature above Topt with rate < 10% of max
+temperature	h2	Hutchinson2026	RR3				frac42	0.205698						rate at 42 C / maximum
+temperature	h2	Hutchinson2026	RR3				frac50	0.271901						rate at 50 C / maximum
+temperature	h2	Hutchinson2026	RR3				ratio_rak	0.316159						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	h2	Hutchinson2026	pooled (9 soils)			41	Q10 fit below optimum (0C_to_Topt), common slope	1.70392	1.3403	2.1662				soil fixed intercepts; OLS on ln(rate)
+temperature	h2	Hutchinson2026	pooled (9 soils)			58	Q10 fit below optimum (all_sub_Topt), common slope	2.37017	2.04604	2.74565				soil fixed intercepts; OLS on ln(rate)
+temperature	co	Hutchinson2026	BH1			7	Q10 fit below optimum (0C_to_Topt)	1.4016	1.17809	1.66752				temperatures [4.0, 10.0, 17.0, 25.0, 30.0, 37.0, 42.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	BH1			8	Q10 fit below optimum (all_sub_Topt)	1.96323	1.30695	2.94906				temperatures [-8.0, 4.0, 10.0, 17.0, 25.0, 30.0, 37.0, 42.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	BH1				topt	42						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	BH1				t_below_10pct	50						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	BH1				frac42	1						rate at 42 C / maximum
+temperature	co	Hutchinson2026	BH1				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	BH1				ratio_rak	1.49912						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	BH2			4	Q10 fit below optimum (0C_to_Topt)	1.84709	0.99597	3.42553				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	BH2			5	Q10 fit below optimum (all_sub_Topt)	4.04959	1.25316	13.0862				temperatures [-8.0, 4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	BH2				topt	25						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	BH2				t_below_10pct	37						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	BH2				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	BH2				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	BH2				ratio_rak	0.00320677						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	BH3			4	Q10 fit below optimum (0C_to_Topt)	1.44828	0.966777	2.16958				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	BH3			4	Q10 fit below optimum (all_sub_Topt)	1.44828	0.966777	2.16958				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	BH3				topt	25						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	BH3				t_below_10pct	37						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	BH3				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	BH3				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	BH3				ratio_rak	0.00398679						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	DML1			5	Q10 fit below optimum (0C_to_Topt)	1.83338	0.865955	3.88161				temperatures [4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	DML1			6	Q10 fit below optimum (all_sub_Topt)	3.15302	1.42535	6.9748				temperatures [-8.0, 4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	DML1				topt	30						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	DML1				t_below_10pct	42						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	DML1				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	DML1				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	DML1				ratio_rak	0.109499						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	DML2			5	Q10 fit below optimum (0C_to_Topt)	2.71175	0.86625	8.48898				temperatures [4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	DML2			5	Q10 fit below optimum (all_sub_Topt)	2.71175	0.86625	8.48898				temperatures [4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	DML2				topt	30						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	DML2				t_below_10pct	37						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	DML2				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	DML2				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	DML2				ratio_rak	0						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	DML3			5	Q10 fit below optimum (0C_to_Topt)	1.48278	0.909284	2.41798				temperatures [4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	DML3			5	Q10 fit below optimum (all_sub_Topt)	1.48278	0.909284	2.41798				temperatures [4.0, 10.0, 17.0, 25.0, 30.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	DML3				topt	30						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	DML3				t_below_10pct	42						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	DML3				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	DML3				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	DML3				ratio_rak	0.0673357						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	RR1			4	Q10 fit below optimum (0C_to_Topt)	1.58022	0.932055	2.67913				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	RR1			6	Q10 fit below optimum (all_sub_Topt)	4.12962	1.68449	10.124				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	RR1				topt	25						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	RR1				t_below_10pct	42						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	RR1				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	RR1				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	RR1				ratio_rak	0.0562826						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	RR2			4	Q10 fit below optimum (0C_to_Topt)	1.48393	0.979067	2.24913				temperatures [4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	RR2			6	Q10 fit below optimum (all_sub_Topt)	3.04283	1.04402	8.86847				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	RR2				topt	25						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	RR2				t_below_10pct	42						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	RR2				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	RR2				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	RR2				ratio_rak	0.0684629						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	RR3			6	Q10 fit below optimum (0C_to_Topt)	1.35423	1.07833	1.7007				temperatures [4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	RR3			8	Q10 fit below optimum (all_sub_Topt)	2.96694	1.61507	5.45037				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
+temperature	co	Hutchinson2026	RR3				topt	37						grid temperature of maximum measured rate
+temperature	co	Hutchinson2026	RR3				t_below_10pct	42						first grid temperature above Topt with rate < 10% of max
+temperature	co	Hutchinson2026	RR3				frac42	0						rate at 42 C / maximum
+temperature	co	Hutchinson2026	RR3				frac50	0						rate at 50 C / maximum
+temperature	co	Hutchinson2026	RR3				ratio_rak	0.137254						measured rate(41.6 C)/rate(18.6 C), linear interpolation; model Q10=2 gives 4.910
+temperature	co	Hutchinson2026	pooled (9 soils)			44	Q10 fit below optimum (0C_to_Topt), common slope	1.58851	1.40329	1.79818				soil fixed intercepts; OLS on ln(rate)
+temperature	co	Hutchinson2026	pooled (9 soils)			53	Q10 fit below optimum (all_sub_Topt), common slope	2.78797	2.27973	3.40951				soil fixed intercepts; OLS on ln(rate)
+temperature		model					model Q10 factor over Rub' al-Khali range 18.6-41.6 C	4.91038						q10 ** ((p95 - p05)/10), twin_scenario_ranges.json temp_c
