@@ -361,6 +361,124 @@ def memo(th: dict, rows: list[dict], bud: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+PREV = ROOT / "reviews/v09/answers_v09_d8.json"          # v0.9 answers before D9/D10 (two-stage evaporation, monotone Q10)
+FIT = ROOT / "reviews/v09/thermal_fit.json"
+
+
+def d10() -> dict:
+    """D10: warming answers, the role of T_h, changes of every answer against v0.9 (D8), N* by soil temperature."""
+    out: dict = {}
+    if FIT.exists():
+        out["thermal_fit"] = json.loads(FIT.read_text())["summary"]
+    prev = {(r["slug"], r["series"], int(r["level"])): r for r in json.loads(PREV.read_text())} if PREV.exists() else {}
+    cur = json.loads((ROOT / "reviews/v09/answers.json").read_text()) if (ROOT / "reviews/v09/answers.json").exists() else []
+    ch = []
+    for r in cur:
+        p = prev.get((r["slug"], r["series"], int(r["level"])))
+        a_new, a_old = (r["answers"] or {}).get("joint"), ((p or {}).get("answers") or {}).get("joint")
+        ch.append({"question": r["question"], "change": r["change"], "slug": r["slug"], "series": r["series"], "level": r["level"],
+                   "new": a_new, "old": a_old,
+                   "new_strata": {st: r["answers"].get(st) for st in STRATA},
+                   "determined_in_every_stratum_new": r.get("determined_in_every_stratum"),
+                   "determined_in_every_stratum_old": (p or {}).get("determined_in_every_stratum"),
+                   "status_change": f"{'determined' if a_old and a_old['determined'] else 'not determined' if a_old else 'abstains'} -> "
+                                    f"{'determined' if a_new and a_new['determined'] else 'not determined' if a_new else 'abstains'}",
+                   "top_ST": sorted((r.get("ST_joint") or {}).items(), key=lambda kv: -kv[1])[:4]})
+    out["answer_changes"] = ch
+    for name, loc in {"plus4_air": ("hotter", "warmer-climate", 3), "plus10_soil": ("hotter", "warmer-soil-only", 4)}.items():
+        l = _lvl(_doc("joint", loc[0]), loc[1], loc[2])
+        if not l:
+            continue
+        o = l["outputs"].get("h2_uptake_change_pct") or {}
+        st = {k: v[0] for k, v in (o.get("ST") or {}).items()}
+        rank = sorted(st, key=lambda k: -st[k])
+        out[name] = {"joint": _direction(l["joint"].get("h2_uptake_change_pct")),
+                     "strata": {s_: _direction(l["strata"][s_]["outputs"].get("h2_uptake_change_pct")) for s_ in l.get("strata", {})},
+                     "ST": st, "rank_of_th_h2": (rank.index("high_temp_h2_c") + 1) if "high_temp_h2_c" in rank else None,
+                     "ST_th_h2": st.get("high_temp_h2_c"), "ST_th_co": st.get("high_temp_co_c"), "top": rank[:5]}
+    en, _ = _e("joint", "rain-pattern", "rain-schedule", 1)
+    if en and en.get("by_temperature"):
+        out["nstar_by_temperature"] = [{"temp_c": b["temp_c"], "runs": b["runs"],
+                                        **{k: b["outputs"].get(k) for k in ("nstar_culture_cells_g", "nstar_basal_cells_g", "power_w_m2")},
+                                        "h2_uptake_umol_m2": b["uptake"].get("h2_uptake_umol_m2")} for b in en["by_temperature"]]
+    en, _ = _e("joint", "hotter", "warmer-climate", 3)
+    if en and en.get("by_temperature"):
+        out["plus4_by_temperature"] = [{"temp_c": b["temp_c"], "runs": b["runs"],
+                                        "nstar_change_pct": b["outputs"].get("nstar_change_pct"),
+                                        "h2_uptake_change_pct": b["uptake"].get("h2_uptake_change_pct")} for b in en["by_temperature"]]
+    return out
+
+
+def temperature_figure(dd: dict) -> None:
+    rows = dd.get("nstar_by_temperature")
+    if not rows:
+        return
+    fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 55 * MM))
+    x = [np.mean(r["temp_c"]) for r in rows]
+    for ax, k, lab in ((axes[0], "h2_uptake_umol_m2", "14-day H$_2$ uptake ($\\mu$mol m$^{-2}$)"),
+                       (axes[1], "nstar_culture_cells_g", "$N^\\ast$, culture maintenance (cells g$^{-1}$)"),
+                       (axes[2], "nstar_basal_cells_g", "$N^\\ast$, natural basal power (cells g$^{-1}$)")):
+        med = [(r.get(k) or {}).get("median") for r in rows]
+        lo = [(r.get(k) or {}).get("q25") for r in rows]
+        hi = [(r.get(k) or {}).get("q75") for r in rows]
+        ok = [i for i, m in enumerate(med) if m is not None]
+        ax.fill_between([x[i] for i in ok], [lo[i] for i in ok], [hi[i] for i in ok], color="#196B75", alpha=.25, lw=0)
+        ax.plot([x[i] for i in ok], [med[i] for i in ok], "o-", color="#196B75", ms=3)
+        ax.set_yscale("log")
+        ax.set_xlabel("soil temperature of the run ($^\\circ$C, bin centre)")
+        ax.set_ylabel(lab)
+    axes[0].set_title("one rain event, primary design; median and interquartile range", loc="left", fontsize=6.4)
+    fig.tight_layout()
+    fig.savefig(FIG / "v09_energy_temperature.pdf", metadata={"CreationDate": None, "ModDate": None, "Producer": None})
+    fig.savefig(FIG / "v09_energy_temperature.png", dpi=300, metadata={"Software": None})
+    plt.close(fig)
+
+
+def d10_memo(dd: dict) -> str:
+    L = ["", "## D10. High-temperature inactivation (Sharpe-Schoolfield)", ""]
+    f = dd.get("thermal_fit")
+    if f:
+        for g in ("h2", "co"):
+            s = f[g]
+            L.append(f"- Fit to Hutchinson et al. 2026 ({s['dhd_kj_mol']['n']} soils, 4-80 C), {g.upper()}: dH_d median "
+                     f"{s['dhd_kj_mol']['median']:.0f} kJ/mol (IQR {s['dhd_kj_mol']['q25']:.0f}-{s['dhd_kj_mol']['q75']:.0f}, the sampled range); "
+                     f"fitted T_h median {s['th_c']['median']:.1f} C (IQR {s['th_c']['q25']:.1f}-{s['th_c']['q75']:.1f}); Q10 median {s['q10']['median']:.2f}; "
+                     f"fitted optimum median {s['t_opt_fit_c']['median']:.1f} C; median R2 {s['r2']['median']:.2f}"
+                     + (f"; fits at a bound: {s['soils_at_a_bound']}" if s.get("soils_at_a_bound") else ""))
+        L.append("- Desert T_h sampled uniformly on [35, 60] C for each gas (assumption; 60 of 76 Rub' al-Khali cultures formed colonies at 60 C, "
+                 "thermal companion study in preparation); Q10 sampled on [1.3, 2.4].")
+    for name, lab in (("plus4_air", "+4 C air with faster drying"), ("plus10_soil", "+10 C soil at fixed evaporation")):
+        w = dd.get(name)
+        if not w:
+            continue
+        L.append(f"- {lab}: {_share(w['joint'])}. Strata: " + "; ".join(f"{STRATUM_LABEL[k]} {_share(v)}" for k, v in w["strata"].items()))
+        L.append(f"  Total-order Sobol index of T_h(H2) {w['ST_th_h2'] if w['ST_th_h2'] is None else round(w['ST_th_h2'], 2)} "
+                 f"(rank {w['rank_of_th_h2']}); T_h(CO) {w['ST_th_co'] if w['ST_th_co'] is None else round(w['ST_th_co'], 2)}. "
+                 f"Top inputs: {', '.join(readable_name(k) for k in w['top'])}.")
+    if dd.get("plus4_by_temperature"):
+        L.append("- +4 C air by soil temperature of the run (median change of uptake / of N*): " + "; ".join(
+            f"{b['temp_c'][0]:.0f}-{b['temp_c'][1]:.0f} C ({b['runs']} runs): "
+            f"{(b['h2_uptake_change_pct'] or {}).get('median', float('nan')):+.1f} % / {(b['nstar_change_pct'] or {}).get('median', float('nan')):+.1f} %"
+            for b in dd["plus4_by_temperature"]))
+    if dd.get("nstar_by_temperature"):
+        L += ["", "N* against soil temperature (one rain event, primary design; median):", "",
+              "| soil temperature | runs | H2 uptake (umol m-2) | N* culture (cells/g) | N* basal (cells/g) |", "|---|---|---|---|---|"]
+        for b in dd["nstar_by_temperature"]:
+            g = lambda k: (b.get(k) or {}).get("median")
+            L.append(f"| {b['temp_c'][0]:.0f}-{b['temp_c'][1]:.0f} C | {b['runs']} | {g('h2_uptake_umol_m2') or float('nan'):.3g} | "
+                     f"{g('nstar_culture_cells_g') or float('nan'):.3g} | {g('nstar_basal_cells_g') or float('nan'):.3g} |")
+    if dd.get("answer_changes"):
+        L += ["", "## D9+D10 against the v0.9 answers before D9 and D10 (joint design)", "",
+              "| question | change | before (v0.9, D8) | now (D9+D10) | status | deciding inputs now |", "|---|---|---|---|---|---|"]
+        for c in dd["answer_changes"]:
+            L.append(f"| {c['question']} | {c['change']} | {_share(c['old'])} | {_share(c['new'])} | {c['status_change']} | "
+                     f"{', '.join(f'{readable_name(k)} {v:.2f}' for k, v in c['top_ST'][:3])} |")
+        L.append("")
+        L.append("The cloud-seeding row reflects both D10 and the revised efficacy (0.05 [0, 0.15] instead of 0.10 [0, 0.20]); "
+                 "the level is the central seeding intensity, i.e. +5 % rain at the central efficacy (formerly +10 %).")
+    return "\n".join(L) + "\n"
+
+
 def main() -> int:
     th = thermodynamics()
     rows = answers()
@@ -370,7 +488,13 @@ def main() -> int:
     OUT.write_text(json.dumps(doc, indent=1, sort_keys=True, allow_nan=False, default=float) + "\n")
     write_tables(rows, bud)
     figure(bud)
-    MEMO.write_text(memo(th, rows, bud))
+    dd = d10()
+    doc["d10"] = dd
+    OUT.write_text(json.dumps(doc, indent=1, sort_keys=True, allow_nan=False, default=float) + "\n")
+    temperature_figure(dd)
+    MEMO.write_text(memo(th, rows, bud).replace("# EQ-BioDT v0.9 energy budget (design D9): results memo",
+                                                "# EQ-BioDT v0.9 energy budget and high-temperature inactivation (designs D9 and D10): results memo")
+                    + d10_memo(dd))
     print(f"wrote {OUT}, tables, figure and memo; opposite-sign items: "
           f"{[r['change'] for r in rows if r['opposite_sign']]}")
     return 0

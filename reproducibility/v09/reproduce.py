@@ -47,6 +47,8 @@ def main(argv=None) -> int:
         step("candidate_gates", candidate_gates.main)
         step("hydrogenase_groups", hydrogenase_groups.main)
         step("sonoran_stats", sonoran_stats.main)
+        from reproducibility.v09 import thermal_fit
+        step("thermal_fit", thermal_fit.main)
     from reproducibility.v09 import exhibits, figures as v09_figures
     step("exhibits", exhibits.main)
     step("parameters_table", v09_figures.parameters_table)
@@ -57,14 +59,15 @@ def main(argv=None) -> int:
     step("floor_share", lambda: floor_share.main(["--jobs", __import__("os").environ.get("SLURM_CPUS_PER_TASK", "1")]))
     from reproducibility.v09 import run_checks
     step("convergence", lambda: run_checks.main([]))
-    from reproducibility.v09 import energy_exhibits
-    step("energy_exhibits", energy_exhibits.main)
     from reproducibility.v09.questions import build_questions
     step("questions", build_questions)
     from reproducibility.v09.paper_numbers import write_numbers_tex
     step("numbers", lambda: write_numbers_tex(ROOT / "reviews/v09/questions"))
     from reproducibility.v09 import uq_exhibits
     step("uq_exhibits", uq_exhibits.main)
+    from reproducibility.v09 import energy_exhibits          # D9/D10: reads answers.json of uq_exhibits
+    step("energy_exhibits", energy_exhibits.main)
+    step("numbers_energy", lambda: write_numbers_tex(ROOT / "reviews/v09/questions"))
 
     inputs = sorted([ROOT / "data/external/twin_parameter_ranges.json", ROOT / "data/external/twin_scenario_ranges.json",
                      ROOT / "data/external/scenario_ranges.json", ROOT / "data/external/composition_constants.json",

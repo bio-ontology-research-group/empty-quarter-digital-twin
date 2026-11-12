@@ -169,6 +169,20 @@ def _gather_level(item) -> tuple:
             for sname, m in strata_masks(inps, base).items():
                 energy["strata"][sname] = {"share_of_runs": float(m.mean()),
                                            "outputs": {k: summarise([erows[i].get(k) for i in np.flatnonzero(m)]) for k in ekeys}}
+            tcol = next((j for j, i in enumerate(inps) if i.name == "temp_c"), None)
+            if tcol is not None:                      # D10: energy outputs and uptake by soil-temperature bin
+                edges = [15., 20., 25., 30., 35., 40., 45.]
+                tv = base[:, tcol]
+                bins = []
+                for lo, hi in zip(edges[:-1], edges[1:]):
+                    m = (tv >= lo) & (tv < hi)
+                    if m.sum() == 0:
+                        continue
+                    idx = np.flatnonzero(m)
+                    bins.append({"temp_c": [lo, hi], "runs": int(m.sum()),
+                                 "outputs": {k: summarise([erows[i].get(k) for i in idx]) for k in ekeys},
+                                 "uptake": {k: summarise([rows[i].get(k) for i in idx]) for k in keys}})
+                energy["by_temperature"] = bins
     lvl = {"level": li, "label": spec.label, "x": spec.x, "n": n, "d": len(inps), "level_seed": seed,
            "inputs": [asdict(i) for i in inps], "outputs": analysed, "strata": strata,
            "joint": {k: summarise([r.get(k) for r in rows[: 2 * n]]) for k in keys}}
