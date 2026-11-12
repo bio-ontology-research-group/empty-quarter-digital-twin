@@ -53,6 +53,9 @@ def fit_curve(t_c: np.ndarray, rate: np.ndarray) -> dict:
 
 
 def main() -> int:
+    if not SRC.exists():
+        print(f"thermal_fit: {SRC.relative_to(ROOT)} absent; keeping {OUT.relative_to(ROOT)}")
+        return 0
     d = pd.read_csv(SRC, sep="\t")
     d = d[d.measured_variable.isin(VAR.values()) & d.temperature.notna()].copy()
     d["T"] = d.temperature.str.replace(" C", "", regex=False).astype(float)

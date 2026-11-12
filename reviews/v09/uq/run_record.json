@@ -1,11 +1,11 @@
 {
- "evaluations": 7046400,
- "tasks": 7210,
+ "evaluations": 8078592,
+ "tasks": 8221,
  "chunk_rows": 1000,
  "designs": {
   "process": {
    "n": 512,
-   "meaning": "v0.8 reference scenario; process parameters (15, incl. a0 and W_c) and chain constants sampled"
+   "meaning": "v0.8 reference scenario; process parameters (19: incl. a0, W_c, T_h and dH_d per gas) and chain constants sampled"
   },
   "joint12": {
    "n": 512,
@@ -30,28 +30,23 @@
   "purpose": "inspect the effect of the scenario layer before the full sweep"
  },
  "full_run": {
-  "start": "2026-11-11T18:17+03:00",
-  "end": "2026-11-11T19:40+03:00",
-  "raw_storage": "unimatrix01:~/eq-biodt-v09/sweeps/full_d8/raw, not in git (IBEX copy of its tasks in /ibex/scratch/projects/c2014/eq-biodt-v09/sweeps/full_d8/raw)",
-  "raw_sha256_of_sha256s": "29cf2010f4838be56089f7fdb4e495b7941bc02fb116b78d033ee6266107011e",
-  "ibex": {
-   "jobs": [
-    55496604
-   ],
-   "tasks_completed": 3600,
-   "note": "reversed task list (tasks_rev.json); finished files copied to unimatrix, which skips existing outputs",
-   "start": "2026-11-11T18:27+03:00"
-  },
+  "start": "2026-11-12T16:34+03:00",
+  "end": "2026-11-12T18:12+03:00",
+  "raw_storage": "unimatrix01:~/eq-biodt-v09/sweeps/full_d10/raw (/home, local ext4), not in git",
   "unimatrix": {
    "jobs": [
-    15374
+    17593
    ],
-   "tasks_completed": 3610,
-   "script": "reproducibility/v09/slurm/uq_array_unimatrix_parallel.sbatch (K=8 tasks per element, %80)",
-   "nodes": "node002-node008 (AMD Ryzen Threadripper PRO 5965WX, 48 threads, 251 GB)"
+   "tasks_completed": 8221,
+   "script": "~/eq-biodt-v09/uq_um_par_d9.sbatch (tree twin-d9, 9 tasks per element, %85)",
+   "nodes": "node002-node008 (AMD Ryzen Threadripper PRO 5965WX, 48 threads, 251 GB)",
+   "access": "submitted through ws-ts (laptop network to unimatrix was down)"
   },
-  "resumable": "each task writes <design>__<slug>__<series>__<level>__<chunk>.json; finished tasks are skipped",
-  "wall_time_approx_min": 83
+  "ibex": {
+   "jobs": [],
+   "note": "not used (IBEX unreachable from the laptop at submission time)"
+  },
+  "resumable": "each task writes <design>__<slug>__<series>__<level>__<chunk>.json; finished tasks are skipped"
  },
  "gather": {
   "job": 16437,
@@ -139,5 +134,44 @@
   "raw_sha256_of_sha256s": "8958370306263a59c52fe0a7ee196e332acf5f86f3fe7708b0769dc79eef061f",
   "reproduction_check": "task joint|rain-pattern|rain-schedule|1|0 recomputed: identical values except floating-point noise (zero contrasts of order 1e-16)",
   "result": "median -54.2995 %, decreasing in 99.5117 % of runs: identical to the days 1, 4, 7, 10 run (showers dry out within the day at W_c = 0)"
+ },
+ "superseded_run_d8": {
+  "note": "v0.9 sweep with two-stage evaporation, before the energy budget (D9) and high-temperature inactivation (D10); answers snapshot reviews/v09/answers_v09_d8.json",
+  "tasks": 7210,
+  "evaluations": 7046400,
+  "raw_storage": "unimatrix01:~/eq-biodt-v09/sweeps/full_d8/raw, not in git (IBEX copy of its tasks in /ibex/scratch/projects/c2014/eq-biodt-v09/sweeps/full_d8/raw)",
+  "raw_sha256_of_sha256s": "29cf2010f4838be56089f7fdb4e495b7941bc02fb116b78d033ee6266107011e",
+  "start": "2026-11-11T18:17+03:00",
+  "end": "2026-11-11T19:40+03:00",
+  "jobs": {
+   "unimatrix": [
+    15374
+   ],
+   "ibex": [
+    55496604
+   ]
+  }
+ },
+ "cancelled_run_d9": {
+  "note": "energy-budget sweep without D10, cancelled at 7,160 of 7,210 tasks when D10 was added; not used",
+  "jobs": {
+   "unimatrix": [
+    16688
+   ],
+   "ibex": [
+    55520068
+   ]
+  },
+  "reproduction_check": {
+   "job": 16684,
+   "tasks": 8,
+   "values": 111432,
+   "differing": 1071,
+   "max_relative_difference": 1.29e-14,
+   "note": "old uptake outputs recomputed with the energy code; differences are floating-point noise between machines (same bound as the cross-machine check)"
+  }
+ },
+ "energy_inputs": {
+  "note": "maintenance Ea (uniform 69-110 kJ/mol) and reference cell density (log-uniform 1e5-1e7 cells/g) appended to every level's design from a separate Sobol stream; they do not enter the simulation (src/eq_biodt/v03/uq.py energy_settings)"
  }
 }
