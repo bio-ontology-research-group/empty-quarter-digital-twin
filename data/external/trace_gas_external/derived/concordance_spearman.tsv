@@ -1,0 +1,64 @@
+study	gene	published_variable	id_floor	n	spearman	p
+ortiz2021	coxL_formI	CoxL abundance	50	16	0.8294	7.088e-05
+ortiz2021	coxL_all	CoxL abundance	50	16	0.7	0.002535
+ortiz2021	NiFe_all	NiFe abundance	50	16	0.9735	2.277e-10
+ortiz2021	1h+1l	NiFe abundance	50	16	0.9735	2.277e-10
+ortiz2021	EXT_rbcL_formI+II [EXT]	RbcL abundance	50	16	0.9647	1.666e-09
+ortiz2021	coxL_formI	CoxL abundance	60	16	0.8471	3.468e-05
+ortiz2021	coxL_all	CoxL abundance	60	16	0.7559	0.0007059
+ortiz2021	NiFe_all	NiFe abundance	60	16	0.9765	1.006e-10
+ortiz2021	1h+1l	NiFe abundance	60	16	0.9735	2.277e-10
+ortiz2021	EXT_rbcL_formI+II [EXT]	RbcL abundance	60	16	0.9618	2.895e-09
+ortiz2021	coxL_formI	CoxL abundance	70	16	0.8265	7.924e-05
+ortiz2021	coxL_all	CoxL abundance	70	16	0.8324	6.328e-05
+ortiz2021	NiFe_all	NiFe abundance	70	16	0.9794	3.982e-11
+ortiz2021	1h+1l	NiFe abundance	70	16	0.9735	2.277e-10
+ortiz2021	EXT_rbcL_formI+II [EXT]	RbcL abundance	70	16	0.8941	3.011e-06
+hutchinson2026	hydB_1h	NiFe Group 1h abundance	50	8	0.9762	3.314e-05
+hutchinson2026	hydB_1l	NiFe Group 1l abundance	50	8	1	0
+hutchinson2026	1h+1l	NiFe Group 1	50	8	0.8333	0.01018
+hutchinson2026	coxL_formI	CoxL abundance	50	8	1	0
+hutchinson2026	coxL_all	CoxL abundance	50	8	0.5714	0.139
+hutchinson2026	EXT_rbcL_formI+II [EXT]	RbcL abundance	50	8	0.8095	0.0149
+hutchinson2026	hydB_1h	NiFe Group 1h abundance	60	8	0.9762	3.314e-05
+hutchinson2026	hydB_1l	NiFe Group 1l abundance	60	8	1	0
+hutchinson2026	1h+1l	NiFe Group 1	60	8	0.8333	0.01018
+hutchinson2026	coxL_formI	CoxL abundance	60	8	1	0
+hutchinson2026	coxL_all	CoxL abundance	60	8	0.619	0.1017
+hutchinson2026	EXT_rbcL_formI+II [EXT]	RbcL abundance	60	8	0.8095	0.0149
+hutchinson2026	hydB_1h	NiFe Group 1h abundance	70	8	0.9524	0.0002604
+hutchinson2026	hydB_1l	NiFe Group 1l abundance	70	8	1	0
+hutchinson2026	1h+1l	NiFe Group 1	70	8	0.7381	0.03655
+hutchinson2026	coxL_formI	CoxL abundance	70	8	1	0
+hutchinson2026	coxL_all	CoxL abundance	70	8	0.4524	0.2604
+hutchinson2026	EXT_rbcL_formI+II [EXT]	RbcL abundance	70	8	0.9286	0.000863
+ray2022	hydB_1l	hylL	50	18	0.9525	1.117e-09
+ray2022	hydB_1h	hhyL	50	18	0.8927	6.291e-07
+ray2022	hydB_2a	hucL	50	18	0.8966	4.733e-07
+ray2022	hydB_other_nife(proxy: 1m is in the other-NiFe control)	hhmL	50	18	-0.676	0.002074
+ray2022	coxL_formI	coxL	50	18	0.8535	6.682e-06
+ray2022	coxL_all	coxL	50	18	0.9112	1.461e-07
+ray2022	rbcL_formI(1A-1E) [EXT]		50	18	0.9732	1.242e-11
+ray2022	rbcL_formII [EXT]		50	18	0.1462	0.5625
+ray2022	rbcL_formIII [EXT]		50	18	-0.5858	0.01063
+ray2022	rbcL_formIV [EXT]		50	18	0.4365	0.07011
+ray2022	hydB_1l	hylL	60	18	0.9525	1.117e-09
+ray2022	hydB_1h	hhyL	60	18	0.8865	9.657e-07
+ray2022	hydB_2a	hucL	60	18	0.8945	5.508e-07
+ray2022	hydB_other_nife(proxy: 1m is in the other-NiFe control)	hhmL	60	18	-0.7998	6.776e-05
+ray2022	coxL_formI	coxL	60	18	0.8431	1.113e-05
+ray2022	coxL_all	coxL	60	18	0.9112	1.461e-07
+ray2022	rbcL_formI(1A-1E) [EXT]		60	18	0.9608	2.487e-10
+ray2022	rbcL_formII [EXT]		60	18	0.4109	0.09027
+ray2022	rbcL_formIII [EXT]		60	18	-0.02766	0.9133
+ray2022	rbcL_formIV [EXT]		60	18	0.3148	0.2033
+ray2022	hydB_1l	hylL	70	18	0.9484	2.148e-09
+ray2022	hydB_1h	hhyL	70	18	0.8865	9.657e-07
+ray2022	hydB_2a	hucL	70	18	0.8862	9.809e-07
+ray2022	hydB_other_nife(proxy: 1m is in the other-NiFe control)	hhmL	70	18	-0.5212	0.02657
+ray2022	coxL_formI	coxL	70	18	0.8349	1.632e-05
+ray2022	coxL_all	coxL	70	18	0.8989	3.99e-07
+ray2022	rbcL_formI(1A-1E) [EXT]		70	18	0.9216	5.618e-08
+ray2022	rbcL_formII [EXT]		70	18	0.4109	0.09027
+ray2022	rbcL_formIII [EXT]		70	18	0.002535	0.992
+ray2022	rbcL_formIV [EXT]		70	18	0.2074	0.4089
