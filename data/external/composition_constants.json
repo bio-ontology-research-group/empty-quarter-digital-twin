@@ -498,22 +498,30 @@
   },
   {
    "id": "cloud_seeding_rain_increase_frac",
-   "value": 0.1,
+   "value": 0.05,
    "low": 0.0,
-   "high": 0.2,
+   "high": 0.15,
    "unit": "fraction",
    "meaning": "Relative increase in rainfall attributed to cloud seeding on seeded events; efficacy is disputed, zero is inside the range",
    "source": {
-    "authors": "World Meteorological Organization",
-    "year": 2025,
-    "title": "WMO Statement on Weather Modification (fact sheet; content up to June 2024, per EC-79)",
-    "doi_or_url": "https://wmo.int/content/wmo-statement-weather-modification",
-    "page_or_table": "qualitative; no numeric precipitation increase"
+    "authors": "Benjamini Y, Givati A, Khain P, Levi Y, Rosenfeld D, Shamir U, Siegel A, Zipori A, Ziv B, Steinberg DM",
+    "year": 2023,
+    "title": "The Israel 4 cloud seeding experiment: primary results",
+    "doi_or_url": "https://doi.org/10.1175/jamc-d-22-0077.1",
+    "page_or_table": "J Appl Meteorol Climatol 62:317-327, abstract: randomized Israel-4 (2013-2020), +1.8 %, p = 0.4, 95 % CI -11 % to +16 % (seasonal target-area rainfall)"
    },
    "verified": false,
-   "note": "Current WMO statement gives NO percentage; 10% (0-20%) is the modeller's scenario. A '2018' version could not be located (page dated 14 June 2025). Zero must stay in range.",
-   "status": "modeller_assumption",
-   "evidence": "WMO page: 'statistical evidence ... of precipitation enhancement from glaciogenic seeding of orographic ... clouds'; no numeric value. https://wmo.int/content/wmo-statement-weather-modification"
+   "note": "v0.9: revised from 0.10 [0, 0.20] (modeller scenario after the qualitative WMO statement) to 0.05 [0, 0.15]. The central and upper values are bounded by the one recent randomized test (Israel-4: +1.8 %, 95 % CI -11 % to +16 %); zero stays inside the range. Non-randomized regional figures are context only and do not set the range: UAE +23 % seasonal target-area rainfall, seeded 2003-2019 against unseeded 1981-2002 (Al Hosari et al. 2021, Atmosphere 12:1013, doi 10.3390/atmos12081013); Asir, Saudi Arabia, per-cloud radar flux of seeded against matched natural cumulus, not significant at 95 % (Krauss et al. 2010, J Weather Mod 42, doi 10.54782/001c.133064). No study measures a per-event ground effect (all figures are per season, target area, gauge-day or cloud), and none covers a sand sea. Release 0.8 keeps 0.10 [0, 0.20] (release_values).",
+   "status": "literature_bounded_assumption",
+   "evidence": "DOIs verified on Crossref; evidence notes ~/tmp/cloud_seeding_evidence.md (Benjamini 2023 and Al Hosari 2021 read from the Crossref abstracts, Krauss 2010 full text)",
+   "release_values": {
+    "0.8": {
+     "value": 0.1,
+     "low": 0.0,
+     "high": 0.2,
+     "status": "modeller_assumption"
+    }
+   }
   },
   {
    "id": "particle_density_g_cm3",

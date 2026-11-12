@@ -27,7 +27,7 @@ C = constant_values(sorted(REG))                  # central values of every regi
 
 # ---------------------------------------------------------------- registry
 
-STATUSES = {"verified_in_source", "modeller_assumption", "source_not_checked"}
+STATUSES = {"verified_in_source", "modeller_assumption", "source_not_checked", "literature_bounded_assumption"}  # v0.9: cloud seeding bounded by a randomized trial
 
 
 def test_registry_complete_and_labelled():

@@ -233,7 +233,7 @@ def collect_macros(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> list[tuple[st
         ("QDripTenDay", "drip-or-flood", "irrigation-interval", 2, "h2_uptake_change_pct", "drip-or-flood: Every 10 days (headline)"),
         # cloud-seeding (+5% = 1, +10% = 2 [headline], +20% = 3)
         ("QCloudFive", "cloud-seeding", "seeding-intensity", 1, "h2_uptake_change_pct", "cloud-seeding: +5 % rain"),
-        ("QCloudTen", "cloud-seeding", "seeding-intensity", 2, "h2_uptake_change_pct", "cloud-seeding: +10 % rain (headline)"),
+        ("QCloudTen", "cloud-seeding", "seeding-intensity", 2, "h2_uptake_change_pct", "cloud-seeding: central seeding intensity, +5 % rain at the central efficacy (headline)"),
         ("QCloudTwenty", "cloud-seeding", "seeding-intensity", 3, "h2_uptake_change_pct", "cloud-seeding: +20 % rain"),
         # salty-water daily irrigation (0.5 dS/m = 0, 2 dS/m = 1, 4 dS/m = 2, 8 dS/m = 3 [headline])
         ("QSaltyFreshDaily", "salty-water", "daily-irrigation", 0, "h2_uptake_change_pct", "salty-water: Daily irrigation 0.5 dS/m"),

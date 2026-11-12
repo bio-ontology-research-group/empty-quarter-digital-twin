@@ -185,7 +185,7 @@ def _build_questions(four_days: tuple[int, ...] = FOUR_SHOWER_DAYS) -> dict[str,
             title_science="Relative rainfall enhancement on existing rain days (exp09)",
             level_kind="numeric",
             x_label_plain="Extra rain from seeding (%)",
-            x_label_science="Seeding intensity (1 = central +10% rain)",
+            x_label_science="Seeding intensity (1 = central +5% rain)",
             baseline_label="One 12 mm rain on day 1, unseeded",
             headline=["h2_uptake_umol_m2", "h2_uptake_contrast_umol_m2"],
             series=[

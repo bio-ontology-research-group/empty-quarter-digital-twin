@@ -140,8 +140,8 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
     "cloud-seeding": {
         "title_science": "Additional rain from cloud seeding",
         "answer_science": (
-            "With the seeding efficacy sampled between no effect and 20 % additional rain on rain days (central "
-            "10 %), 14-day H₂ uptake rose in every model run at the central intensity, by a median of "
+            "With the seeding efficacy sampled between no effect and 15 % additional rain on rain days (central "
+            "5 %, bounded by the randomized Israel-4 experiment), 14-day H₂ uptake rose in every model run at the central intensity, by a median of "
             "{seeding-intensity/2:h2_uptake_change_pct:median|abspos} "
             "(90 % interval {seeding-intensity/2:h2_uptake_change_pct:ci90|abspos}; reference parameterisation "
             "{seeding-intensity/2:h2_uptake_change_pct:central}). Doubling the seeding intensity raised uptake in "

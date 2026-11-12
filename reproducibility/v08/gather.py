@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from eq_biodt.v03.uq_inputs import release_constant_values  # noqa: E402
 from eq_biodt.v03.composition import constants_sha256  # noqa: E402
 from eq_biodt.v03.questions import QUESTIONS_V08 as QUESTIONS, evaluate  # noqa: E402
 from eq_biodt.v03.uq import analyse, inputs_for_spec, task_seed  # noqa: E402
@@ -83,7 +84,7 @@ def _gather_docs(raw_dir: Path | str, boot: int = 500) -> dict[str, dict]:
         all_keys = [k for k in full_outputs[0] if not k.startswith("__")] if full_outputs else list(q.headline)
         headline = list(dict.fromkeys([*q.headline, *all_keys]))
         analysed = analyse(inputs, n, full_outputs, headline, boot=boot, seed=seed)
-        central = evaluate(spec, closure="mag_only", keep_twin_result=False)
+        central = evaluate(spec, constants=release_constant_values("0.8") or None, closure="mag_only", keep_twin_result=False)
 
         by_slug.setdefault(slug, {})[(series_id, level_idx)] = {
             "level": level_idx,

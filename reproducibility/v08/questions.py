@@ -16,6 +16,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from dataclasses import asdict, is_dataclass
+from eq_biodt.v03.uq_inputs import release_constant_values  # noqa: E402
 from eq_biodt.v03 import interventions, ontology, process  # noqa: E402
 from eq_biodt.v03.composition import constants_sha256, load_constants  # noqa: E402
 from eq_biodt.v03.external_models import MODELS  # noqa: E402
@@ -390,7 +391,7 @@ def build_questions(
                     total_levels += 1
                     total_outputs += len(uq_lvl.get("outputs", {}))
                     total_evals_n1024 += 1024 * (int(uq_lvl.get("d", 0)) + 5)
-                    central_res = evaluate(spec, closure="mag_only", keep_twin_result=True)
+                    central_res = evaluate(spec, constants=release_constant_values("0.8") or None, closure="mag_only", keep_twin_result=True)
                     _augment_central_pct(central_res)
                     tw = central_res.get("__twin__")
                     base_sim = tw["result"]["baseline"] if (tw and tw.get("result")) else None

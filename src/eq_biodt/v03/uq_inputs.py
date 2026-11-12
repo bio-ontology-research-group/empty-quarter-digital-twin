@@ -17,7 +17,8 @@ from .process import Parameters
 
 PARAM_REGISTRY_PATH = Path(__file__).resolve().parents[3] / "data" / "external" / "twin_parameter_ranges.json"
 DISTS = {"triangular", "uniform", "loguniform"}
-STATUSES = {"verified_in_source", "modeller_assumption", "source_not_checked", "derived_from_measurement"}
+STATUSES = {"verified_in_source", "modeller_assumption", "source_not_checked", "derived_from_measurement",
+            "literature_bounded_assumption"}
 SOURCE_KEYS = {"authors", "year", "title", "doi_or_url", "page_or_table"}
 
 _PARAM_CACHE: dict[str, dict[str, dict]] = {}
@@ -76,6 +77,18 @@ def _release_key(v: str) -> tuple[int, ...]:
     return tuple(int(x) for x in str(v).split("."))
 
 
+def release_constant_values(release: str) -> dict[str, float]:
+    """Central values of the constants whose value changed after `release` (entry field release_values), so that
+    central evaluations of an earlier release use that release's values."""
+    out = {}
+    for cid, e in load_constants().items():
+        rv = e.get("release_values") or {}
+        older = [k for k in rv if _release_key(k) <= _release_key(release)]
+        if older:
+            out[cid] = float(rv[max(older, key=_release_key)]["value"])
+    return out
+
+
 def inputs_for(constant_ids: Iterable[str] = (), exclude_params: set[str] | frozenset[str] = frozenset(),
                release: str | None = None) -> list[Input]:
     """Uncertain inputs (constants used by the chain + non-intervened twin parameters), sorted by name.
@@ -90,6 +103,10 @@ def inputs_for(constant_ids: Iterable[str] = (), exclude_params: set[str] | froz
         if cid not in consts:
             raise CompositionError(f"unknown constant id {cid!r}")
         e = consts[cid]
+        if release is not None and e.get("release_values"):
+            older = [k for k in e["release_values"] if _release_key(k) <= _release_key(release)]
+            if older:
+                e = {**e, **e["release_values"][max(older, key=_release_key)]}
         if e["low"] == e["high"]:
             continue
         items.append(Input(

@@ -108,6 +108,7 @@ def pnum(x: float) -> str:
 
 def parameters_table() -> None:
     reg = [e for e in json.loads(PARAM_PATH.read_text())["parameters"] if e.get("since", "0.8") == "0.8"]   # v0.8 parameters only
+    reg = [{**e, **(e.get("release_ranges") or {}).get("0.8", {})} for e in reg]                         # ranges as sampled in 0.8
     rows = []
     for i, p in enumerate(reg, start=1):
         pname = readable_name(p["id"], latex=True)

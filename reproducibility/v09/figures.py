@@ -47,12 +47,15 @@ STATUS_COLOURS = {
     "modeller_assumption": "#D2693C",
     "verified_in_source": "#4F9A82",
     "source_not_checked": "#4E8FA6",
+    "derived_from_measurement": "#72618C",
+    "literature_bounded_assumption": "#D9A441",
 }
 STATUS_LABELS = {
     "modeller_assumption": "modeller assumption",
     "verified_in_source": "verified in source",
     "source_not_checked": "source not checked",
     "derived_from_measurement": "derived from measurement",
+    "literature_bounded_assumption": "bounded by literature",
 }
 
 PARAM_UNITS = {
