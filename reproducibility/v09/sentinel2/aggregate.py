@@ -15,7 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 rep = {}
 
 sites = read_sites()
-frames = [pd.read_csv(p, sep="\t") for p in sorted(glob.glob(os.path.join(SUMM, "site_*.scenes.tsv.gz")))]
+frames = [pd.read_csv(p, sep="\t", dtype={"site": str, "baselines": str, "boa_offsets_dn": str, "boa_applied_by_source": str}) for p in sorted(glob.glob(os.path.join(SUMM, "site_*.scenes.tsv.gz")))]
 df = pd.concat(frames, ignore_index=True)
 df["date"] = pd.to_datetime(df["date"])
 df["year"] = df.date.dt.year
@@ -56,7 +56,7 @@ fr = pd.DataFrame({"class": range(12), "name": names,
 fr.to_csv(os.path.join(OUT, "qc_scl_class_freq.tsv"), sep="\t", index=False, float_format="%.5g")
 rep["scl_freq"] = {r["name"]: round(r["mean_share_all_scenes"], 5) for _, r in fr.iterrows()}
 # bright-sand false-cloud sensitivity
-flag = df[["f_scl3", "f_scl8", "f_scl9", "f_scl10"]].sum(1)
+flag = df[["f_scl3", "f_scl8", "f_scl9", "f_scl10"]].sum(axis=1)
 rep["reinstated_pixels_share_of_flagged_(3,8,9,10)"] = float(df.reinstated_frac.sum() / flag.sum())
 rep["scenes_with_flagged_frac>0"] = float((flag > 0).mean())
 rep["scenes_where_reinstated_gt_5pct_of_window"] = float((df.reinstated_frac > .05).mean())
@@ -86,8 +86,18 @@ for name, (a0, a1, b0, b1) in {"Dec2021_vs_Feb2022": ("2021-12-01", "2022-01-01"
         r[col] = dict(median_before=float(x.median()), median_after=float(y.median()), median_paired_diff=float((j.b - j.a).median()), n_sites=int(len(j)))
     r["n_scenes"] = [int(len(sa)), int(len(sb))]
     r["frac_baseline_ge_04"] = [float(sa.baselines.str.split(",").str[0].astype(float).ge(4).mean()), float(sb.baselines.str.split(",").str[0].astype(float).ge(4).mean())]
+    r["frac_offset_subtracted_by_us"] = [float(sa.boa_offsets_dn.str.split(",").str[0].astype(int).ne(0).mean()), float(sb.boa_offsets_dn.str.split(",").str[0].astype(int).ne(0).mean())]
     cont[name] = r
 rep["continuity_25Jan2022"] = cont
+# harmonisation audit: median B04 of the 20 least-vegetated sites by processing baseline and subtraction applied, clear scenes
+lv = df[df.site_idx.isin(least) & (df.valid_frac >= 0.9)].copy()
+lv["bl"] = lv.baselines.str.split(",").str[0]
+lv["off"] = lv.boa_offsets_dn.str.split(",").str[0]
+lv["src_applied"] = lv.boa_applied_by_source.str.split(",").str[0]
+aud = lv.groupby(["bl", "src_applied", "off"]).agg(n=("date", "count"), b04_med=("b04_med", "median"), b08_med=("b08_med", "median")).reset_index()
+aud.to_csv(os.path.join(OUT, "qc_harmonisation_audit.tsv"), sep="\t", index=False, float_format="%.4f")
+rep["harmonisation_audit_rows"] = aud.to_dict("records")
+rep["n_scenes_offset_subtracted_by_us"] = int((df.boa_offsets_dn.str.split(",").str[0] != "0").sum())
 rep["least_vegetated_sites"] = [sites[i]["label"] for i in least]
 
 # ---- Diagnostic: rain events vs NDVI
@@ -180,7 +190,7 @@ have_w = set(w.site_idx)
 cand = vs[vs.site_idx.isin(have_w)].copy()
 top = cand.sort_values("ndvi_p90_median", ascending=False).head(3)
 med = cand.ndvi_p90_median.median()
-numeric = cand[cand.site.str.fullmatch(r"\d+") & ~cand.site_idx.isin(top.site_idx)]
+numeric = cand[cand.site.astype(str).str.fullmatch(r"\d+") & ~cand.site_idx.isin(top.site_idx)]
 typ = numeric.iloc[(numeric.ndvi_p90_median - med).abs().argsort()[:3]]
 sel = list(top.site_idx) + list(typ.site_idx)
 rep["figure_sites"] = {"highest_p90": [sites[i]["label"] for i in top.site_idx], "typical": [sites[i]["label"] for i in typ.site_idx], "median_site_p90": float(med)}
@@ -195,9 +205,10 @@ for ax, si in zip(axs.T.ravel() if False else axs.ravel(), sel):
     ax2.tick_params(labelsize=8)
     tag = "highest p90" if si in set(top.site_idx) else "typical"
     ax.set_title(f"site {sites[si]['label']} ({tag}); site NDVI p90 median {cand.set_index('site_idx').ndvi_p90_median[si]:.3f}", fontsize=9)
+    lo, hi = np.nanpercentile(np.r_[c.ndvi_med, c.ndvi_p90], [0.5, 99.5]); ax.set_ylim(lo - 0.01, hi + 0.01)
     ax.set_ylabel("NDVI", fontsize=8); ax.tick_params(labelsize=8); ax.set_xlim(pd.Timestamp("2022-01-01"), pd.Timestamp("2026-11-15")); ax.grid(alpha=.25)
-axs[0, 0].legend(fontsize=7, loc="upper left")
-fig.suptitle("Sentinel-2 L2A NDVI (clear scenes, valid fraction >= 0.5) and daily rain events >= 5 mm; 2 km windows", fontsize=10)
+axs[0, 0].legend(fontsize=7, loc="lower left")
+fig.suptitle("Sentinel-2 L2A NDVI (clear scenes, valid fraction >= 0.5) and daily rain >= 5 mm (red, inverted axis); y-range clipped to 0.5-99.5 percentile", fontsize=9)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "diag_ndvi_timeseries.png"), dpi=140)
 json.dump(rep, open(os.path.join(OUT, "qc_report.json"), "w"), indent=1, default=str)
 print(json.dumps(rep, indent=1, default=str))

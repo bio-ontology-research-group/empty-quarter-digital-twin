@@ -69,7 +69,8 @@ def summarize_site(site):
         v, va = valid[i], valid_alt[i]
         row = dict(site_idx=site, site=label, date=t[i].date().isoformat(), datetime_utc=t[i].strftime("%Y-%m-%dT%H:%M:%S"),
                    n_items=int(ds["n_items"].values[i]), scene_ids=str(ds["item_ids"].values[i]),
-                   baselines=str(ds["baselines"].values[i]),
+                   baselines=str(ds["baselines"].values[i]), boa_offsets_dn=str(ds["boa_offsets_dn"].values[i]),
+                   boa_applied_by_source=str(ds["boa_offset_already_applied_by_source"].values[i]),
                    valid_frac=v.mean(), cloud_frac=np.isin(scl[i], [8, 9, 10]).mean(),
                    shadow_frac=(scl[i] == 3).mean(), nodata_frac=(~nz[i]).mean())
         for c in range(12):

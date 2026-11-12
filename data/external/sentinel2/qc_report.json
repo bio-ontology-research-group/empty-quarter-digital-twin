@@ -1,0 +1,423 @@
+{
+ "n_site_dates": 70434,
+ "n_sites_with_cube": 81,
+ "date_min": "2017-01-03",
+ "date_max": "2026-11-12",
+ "n_source_items": 73016,
+ "scenes_per_site_year_median_by_year": {
+  "2017": 51.0,
+  "2018": 71.0,
+  "2019": 73.0,
+  "2020": 73.0,
+  "2021": 73.0,
+  "2022": 72.0,
+  "2023": 73.0,
+  "2024": 73.0,
+  "2025": 87.0,
+  "2026": 76.0
+ },
+ "scenes_per_site_total": {
+  "min": 687,
+  "median": 721.0,
+  "max": 1425
+ },
+ "sites_without_cube": [],
+ "sites_with_zero_clear_scenes_(valid>=0.5)": [],
+ "valid_frac_median_all_scenes": 1.0,
+ "valid_frac_alt_median_all_scenes": 1.0,
+ "valid_frac_site_median_range": [
+  0.99165,
+  1.0
+ ],
+ "share_scenes_valid_ge_0.9": 0.8677627282278445,
+ "share_scenes_valid_ge_0.5": 0.9021779254337394,
+ "scl_freq": {
+  "nodata": 0.00552,
+  "sat": 0.00045,
+  "dark": 1e-05,
+  "shadow": 0.00023,
+  "veg": 0.0,
+  "notveg": 0.89904,
+  "water": 0.0,
+  "unclass": 0.00072,
+  "cloud_med": 0.01718,
+  "cloud_high": 0.03,
+  "cirrus": 0.04654,
+  "snow": 0.0
+ },
+ "reinstated_pixels_share_of_flagged_(3,8,9,10)": 0.22775741113035347,
+ "scenes_with_flagged_frac>0": 0.15865917028707727,
+ "scenes_where_reinstated_gt_5pct_of_window": 0.05358207683789079,
+ "ndvi_med_alt_minus_base": {
+  "median": 0.0,
+  "p5": -4.600000000000437e-05,
+  "p95": 0.0,
+  "mean_abs": 0.00034055705393009174
+ },
+ "valid_frac_alt_minus_base_median": 0.0,
+ "scenes_cloud_frac_gt_10pct": 8385,
+ "of_which_alt_valid_gt_0.5": 3366,
+ "continuity_25Jan2022": {
+  "Dec2021_vs_Feb2022": {
+   "b04_med": {
+    "median_before": 0.4692,
+    "median_after": 0.4584,
+    "median_paired_diff": -0.007299999999999973,
+    "n_sites": 20
+   },
+   "b08_med": {
+    "median_before": 0.5422,
+    "median_after": 0.5348,
+    "median_paired_diff": -0.00019999999999997797,
+    "n_sites": 20
+   },
+   "n_scenes": [
+    113,
+    136
+   ],
+   "frac_baseline_ge_04": [
+    1.0,
+    1.0
+   ],
+   "frac_offset_subtracted_by_us": [
+    0.0,
+    0.9044117647058824
+   ]
+  },
+  "ctl_Dec2022_vs_Feb2023": {
+   "b04_med": {
+    "median_before": 0.4644,
+    "median_after": 0.4576,
+    "median_paired_diff": -0.006799999999999973,
+    "n_sites": 20
+   },
+   "b08_med": {
+    "median_before": 0.5284,
+    "median_after": 0.5312,
+    "median_paired_diff": 0.0032999999999999696,
+    "n_sites": 20
+   },
+   "n_scenes": [
+    135,
+    124
+   ],
+   "frac_baseline_ge_04": [
+    1.0,
+    1.0
+   ],
+   "frac_offset_subtracted_by_us": [
+    0.0,
+    0.0
+   ]
+  },
+  "ctl_Dec2023_vs_Feb2024": {
+   "b04_med": {
+    "median_before": 0.4609,
+    "median_after": 0.4675,
+    "median_paired_diff": 0.008099999999999996,
+    "n_sites": 20
+   },
+   "b08_med": {
+    "median_before": 0.5288,
+    "median_after": 0.5255000000000001,
+    "median_paired_diff": -0.0010000000000000009,
+    "n_sites": 20
+   },
+   "n_scenes": [
+    139,
+    105
+   ],
+   "frac_baseline_ge_04": [
+    1.0,
+    1.0
+   ],
+   "frac_offset_subtracted_by_us": [
+    0.0,
+    0.0
+   ]
+  },
+  "ctl_Dec2020_vs_Feb2021": {
+   "b04_med": {
+    "median_before": 0.4642,
+    "median_after": 0.45809999999999995,
+    "median_paired_diff": -0.005599999999999994,
+    "n_sites": 20
+   },
+   "b08_med": {
+    "median_before": 0.5306,
+    "median_after": 0.5304,
+    "median_paired_diff": -0.00019999999999997797,
+    "n_sites": 20
+   },
+   "n_scenes": [
+    147,
+    113
+   ],
+   "frac_baseline_ge_04": [
+    1.0,
+    1.0
+   ],
+   "frac_offset_subtracted_by_us": [
+    0.0,
+    0.0
+   ]
+  },
+  "ctl_Dec2019_vs_Feb2020": {
+   "b04_med": {
+    "median_before": 0.46699999999999997,
+    "median_after": 0.46640000000000004,
+    "median_paired_diff": -0.00379999999999997,
+    "n_sites": 20
+   },
+   "b08_med": {
+    "median_before": 0.525,
+    "median_after": 0.5398000000000001,
+    "median_paired_diff": 0.006199999999999983,
+    "n_sites": 20
+   },
+   "n_scenes": [
+    150,
+    134
+   ],
+   "frac_baseline_ge_04": [
+    1.0,
+    1.0
+   ],
+   "frac_offset_subtracted_by_us": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "harmonisation_audit_rows": [
+  {
+   "bl": "00.01",
+   "src_applied": "0",
+   "off": "0",
+   "n": 2048,
+   "b04_med": 0.4588,
+   "b08_med": 0.5192
+  },
+  {
+   "bl": "02.11",
+   "src_applied": "0",
+   "off": "0",
+   "n": 388,
+   "b04_med": 0.4616,
+   "b08_med": 0.5204
+  },
+  {
+   "bl": "03.01",
+   "src_applied": "0",
+   "off": "0",
+   "n": 106,
+   "b04_med": 0.4554,
+   "b08_med": 0.5156
+  },
+  {
+   "bl": "04.00",
+   "src_applied": "0",
+   "off": "-1000",
+   "n": 260,
+   "b04_med": 0.4546,
+   "b08_med": 0.5312
+  },
+  {
+   "bl": "04.00",
+   "src_applied": "1",
+   "off": "0",
+   "n": 1070,
+   "b04_med": 0.4732,
+   "b08_med": 0.5396
+  },
+  {
+   "bl": "05.00",
+   "src_applied": "1",
+   "off": "0",
+   "n": 4941,
+   "b04_med": 0.4772,
+   "b08_med": 0.5448
+  },
+  {
+   "bl": "05.09",
+   "src_applied": "1",
+   "off": "0",
+   "n": 1545,
+   "b04_med": 0.4668,
+   "b08_med": 0.5308
+  },
+  {
+   "bl": "05.10",
+   "src_applied": "0",
+   "off": "0",
+   "n": 12,
+   "b04_med": 0.4952,
+   "b08_med": 0.5792
+  },
+  {
+   "bl": "05.10",
+   "src_applied": "1",
+   "off": "0",
+   "n": 884,
+   "b04_med": 0.4716,
+   "b08_med": 0.5372
+  },
+  {
+   "bl": "05.11",
+   "src_applied": "0",
+   "off": "0",
+   "n": 246,
+   "b04_med": 0.4652,
+   "b08_med": 0.5338
+  },
+  {
+   "bl": "05.11",
+   "src_applied": "1",
+   "off": "0",
+   "n": 2338,
+   "b04_med": 0.4716,
+   "b08_med": 0.5396
+  },
+  {
+   "bl": "05.12",
+   "src_applied": "0",
+   "off": "0",
+   "n": 9,
+   "b04_med": 0.4841,
+   "b08_med": 0.5469
+  },
+  {
+   "bl": "05.12",
+   "src_applied": "1",
+   "off": "0",
+   "n": 1064,
+   "b04_med": 0.4773,
+   "b08_med": 0.5464
+  },
+  {
+   "bl": "05.13",
+   "src_applied": "1",
+   "off": "0",
+   "n": 291,
+   "b04_med": 0.469,
+   "b08_med": 0.5337
+  }
+ ],
+ "n_scenes_offset_subtracted_by_us": 1017,
+ "least_vegetated_sites": [
+  "29",
+  "33",
+  "28",
+  "34",
+  "32",
+  "32+",
+  "35 + WaterWellRestStop",
+  "35 + hot spring filter1",
+  "35 + hot spring filter 2",
+  "hot spring",
+  "35",
+  "39",
+  "26",
+  "36",
+  "30",
+  "38",
+  "37",
+  "31",
+  "31urine",
+  "40"
+ ],
+ "weather_sites_unmatched": [],
+ "sites_without_weather": [
+  "water well",
+  "road",
+  "12.5+A",
+  "27+",
+  "31urine",
+  "32+",
+  "41+",
+  "47+",
+  "47+grass",
+  "48+",
+  "52AD",
+  "54F",
+  "35 + WaterWellRestStop",
+  "35 + hot spring filter1",
+  "35 + hot spring filter 2"
+ ],
+ "diagnostic": {
+  "rain_threshold_mm": 5.0,
+  "n_sites_with_weather_and_clear_scenes": 66,
+  "n_events": 313,
+  "n_events_usable": 313,
+  "clear_scene_definition": "valid_frac>=0.5 and finite NDVI (whole-window median)",
+  "dry_scene_definition": "clear scene with <2 mm rain in the preceding 60 days",
+  "n_dry_scenes": 15828,
+  "ndvi_sd_dry_pooled": 0.018492580774234848,
+  "ndvi_sd_dry_per_site_median": 0.010727051790481442,
+  "ndvi_sd_dry_per_site_p90": 0.013063301739045494,
+  "ndvi_successive_diff_robust_sd": 0.007249909471095208,
+  "ndvi_overall_median_dry": 0.0805125,
+  "events_d_median": {
+   "median": 0.0011405000000000026,
+   "mean": 0.0007266246006389769,
+   "p25": -0.005735000000000004,
+   "p75": 0.008792000000000001,
+   "frac_gt0": 0.5335463258785943
+  },
+  "events_d_max": {
+   "median": 0.019003999999999993,
+   "p25": 0.013786999999999994,
+   "p75": 0.025165000000000007,
+   "frac_gt0": 0.9616613418530351
+  },
+  "placebo_n": 1980,
+  "placebo_d_median": {
+   "median": 0.001305500000000001,
+   "p25": -0.004674749999999998,
+   "p75": 0.008354124999999994,
+   "frac_gt0": 0.5510101010101011
+  },
+  "placebo_d_max": {
+   "median": 0.015894500000000006,
+   "p25": 0.009642875000000002,
+   "p75": 0.022396749999999986,
+   "frac_gt0": 0.9454545454545454
+  },
+  "spearman_depth_vs_d_max": [
+   -0.03627480903555329,
+   0.5225564567298484
+  ],
+  "spearman_depth_vs_d_median": [
+   -0.2726029861881959,
+   9.751320430887693e-07
+  ],
+  "depth_5_10": {
+   "n": 168,
+   "d_median_median": 0.0035282499999999967,
+   "d_max_median": 0.018405999999999992
+  },
+  "depth_10_20": {
+   "n": 86,
+   "d_median_median": 0.003453500000000005,
+   "d_max_median": 0.0209595
+  },
+  "depth_20_inf": {
+   "n": 59,
+   "d_median_median": -0.008689000000000002,
+   "d_max_median": 0.016752500000000003
+  }
+ },
+ "figure_sites": {
+  "highest_p90": [
+   "54",
+   "55",
+   "53"
+  ],
+  "typical": [
+   "45",
+   "18",
+   "12"
+  ],
+  "median_site_p90": 0.08267
+ }
+}

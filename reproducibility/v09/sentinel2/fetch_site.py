@@ -4,9 +4,10 @@ usage: fetch_site.py SITE [--force] [--end YYYY-MM-DD] [--max-items N]
 
 Design (see README): Earth Search STAC v1, collection sentinel-2-l2a; 10 m UTM grid of the
 site's own UTM zone; reflectance bilinear to 10 m, SCL nearest; BOA offset (-1000 DN) of
-processing baseline >= 04.00 subtracted so that all values follow the pre-04.00 convention.
-Duplicate (tile, date) versions: highest processing baseline kept. Tiles of one UTC date are
-mosaicked (first valid pixel in baseline-descending order).
+processing baseline >= 04.00 subtracted (only where Earth Search has not already applied it, see
+boa_offsets) so that all values follow the pre-04.00 convention. Duplicate (tile, date) versions: highest
+processing baseline kept. Tiles of one UTC date are mosaicked: baseline-descending, further tiles only fill
+pixels the earlier ones leave uncovered.
 """
 import os, sys, json, time, shutil, argparse, datetime as dt, logging, random
 import numpy as np
@@ -30,12 +31,12 @@ def retry(fn, tries=6, base=5.0, what=""):
             time.sleep(wait)
 
 
-def search(lon, lat, bbox_ll, end):
+def search(lon, lat, bbox_ll, end, start=START):
     from pystac_client import Client
     from pystac_client.stac_api_io import StacApiIO
     items = {}
-    for year in range(int(START[:4]), int(end[:4]) + 1):
-        a = f"{year}-01-01T00:00:00Z"
+    for year in range(int(start[:4]), int(end[:4]) + 1):
+        a = f"{max(start, f'{year}-01-01')}T00:00:00Z"
         b = f"{min(end, f'{year}-12-31')}T23:59:59Z"
 
         def go():
@@ -62,17 +63,28 @@ def dedup_items(items):
 
 
 def boa_offsets(it):
-    """DN offset per band from raster:bands (e.g. -0.1/0.0001 = -1000). Falls back to baseline rule."""
-    out = {}
+    """DN offset to ADD per band so that all items follow the pre-04.00 convention (reflectance = DN/10000).
+
+    Earth Search items carry raster:bands offset -0.1 for baseline >= 04.00, but `earthsearch:boa_offset_applied`
+    says whether the COG values were already shifted back to the old convention:
+      * True  -> already harmonised, nothing to do (all 05.00 reprocessed scenes and most later ones). Subtracting
+                 again would double-count (checked: S2B_38QMG_20211226 _0 03.01 median red DN 3786 vs _1 05.00 4016).
+      * False and baseline 04.xx -> raw ESA values, subtract 1000 (checked: such items show median red DN ~4900 against
+                 ~3750 for harmonised neighbours at the same site).
+      * False and baseline >= 05 (a handful of reprocessed items, mostly 05.10/05.11) -> NOT subtracted: for
+                 S2B_39QUC_20220320_1 the raw red DN (4940) is only 5% above the harmonised 04.00 version of the
+                 same acquisition (4704), so the values are in the old convention although the flag says otherwise.
+                 Their ids are in the per-scene table (boa_applied_by_source=0, boa_offsets_dn=0, baseline >= 05).
+    """
+    applied = bool(it.properties.get("earthsearch:boa_offset_applied", False))
     bl = float(it.properties.get("s2:processing_baseline", "0") or 0)
+    sub = (not applied) and 4.0 <= bl < 5.0
+    out = {}
     for k in list(BANDS):
         rb = (it.assets[k].extra_fields.get("raster:bands") or [{}])[0]
         off, sc = rb.get("offset"), rb.get("scale", 1e-4)
-        if off is None:
-            out[k] = -1000 if bl >= 4.0 else 0
-        else:
-            out[k] = int(round(off / sc))
-    return out
+        out[k] = (int(round(off / sc)) if off is not None else -1000) if sub else 0
+    return out, applied
 
 
 def load_one(it, geobox):
@@ -90,6 +102,7 @@ def main():
     ap.add_argument("site", type=int)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--end", default=dt.date.today().isoformat())
+    ap.add_argument("--start", default=START)
     ap.add_argument("--max-items", type=int, default=0)
     ap.add_argument("--batch", type=int, default=60)
     a = ap.parse_args()
@@ -117,7 +130,7 @@ def main():
     log.info("site %d lon %.5f lat %.5f epsg %d window %s", a.site, s["lon"], s["lat"], epsg, (x0, y0, x1, y1))
 
     t0 = time.time()
-    found = search(s["lon"], s["lat"], bbox_ll, a.end)
+    found = search(s["lon"], s["lat"], bbox_ll, a.end, a.start)
     items, n_dup = dedup_items(found)
     items.sort(key=lambda i: (i.datetime, i.id))
     if a.max_items:
@@ -125,57 +138,68 @@ def main():
     log.info("found %d items, %d superseded duplicates removed, loading %d", len(found), n_dup, len(items))
 
     names = list(BANDS.values())
-    recs, arrs = [], {n: [] for n in names + ["scl"]}
+    by_date = {}
+    for it in items:
+        by_date.setdefault(it.datetime.date(), []).append(it)
+    for d in by_date:   # highest processing baseline first; later tiles only fill uncovered pixels
+        by_date[d].sort(key=lambda i: (-float(i.properties.get("s2:processing_baseline", "0") or 0),
+                                        -int(i.properties.get("s2:sequence", 0) or 0), i.id))
     n_clip = 0
-    for i in range(0, len(items), a.batch):
-        part = items[i:i + a.batch]
-        from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(12) as ex:
-            res = list(ex.map(lambda it: retry(lambda: load_one(it, gb), what=it.id), part))
-        for it, ds in zip(part, res):
-            off = boa_offsets(it)
-            rec = dict(id=it.id, date=it.datetime.date(), dt=it.datetime.replace(tzinfo=None),
-                       tile=it.properties.get("grid:code", ""), baseline=it.properties.get("s2:processing_baseline", ""),
-                       offset=off["red"], collection=COLLECTION)
-            d = {}
-            for k, n in BANDS.items():
-                dn = ds[k].astype(np.int32)
-                v = dn != 0
-                h = np.where(v, np.maximum(dn + off[k], 1), 0)
-                n_clip += int((h > 32767).sum())
-                d[n] = np.minimum(h, 32767).astype(np.int16)
-            d["scl"] = ds["scl"].astype(np.uint8)
-            recs.append(rec)
-            for n in d:
-                arrs[n].append(d[n])
-        log.info("loaded %d/%d (%.0fs)", min(i + a.batch, len(items)), len(items), time.time() - t0)
 
-    # mosaic per UTC date
-    order = sorted(range(len(recs)), key=lambda k: (recs[k]["date"], -float(recs[k]["baseline"] or 0), recs[k]["id"]))
-    groups = {}
-    for k in order:
-        groups.setdefault(recs[k]["date"], []).append(k)
+    def harmonise(it, raw):
+        off, applied = boa_offsets(it)
+        d, clip = {}, 0
+        for k, n in BANDS.items():
+            dn = raw[k].astype(np.int32)
+            h = np.where(dn != 0, np.maximum(dn + off[k], 1), 0)
+            clip += int((h > 32767).sum())
+            d[n] = np.minimum(h, 32767).astype(np.int16)
+        d["scl"] = raw["scl"].astype(np.uint8)
+        return d, off["red"], applied, clip
+
+    def do_date(day):
+        cur, used = None, []
+        clip = 0
+        for it in by_date[day]:
+            d, off, applied, c = retry(lambda: harmonise(it, load_one(it, gb)), what=it.id)
+            clip += c
+            used.append((it, off, applied))
+            if cur is None:
+                cur = d
+            else:
+                fill = (cur["scl"] == 0) & (cur["b04"] == 0)
+                for n in cur:
+                    cur[n] = np.where(fill, d[n], cur[n])
+            if not ((cur["scl"] == 0) & (cur["b04"] == 0)).any():
+                break    # window fully covered
+        return day, cur, used, clip
+
+    from concurrent.futures import ThreadPoolExecutor
+    days = sorted(by_date)
+    results = {}
+    with ThreadPoolExecutor(12) as ex:
+        for i in range(0, len(days), 120):
+            for day, cur, used, clip in ex.map(do_date, days[i:i + 120]):
+                results[day] = (cur, used); n_clip += clip
+            log.info("loaded %d/%d dates (%.0fs)", min(i + 120, len(days)), len(days), time.time() - t0)
+
     dates, out = [], {n: [] for n in names + ["scl"]}
-    meta = {"ids": [], "tiles": [], "baselines": [], "offsets": [], "n_items": [], "dt": []}
+    meta = {"ids": [], "tiles": [], "baselines": [], "offsets": [], "applied": [], "n_items": []}
     n_empty = 0
-    for d, ks in groups.items():
-        cur = {n: arrs[n][ks[0]].copy() for n in out}
-        for k in ks[1:]:
-            fill = (cur["scl"] == 0) & (cur["b04"] == 0)
-            if fill.any():
-                for n in out:
-                    cur[n] = np.where(fill, arrs[n][k], cur[n])
+    for day in days:
+        cur, used = results[day]
         if not ((cur["scl"] != 0) | (cur["b04"] != 0)).any():
             n_empty += 1
             continue
-        dates.append(np.datetime64(recs[ks[0]]["dt"].replace(microsecond=0), "s"))
+        dates.append(np.datetime64(used[0][0].datetime.replace(tzinfo=None, microsecond=0), "s"))
         for n in out:
             out[n].append(cur[n])
-        meta["ids"].append(",".join(recs[k]["id"] for k in ks))
-        meta["tiles"].append(",".join(recs[k]["tile"] for k in ks))
-        meta["baselines"].append(",".join(recs[k]["baseline"] for k in ks))
-        meta["offsets"].append(",".join(str(recs[k]["offset"]) for k in ks))
-        meta["n_items"].append(len(ks))
+        meta["ids"].append(",".join(u[0].id for u in used))
+        meta["tiles"].append(",".join(u[0].properties.get("grid:code", "") for u in used))
+        meta["baselines"].append(",".join(u[0].properties.get("s2:processing_baseline", "") for u in used))
+        meta["offsets"].append(",".join(str(u[1]) for u in used))
+        meta["applied"].append(",".join(str(int(u[2])) for u in used))
+        meta["n_items"].append(len(used))
     log.info("%d dates with data, %d all-nodata dates dropped, %d values clipped at int16 max", len(dates), n_empty, n_clip)
     if not dates:
         raise SystemExit("no data")
@@ -186,12 +210,12 @@ def main():
     ds = xr.Dataset(data, coords=dict(time=np.array(dates, dtype="datetime64[ns]"), y=ys, x=xs,
                                       item_ids=("time", np.array(meta["ids"])), tiles=("time", np.array(meta["tiles"])),
                                       baselines=("time", np.array(meta["baselines"])),
-                                      boa_offsets_dn=("time", np.array(meta["offsets"])),
+                                      boa_offsets_dn=("time", np.array(meta["offsets"])), boa_offset_already_applied_by_source=("time", np.array(meta["applied"])),
                                       n_items=("time", np.array(meta["n_items"], dtype=np.int16))))
     ds.attrs.update(site_index=a.site, site_label=s["label"], lon=s["lon"], lat=s["lat"], crs=f"EPSG:{epsg}",
                     transform=[RES, 0.0, float(x0), 0.0, -RES, float(y1)], bbox_xyxy=[x0, y0, x1, y1],
                     collection=COLLECTION, source=STAC_URL,
-                    harmonisation="DN + raster:bands offset/scale (-1000 for baseline>=04.00), valid pixels clipped to >=1, nodata=0; int16 = reflectance*10000",
+                    harmonisation="-1000 DN BOA offset subtracted only for baseline 04.xx items whose COG still holds raw ESA values (earthsearch:boa_offset_applied false); see boa_offsets(); valid pixels clipped to >=1, nodata=0; int16 = reflectance*10000",
                     resampling="reflectance bilinear 20->10 m; SCL nearest", scl_classes="0 nodata,1 saturated,2 dark,3 shadow,4 veg,5 notveg,6 water,7 unclassified,8 cloud med,9 cloud high,10 cirrus,11 snow",
                     n_superseded_duplicates_removed=n_dup, n_allnodata_dates_dropped=n_empty, built_utc=dt.datetime.utcnow().isoformat())
     from zarr.codecs import BloscCodec
