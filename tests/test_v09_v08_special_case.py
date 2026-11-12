@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from eq_biodt.v03.uq_inputs import release_constant_values
+
 from eq_biodt.v03.questions import QUESTIONS_V08 as QUESTIONS, evaluate
 from eq_biodt.v03.uq import design, inputs_for_spec, task_seed
 
@@ -32,7 +34,7 @@ def test_v08_central_values_reproduced(slug):
     for sl, sid, i, spec, old in _levels():
         if sl != slug:
             continue
-        new = evaluate(spec, closure="mag_only")
+        new = evaluate(spec, constants=release_constant_values("0.8") or None, closure="mag_only")   # 0.8 constant values
         assert new["__refused__"] == old["central_refused"]
         assert sorted(new["__deduced__"]) == sorted(old["central_deduced"])
         for k, v in old["central"].items():
