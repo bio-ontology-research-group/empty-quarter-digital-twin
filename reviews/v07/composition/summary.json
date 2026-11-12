@@ -132,12 +132,12 @@
       "deduced_nulls": 0,
       "headline": {
         "detail": "baseline has one rain day (12 mm) in 14",
-        "high": 24.7016,
+        "high": 18.7814,
         "label": "H2 uptake change, full-intensity seeding (+10 % rain on rain days)",
         "low": 0.0,
         "provenance": "twin",
         "unit": "% of baseline H2 uptake",
-        "value": 12.6874
+        "value": 6.42502
       },
       "id": "cloud_seeding",
       "n": 9,
@@ -194,5 +194,5 @@
     }
   ],
   "note": "One row per experiment. Provenance 'twin' = process model; 'external:<id>' = another published model; 'deduced' = ontology.",
-  "registry_sha256": "d3ffce8f565b35c6b166557cceabcc3332b6a92321f4a2f8a71a54b82ccc0578"
+  "registry_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350"
 }

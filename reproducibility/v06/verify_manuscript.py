@@ -1472,7 +1472,8 @@ def table_checks(d):
     out += 1
     if len(const_rows) != len(d.v7_reg):
         bad.append(f"v08_constants_rows.tex has {len(const_rows)} rows, composition_constants.json has {len(d.v7_reg)}")
-    status_text = {"verified_in_source": "verified in source", "modeller_assumption": "modeller assumption", "source_not_checked": "source not checked"}
+    status_text = {"verified_in_source": "verified in source", "modeller_assumption": "modeller assumption", "source_not_checked": "source not checked",
+                   "literature_bounded_assumption": "bounded by literature"}
     for idx, (r, c) in enumerate(zip(const_rows, d.v7_reg.values()), start=1):
         cmp(f"constants row {c['id']} n", r[0], idx)
         for tag, lit, val in zip(("value", "low", "high"), r[2].replace("[", ",").replace("]", "").split(","), (c["value"], c["low"], c["high"])):

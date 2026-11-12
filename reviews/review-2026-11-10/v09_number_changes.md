@@ -6,194 +6,199 @@ regeneration. The v0.9 macros keep the v0.8 names and live in `paper/tables/v09_
 Direction values are shares of model runs under the sampled assumptions; the primary v0.9 answer is the
 joint analysis (process parameters and scenario settings, observed event depths).
 
-## Macros of v08_numbers.tex (237 changed, 2 without a v0.9 value)
+## Macros of v08_numbers.tex (246 changed, 2 without a v0.9 value)
 
 | Macro | v0.8.3 | v0.9 | Meaning |
 |---|---|---|---|
 | `\QAddingFivePctHigh` | 3.1 | 4.6 |  |
 | `\QAddingFivePctLow` | 2.7 | 2.8 |  |
 | `\QAddingFivePctMedian` | 2.7 | 3.5 |  |
-| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.68 |  |
-| `\QAddingOnePctHigh` | 0.63 | 0.93 |  |
-| `\QAddingOnePctLow` | 0.55 | 0.57 |  |
+| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.70 |  |
+| `\QAddingOnePctHigh` | 0.63 | 0.94 |  |
+| `\QAddingOnePctLow` | 0.55 | 0.56 |  |
 | `\QAddingOnePctMedian` | 0.55 | 0.70 |  |
 | `\QAddingOnePctRef` | 0.55 | 0.56 |  |
-| `\QAddingOnePctSTOne` | 0.91 | 0.54 |  |
-| `\QAddingOnePctSTTwo` | 0.08 | 0.28 |  |
-| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.82 |  |
-| `\QAirHtwoDoubleSTOne` | 0.88 | 0.77 |  |
-| `\QAirHtwoDoubleSTTwo` | 0.13 | 0.16 |  |
-| `\QAlfalfaModelAPctMedian` | 32 | 31.9 |  |
-| `\QAlfalfaModelBPctMedian` | 101 | 66.5 |  |
-| `\QAlfalfaVerifiedGroupST` | 0.96 | 0.98 |  |
-| `\QAlfalfaVerifiedGroupSTPct` | 96.1 | 97.8 |  |
+| `\QAddingOnePctSTOne` | 0.91 | 0.48 |  |
+| `\QAddingOnePctSTTwo` | 0.08 | 0.24 |  |
+| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.72 |  |
+| `\QAirHtwoDoubleSTOne` | 0.88 | 0.63 |  |
+| `\QAirHtwoDoubleSTTwo` | 0.13 | 0.15 |  |
+| `\QAlfalfaModelAPctMedian` | 32 | 32.2 |  |
+| `\QAlfalfaModelBPctMedian` | 101 | 67.1 |  |
+| `\QAlfalfaSaHigh` | 0.931 | 0.932 |  |
+| `\QAlfalfaSaMedian` | 0.911 | 0.910 |  |
+| `\QAlfalfaSaPctHigh` | 93.1 | 93.2 |  |
+| `\QAlfalfaSaPctMedian` | 91.1 | 91 |  |
+| `\QAlfalfaVerifiedGroupST` | 0.96 | 1.00 |  |
+| `\QAlfalfaVerifiedGroupSTPct` | 96.1 | 100 |  |
 | `\QBaseHtwoHigh` | 4{,}670 | 1{,}140 |  |
-| `\QBaseHtwoLow` | 121 | 9.15 |  |
-| `\QBaseHtwoMedian` | 926 | 129 |  |
+| `\QBaseHtwoLow` | 121 | 9.61 |  |
+| `\QBaseHtwoMedian` | 926 | 133 |  |
 | `\QBaseHtwoRef` | 1{,}102 | 1{,}128 |  |
-| `\QBaseHtwoSTb` | 0.13 | 0.08 |  |
-| `\QBaseHtwoSTkHtwo` | 0.86 | 0.69 |  |
-| `\QBiocharFiveGroupSTAssum` | 0.96 | 0.32 |  |
-| `\QBiocharFiveHigh` | 4.1 | 3.0 |  |
-| `\QBiocharFiveLow` | -12.8 | -21 |  |
-| `\QBiocharFiveMedian` | -2.0 | -6.3 |  |
-| `\QBiocharFivePneg` | 70.2 | 89.0 |  |
-| `\QBiocharFivePpos` | 29.8 | 11.0 |  |
+| `\QBaseHtwoSTb` | 0.13 | 0.06 |  |
+| `\QBaseHtwoSTkHtwo` | 0.86 | 0.74 |  |
+| `\QBiocharFiveGroupSTAssum` | 0.96 | 0.30 |  |
+| `\QBiocharFiveHigh` | 4.1 | 2.6 |  |
+| `\QBiocharFiveLow` | -12.8 | -20.6 |  |
+| `\QBiocharFiveMedian` | -2.0 | -6.4 |  |
+| `\QBiocharFivePneg` | 70.2 | 88.2 |  |
+| `\QBiocharFivePpos` | 29.8 | 11.8 |  |
 | `\QBiocharFiveRef` | -2.3 | -2.6 |  |
-| `\QBiocharFiveSTOne` | 0.42 | 0.52 |  |
-| `\QBiocharFiveSTTwo` | 0.27 | 0.28 |  |
-| `\QBiocharOneHigh` | 0.87 | 0.53 |  |
+| `\QBiocharFiveSTOne` | 0.42 | 0.56 |  |
+| `\QBiocharOneHigh` | 0.87 | 0.59 |  |
 | `\QBiocharOneLow` | -2.5 | -4.8 |  |
 | `\QBiocharOneMedian` | -0.35 | -1.3 |  |
-| `\QBiocharOnePneg` | 67.1 | 87.6 |  |
-| `\QBiocharOnePpos` | 32.9 | 12.4 |  |
+| `\QBiocharOnePneg` | 67.1 | 88.1 |  |
+| `\QBiocharOnePpos` | 32.9 | 11.9 |  |
 | `\QBiocharOneRef` | -0.37 | -0.45 |  |
-| `\QBiocharTwoHigh` | 1.8 | 1.2 |  |
-| `\QBiocharTwoLow` | -5.3 | -9.2 |  |
+| `\QBiocharTwoHigh` | 1.8 | 1.0 |  |
+| `\QBiocharTwoLow` | -5.3 | -9.4 |  |
 | `\QBiocharTwoMedian` | -0.76 | -2.6 |  |
-| `\QBiocharTwoPneg` | 68.8 | 88.5 |  |
-| `\QBiocharTwoPpos` | 31.2 | 11.5 |  |
+| `\QBiocharTwoPneg` | 68.8 | 87.9 |  |
+| `\QBiocharTwoPpos` | 31.2 | 12.1 |  |
 | `\QBiocharTwoRef` | -0.78 | -0.94 |  |
-| `\QCarbonBoundGroupSTAssum` | 0.96 | 0.80 |  |
-| `\QCarbonBoundHigh` | 0.27 | 0.061 |  |
-| `\QCarbonBoundLow` | 0.0062 | 0.00054 |  |
-| `\QCarbonBoundMedian` | 0.050 | 0.0067 |  |
-| `\QCarbonBoundPctTen` | 0.50 | 0.067 |  |
+| `\QCarbonBoundGroupSTAssum` | 0.96 | 0.91 |  |
+| `\QCarbonBoundHigh` | 0.27 | 0.066 |  |
+| `\QCarbonBoundLow` | 0.0062 | 0.00047 |  |
+| `\QCarbonBoundMedian` | 0.050 | 0.0070 |  |
+| `\QCarbonBoundPctTen` | 0.50 | 0.070 |  |
 | `\QCarbonBoundRef` | 0.058 | 0.059 |  |
 | `\QCarbonBoundRefPctTen` | 0.58 | 0.59 |  |
-| `\QCarbonBoundSTOne` | 0.83 | 0.67 |  |
+| `\QCarbonBoundSTOne` | 0.83 | 0.79 |  |
 | `\QCarbonBoundSTTwo` | 0.13 | 0.18 |  |
-| `\QCloudFiveHigh` | 15.7 | 9.1 |  |
-| `\QCloudFiveLow` | 2.0 | 0.73 |  |
-| `\QCloudFiveMedian` | 6.5 | 3.4 |  |
-| `\QCloudFivePneg` | 0.0 | 0.05 |  |
-| `\QCloudFivePpos` | 100.0 | 99.95 |  |
-| `\QCloudFiveRef` | 6.4 | 6.2 |  |
-| `\QCloudTenGroupSTAssum` | 0.98 | 0.66 |  |
-| `\QCloudTenHigh` | 31.2 | 17.2 |  |
-| `\QCloudTenLow` | 3.6 | 1.4 |  |
-| `\QCloudTenMedian` | 12.8 | 6.6 |  |
-| `\QCloudTenRef` | 12.7 | 12.3 |  |
-| `\QCloudTenSTOne` | 0.43 | 0.45 |  |
+| `\QCloudFiveHigh` | 15.7 | 6.3 |  |
+| `\QCloudFiveLow` | 2.0 | 0.43 |  |
+| `\QCloudFiveMedian` | 6.5 | 2.2 |  |
+| `\QCloudFiveRef` | 6.4 | 3.1 |  |
+| `\QCloudTenGroupSTAssum` | 0.98 | 0.20 |  |
+| `\QCloudTenHigh` | 31.2 | 12.7 |  |
+| `\QCloudTenLow` | 3.6 | 0.84 |  |
+| `\QCloudTenMedian` | 12.8 | 4.3 |  |
+| `\QCloudTenRef` | 12.7 | 6.2 |  |
+| `\QCloudTenSTOne` | 0.43 | 0.51 |  |
 | `\QCloudTenSTTwo` | 0.29 | 0.32 |  |
-| `\QCloudTwentyHigh` | 64.7 | 36.5 |  |
-| `\QCloudTwentyLow` | 5.5 | 2.7 |  |
-| `\QCloudTwentyMedian` | 22.9 | 12.9 |  |
+| `\QCloudTwentyHigh` | 64.7 | 25.5 |  |
+| `\QCloudTwentyLow` | 5.5 | 1.6 |  |
+| `\QCloudTwentyMedian` | 22.9 | 8.5 |  |
 | `\QCloudTwentyPneg` | 0.7 | 0.0 |  |
 | `\QCloudTwentyPpos` | 99.3 | 100.0 |  |
-| `\QCloudTwentyRef` | 24.7 | 23.4 |  |
-| `\QCompactionDirectHigh` | 39.7 | 497 |  |
-| `\QCompactionDirectLow` | -19.2 | -4.2 |  |
-| `\QCompactionDirectMedian` | -0.18 | 65.9 |  |
-| `\QCompactionDirectPneg` | 50.6 | 6.4 |  |
-| `\QCompactionDirectPpos` | 49.4 | 93.6 |  |
+| `\QCloudTwentyRef` | 24.7 | 12.3 |  |
+| `\QCompactionDirectHigh` | 39.7 | 518 |  |
+| `\QCompactionDirectLow` | -19.2 | -4.0 |  |
+| `\QCompactionDirectMedian` | -0.18 | 63.7 |  |
+| `\QCompactionDirectPneg` | 50.6 | 6.3 |  |
+| `\QCompactionDirectPpos` | 49.4 | 93.7 |  |
 | `\QCompactionDirectRef` | -2.1 | 0.50 |  |
-| `\QCompactionFiftyGroupSTAssum` | 0.99 | 0.53 |  |
-| `\QCompactionFiftyHigh` | 40.3 | 463 |  |
-| `\QCompactionFiftyLow` | -19 | -4.2 |  |
-| `\QCompactionFiftyMedian` | 0.21 | 51.5 |  |
-| `\QCompactionFiftyPneg` | 49.3 | 7.3 |  |
-| `\QCompactionFiftyPpos` | 50.7 | 92.7 |  |
+| `\QCompactionFiftyGroupSTAssum` | 0.99 | 0.72 |  |
+| `\QCompactionFiftyHigh` | 40.3 | 447 |  |
+| `\QCompactionFiftyLow` | -19 | -5.0 |  |
+| `\QCompactionFiftyMedian` | 0.21 | 53.4 |  |
+| `\QCompactionFiftyPneg` | 49.3 | 8.0 |  |
+| `\QCompactionFiftyPpos` | 50.7 | 92.0 |  |
 | `\QCompactionFiftyRef` | -1.5 | 0.91 |  |
 | `\QCompactionFiftySTOne` | 0.36 | 0.59 |  |
-| `\QCompactionFiftySTTwo` | 0.34 | 0.28 |  |
-| `\QCompactionOneHigh` | 6.7 | 13.8 |  |
+| `\QCompactionFiftySTTwo` | 0.34 | 0.41 |  |
+| `\QCompactionOneHigh` | 6.7 | 13.3 |  |
 | `\QCompactionOneLow` | -2.4 | -1.4 |  |
 | `\QCompactionOneMedian` | 0.69 | 3.6 |  |
-| `\QCompactionOnePneg` | 36.0 | 12.8 |  |
-| `\QCompactionOnePpos` | 64.0 | 87.2 |  |
+| `\QCompactionOnePneg` | 36.0 | 12.0 |  |
+| `\QCompactionOnePpos` | 64.0 | 88.0 |  |
 | `\QCompactionOneRef` | 0.80 | 1.1 |  |
-| `\QCompactionTenHigh` | 31.3 | 265 |  |
-| `\QCompactionTenLow` | -15 | -6.3 |  |
-| `\QCompactionTenMedian` | 1.9 | 29.8 |  |
-| `\QCompactionTenPneg` | 44.1 | 9.8 |  |
-| `\QCompactionTenPpos` | 55.9 | 90.2 |  |
+| `\QCompactionTenHigh` | 31.3 | 272 |  |
+| `\QCompactionTenLow` | -15 | -6.2 |  |
+| `\QCompactionTenMedian` | 1.9 | 29.7 |  |
+| `\QCompactionTenPneg` | 44.1 | 9.7 |  |
+| `\QCompactionTenPpos` | 55.9 | 90.3 |  |
 | `\QCompactionTenRef` | -0.31 | 1.6 |  |
-| `\QDripDailyHigh` | 136 | 3{,}400 |  |
-| `\QDripDailyLow` | -72.6 | 180 |  |
-| `\QDripDailyMedian` | -28.9 | 888 |  |
-| `\QDripDailyPneg` | 71.2 | 0.2 |  |
-| `\QDripDailyPpos` | 28.8 | 99.8 |  |
+| `\QDripDailyHigh` | 136 | 3{,}600 |  |
+| `\QDripDailyLow` | -72.6 | 196 |  |
+| `\QDripDailyMedian` | -28.9 | 868 |  |
+| `\QDripDailyPneg` | 71.2 | 0.1 |  |
+| `\QDripDailyPpos` | 28.8 | 99.9 |  |
 | `\QDripDailyRef` | -38.4 | -39.8 |  |
-| `\QDripTenDayGroupSTAssum` | 0.98 | 0.53 |  |
-| `\QDripTenDayHigh` | 175 | 2{,}020 |  |
-| `\QDripTenDayLow` | -47.9 | 87.1 |  |
-| `\QDripTenDayMedian` | 2.5 | 404 |  |
+| `\QDripTenDayGroupSTAssum` | 0.98 | 0.62 |  |
+| `\QDripTenDayHigh` | 175 | 1{,}880 |  |
+| `\QDripTenDayLow` | -47.9 | 90.8 |  |
+| `\QDripTenDayMedian` | 2.5 | 416 |  |
 | `\QDripTenDayPneg` | 48.0 | 0.0 |  |
 | `\QDripTenDayPpos` | 52.0 | 100.0 |  |
 | `\QDripTenDayRef` | -5.5 | -7.7 |  |
-| `\QDripTenDaySTOne` | 0.61 | 0.59 |  |
-| `\QDripTenDaySTTwo` | 0.40 | 0.47 |  |
-| `\QDripThreeDayHigh` | 129 | 3{,}640 |  |
-| `\QDripThreeDayLow` | -68.3 | 204 |  |
-| `\QDripThreeDayMedian` | -26.6 | 826 |  |
-| `\QDripThreeDayPneg` | 69.8 | 0.1 |  |
-| `\QDripThreeDayPpos` | 30.2 | 99.9 |  |
+| `\QDripTenDaySTOne` | 0.61 | 0.72 |  |
+| `\QDripTenDaySTTwo` | 0.40 | 0.45 |  |
+| `\QDripThreeDayHigh` | 129 | 3{,}830 |  |
+| `\QDripThreeDayLow` | -68.3 | 193 |  |
+| `\QDripThreeDayMedian` | -26.6 | 831 |  |
+| `\QDripThreeDayPneg` | 69.8 | 0.05 |  |
+| `\QDripThreeDayPpos` | 30.2 | 99.95 |  |
 | `\QDripThreeDayRef` | -37.3 | -38.7 |  |
-| `\QHotterFourGroupSTAssum` | 0.85 | 0.72 |  |
-| `\QHotterFourHigh` | 9.97 | 19.8 |  |
-| `\QHotterFourLow` | -13.2 | -10 |  |
-| `\QHotterFourMedian` | -2.6 | 3.3 |  |
-| `\QHotterFourPneg` | 63.3 | 37.0 |  |
-| `\QHotterFourPpos` | 36.7 | 63.0 |  |
+| `\QHotterFourGroupSTAssum` | 0.85 | 0.71 |  |
+| `\QHotterFourHigh` | 9.97 | 27.8 |  |
+| `\QHotterFourLow` | -13.2 | -86.8 |  |
+| `\QHotterFourMedian` | -2.6 | 7.3 |  |
+| `\QHotterFourPneg` | 63.3 | 29.0 |  |
+| `\QHotterFourPpos` | 36.7 | 71.0 |  |
 | `\QHotterFourRef` | 7.2 | 7.6 |  |
-| `\QHotterFourSTOne` | 0.75 | 0.63 |  |
-| `\QHotterFourSTTwo` | 0.15 | 0.14 |  |
-| `\QHotterSoilFourHigh` | 26.3 | 28 |  |
-| `\QHotterSoilFourLow` | 1.5 | 1.8 |  |
-| `\QHotterSoilFourMedian` | 13.2 | 15 |  |
+| `\QHotterFourSTOne` | 0.75 | 0.70 |  |
+| `\QHotterFourSTTwo` | 0.15 | 0.60 |  |
+| `\QHotterSoilFourHigh` | 26.3 | 36.3 |  |
+| `\QHotterSoilFourLow` | 1.5 | -78.5 |  |
+| `\QHotterSoilFourMedian` | 13.2 | 19.4 |  |
+| `\QHotterSoilFourPneg` | 0.0 | 16.6 |  |
+| `\QHotterSoilFourPpos` | 100.0 | 83.4 |  |
 | `\QHotterSoilFourRef` | 24.3 | 24.4 |  |
-| `\QHotterSoilTenHigh` | 77.8 | 83.6 |  |
-| `\QHotterSoilTenLow` | 3.8 | 4.5 |  |
-| `\QHotterSoilTenMedian` | 35.5 | 41.3 |  |
-| `\QHotterSoilTenRef` | 69.1 | 69.6 |  |
-| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.80 |  |
-| `\QMissingCOOpenHigh` | 501 | 143 |  |
-| `\QMissingCOOpenLow` | 21.1 | 1.85 |  |
-| `\QMissingCOOpenMedian` | 126 | 20.1 |  |
+| `\QHotterSoilTenHigh` | 77.8 | 111 |  |
+| `\QHotterSoilTenLow` | 3.8 | -99.7 |  |
+| `\QHotterSoilTenMedian` | 35.5 | 47.1 |  |
+| `\QHotterSoilTenPneg` | 0.0 | 25.9 |  |
+| `\QHotterSoilTenPpos` | 100.0 | 74.1 |  |
+| `\QHotterSoilTenRef` | 69.1 | 69.5 |  |
+| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.71 |  |
+| `\QMissingCOOpenHigh` | 501 | 163 |  |
+| `\QMissingCOOpenLow` | 21.1 | 1.60 |  |
+| `\QMissingCOOpenMedian` | 126 | 20.6 |  |
 | `\QMissingCOOpenRef` | 144 | 149 |  |
-| `\QMissingCOOpenSTOne` | 0.84 | 0.71 |  |
-| `\QMissingCOOpenSTTwo` | 0.14 | 0.16 |  |
-| `\QMulchFullGroupSTAssum` | 0.98 | 0.49 |  |
+| `\QMissingCOOpenSTOne` | 0.84 | 0.64 |  |
+| `\QMissingCOOpenSTTwo` | 0.14 | 0.15 |  |
+| `\QMulchFullGroupSTAssum` | 0.98 | 0.48 |  |
 | `\QMulchFullHigh` | 91.8 | 109 |  |
-| `\QMulchFullLow` | 11.2 | 16.8 |  |
-| `\QMulchFullMedian` | 50.1 | 63 |  |
+| `\QMulchFullLow` | 11.2 | 16.6 |  |
+| `\QMulchFullMedian` | 50.1 | 62.9 |  |
 | `\QMulchFullPneg` | 0.9 | 0.0 |  |
 | `\QMulchFullPpos` | 99.1 | 100.0 |  |
 | `\QMulchFullRef` | 50.1 | 46.8 |  |
-| `\QMulchFullSTOne` | 0.59 | 0.37 |  |
+| `\QMulchFullSTOne` | 0.59 | 0.39 |  |
 | `\QMulchFullSTTwo` | 0.25 | 0.34 |  |
 | `\QMulchHalfHigh` | 37 | 34.2 |  |
-| `\QMulchHalfLow` | 13.6 | 5.5 |  |
-| `\QMulchHalfMedian` | 27.1 | 22.1 |  |
+| `\QMulchHalfLow` | 13.6 | 5.7 |  |
+| `\QMulchHalfMedian` | 27.1 | 22.3 |  |
 | `\QMulchHalfPneg` | 0.05 | 0.0 |  |
 | `\QMulchHalfPpos` | 99.95 | 100.0 |  |
 | `\QMulchHalfRef` | 31.1 | 28.6 |  |
-| `\QMulchShadeFullHigh` | 70.2 | 84.6 |  |
-| `\QMulchShadeFullLow` | -6.2 | -7.2 |  |
-| `\QMulchShadeFullMedian` | 28.2 | 38.1 |  |
-| `\QMulchShadeFullPneg` | 9.9 | 8.6 |  |
-| `\QMulchShadeFullPpos` | 90.1 | 91.4 |  |
+| `\QMulchShadeFullHigh` | 70.2 | 112 |  |
+| `\QMulchShadeFullLow` | -6.2 | -15 |  |
+| `\QMulchShadeFullMedian` | 28.2 | 29.5 |  |
+| `\QMulchShadeFullPneg` | 9.9 | 15.6 |  |
+| `\QMulchShadeFullPpos` | 90.1 | 84.4 |  |
 | `\QMulchShadeFullRef` | 14.1 | 11.6 |  |
-| `\QRainDrizzleHigh` | -50.9 | 64.2 |  |
-| `\QRainDrizzleLow` | -100 | -92.4 |  |
-| `\QRainDrizzleMedian` | -99.9 | -51.1 |  |
-| `\QRainDrizzlePneg` | 99.98 | 87.0 |  |
-| `\QRainDrizzlePpos` | 0.02 | 13.0 |  |
+| `\QRainDrizzleHigh` | -50.9 | 68.4 |  |
+| `\QRainDrizzleLow` | -100 | -91.5 |  |
+| `\QRainDrizzleMedian` | -99.9 | -50.5 |  |
+| `\QRainDrizzlePneg` | 99.98 | 86.6 |  |
+| `\QRainDrizzlePpos` | 0.02 | 13.4 |  |
 | `\QRainDrizzleRef` | -99.7 | -53.7 |  |
-| `\QRainFourGroupSTAssum` | 1.00 | 0.66 |  |
-| `\QRainFourHigh` | -2.8 | 44.1 |  |
-| `\QRainFourLow` | -100 | -73.3 |  |
+| `\QRainFourGroupSTAssum` | 1.00 | 0.64 |  |
+| `\QRainFourHigh` | -2.8 | 43.1 |  |
+| `\QRainFourLow` | -100 | -75.8 |  |
 | `\QRainFourMedian` | -68.7 | -26.3 |  |
-| `\QRainFourPneg` | 96.3 | 81.2 |  |
-| `\QRainFourPpos` | 3.7 | 18.8 |  |
+| `\QRainFourPneg` | 96.3 | 80.4 |  |
+| `\QRainFourPpos` | 3.7 | 19.6 |  |
 | `\QRainFourRef` | -63.2 | -42.3 |  |
-| `\QRainFourSTOne` | 0.69 | 0.34 |  |
-| `\QRainFourSTTwo` | 0.26 | 0.34 |  |
-| `\QSaltyEightAlfalfaHigh` | 0.933 | 0.701 |  |
-| `\QSaltyEightAlfalfaLow` | 0.826 | 0.355 |  |
-| `\QSaltyEightAlfalfaMedian` | 0.887 | 0.550 |  |
-| `\QSaltyEightGroupSTAssum` | 0.98 | 0.95 |  |
+| `\QRainFourSTOne` | 0.69 | 0.32 |  |
+| `\QRainFourSTTwo` | 0.26 | 0.31 |  |
+| `\QSaltyEightAlfalfaHigh` | 0.933 | 0.700 |  |
+| `\QSaltyEightAlfalfaLow` | 0.826 | 0.319 |  |
+| `\QSaltyEightAlfalfaMedian` | 0.887 | 0.541 |  |
+| `\QSaltyEightGroupSTAssum` | 0.98 | 1.04 |  |
 | `\QSaltyEightHigh` | 95.3 | abstains |  |
 | `\QSaltyEightLow` | -74.9 | abstains |  |
 | `\QSaltyEightMedian` | -37.1 | abstains |  |
@@ -201,56 +206,60 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QSaltyEightPpos` | 23.4 | abstains |  |
 | `\QSaltyEightRef` | -43.9 | -45.1 |  |
 | `\QSaltyEightRefusalPct` | 0.78 | 100 |  |
-| `\QSaltyEightSTOne` | 0.52 | 0.84 |  |
-| `\QSaltyEightSTTwo` | 0.41 | 0.54 |  |
-| `\QSaltyFourHigh` | 112 | 2{,}220 |  |
-| `\QSaltyFourLow` | -73.2 | 14.2 |  |
-| `\QSaltyFourMedian` | -32.9 | 173 |  |
-| `\QSaltyFourPneg` | 74.1 | 3.4 |  |
-| `\QSaltyFourPpos` | 25.9 | 96.6 |  |
+| `\QSaltyEightSTOne` | 0.52 | 0.60 |  |
+| `\QSaltyEightSTTwo` | 0.41 | 0.27 |  |
+| `\QSaltyFourHigh` | 112 | 2{,}000 |  |
+| `\QSaltyFourLow` | -73.2 | -5.9 |  |
+| `\QSaltyFourMedian` | -32.9 | 207 |  |
+| `\QSaltyFourPneg` | 74.1 | 6.7 |  |
+| `\QSaltyFourPpos` | 25.9 | 93.3 |  |
 | `\QSaltyFourRef` | -40.7 | -42.1 |  |
-| `\QSaltyFreshDailyHigh` | 133 | 3{,}460 |  |
-| `\QSaltyFreshDailyLow` | -71.8 | 137 |  |
-| `\QSaltyFreshDailyMedian` | -29.3 | 775 |  |
-| `\QSaltyFreshDailyPneg` | 70.4 | 0.2 |  |
-| `\QSaltyFreshDailyPpos` | 29.6 | 99.8 |  |
+| `\QSaltyFreshDailyHigh` | 133 | 3{,}410 |  |
+| `\QSaltyFreshDailyLow` | -71.8 | 131 |  |
+| `\QSaltyFreshDailyMedian` | -29.3 | 757 |  |
+| `\QSaltyFreshDailyPneg` | 70.4 | 0.3 |  |
+| `\QSaltyFreshDailyPpos` | 29.6 | 99.7 |  |
 | `\QSaltyFreshDailyRef` | -38.4 | -39.8 |  |
-| `\QSaltyTwoHigh` | 132 | 3{,}160 |  |
-| `\QSaltyTwoLow` | -72.4 | 57.4 |  |
-| `\QSaltyTwoMedian` | -30.7 | 508 |  |
-| `\QSaltyTwoPneg` | 71.5 | 0.7 |  |
-| `\QSaltyTwoPpos` | 28.5 | 99.3 |  |
+| `\QSaltyTwoHigh` | 132 | 3{,}430 |  |
+| `\QSaltyTwoLow` | -72.4 | 59.7 |  |
+| `\QSaltyTwoMedian` | -30.7 | 510 |  |
+| `\QSaltyTwoPneg` | 71.5 | 1.2 |  |
+| `\QSaltyTwoPpos` | 28.5 | 98.8 |  |
 | `\QSaltyTwoRef` | -38.6 | -40 |  |
-| `\QShadeFullHigh` | -1.7 | -2.0 |  |
-| `\QShadeFullLow` | -27.9 | -29.5 |  |
-| `\QShadeFullMedian` | -13.7 | -15.1 |  |
+| `\QShadeFullHigh` | -1.7 | 26.2 |  |
+| `\QShadeFullLow` | -27.9 | -36.4 |  |
+| `\QShadeFullMedian` | -13.7 | -20.8 |  |
+| `\QShadeFullPneg` | 100.0 | 92.5 |  |
+| `\QShadeFullPpos` | 0.0 | 7.5 |  |
 | `\QShadeFullRef` | -24.8 | -24.9 |  |
-| `\QShadeHalfHigh` | -0.90 | -1.0 |  |
-| `\QShadeHalfLow` | -15.4 | -15.9 |  |
-| `\QShadeHalfMedian` | -7.0 | -7.8 |  |
+| `\QShadeHalfHigh` | -0.90 | 28.3 |  |
+| `\QShadeHalfLow` | -15.4 | -20.1 |  |
+| `\QShadeHalfMedian` | -7.0 | -10.6 |  |
+| `\QShadeHalfPneg` | 100.0 | 90.7 |  |
+| `\QShadeHalfPpos` | 0.0 | 9.3 |  |
 | `\QShadeHalfRef` | -13.1 | -13.2 |  |
-| `\QSolarFullGroupSTAssum` | 1.05 | 0.74 |  |
-| `\QSolarFullHigh` | 51.8 | 61 |  |
-| `\QSolarFullLow` | 0.35 | -6.4 |  |
-| `\QSolarFullMedian` | 23.4 | 20.7 |  |
-| `\QSolarFullPneg` | 4.7 | 11.4 |  |
-| `\QSolarFullPpos` | 95.3 | 88.6 |  |
+| `\QSolarFullGroupSTAssum` | 1.05 | 0.77 |  |
+| `\QSolarFullHigh` | 51.8 | 84.7 |  |
+| `\QSolarFullLow` | 0.35 | -11.3 |  |
+| `\QSolarFullMedian` | 23.4 | 16.1 |  |
+| `\QSolarFullPneg` | 4.7 | 19.4 |  |
+| `\QSolarFullPpos` | 95.3 | 80.6 |  |
 | `\QSolarFullRef` | 16.6 | 14.2 |  |
-| `\QSolarFullSTOne` | 0.41 | 0.27 |  |
-| `\QSolarFullSTTwo` | 0.29 | 0.22 |  |
-| `\QSolarHalfHigh` | 23.6 | 20.7 |  |
-| `\QSolarHalfLow` | 2.1 | -4.4 |  |
-| `\QSolarHalfMedian` | 12.5 | 7.5 |  |
-| `\QSolarHalfPneg` | 2.1 | 15.5 |  |
-| `\QSolarHalfPpos` | 97.9 | 84.5 |  |
+| `\QSolarFullSTOne` | 0.41 | 4.48 |  |
+| `\QSolarFullSTTwo` | 0.29 | 0.98 |  |
+| `\QSolarHalfHigh` | 23.6 | 43.7 |  |
+| `\QSolarHalfLow` | 2.1 | -7.2 |  |
+| `\QSolarHalfMedian` | 12.5 | 5.6 |  |
+| `\QSolarHalfPneg` | 2.1 | 25.8 |  |
+| `\QSolarHalfPpos` | 97.9 | 74.2 |  |
 | `\QSolarHalfRef` | 9.4 | 9.0 |  |
-| `\UQEvaluations` | 2{,}285{,}568 | 7{,}046{,}400 |  |
-| `\UQHeadlinesAssumGeEightyFive` | 13 | 1 |  |
+| `\UQEvaluations` | 2{,}285{,}568 | 8{,}078{,}592 |  |
+| `\UQHeadlinesAssumGeEightyFive` | 13 | 2 |  |
 | `\UQOutputs` | 1{,}383 | 1{,}639 |  |
 
 Macros without a v0.9 value: `\QMissingCOClosedSamples`, `\QMissingCOOpenSamples`
 
-New v0.9 macros: 1032 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
+New v0.9 macros: 1198 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
 
 ## v03_numbers.tex (0 changed)
 
@@ -306,10 +315,17 @@ New v0.9 macros: 1032 (reference scenario, joint 12 mm, second rain product and 
 - old: `$J_{\mathrm{CO}}$ & Causal & no & refused & outcome mechanism; act on its inputs \\`
   new: `$P_{\mathrm{cap}}$ & Causal & no & refused & outcome mechanism; act on its inputs \\`
 
+### v07_composition.tex
+
+- old: `9 & cloud seeding & H2 uptake change, full-intensity seeding (+10 \% rain on rain days) & 12.7 [0, 24.7] & \% of baseline & twin \\`
+  new: `9 & cloud seeding & H2 uptake change, full-intensity seeding (+10 \% rain on rain days) & 6.43 [0, 18.8] & \% of baseline & twin \\`
+
 ## New generated v0.9 files
 
 - `paper/tables/v09_answers.tex`
 - `paper/tables/v09_candidate_gates.tex`
+- `paper/tables/v09_energy_answers.tex`
+- `paper/tables/v09_energy_budget.tex`
 - `paper/tables/v09_external.tex`
 - `paper/tables/v09_hydrogenase_groups.tex`
 - `paper/tables/v09_numbers.tex`
@@ -319,6 +335,8 @@ New v0.9 macros: 1032 (reference scenario, joint 12 mm, second rain product and 
 - `paper/figures/v09_carbon_bound.pdf`
 - `paper/figures/v09_directions.pdf`
 - `paper/figures/v09_dry_floor.pdf`
+- `paper/figures/v09_energy_nstar.pdf`
+- `paper/figures/v09_energy_temperature.pdf`
 - `paper/figures/v09_gate_states.pdf`
 - `paper/figures/v09_scenarios.pdf`
 - `paper/figures/v09_sobol.pdf`
@@ -326,10 +344,15 @@ New v0.9 macros: 1032 (reference scenario, joint 12 mm, second rain product and 
 ## Manuscript verifier (reproducibility/v06/verify_manuscript.py) on the regenerated outputs
 
 ```
-prose/caption literals verified against outputs: 601
-literals allow-listed (design inputs, definitions, constants): 96
-value macros used in the text recomputed from outputs: 214 of 214
-generated table cells cross-checked: 581
-derived claims (directions, counts, orderings) checked: 24
-manuscript numbers verified
+Traceback (most recent call last):
+  File "/scratch/hohndor/eqbdt_regen_18512/twin/reproducibility/v06/verify_manuscript.py", line 1745, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/scratch/hohndor/eqbdt_regen_18512/twin/reproducibility/v06/verify_manuscript.py", line 1722, in main
+    tcount, tbad = table_checks(d)
+                   ~~~~~~~~~~~~^^^
+  File "/scratch/hohndor/eqbdt_regen_18512/twin/reproducibility/v06/verify_manuscript.py", line 1481, in table_checks
+    if r[5] != status_text[c["status"]]:
+               ~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'literature_bounded_assumption'
 ```

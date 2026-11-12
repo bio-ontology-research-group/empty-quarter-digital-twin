@@ -18,11 +18,11 @@
   ],
   "constants_used": {
     "cloud_seeding_rain_increase_frac": {
-      "high": 0.2,
+      "high": 0.15,
       "low": 0.0,
-      "status": "modeller_assumption",
+      "status": "literature_bounded_assumption",
       "unit": "fraction",
-      "value": 0.1,
+      "value": 0.05,
       "verified": false
     }
   },
@@ -33,9 +33,9 @@
       {
         "high": [
           1102.33,
-          1242.19,
-          1374.63,
-          1528.06
+          1207.9,
+          1309.37,
+          1477.0
         ],
         "label": "twin H2 uptake",
         "low": [
@@ -52,9 +52,9 @@
         ],
         "y": [
           1102.33,
+          1137.97,
           1173.16,
-          1242.19,
-          1374.63
+          1242.19
         ]
       }
     ],
@@ -65,12 +65,12 @@
   "headline": [
     {
       "detail": "baseline has one rain day (12 mm) in 14",
-      "high": 24.7016,
+      "high": 18.7814,
       "label": "H2 uptake change, full-intensity seeding (+10 % rain on rain days)",
       "low": 0.0,
       "provenance": "twin",
       "unit": "% of baseline H2 uptake",
-      "value": 12.6874
+      "value": 6.42502
     }
   ],
   "id": "cloud_seeding",
@@ -144,11 +144,11 @@
       "label": "intensity 0",
       "refused": null,
       "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
         "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
         "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
         "targets_replaced": [
           "forcing[0].water_mm",
           "forcing[1].water_mm",
@@ -268,22 +268,22 @@
           "percent": {
             "high": 8.33333,
             "low": 0.0,
-            "value": 8.33333
+            "value": 0.0
           },
           "unit": "day",
-          "value": 1
+          "value": 0
         },
         "co_uptake_mol_m2": {
           "baseline": 0.000144407,
-          "high": 1.54378e-05,
+          "high": 1.16856e-05,
           "low": 0.0,
           "percent": {
-            "high": 10.6905,
+            "high": 8.09211,
             "low": 0.0,
-            "value": 5.44426
+            "value": 2.74696
           },
           "unit": "mol/m2",
-          "value": 7.86187e-06
+          "value": 3.9668e-06
         },
         "final_salt_mol_m2": {
           "baseline": 0.0,
@@ -294,22 +294,22 @@
         },
         "final_water_mm": {
           "baseline": 0.0,
-          "high": 1.0,
+          "high": 0.7,
           "low": 0.0,
           "unit": "mm",
-          "value": 0.4
+          "value": 0.1
         },
         "h2_uptake_mol_m2": {
           "baseline": 0.00110233,
-          "high": 0.000139857,
+          "high": 0.00010557,
           "low": 0.0,
           "percent": {
-            "high": 12.6874,
+            "high": 9.57691,
             "low": 0.0,
-            "value": 6.42502
+            "value": 3.23251
           },
           "unit": "mol/m2",
-          "value": 7.08251e-05
+          "value": 3.5633e-05
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -324,11 +324,11 @@
       "label": "intensity 0.5",
       "refused": null,
       "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
         "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
         "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
         "targets_replaced": [
           "forcing[0].water_mm",
           "forcing[1].water_mm",
@@ -355,13 +355,193 @@
           "low": 12,
           "provenance": "twin",
           "unit": "day",
+          "value": 12
+        },
+        "co_uptake_mol_m2": {
+          "constants": [
+            "cloud_seeding_rain_increase_frac"
+          ],
+          "high": 0.000156092,
+          "low": 0.000144407,
+          "provenance": "twin",
+          "unit": "mol/m2",
+          "value": 0.000148374
+        },
+        "final_salt_mol_m2": {
+          "constants": [
+            "cloud_seeding_rain_increase_frac"
+          ],
+          "high": 0.0,
+          "low": 0.0,
+          "provenance": "twin",
+          "unit": "mol/m2",
+          "value": 0.0
+        },
+        "final_water_mm": {
+          "constants": [
+            "cloud_seeding_rain_increase_frac"
+          ],
+          "high": 0.7,
+          "low": 0.0,
+          "provenance": "twin",
+          "unit": "mm",
+          "value": 0.1
+        },
+        "h2_uptake_mol_m2": {
+          "constants": [
+            "cloud_seeding_rain_increase_frac"
+          ],
+          "high": 0.0012079,
+          "low": 0.00110233,
+          "provenance": "twin",
+          "unit": "mol/m2",
+          "value": 0.00113797
+        },
+        "mean_nacl_mol_l": {
+          "constants": [
+            "cloud_seeding_rain_increase_frac"
+          ],
+          "high": 0.0,
+          "low": 0.0,
+          "provenance": "twin",
+          "unit": "mol/L",
+          "value": 0.0
+        }
+      },
+      "twin_baseline": {
+        "active_days": 12,
+        "co_uptake_mol_m2": 0.000144407,
+        "final_salt_mol_m2": 0.0,
+        "final_water_mm": 0.0,
+        "h2_uptake_mol_m2": 0.00110233,
+        "mean_nacl_mol_l": 0.0
+      },
+      "twin_checks_passed": true,
+      "upstream": {
+        "cloud_seeding": {
+          "water_mm": {
+            "constants": [
+              "cloud_seeding_rain_increase_frac"
+            ],
+            "days": 14,
+            "provenance": "external:cloud_seeding",
+            "series_total": {
+              "high": 12.9,
+              "low": 12.0,
+              "value": 12.3
+            },
+            "unit": "mm/day"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "seeding_intensity": 1
+      },
+      "deduced_nulls": [],
+      "difference_vs_baseline": {
+        "active_days": {
+          "baseline": 12,
+          "high": 2,
+          "low": 0,
+          "percent": {
+            "high": 16.6667,
+            "low": 0.0,
+            "value": 8.33333
+          },
+          "unit": "day",
+          "value": 1
+        },
+        "co_uptake_mol_m2": {
+          "baseline": 0.000144407,
+          "high": 2.2729e-05,
+          "low": 0.0,
+          "percent": {
+            "high": 15.7396,
+            "low": 0.0,
+            "value": 5.44426
+          },
+          "unit": "mol/m2",
+          "value": 7.86187e-06
+        },
+        "final_salt_mol_m2": {
+          "baseline": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "unit": "mol/m2",
+          "value": 0.0
+        },
+        "final_water_mm": {
+          "baseline": 0.0,
+          "high": 1.6,
+          "low": 0.0,
+          "unit": "mm",
+          "value": 0.4
+        },
+        "h2_uptake_mol_m2": {
+          "baseline": 0.00110233,
+          "high": 0.000207033,
+          "low": 0.0,
+          "percent": {
+            "high": 18.7814,
+            "low": 0.0,
+            "value": 6.42502
+          },
+          "unit": "mol/m2",
+          "value": 7.08251e-05
+        },
+        "mean_nacl_mol_l": {
+          "baseline": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "unit": "mol/L",
+          "value": 0.0
+        }
+      },
+      "downstream": {},
+      "envelope_refusals": [],
+      "label": "intensity 1",
+      "refused": null,
+      "trace": {
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
+        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
+        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
+        "targets_replaced": [
+          "forcing[0].water_mm",
+          "forcing[1].water_mm",
+          "forcing[2].water_mm",
+          "forcing[3].water_mm",
+          "forcing[4].water_mm",
+          "forcing[5].water_mm",
+          "forcing[6].water_mm",
+          "forcing[7].water_mm",
+          "forcing[8].water_mm",
+          "forcing[9].water_mm",
+          "forcing[10].water_mm",
+          "forcing[11].water_mm",
+          "forcing[12].water_mm",
+          "forcing[13].water_mm"
+        ]
+      },
+      "twin": {
+        "active_days": {
+          "constants": [
+            "cloud_seeding_rain_increase_frac"
+          ],
+          "high": 14,
+          "low": 12,
+          "provenance": "twin",
+          "unit": "day",
           "value": 13
         },
         "co_uptake_mol_m2": {
           "constants": [
             "cloud_seeding_rain_increase_frac"
           ],
-          "high": 0.000159845,
+          "high": 0.000167136,
           "low": 0.000144407,
           "provenance": "twin",
           "unit": "mol/m2",
@@ -381,7 +561,7 @@
           "constants": [
             "cloud_seeding_rain_increase_frac"
           ],
-          "high": 1.0,
+          "high": 1.6,
           "low": 0.0,
           "provenance": "twin",
           "unit": "mm",
@@ -391,7 +571,7 @@
           "constants": [
             "cloud_seeding_rain_increase_frac"
           ],
-          "high": 0.00124219,
+          "high": 0.00130937,
           "low": 0.00110233,
           "provenance": "twin",
           "unit": "mol/m2",
@@ -426,7 +606,7 @@
             "days": 14,
             "provenance": "external:cloud_seeding",
             "series_total": {
-              "high": 13.2,
+              "high": 13.8,
               "low": 12.0,
               "value": 12.6
             },
@@ -437,7 +617,7 @@
     },
     {
       "action": {
-        "seeding_intensity": 1
+        "seeding_intensity": 2
       },
       "deduced_nulls": [],
       "difference_vs_baseline": {
@@ -455,10 +635,10 @@
         },
         "co_uptake_mol_m2": {
           "baseline": 0.000144407,
-          "high": 2.97376e-05,
+          "high": 3.90134e-05,
           "low": 0.0,
           "percent": {
-            "high": 20.593,
+            "high": 27.0163,
             "low": 0.0,
             "value": 10.6905
           },
@@ -474,17 +654,17 @@
         },
         "final_water_mm": {
           "baseline": 0.0,
-          "high": 2.2,
+          "high": 3.4,
           "low": 0.0,
           "unit": "mm",
           "value": 1.0
         },
         "h2_uptake_mol_m2": {
           "baseline": 0.00110233,
-          "high": 0.000272294,
+          "high": 0.000374664,
           "low": 0.0,
           "percent": {
-            "high": 24.7016,
+            "high": 33.9883,
             "low": 0.0,
             "value": 12.6874
           },
@@ -501,14 +681,14 @@
       },
       "downstream": {},
       "envelope_refusals": [],
-      "label": "intensity 1",
+      "label": "intensity 2",
       "refused": null,
       "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
         "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
         "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
         "targets_replaced": [
           "forcing[0].water_mm",
           "forcing[1].water_mm",
@@ -541,7 +721,7 @@
           "constants": [
             "cloud_seeding_rain_increase_frac"
           ],
-          "high": 0.000174144,
+          "high": 0.00018342,
           "low": 0.000144407,
           "provenance": "twin",
           "unit": "mol/m2",
@@ -561,7 +741,7 @@
           "constants": [
             "cloud_seeding_rain_increase_frac"
           ],
-          "high": 2.2,
+          "high": 3.4,
           "low": 0.0,
           "provenance": "twin",
           "unit": "mm",
@@ -571,7 +751,7 @@
           "constants": [
             "cloud_seeding_rain_increase_frac"
           ],
-          "high": 0.00137463,
+          "high": 0.001477,
           "low": 0.00110233,
           "provenance": "twin",
           "unit": "mol/m2",
@@ -606,7 +786,7 @@
             "days": 14,
             "provenance": "external:cloud_seeding",
             "series_total": {
-              "high": 14.4,
+              "high": 15.6,
               "low": 12.0,
               "value": 13.2
             },
@@ -614,190 +794,10 @@
           }
         }
       }
-    },
-    {
-      "action": {
-        "seeding_intensity": 2
-      },
-      "deduced_nulls": [],
-      "difference_vs_baseline": {
-        "active_days": {
-          "baseline": 12,
-          "high": 2,
-          "low": 0,
-          "percent": {
-            "high": 16.6667,
-            "low": 0.0,
-            "value": 16.6667
-          },
-          "unit": "day",
-          "value": 2
-        },
-        "co_uptake_mol_m2": {
-          "baseline": 0.000144407,
-          "high": 4.04791e-05,
-          "low": 0.0,
-          "percent": {
-            "high": 28.0313,
-            "low": 0.0,
-            "value": 20.593
-          },
-          "unit": "mol/m2",
-          "value": 2.97376e-05
-        },
-        "final_salt_mol_m2": {
-          "baseline": 0.0,
-          "high": 0.0,
-          "low": 0.0,
-          "unit": "mol/m2",
-          "value": 0.0
-        },
-        "final_water_mm": {
-          "baseline": 0.0,
-          "high": 4.6,
-          "low": 0.0,
-          "unit": "mm",
-          "value": 2.2
-        },
-        "h2_uptake_mol_m2": {
-          "baseline": 0.00110233,
-          "high": 0.000425725,
-          "low": 0.0,
-          "percent": {
-            "high": 38.6204,
-            "low": 0.0,
-            "value": 24.7016
-          },
-          "unit": "mol/m2",
-          "value": 0.000272294
-        },
-        "mean_nacl_mol_l": {
-          "baseline": 0.0,
-          "high": 0.0,
-          "low": 0.0,
-          "unit": "mol/L",
-          "value": 0.0
-        }
-      },
-      "downstream": {},
-      "envelope_refusals": [],
-      "label": "intensity 2",
-      "refused": null,
-      "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
-        "targets_replaced": [
-          "forcing[0].water_mm",
-          "forcing[1].water_mm",
-          "forcing[2].water_mm",
-          "forcing[3].water_mm",
-          "forcing[4].water_mm",
-          "forcing[5].water_mm",
-          "forcing[6].water_mm",
-          "forcing[7].water_mm",
-          "forcing[8].water_mm",
-          "forcing[9].water_mm",
-          "forcing[10].water_mm",
-          "forcing[11].water_mm",
-          "forcing[12].water_mm",
-          "forcing[13].water_mm"
-        ]
-      },
-      "twin": {
-        "active_days": {
-          "constants": [
-            "cloud_seeding_rain_increase_frac"
-          ],
-          "high": 14,
-          "low": 12,
-          "provenance": "twin",
-          "unit": "day",
-          "value": 14
-        },
-        "co_uptake_mol_m2": {
-          "constants": [
-            "cloud_seeding_rain_increase_frac"
-          ],
-          "high": 0.000184886,
-          "low": 0.000144407,
-          "provenance": "twin",
-          "unit": "mol/m2",
-          "value": 0.000174144
-        },
-        "final_salt_mol_m2": {
-          "constants": [
-            "cloud_seeding_rain_increase_frac"
-          ],
-          "high": 0.0,
-          "low": 0.0,
-          "provenance": "twin",
-          "unit": "mol/m2",
-          "value": 0.0
-        },
-        "final_water_mm": {
-          "constants": [
-            "cloud_seeding_rain_increase_frac"
-          ],
-          "high": 4.6,
-          "low": 0.0,
-          "provenance": "twin",
-          "unit": "mm",
-          "value": 2.2
-        },
-        "h2_uptake_mol_m2": {
-          "constants": [
-            "cloud_seeding_rain_increase_frac"
-          ],
-          "high": 0.00152806,
-          "low": 0.00110233,
-          "provenance": "twin",
-          "unit": "mol/m2",
-          "value": 0.00137463
-        },
-        "mean_nacl_mol_l": {
-          "constants": [
-            "cloud_seeding_rain_increase_frac"
-          ],
-          "high": 0.0,
-          "low": 0.0,
-          "provenance": "twin",
-          "unit": "mol/L",
-          "value": 0.0
-        }
-      },
-      "twin_baseline": {
-        "active_days": 12,
-        "co_uptake_mol_m2": 0.000144407,
-        "final_salt_mol_m2": 0.0,
-        "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 0.00110233,
-        "mean_nacl_mol_l": 0.0
-      },
-      "twin_checks_passed": true,
-      "upstream": {
-        "cloud_seeding": {
-          "water_mm": {
-            "constants": [
-              "cloud_seeding_rain_increase_frac"
-            ],
-            "days": 14,
-            "provenance": "external:cloud_seeding",
-            "series_total": {
-              "high": 16.8,
-              "low": 12.0,
-              "value": 14.4
-            },
-            "unit": "mm/day"
-          }
-        }
-      }
     }
   ],
-  "plain_language": "Adding 10 % to the rain that already falls changes the soil's hydrogen uptake by 12.7 % over two weeks (twin). The effect is slightly more than proportional because the wetter soil stays active longer, but in this baseline there is a single rain day, so seeding has only one event to act on; how much extra rain seeding really yields is uncertain and comes from the weather-modification literature, not the twin.",
+  "plain_language": "Adding 10 % to the rain that already falls changes the soil's hydrogen uptake by 6.43 % over two weeks (twin). The effect is slightly more than proportional because the wetter soil stays active longer, but in this baseline there is a single rain day, so seeding has only one event to act on; how much extra rain seeding really yields is uncertain and comes from the weather-modification literature, not the twin.",
   "question": "What if cloud seeding adds rain?",
   "refusals": [],
-  "registry_sha256": "d3ffce8f565b35c6b166557cceabcc3332b6a92321f4a2f8a71a54b82ccc0578"
+  "registry_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350"
 }

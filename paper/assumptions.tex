@@ -47,7 +47,7 @@ Gas diffusion follows Millington-Quirk: $D = D_0(\phi-\theta)^{10/3}/\phi^2$. Sa
 A steady, first-order reaction layer obeys $D C'' - k C = 0$ with atmospheric surface concentration and zero basal gradient. Uptake is $C_{\mathrm{atm}}\sqrt{D k}\tanh(L\sqrt{k/D})$. The approximation is for trace concentrations; kinetic saturation is unmodelled.
 
 \subsection*{C5: causal assumption}
-Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation and $Q_{10}^{(T-T_{\mathrm{ref}})/10}$. They are not derived from marker GE. Temperature is restricted to $0$--$50~^\circ\mathrm{C}$; diffusion constants are held fixed.
+Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation, $Q_{10}^{(T-T_{\mathrm{ref}})/10}$ and the high-temperature inactivation factor 1/(1+exp((dH\_d/R)(1/T\_h-1/T))) per gas (none when T\_h is unset, the v0.9 monotone form). They are not derived from marker GE. Temperature is restricted to $0$--$50~^\circ\mathrm{C}$; diffusion constants are held fixed.
 
 \subsection*{C6: causal assumption}
 $\mathrm{H_2}$ and CO oxidation each consume half a mole of $\mathrm{O_2}$ per mole donor. A supplied $\mathrm{O_2}$-flux limit scales both uptake demands proportionally when limiting; this is a shared-resource approximation.
@@ -128,6 +128,14 @@ Air-dry water held against evaporation $W_{\mathrm{res}}$ (mm) & $0$ \\
 Temperature response $Q_{10}$ & $2$ \\
 
 Reference temperature $T_{\mathrm{ref}}$ ($^\circ\mathrm{C}$) & $25$ \\
+
+$\mathrm{H_2}$ high-temperature inactivation point $T_{h,\mathrm{H_2}}$ ($^\circ\mathrm{C}$; none = monotone $Q_{10}$) & Unavailable \\
+
+$\mathrm{CO}$ high-temperature inactivation point $T_{h,\mathrm{CO}}$ ($^\circ\mathrm{C}$; none = monotone $Q_{10}$) & Unavailable \\
+
+$\mathrm{H_2}$ deactivation enthalpy $\Delta H_{d,\mathrm{H_2}}$ ($\mathrm{kJ}\,\mathrm{mol}^{-1}$) & $450$ \\
+
+$\mathrm{CO}$ deactivation enthalpy $\Delta H_{d,\mathrm{CO}}$ ($\mathrm{kJ}\,\mathrm{mol}^{-1}$) & $890$ \\
 
 $\mathrm{H_2}$ free-air diffusivity $D_{0,\mathrm{H_2}}$ ($\mathrm{m}^2\,\mathrm{s}^{-1}$) & $7.7\times 10^{-5}$ \\
 

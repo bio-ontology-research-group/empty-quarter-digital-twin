@@ -75,7 +75,7 @@
     {
       "id": "C5",
       "kind": "causal assumption",
-      "statement": "Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation and Q10^((T-Tref)/10). They are not derived from marker GE. Temperature is restricted to 0-50 C; diffusion constants are held fixed."
+      "statement": "Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation, Q10^((T-Tref)/10) and the high-temperature inactivation factor 1/(1+exp((dH_d/R)(1/T_h-1/T))) per gas (none when T_h is unset, the v0.9 monotone form). They are not derived from marker GE. Temperature is restricted to 0-50 C; diffusion constants are held fixed."
     },
     {
       "id": "C6",
@@ -173,6 +173,10 @@
     "air_dry_water_mm": 0.0,
     "q10": 2.0,
     "reference_temp_c": 25.0,
+    "high_temp_h2_c": null,
+    "high_temp_co_c": null,
+    "deactivation_h2_kj_mol": 450.0,
+    "deactivation_co_kj_mol": 890.0,
     "d_h2_m2_s": 7.7e-05,
     "d_co_m2_s": 2.1e-05,
     "h2_mol_m3": 2.13e-05,

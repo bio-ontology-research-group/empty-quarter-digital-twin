@@ -258,7 +258,8 @@
     "src/eq_biodt/v03/cli.py": "113e1f8ae0afcdb8c0ced89ec0a60e2faac77a4015db434395f6d462929145c1",
     "src/eq_biodt/v03/community.py": "a7feff392d3c0fcfb0cbdecf20c46b9d06b845034a7eeba8115beeff2da107d0",
     "src/eq_biodt/v03/composition.py": "66d0cf70f8b4004b587a7effa9393c0f9284c469fdd5b65c119cabda5c0ec2b5",
-    "src/eq_biodt/v03/contract.py": "f2d663d1612d260c6304b59ea1a7893fc788e4dca0e604ecb4bd256cf4887ce9",
+    "src/eq_biodt/v03/contract.py": "861fcadeea4c8c5b2c372d0203d830260f236d7a5de9d8d4c56edf6c1c4bbfc2",
+    "src/eq_biodt/v03/energy.py": "a2852a80557db445f57157de05b230b693f2f4007259e1db1003fd2c72be01b9",
     "src/eq_biodt/v03/evidence.py": "93c7fba039d2f22ce54ddad47e1d8cace4d99768a8182e75791a7b19be0d30f0",
     "src/eq_biodt/v03/external_models.py": "47ad7ea0a95f0d892786e5a7b1e53999442490e7577a47f0e00fbdf793d861c8",
     "src/eq_biodt/v03/forecast.py": "f6f131ee1c39644472235c7b223825eb257fbe3741767cb5e599fd0537b18fcb",
@@ -266,13 +267,13 @@
     "src/eq_biodt/v03/interventions.py": "e107a1a653385d811c456a3aa9f25590c65085295716968a5970f8d8dab45a1c",
     "src/eq_biodt/v03/ontology.py": "bbd4cd9cd0f3c5396cc35ce3f80bcd8b694e47e8d660ebd1eeaaf952306d25c3",
     "src/eq_biodt/v03/planning.py": "0ee0a86e6385570dd2ea018dc301a6017d4aee5d8e0924bbec2d37083f0ccc44",
-    "src/eq_biodt/v03/process.py": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
-    "src/eq_biodt/v03/questions.py": "7f4b0dadd5f5c7dcd1bc9b23d3a54648b3e2fcbe8f4d07bc36d1a873434b6ebc",
-    "src/eq_biodt/v03/resources.py": "d21bbea9047a4b88101437d5f66c9ada0f7ebecfc6e0ed34398fdbbdfb66177a",
+    "src/eq_biodt/v03/process.py": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
+    "src/eq_biodt/v03/questions.py": "7bc3834ea7af946040ee827e59ffcbc1a7fbf5fa9b195b544f919f411f401d46",
+    "src/eq_biodt/v03/resources.py": "d27973d88dfdfcbf2f1e10e7675724996c5043d38dceba1a384ad203c17770dd",
     "src/eq_biodt/v03/scenario.py": "a905f24ab074d3baeef8919009e479853daa237b2a4a8860186fa6edef72889f",
     "src/eq_biodt/v03/semantics.py": "6792c3a3de516907c52808cc427ea4865bc4f233f4b9b0e261e00ca668778fa6",
-    "src/eq_biodt/v03/theory.py": "9304ce18e75ee8157cf8a50b0b9889bcfdeb9a0c48d4ee7cf31ec460fd7cba1e",
-    "src/eq_biodt/v03/uq.py": "495e613948886606c474e00d790eb4eb5d83d63d70bc138febac0c618587fb6e",
-    "src/eq_biodt/v03/uq_inputs.py": "3c76fc954cb8f65be43e18a2518f5beedec766c1cef7a10f57c0aca67663dfc4"
+    "src/eq_biodt/v03/theory.py": "f3c3a10d5881cbdb3f56ac74ad1bd48e5d17d54c057052eed88db5072741aa50",
+    "src/eq_biodt/v03/uq.py": "3e3e979c4fe23ca045ee3a2300d1e51112b4079c573457f3b82fc3ee90137e5c",
+    "src/eq_biodt/v03/uq_inputs.py": "e686cfe8190ab00f6d4240c82896060864333c467594bed0a9019a817bb4d0b7"
   }
 }

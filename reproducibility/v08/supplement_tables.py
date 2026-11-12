@@ -26,6 +26,7 @@ STATUS_TEXT = {
     "verified_in_source": "verified in source",
     "modeller_assumption": "modeller assumption",
     "source_not_checked": "source not checked",
+    "literature_bounded_assumption": "bounded by literature",
 }
 
 UNIT_TEXT = {

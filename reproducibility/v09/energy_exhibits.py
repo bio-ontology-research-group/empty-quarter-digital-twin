@@ -392,7 +392,8 @@ def d10() -> dict:
         o = l["outputs"].get("h2_uptake_change_pct") or {}
         st = {k: v[0] for k, v in (o.get("ST") or {}).items()}
         rank = sorted(st, key=lambda k: -st[k])
-        out[name] = {"joint": _direction(l["joint"].get("h2_uptake_change_pct")),
+        out[name] = {"mode": o.get("mode"), "refusal_fraction": o.get("refusal_fraction"), "convergence": o.get("convergence"),
+                     "joint": _direction(l["joint"].get("h2_uptake_change_pct")),
                      "strata": {s_: _direction(l["strata"][s_]["outputs"].get("h2_uptake_change_pct")) for s_ in l.get("strata", {})},
                      "ST": st, "rank_of_th_h2": (rank.index("high_temp_h2_c") + 1) if "high_temp_h2_c" in rank else None,
                      "ST_th_h2": st.get("high_temp_h2_c"), "ST_th_co": st.get("high_temp_co_c"), "top": rank[:5]}
@@ -452,6 +453,9 @@ def d10_memo(dd: dict) -> str:
         if not w:
             continue
         L.append(f"- {lab}: {_share(w['joint'])}. Strata: " + "; ".join(f"{STRATUM_LABEL[k]} {_share(v)}" for k, v in w["strata"].items()))
+        if w.get("mode") == "refusal_indicator":
+            L.append(f"  The model abstains in {100 * w['refusal_fraction']:.1f} % of runs (soil above the 50 C domain), so the Sobol "
+                     "indices refer to the abstention indicator, not to the change; the shares above are over admitted runs.")
         L.append(f"  Total-order Sobol index of T_h(H2) {w['ST_th_h2'] if w['ST_th_h2'] is None else round(w['ST_th_h2'], 2)} "
                  f"(rank {w['rank_of_th_h2']}); T_h(CO) {w['ST_th_co'] if w['ST_th_co'] is None else round(w['ST_th_co'], 2)}. "
                  f"Top inputs: {', '.join(readable_name(k) for k in w['top'])}.")
@@ -474,6 +478,9 @@ def d10_memo(dd: dict) -> str:
             L.append(f"| {c['question']} | {c['change']} | {_share(c['old'])} | {_share(c['new'])} | {c['status_change']} | "
                      f"{', '.join(f'{readable_name(k)} {v:.2f}' for k, v in c['top_ST'][:3])} |")
         L.append("")
+        L.append("Total-order indices above 1 (shade net, panel cover) are estimator noise from heavy-tailed changes: with T_h near the "
+                 "run temperature the relative change has a long tail, and the Jansen estimator at N = 1024 is not converged for these "
+                 "levels (see the convergence section). They rank the inputs but are not variance shares.")
         L.append("The cloud-seeding row reflects both D10 and the revised efficacy (0.05 [0, 0.15] instead of 0.10 [0, 0.20]); "
                  "the level is the central seeding intensity, i.e. +5 % rain at the central efficacy (formerly +10 %).")
     return "\n".join(L) + "\n"

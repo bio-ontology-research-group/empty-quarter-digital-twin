@@ -146,11 +146,11 @@
       "oxygen_used_over_supply_max": 8.05448e-07,
       "refused": null,
       "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
         "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
         "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
         "targets_replaced": [
           "forcing[0].h2_mol_m3",
           "forcing[1].h2_mol_m3",
@@ -336,11 +336,11 @@
       "oxygen_used_over_supply_max": 1.1665e-06,
       "refused": null,
       "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
         "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
         "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
         "targets_replaced": [
           "forcing[0].h2_mol_m3",
           "forcing[1].h2_mol_m3",
@@ -526,11 +526,11 @@
       "oxygen_used_over_supply_max": 1.52755e-06,
       "refused": null,
       "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
         "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
         "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
         "targets_replaced": [
           "forcing[0].h2_mol_m3",
           "forcing[1].h2_mol_m3",
@@ -716,11 +716,11 @@
       "oxygen_used_over_supply_max": 7.3044e-06,
       "refused": null,
       "trace": {
-        "contract_sha256": "2fa112aac18dfe335bbe63db9c76c3b3d6d503ecdf46a49a1280fed15a17ef30",
+        "contract_sha256": "4913c9b153df0b314b409af0492b58af116fd50d65a35caf05dc5284d6cece2a",
         "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-        "graph_sha256": "303954e34b7d034c05bccb9a0dac8097457cad15d35658f25b570d170316acc5",
+        "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
         "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "281e0dd9f664a821f561ccc127b2934bf4c1f8996b38d3006c888f599d27389f",
+        "process_code_sha256": "d13580e0e127ec5496d61584618d04a6853536cba208480556161d5b2cb47457",
         "targets_replaced": [
           "forcing[0].h2_mol_m3",
           "forcing[1].h2_mol_m3",
@@ -853,5 +853,5 @@
   "plain_language": "If the air's hydrogen doubles, the soil's hydrogen uptake doubles too (2,205 instead of 1,102 micromole per square metre over two weeks): the twin's soil sink grows in proportion to the concentration. At ten times background the uptake is 11,023 and oxygen does not run short. The atmospheric concentrations are scenarios from the hydrogen-economy literature (another source, about 1.1 ppm for a global hydrogen economy), not twin outputs.",
   "question": "What if a hydrogen economy raises atmospheric H2?",
   "refusals": [],
-  "registry_sha256": "d3ffce8f565b35c6b166557cceabcc3332b6a92321f4a2f8a71a54b82ccc0578"
+  "registry_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350"
 }
