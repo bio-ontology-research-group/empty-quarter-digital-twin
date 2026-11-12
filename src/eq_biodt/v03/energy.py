@@ -192,7 +192,10 @@ def energy_outputs(res: dict, *, ea_kj_mol: float, rho_ref_cells_g: float, carri
                 out[f"net_ceiling_{t}_g_c_m2_yr"] = 0.0
                 out[f"maintenance_exceeds_power_{t}"] = 1.0
                 continue
-            r = resource_ceiling(h2=f["h2"], co=f["co"], oxygen=1e-3, external_co2=1e-3, capture_fraction=capture_fraction,
+            # O2 and CO2 are not limiting (twice the respiration demand, and as much CO2 as H2); supplies of the
+            # order of the H2 flux keep the LP well scaled
+            r = resource_ceiling(h2=f["h2"], co=f["co"], oxygen=f["h2"] + f["co"], external_co2=f["h2"],
+                                 capture_fraction=capture_fraction,
                                  maintenance_w_m2=maint, synthesis_j_mol_c=registry()["synthesis_cost_j_mol_c"]["value"],
                                  pathway_supported=True, co_oxidation_supported=False, h2_yield_j_mol=y_h2, co_yield_j_mol=y_co)
             if r["fluxes"] is None:

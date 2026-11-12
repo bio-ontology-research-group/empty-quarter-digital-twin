@@ -244,7 +244,8 @@ def resolve(lit):
     if lit.startswith("\\"):
         name = lit[1:].split("{")[0]
         assert name in MACRO_VALUES, f"macro \\{name} is not defined in paper/tables/*.tex"
-        return MACRO_VALUES[name].replace("\\%", "%").replace("{,}", ",")
+        return re.sub(r"^\\ensuremath\{(-?[\d.]+)\\times10\^\{(-?\d+)\}\}$", r"\1E\2",
+                      MACRO_VALUES[name].replace("\\%", "%").replace("{,}", ","))
     return lit
 
 
@@ -1295,6 +1296,27 @@ def v9_macro_expectations(E):
     co_lv = lambda d: d.v8_q["missing-co-genes"]["series"][0]["levels"]
     E["QMissingCOUnresolvedSamples"] = lambda d: sum("genome not resolved" in l["label"] for l in co_lv(d))
     E["QMissingCOMappedSamples"] = lambda d: sum("genome mapped" in l["label"] for l in co_lv(d))
+    # energy budget (v0.9 D9): from the gathered joint-design levels (reviews/v09/uq/joint/<slug>.json, key 'energy')
+    def en_lvl(d, slug, sid, li):
+        doc = json.loads((ROOT / f"reviews/v09/uq/joint/{slug}.json").read_text())
+        return next(l for s_ in doc["series"] if s_["id"] == sid for l in s_["levels"] if int(l["level"]) == li)["energy"]["joint"]
+    epre = {"QRainFour": ("rain-pattern", "rain-schedule", 2), "QRainDrizzle": ("rain-pattern", "rain-schedule", 3),
+            "QDripTenDay": ("drip-or-flood", "irrigation-interval", 2), "QCloudTen": ("cloud-seeding", "seeding-intensity", 2),
+            "QHotterFour": ("hotter", "warmer-climate", 3), "QHotterSoilTen": ("hotter", "warmer-soil-only", 4),
+            "QMulchFull": ("mulch-shade", "mulch-only", 2), "QShadeFull": ("mulch-shade", "shade-only", 2),
+            "QSolarFull": ("solar-park", "panel-cover", 2), "QCompactionFifty": ("compaction", "offroad-passes", 3),
+            "QBiocharFive": ("biochar", "biochar-dose", 3), "QAddingOnePct": ("adding-microbes", "V53PRr2-proportional", 1),
+            "QAirHtwoDouble": ("air-hydrogen", "h2-multiplier", 2)}
+    for pre, loc in epre.items():
+        for k, tag in (("power_change_pct", "Power"), ("nstar_change_pct", "Nstar"), ("maintenance_change_pct", "Maint")):
+            E[pre + tag + "Median"] = lambda d, loc=loc, k=k: pct_sig(en_lvl(d, *loc)[k]["median"])
+            E[pre + tag + "Pneg"] = lambda d, loc=loc, k=k: en_lvl(d, *loc)[k]["frac_neg"] * 100
+            E[pre + tag + "Ppos"] = lambda d, loc=loc, k=k: en_lvl(d, *loc)[k]["frac_pos"] * 100
+    for name, li in (("Base", 1), ("Dry", 0)):
+        for out, tag in (("power_h2_w_m2", "PowerHtwo"), ("power_co_w_m2", "PowerCO"), ("nstar_culture_cells_g", "NstarCulture"),
+                         ("nstar_basal_cells_g", "NstarBasal"), ("coverage_culture", "CoverageCulture"), ("coverage_basal", "CoverageBasal")):
+            for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
+                E[f"Energy{name}{tag}{qn}"] = lambda d, li=li, out=out, q=q: sig(en_lvl(d, "rain-pattern", "rain-schedule", li)[out][q], 2)
     # Sonoran statistics (reviews/v09/sonoran_stats.json)
     lo = lambda d: d.v9_son["loco"]["models"]
     pc = lambda d: d.v9_son["calibrated_vs_training_mean"]
@@ -1691,6 +1713,7 @@ def main():
             errors.append(f"macro \\{m}: cannot compute expected value: {e!r}")
             continue
         lit = defs[m].replace("\\%", "%").replace("{,}", ",")
+        lit = re.sub(r"^\\ensuremath\{(-?[\d.]+)\\times10\^\{(-?\d+)\}\}$", r"\1E\2", lit)   # scientific macros
         if literal_matches(lit, val):
             macro_ok += 1
         else:

@@ -462,8 +462,77 @@ def v09_extra_macros() -> list[tuple[str, str, str]]:
     return m
 
 
+ENERGY_PREFIXES = {("rain-pattern", "rain-schedule", 2): "QRainFour", ("rain-pattern", "rain-schedule", 3): "QRainDrizzle",
+                   ("drip-or-flood", "irrigation-interval", 2): "QDripTenDay", ("cloud-seeding", "seeding-intensity", 2): "QCloudTen",
+                   ("salty-water", "daily-irrigation", 3): "QSaltyEight", ("hotter", "warmer-climate", 3): "QHotterFour",
+                   ("hotter", "warmer-soil-only", 4): "QHotterSoilTen", ("mulch-shade", "mulch-only", 2): "QMulchFull",
+                   ("mulch-shade", "shade-only", 2): "QShadeFull", ("solar-park", "panel-cover", 2): "QSolarFull",
+                   ("compaction", "offroad-passes", 3): "QCompactionFifty", ("biochar", "biochar-dose", 3): "QBiocharFive",
+                   ("adding-microbes", "V53PRr2-proportional", 1): "QAddingOnePct", ("air-hydrogen", "h2-multiplier", 2): "QAirHtwoDouble"}
+
+
+def _sci_latex(val: float, sig: int = 2) -> str:
+    """Scientific notation in LaTeX math, e.g. 3.3\\times10^{-15}; plain digits for 0.01 <= |val| < 1e4."""
+    v = float(val)
+    if v == 0:
+        return "0"
+    if 1e-2 <= abs(v) < 1e4:
+        return _fmt_sig_latex(v, sig)
+    m, e = f"{v:.{sig - 1}e}".split("e")
+    return f"\\ensuremath{{{m}\\times10^{{{int(e)}}}}}"
+
+
+def v09_energy_macros() -> list[tuple[str, str, str]]:
+    """Energy budget (v0.9 D9) from reviews/v09/energy.json; empty when the file is absent."""
+    f = ROOT / "reviews/v09/energy.json"
+    if not f.exists():
+        return []
+    doc = json.loads(f.read_text())
+    th, bud = doc["thermodynamics"], doc["budget"]
+    m: list[tuple[str, str, str]] = [
+        ("EnergyDGHtwoTen", _fmt_sig_latex(th["h2_dg_10c_in_situ_kj_mol"], 4), "dG H2 oxidation, 10 C, 0.53 ppmv, in situ (kJ/mol)"),
+        ("EnergyDGHtwoTenStd", _fmt_sig_latex(th["h2_dg_10c_standard_298_kj_mol"], 4), "same with the 298 K standard term (kJ/mol)"),
+        ("EnergyDGCOTen", _fmt_sig_latex(th["co_dg_10c_in_situ_kj_mol_at_100ppbv"], 4), "dG CO oxidation, 10 C, 100 ppbv CO (kJ/mol)"),
+        ("EnergyCOppbvJi", _int(round(th["co_ppbv_for_ji_minus_236_2_in_situ"])), "CO mixing ratio giving Ji's -236.2 kJ/mol (ppbv)"),
+        ("EnergyPCulture", _sci_latex(th["p_culture_10c_w_cell"], 3), "culture maintenance per cell at 10 C (W)"),
+        ("EnergyPBasal", _sci_latex(th["p_basal_10c_w_cell"], 2), "basal power per cell (W)"),
+        ("EnergyMaintPlusFourLow", _int(round(100 * (th["maintenance_ratio_plus4c_from_10c"]["ea_69"] - 1))), "+4 C from 10 C, Ea 69 (% rise of p_m)"),
+        ("EnergyMaintPlusFourHigh", _int(round(100 * (th["maintenance_ratio_plus4c_from_10c"]["ea_110"] - 1))), "+4 C from 10 C, Ea 110 (% rise of p_m)")]
+    for name, key in (("Base", "baseline_single_event"), ("Dry", "dry_floor_no_rain")):
+        j = (bud.get(key) or {}).get("joint") or {}
+        for out, tag in (("power_h2_w_m2", "PowerHtwo"), ("power_co_w_m2", "PowerCO"), ("nstar_culture_cells_g", "NstarCulture"),
+                         ("nstar_basal_cells_g", "NstarBasal"), ("coverage_culture", "CoverageCulture"), ("coverage_basal", "CoverageBasal")):
+            v = j.get(out) or {}
+            if v.get("median") is None:
+                continue
+            for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
+                m.append((f"Energy{name}{tag}{qn}", _sci_latex(v[q], 2), f"{key} {out} {q}"))
+    ls = (bud.get("baseline_single_event") or {}).get("basal_low_sensitivity_nstar") or {}
+    if ls:
+        m.append(("EnergyBaseNstarBasalSensMedian", _sci_latex(ls["median"], 2), "N* at 3e-19 W per cell, median (cells/g)"))
+    cf = bud.get("carbon_fixation_F14Dr1") or {}
+    for t, tn in (("culture", "Culture"), ("basal", "Basal")):
+        if cf.get("infeasible_share", {}).get(t) is not None:
+            m.append((f"EnergyCeilingInfeasible{tn}", fmt_frac_pct(cf["infeasible_share"][t]), f"F14Dr1 runs with maintenance above power, {t} (%)"))
+            v = cf["net_ceiling_g_c_m2_yr"][t] or {}
+            if v.get("median") is not None:
+                m.append((f"EnergyCeilingNet{tn}Median", _sci_latex(v["median"], 2), f"F14Dr1 net carbon ceiling, {t}, median (g C m-2 yr-1)"))
+    for r in doc["answers"]:
+        pre = ENERGY_PREFIXES.get((r["slug"], r["series"], int(r["level"])))
+        if not pre:
+            continue
+        for k, tag in (("power_change_pct", "Power"), ("nstar_change_pct", "Nstar"), ("maintenance_change_pct", "Maint")):
+            a = r.get(k)
+            if not a or a.get("median") is None:
+                continue
+            m += [(f"{pre}{tag}Median", fmt_pct_value(a["median"]), f"{pre}: {k} median (%)"),
+                  (f"{pre}{tag}Pneg", fmt_frac_pct(a["frac_neg"]), f"{pre}: {k} share decreasing (%)"),
+                  (f"{pre}{tag}Ppos", fmt_frac_pct(a["frac_pos"]), f"{pre}: {k} share increasing (%)")]
+    return m
+
+
 def render_numbers_tex(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> str:
-    macros = collect_macros(questions_dir) + v09_extra_macros()
+    macros = collect_macros(questions_dir) + v09_extra_macros() + v09_energy_macros()
     lines = ["% Generated by reproducibility/v09/paper_numbers.py; do not edit by hand."]
     for name, val, _ in macros:
         lines.append(f"\\newcommand{{\\{name}}}{{{val}}}")
