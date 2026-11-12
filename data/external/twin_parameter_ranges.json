@@ -131,20 +131,27 @@
   {
    "id": "q10",
    "dist": "uniform",
-   "low": 1.0,
+   "low": 1.3,
    "value": 2.0,
-   "high": 2.0,
+   "high": 2.4,
    "unit": "-",
    "meaning": "Thermal Q10 factor per 10 degC above the 25 degC reference temperature",
-   "status": "modeller_assumption",
+   "status": "derived_from_measurement",
    "source": {
-    "authors": "EQ-BioDT v0.5 external transfer protocol",
+    "authors": "Hutchinson TF, Holland SR, Clarke DA, et al.",
     "year": 2026,
-    "title": "Cross-desert Q10 candidate grid",
-    "doi_or_url": "",
-    "page_or_table": "reproducibility/v05/external_transfer.py:CANDIDATES"
+    "title": "Resilient Antarctic soil bacteria consume trace gases across wide temperature ranges",
+    "doi_or_url": "https://doi.org/10.1093/ismejo/wrag020",
+    "page_or_table": "supplement sheet 6; pooled Q10 below the optimum (4 C to optimum): H2 1.70 [1.34, 2.17], CO 1.59 [1.40, 1.80] (data/external/trace_gas_external/derived/external_test/external_test_results.md section 5)"
    },
-   "note": "Bounds [1.0, 2.0] from external_transfer.py:CANDIDATES (spanning no thermal amplification Q10=1 to the reference Q10=2)."
+   "note": "v0.9 D10: range widened from [1.0, 2.0] (v0.5 transfer grid, kept for release 0.8 through release_ranges) to [1.3, 2.4], covering the fitted H2 and CO intervals of the Antarctic curves; central and reference value 2 (process default) unchanged.",
+   "release_ranges": {
+    "0.8": {
+     "low": 1.0,
+     "high": 2.0,
+     "status": "modeller_assumption"
+    }
+   }
   },
   {
    "id": "d_h2_m2_s",
@@ -275,6 +282,86 @@
     "page_or_table": "Chapter 7 (ETc - dual crop coefficient), Table 19 'Typical soil water characteristics for different soil types', row Sand: REW 2-7 mm, TEW (Ze = 0.10 m) 6-12 mm; Eq. 73 (TEW), Eq. 74 (Kr); page number not shown in the HTML edition read on 2026-11-11"
    },
    "note": "FAO-56 two-stage evaporation: stage 1 (energy-limited, Kr = 1) until the cumulative depletion reaches REW; stage 2 (falling rate) with evaporation proportional to the water remaining, Kr = (TEW - De)/(TEW - REW). With W_e = TEW - De the evaporable water above air-dry, stage 2 starts at W_e = W_c = TEW - REW and Kr = W_e/W_c. Table 19 gives TEW for Ze = 0.10 m, the model's layer depth (Parameters.depth_m = 0.1), so no depth scaling is needed. Sand: TEW 6-12 mm, REW 2-7 mm; the table does not pair the ranges, so the bounds are the extreme combinations max(0, 6 - 7) = 0 and 12 - 2 = 10 mm with the mode at the midpoints, 9 - 4.5 = 4.5 mm (triangular). Demand is reference evapotranspiration ET0; FAO-56 bounds evaporation plus transpiration by Kc max = 1.05-1.30 times ET0, which the twin does not model (demand = ET0). reference_value 0 reproduces v0.8."
+  },
+  {
+   "id": "high_temp_h2_c",
+   "dist": "uniform",
+   "low": 35.0,
+   "value": 47.5,
+   "high": 60.0,
+   "unit": "degC",
+   "meaning": "High-temperature inactivation temperature T_h of H2 uptake (Sharpe-Schoolfield; k is halved relative to the Q10 curve at T_h)",
+   "status": "modeller_assumption",
+   "since": "0.9",
+   "reference_value": null,
+   "source": {
+    "authors": "Rub' al-Khali thermal companion study (in preparation)",
+    "year": 2026,
+    "title": "Conserved stress-protection repertoires accompany variable upper-temperature growth in desert Bacillus",
+    "doi_or_url": "in preparation; /home/leechuck/Public/software/empty-quarter-thermal/manuscript/generated/culture_values.tex",
+    "page_or_table": "CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures); lower bound: upper end of the measured Antarctic optima (Hutchinson et al. 2026, ISME J 20 wrag020; H2 17-37 C, CO 25-42 C on the assay grid, external_test_results.md section 5)"
+   },
+   "note": "Unmeasured for desert soils, sampled. Lower bound 35 C at the upper end of the measured Antarctic optima; upper bound 60 C, the highest temperature at which Rub' al-Khali cultures formed colonies (in preparation). Desert communities may be adapted to higher temperatures, which is why T_h is sampled. reference_value null = no inactivation (v0.9 monotone Q10)."
+  },
+  {
+   "id": "high_temp_co_c",
+   "dist": "uniform",
+   "low": 35.0,
+   "value": 47.5,
+   "high": 60.0,
+   "unit": "degC",
+   "meaning": "High-temperature inactivation temperature T_h of CO uptake (Sharpe-Schoolfield)",
+   "status": "modeller_assumption",
+   "since": "0.9",
+   "reference_value": null,
+   "source": {
+    "authors": "Rub' al-Khali thermal companion study (in preparation)",
+    "year": 2026,
+    "title": "Conserved stress-protection repertoires accompany variable upper-temperature growth in desert Bacillus",
+    "doi_or_url": "in preparation; /home/leechuck/Public/software/empty-quarter-thermal/manuscript/generated/culture_values.tex",
+    "page_or_table": "CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures); lower bound: upper end of the measured Antarctic optima (Hutchinson et al. 2026, ISME J 20 wrag020; H2 17-37 C, CO 25-42 C on the assay grid, external_test_results.md section 5)"
+   },
+   "note": "As for high_temp_h2_c, sampled independently."
+  },
+  {
+   "id": "deactivation_h2_kj_mol",
+   "dist": "uniform",
+   "low": 175.0,
+   "value": 450.0,
+   "high": 1127.0,
+   "unit": "kJ/mol",
+   "meaning": "Deactivation enthalpy dH_d of the H2 inactivation term",
+   "status": "derived_from_measurement",
+   "since": "0.9",
+   "reference_value": 450.0,
+   "source": {
+    "authors": "Hutchinson TF, Holland SR, Clarke DA, et al.",
+    "year": 2026,
+    "title": "Resilient Antarctic soil bacteria consume trace gases across wide temperature ranges",
+    "doi_or_url": "https://doi.org/10.1093/ismejo/wrag020",
+    "page_or_table": "supplement sheet 6 (oxidation-temperature rates, 9 soils); fit in reviews/v09/thermal_fit.json (reproducibility/v09/thermal_fit.py)"
+   },
+   "note": "Interquartile range over the 9 soils of per-soil Sharpe-Schoolfield fits (4-80 C); median 452.4 kJ/mol, rounded to 450 for the central value. Inactive when T_h is unset."
+  },
+  {
+   "id": "deactivation_co_kj_mol",
+   "dist": "uniform",
+   "low": 344.7,
+   "value": 890.0,
+   "high": 1385.8,
+   "unit": "kJ/mol",
+   "meaning": "Deactivation enthalpy dH_d of the CO inactivation term",
+   "status": "derived_from_measurement",
+   "since": "0.9",
+   "reference_value": 890.0,
+   "source": {
+    "authors": "Hutchinson TF, Holland SR, Clarke DA, et al.",
+    "year": 2026,
+    "title": "Resilient Antarctic soil bacteria consume trace gases across wide temperature ranges",
+    "doi_or_url": "https://doi.org/10.1093/ismejo/wrag020",
+    "page_or_table": "supplement sheet 6 (oxidation-temperature rates, 9 soils); fit in reviews/v09/thermal_fit.json (reproducibility/v09/thermal_fit.py)"
+   },
+   "note": "Interquartile range over the 9 soils of per-soil Sharpe-Schoolfield fits (4-80 C); median 888.6 kJ/mol, rounded to 890 for the central value. Inactive when T_h is unset."
   }
  ]
 }

@@ -102,9 +102,14 @@ def inputs_for(constant_ids: Iterable[str] = (), exclude_params: set[str] | froz
             status=e.get("status", "source_not_checked"),
         ))
     for pid, e in params.items():
-        if pid in excl or e["low"] == e["high"]:
-            continue
         if release is not None and _release_key(e.get("since", "0.8")) > _release_key(release):
+            continue
+        if release is not None and e.get("release_ranges"):
+            # an earlier release sampled a different range (and status): use the latest one at or before `release`
+            older = [k for k in e["release_ranges"] if _release_key(k) <= _release_key(release)]
+            if older:
+                e = {**e, **e["release_ranges"][max(older, key=_release_key)]}
+        if pid in excl or e["low"] == e["high"]:
             continue
         items.append(Input(
             name=pid,

@@ -21,7 +21,9 @@ def test_existing_ensemble_bounds_reused():
     assert (R["activation_shape"]["low"], R["activation_shape"]["high"]) == (0.5, 2.0)
     assert (R["porosity"]["low"], R["porosity"]["high"]) == (0.35, 0.5)
     assert (R["psi_entry_mpa"]["dist"], R["psi_entry_mpa"]["low"], R["psi_entry_mpa"]["high"]) == ("loguniform", -0.01, -0.0001)
-    assert (R["q10"]["low"], R["q10"]["high"]) == (1.0, 2.0)
+    # v0.9 D10 widened Q10 to the fitted Antarctic intervals; release 0.8 keeps the v0.5 grid bounds
+    assert (R["q10"]["low"], R["q10"]["high"]) == (1.3, 2.4)
+    assert R["q10"]["release_ranges"]["0.8"] == {"low": 1.0, "high": 2.0, "status": "modeller_assumption"}
 
 
 def test_inputs_for_excludes_intervened_parameter():

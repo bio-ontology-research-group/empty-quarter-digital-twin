@@ -27,6 +27,12 @@ class Parameters:
     air_dry_water_mm: float = 0.         # W_res: water held at air-dry equilibrium, never evaporated
     q10: float = 2.
     reference_temp_c: float = 25.
+    # high-temperature inactivation (Sharpe-Schoolfield, v0.9 D10): T_h in C (None = no inactivation, the v0.9 monotone Q10)
+    # and the deactivation enthalpy dH_d, separately for H2 and CO
+    high_temp_h2_c: float | None = None
+    high_temp_co_c: float | None = None
+    deactivation_h2_kj_mol: float = 450.
+    deactivation_co_kj_mol: float = 890.
     d_h2_m2_s: float = 7.7e-5
     d_co_m2_s: float = 2.1e-5
     h2_mol_m3: float = 2.13e-5
@@ -66,6 +72,12 @@ class Parameters:
                 raise ValueError(f"Fraction outside [0,1]: {k}")
         if self.evaporable_water_stage2_mm < 0 or self.air_dry_water_mm < 0:
             raise ValueError("Evaporable and air-dry water must be non-negative")
+        if min(self.deactivation_h2_kj_mol, self.deactivation_co_kj_mol) <= 0:
+            raise ValueError("Deactivation enthalpies must be positive")
+        for k in ("high_temp_h2_c", "high_temp_co_c"):
+            v = getattr(self, k)
+            if v is not None and (not isfinite(v) or not 0 < v < 100):
+                raise ValueError(f"{k} must be None or in (0, 100) C")
         if self.maintenance_w_m2 is not None and self.maintenance_w_m2 <= 0:
             raise ValueError("Maintenance demand must be measured/specified and positive")
         if self.mechanism not in {"activation_diffusion", "diffusion_only"}:
@@ -137,6 +149,14 @@ def deposition_flux(concentration: float, diffusivity: float, k: float, depth: f
     return concentration * sqrt(diffusivity*k) * tanh(depth*sqrt(k/diffusivity))
 
 
+def inactivation(temp_c: float, high_temp_c: float | None, deactivation_kj_mol: float) -> float:
+    """Sharpe-Schoolfield high-temperature factor 1 / (1 + exp((dH_d/R)(1/T_h - 1/T))), T in K; 1 when T_h is None."""
+    if high_temp_c is None:
+        return 1.
+    x = deactivation_kj_mol*1e3/8.314462618*(1/(high_temp_c+273.15) - 1/(temp_c+273.15))
+    return 0. if x > 700 else 1./(1.+exp(x))
+
+
 def gas_exchange(theta: float, temp_c: float, p: Parameters, *,
                  osmotic_mpa: float = 0., measured_matric_mpa: float | None = None) -> dict:
     if not isfinite(temp_c) or not 0 <= temp_c <= 50:
@@ -153,8 +173,10 @@ def gas_exchange(theta: float, temp_c: float, p: Parameters, *,
     ramp = 1. if p.mechanism == "diffusion_only" else moisture_ramp(total_psi, p)
     mq = (p.porosity-theta)**(10/3)/p.porosity**2
     thermal = p.q10**((temp_c-p.reference_temp_c)/10)
-    h2 = deposition_flux(p.h2_mol_m3, p.d_h2_m2_s*mq, p.k_h2_s*p.gamma_h2*a*thermal, p.depth_m)
-    co = deposition_flux(p.co_mol_m3, p.d_co_m2_s*mq, p.k_co_s*p.gamma_co*a*thermal, p.depth_m)
+    th_h2 = thermal * inactivation(temp_c, p.high_temp_h2_c, p.deactivation_h2_kj_mol)
+    th_co = thermal * inactivation(temp_c, p.high_temp_co_c, p.deactivation_co_kj_mol)
+    h2 = deposition_flux(p.h2_mol_m3, p.d_h2_m2_s*mq, p.k_h2_s*p.gamma_h2*a*th_h2, p.depth_m)
+    co = deposition_flux(p.co_mol_m3, p.d_co_m2_s*mq, p.k_co_s*p.gamma_co*a*th_co, p.depth_m)
     demand = .5*(h2+co)
     fraction = min(1., p.oxygen_supply_mol_m2_s/demand) if demand else 1.
     h2 *= fraction
