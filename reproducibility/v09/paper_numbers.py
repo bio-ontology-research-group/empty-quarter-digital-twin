@@ -555,6 +555,10 @@ def v09_energy_macros() -> list[tuple[str, str, str]]:
             if v.get("median") is not None:
                 m.append((f"EnergyCeilingNet{tn}Median", _sci_latex(v["median"], 2), f"F14Dr1 net carbon ceiling, {t}, median (g C m-2 yr-1)"))
     m += v09_thermal_macros(doc.get("d10") or {})
+    sr = json.loads((ROOT / "data/external/scenario_ranges.json").read_text())
+    smax = next(e for e in sr["settings"] if e["id"] == "soil_temp_c_daily_max")
+    m.append(("ScenSoilMaxAboveFiftyPct", f"{round(100 * smax['extra']['fraction_above_50c']):d}",
+              "site-days with daily maximum 0-7 cm soil temperature above 50 C (reanalysis, %)"))
     hn = ROOT / "reviews/v09/energy_direction_halfn.json"
     if hn.exists():
         h = json.loads(hn.read_text())

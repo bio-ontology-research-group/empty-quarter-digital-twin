@@ -565,9 +565,6 @@ def build_registry_restructured():
     chk(r"uptake increased from [[a]] to [[b]] g g$^{-1}$ gravimetric water content in every plot, by [[c]]--[[d]] nmol",
         a=lambda d: 0.10, b=lambda d: 0.20, c=lambda d: d.sonoran_range(0.1, 0.2)[0], d=lambda d: d.sonoran_range(0.1, 0.2)[1])
     # ---- results 4: composition and the Hada Al-Sham trial
-    chk(r"The [[a]] constants of the external models are recorded with their sources; we verified [[b]] against the cited source, [[c]] are modeller assumptions and [[e]] could not be checked",
-        a=lambda d: len(d.v7_reg), b=lambda d: d.v7_status_count("verified_in_source"),
-        c=lambda d: d.v7_status_count("modeller_assumption"), e=lambda d: d.v7_status_count("source_not_checked"))
     chk(r"in the Hada Al-Sham trial ([[a]] versus [[b]] dS m$^{-1}$)",
         a=lambda d: d.v7_const("sa187_ecw_high_dS_m"), b=lambda d: d.v7_const("sa187_ecw_low_dS_m"))
     # ---- results 5-7: joint uncertainty
@@ -679,9 +676,6 @@ def build_registry_supplement():
         a=lambda d: len(d.v7_sum["experiments"]), b=_days)
     chk("All [[a]] external constants used in the composition layer are recorded in a registry",
         a=lambda d: len(d.v7_reg))
-    chk("[[a]] constants are verified in source, [[b]] are modeller assumptions and [[c]] have a source that was not checked",
-        a=lambda d: d.v7_status_count("verified_in_source"), b=lambda d: d.v7_status_count("modeller_assumption"),
-        c=lambda d: d.v7_status_count("source_not_checked"))
     chk("for the background hydrogen mixing ratio ([[a]] ppm) was corrected to", a=lambda d: d.v7_const("h2_background_ppm"))
     chk("The tomato salinity slope was re-centred to [[a]] dS$^{-1}$ m with bounds [[b]] to [[c]] dS$^{-1}$ m",
         a=lambda d: d.v7_const("mh_tomato_slope_pct_per_dS_m"), b=lambda d: d.v7_const("mh_tomato_slope_pct_per_dS_m", "low"),
@@ -918,15 +912,11 @@ def build_registry_v09_results():
           lambda d: "q05" in d.src["src/eq_biodt/v03/uq.py"] and "q95" in d.src["src/eq_biodt/v03/uq.py"], n=5)
     allow(r"Median [[[a]]--[[b]]]", "table header: quantile levels q05 and q95", None)
     allow(r"and the [[a]] intervals of the inverse ratios", "interval level (reviews/v05/namib_hydration_contrasts.tsv)")
-    allow(r"between [[a]] and [[b]] g g$^{-1}$ and every", "moisture levels of the cited Sonoran incubation (Buzzard et al.), see reviews/v05/external-evaluation-protocol.md")
-    chk(r"Under site conditions, irrigation every [[a]] days and organic mulch", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
     chk(r"Each question compares [[a]] days with an intervention against the same [[b]] days without it", a=_days, b=_days)
     chk(r"poorly constrained: [[a]]-day hydrogen uptake", a=_days)
     chk(r"call a direction determined when at least [[a]] of runs share it", a=det)
     chk(r"Irrigation every [[a]] days at a seasonal demand of [[b]] mm day$^{-1}$ increased [[c]]-day uptake",
         a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2), b=lambda d: d.v7_const("crop_etc_mm_per_day"), c=_days)
-    chk(r"so warming the soil by [[a]] $^\circ$C at fixed evaporative demand", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
-    chk(r"cloud seeding that adds [[a]] to each event", a=lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2))
     chk(r"a [[a]] inoculum of a CO-carrier MAG", a=lambda d: X(d, "adding-microbes", "V53PRr2-proportional", 1))
     chk(r"four showers on days [[a]], [[b]], [[c]] and [[e]] decreased uptake",
         a=lambda d: days4(d, 0), b=lambda d: days4(d, 1), c=lambda d: days4(d, 2), e=lambda d: days4(d, 3))
@@ -953,8 +943,6 @@ def build_registry_v09_results():
     chk(r"from [[a]]-day hydrogen uptake under proportional coupling", a=_days)
     chk(r"a [[a]] mm event every [[b]] days. Lines",
         a=lambda d: float(re.search(r"(\d+) mm every", cb(d)).group(1)), b=lambda d: float(re.search(r"every (\d+) days", cb(d)).group(1)))
-    chk(r"determines the sign of the [[a]]-day response", a=_days)
-    chk(r"Irrigation at [[a]]-day intervals and organic mulch", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
     chk(r"One well-mixed [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
     chk(r"because [[a]] of the \CBBFull{} CBB-supported", a=lambda d: d.v9_hg["cbb_mag_counts"]["h2_1l"])
     chk(r"written for a [[a]] mm event and are scaled by the ratio of the sampled event depth to [[b]] mm", a=_tw, b=_tw)
@@ -977,6 +965,90 @@ def build_registry_v09_results():
     chk(r"[[a]] vehicle passes (%)", a=lambda d: X(d, "compaction", "offroad-passes", 3))
     chk(r"Biochar & [[a]] w/w (%)", a=lambda d: X(d, "biochar", "biochar-dose", 3))
     chk(r"[[a]] CO carrier, proportional", a=lambda d: X(d, "adding-microbes", "V53PRr2-proportional", 1))
+
+
+def build_registry_v09_energy():
+    """v0.9 D9/D10 text: energy budget, high-temperature inactivation, external test, revised constant statuses."""
+    X = _lvl_x
+    from eq_biodt.v03 import energy as _en
+    from eq_biodt.v03.scenario import load_scenario_ranges
+    enreg = _en.registry()
+    tq = lambda d: load_scenario_ranges()["temp_c"]["quantiles"]
+    sr = lambda d: json.loads((ROOT / "data/external/scenario_ranges.json").read_text())
+    ed = lambda d: json.loads((ROOT / "reviews/v09/energy.json").read_text())["d10"]
+    st = lambda d, s_: sum(1 for c in d.v7_reg.values() if c["status"] == s_)
+    chk(r"Irrigation every [[a]] days, organic mulch and cloud", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"The [[a]] constants of the external models are recorded with their sources; we verified [[b]] against the cited source, [[c]] are modeller assumptions, [[e]] is an assumption bounded by the literature and [[f]] could not be checked",
+        a=lambda d: len(d.v7_reg), b=lambda d: st(d, "verified_in_source"), c=lambda d: st(d, "modeller_assumption"),
+        e=lambda d: st(d, "literature_bounded_assumption"), f=lambda d: st(d, "source_not_checked"))
+    chk(r"[[a]] constants are verified in source, [[b]] are modeller assumptions, [[c]] is a literature-bounded assumption and [[e]] have a source that was not checked",
+        a=lambda d: st(d, "verified_in_source"), b=lambda d: st(d, "modeller_assumption"),
+        c=lambda d: st(d, "literature_bounded_assumption"), e=lambda d: st(d, "source_not_checked"))
+    allow(r"Between [[a]] $^\circ$C and the optimum of each soil", "fit window of the pooled Q10 (statistic 'Q10 fit below optimum (0C_to_Topt)', external_test_statistics.tsv)",
+          lambda d: (ROOT / "data/external/trace_gas_external/derived/external_test/external_test_statistics.tsv").read_text().count("0C_to_Topt") > 0)
+    allow(r"\ExtQtenHtwo{} ([[a]] interval", "interval level of the pooled Q10 fit (external_test_statistics.tsv ci_low/ci_high)")
+    chk(r"A monotone $Q_{10}$ response at $Q_{10}=[[a]]$ raises the rate coefficient \ExtModelRatioScen-fold between [[b]] and [[c]] $^\circ$C, the 5th and 95th percentiles of soil temperature",
+        a=lambda d: d.v8_params["q10"]["value"], b=lambda d: tq(d)["p05"], c=lambda d: tq(d)["p95"])
+    chk(r"the measured hydrogen uptake at [[a]] $^\circ$C was a median \ExtRatioScenHtwo{} of that at [[b]] $^\circ$C",
+        a=lambda d: tq(d)["p95"], b=lambda d: tq(d)["p05"])
+    chk(r"$Q_{10}$ between [[a]] and [[b]]", n=2, a=lambda d: d.v8_params["q10"]["low"], b=lambda d: d.v8_params["q10"]["high"])
+    chk(r"formed colonies at [[a]] $^\circ$C", a=lambda d: d.v8_params["high_temp_h2_c"]["high"])
+    allow(r"Sonoran incubation response between [[a]] and [[b]] g g$^{-1}$", "moisture levels of the cited Sonoran incubation (Buzzard et al.)")
+    chk(r"which adds [[a]] to each rain event", a=lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2))
+    chk(r"Raising soil temperature by [[a]] $^\circ$C at fixed evaporative demand", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
+    chk(r"stayed within the [[a]] to [[b]] $^\circ$C domain of the model", a=lambda d: sr(d)["model_domain"]["temp_c"][0], b=lambda d: sr(d)["model_domain"]["temp_c"][1])
+    b0 = lambda d, i: ed(d)["plus4_by_temperature"][0]["temp_c"][i]
+    b1 = lambda d, i: ed(d)["plus4_by_temperature"][-1]["temp_c"][i]
+    n0 = lambda d, i: ed(d)["nstar_by_temperature"][0]["temp_c"][i]
+    n1 = lambda d, i: ed(d)["nstar_by_temperature"][-1]["temp_c"][i]
+    chk(r"\HotterFourBandCoolUptake% in runs with soil at [[a]] to [[b]] $^\circ$C to \HotterFourBandHotUptake% at [[c]] to [[e]] $^\circ$C",
+        a=lambda d: b0(d, 0), b=lambda d: b0(d, 1), c=lambda d: b1(d, 0), e=lambda d: b1(d, 1))
+    chk(r"\NstarCultureCool{} cells per gram in runs with soil at [[a]] to [[b]] $^\circ$C to \NstarCultureHot{} at [[c]] to [[e]] $^\circ$C",
+        a=lambda d: n0(d, 0), b=lambda d: n0(d, 1), c=lambda d: n1(d, 0), e=lambda d: n1(d, 1))
+    allow(r"At [[a]] $^\circ$C and ambient mixing ratios, the Gibbs energy", "comparison condition of Ji et al. 2017 (Methods: 10 C, ambient gas concentrations); tests/test_v09_energy.py")
+    allow(r"agrees with the $-[[a]]$ kJ mol$^{-1}$ reported by Ji", "value reported by Ji et al. 2017 (Methods), doi 10.1038/nature25014")
+    chk(r"Averaged over the [[a]] days after one rain event", a=_days)
+    chk(r"\EnergyPCulture W per cell at [[a]] $^\circ$C", a=lambda d: enreg["maintenance"]["reference_temperature_c"])
+    chk(r"Irrigation every [[a]] days (median change", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    ea = enreg["maintenance"]["activation_energy_kj_mol"]
+    chk(r"activation energy between [[a]] and [[b]] kJ mol$^{-1}$", a=lambda d: ea["low"], b=lambda d: ea["high"])
+    chk(r"activation energy sampled uniformly between [[a]] kJ mol$^{-1}$ and [[b]] kJ mol$^{-1}$", a=lambda d: ea["low"], b=lambda d: ea["high"])
+    chk(r"Warming the air by [[a]] $^\circ$C increased uptake", a=lambda d: X(d, "hotter", "warmer-climate", 3))
+    chk(r"Warming the soil by [[a]] $^\circ$C decreased $N^\ast$", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
+    chk(r"Chemical power is averaged over the [[a]] days after one rain event or over [[b]] days without rain", a=_days, b=_days)
+    chk(r"Lines join medians in [[a]] $^\circ$C bins", a=lambda d: ed(d)["nstar_by_temperature"][0]["temp_c"][1] - ed(d)["nstar_by_temperature"][0]["temp_c"][0])
+    chk(r"Irrigation at [[a]]-day intervals, organic mulch", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"so its answers apply to the [[a]] days after an action", a=_days)
+    chk(r"daily mean temperature of a [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
+    chk(r"the surface of the sampled sites exceeds [[a]] $^\circ$C at midday", a=lambda d: sr(d)["model_domain"]["temp_c"][1]
+        if "fraction_above_50c" in json.dumps(sr(d)) else None)
+    allow(r"Uptake assays of Rub' al-Khali soil between [[a]] and [[b]] $^\circ$C", "proposed experiment spanning the sampled soil temperatures and the upper bound of T_h (60 C)",
+          lambda d: d.v8_params["high_temp_h2_c"]["high"] == 60)
+    chk(r"soils of Hutchinson et al.\ between [[a]] and [[b]] $^\circ$C, separately for hydrogen and CO",
+        a=lambda d: float(re.search(r"(\d+)-(\d+) C", json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["model"]).group(1)),
+        b=lambda d: float(re.search(r"(\d+)-(\d+) C", json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["model"]).group(2)))
+    chk(r"formation data at [[a]] K", a=lambda d: enreg["thermodynamics"]["reference_temperature_k"])
+    chk(r"mixing ratios of the run ([[a]] ppmv H$_2$, [[b]] ppbv CO, [[c]] O$_2$",
+        a=lambda d: enreg["atmosphere"]["h2_mixing_ratio"]["value"] * 1e6,
+        b=lambda d: d.defaults["co_mol_m3"] / _en.N_AIR_REF * 1e9, c=lambda d: enreg["atmosphere"]["o2_mixing_ratio"]["value"] * 100)
+    chk(r"captured over the [[a]]-day trajectory", a=_days)
+    chk(r"by the dry mass of the [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
+    allow(r"Culture maintenance is [[a]] kJ per C-mol of biomass per hour at [[b]] $^\circ$C", "Ji et al. 2017 (main text and Methods; Tijhuis et al. 1993), data/external/energy_parameters.json")
+    chk(r"Arrhenius relation referenced at [[a]] $^\circ$C", a=lambda d: enreg["maintenance"]["reference_temperature_c"])
+    chk(r"a capture fraction of [[a]] and a synthesis cost of [[b]] kJ per mol of carbon",
+        a=lambda d: d.defaults["energy_capture_fraction"], b=lambda d: enreg["synthesis_cost_j_mol_c"]["value"] / 1e3)
+    chk(r"moved by more than [[a]] of its 5--95", a=lambda d: float(re.search(r">\s*([\d.]+)\s*%", d.v8_run["energy_convergence"]["rule"]).group(1)))
+    allow(r"we downloaded [[a]] shotgun metagenome runs of Ortiz et al.\ ([[b]] soils), Ray et al.\ ([[c]] soils at six sites)",
+          "external-test read sets (data/external/trace_gas_external/sample_run_crosswalk.tsv; Ortiz et al. 2021, Ray et al. 2022)")
+    allow(r"subsamples [[a]] million reads", "read-screen design of the ecology study pipeline (external_reads, commit c0d5670)")
+    allow(r"at a minimum identity of [[a]], and expresses", "identity floor of the read screen (contract clause M4: 60-percent identity floor)",
+          lambda d: d.cl("M4", r"(\d+)-percent identity") == 60)
+    allow(r"divided by the median of [[a]] single-copy genes", "single-copy-gene normalisation of the ecology study pipeline")
+    allow(r"Spearman's $\rho$ between [[a]] and [[b]]. External soils", "concordance with published abundances (data/external/trace_gas_external/derived/concordance_spearman.tsv)")
+    chk(r"uptake measured at [[a]] $^\circ$C (Hutchinson, Ortiz)",
+        a=lambda d: float(pd.read_csv(ROOT / "data/external/trace_gas_external/derived/external_test/external_test_inputs.tsv", sep="\t").temperature_c.unique()[0]))
+    allow(r"a bulk density of [[a]] g cm$^{-3}$.", "rho_b = (1 - 0.4) x 2.65 g cm-3 (external-test memo section 4)",
+          lambda d: abs((1 - d.defaults["porosity"]) * d.v7_const("particle_density_g_cm3") - 1.59) < 0.005)
 
 
 
@@ -1418,6 +1490,8 @@ def v9_macro_expectations(E):
         b = max(ed(d)["nstar_by_temperature"], key=lambda r: r["h2_uptake_umol_m2"]["median"])
         return f"{b['temp_c'][0]:g}--{b['temp_c'][1]:g}"
     E["UptakePeakBand"] = peak_band
+    E["ScenSoilMaxAboveFiftyPct"] = lambda d: round(100 * next(e for e in json.loads((ROOT / "data/external/scenario_ranges.json").read_text())["settings"]
+                                                          if e["id"] == "soil_temp_c_daily_max")["extra"]["fraction_above_50c"])
     E["NstarPmCount"] = lambda d: len(json.loads((ROOT / "reviews/v09/energy.json").read_text())["nstar_determined_every_stratum"])
     # Sonoran statistics (reviews/v09/sonoran_stats.json)
     lo = lambda d: d.v9_son["loco"]["models"]
@@ -1464,15 +1538,27 @@ def derived_checks(d):
                     ("full organic mulch", out("mulch-shade", "mulch-only", 2))):
         claim(all(ans(o, k) and ans(o, k)["frac_pos"] == 1.0 for k in sites),
               f"{name} increases uptake in every run of every site-condition design and stratum")
-    # five consistency checks hold in every run of the primary design
+    # three consistency checks hold in every run of the primary design
     for name, o, sign in (("doubling atmospheric H2", out("air-hydrogen", "h2-multiplier", 2), +1),
-                          ("soil warming of 10 C", out("hotter", "warmer-soil-only", 4), +1),
-                          ("full shade net", out("mulch-shade", "shade-only", 2), -1),
-                          ("cloud seeding of 10%", out("cloud-seeding", "seeding-intensity", 2), +1),
+                          ("cloud seeding at its central efficacy", out("cloud-seeding", "seeding-intensity", 2), +1),
                           ("a 1% CO-carrier inoculum", out("adding-microbes", "V53PRr2-proportional", 1, "co_uptake_change_pct"), +1)):
         claim((o["frac_pos"] if sign > 0 else o["frac_neg"]) == 1.0, f"{name}: the text states 'in every run'")
     claim(out("air-hydrogen", "h2-multiplier", 2)["q05"] == out("air-hydrogen", "h2-multiplier", 2)["q95"] == 100.0,
           "doubling atmospheric hydrogen doubles uptake in every draw")
+    # D9: N* changes stated "in every run" (joint design; energy outputs of reviews/v09/uq/joint)
+    def en_out(slug, series, lvl, key):
+        doc = json.loads((ROOT / f"reviews/v09/uq/joint/{slug}.json").read_text())
+        l = next(x for s_ in doc["series"] if s_["id"] == series for x in s_["levels"] if int(x["level"]) == lvl)
+        return l["energy"]["joint"][key]
+    for name, loc, sign in (("irrigation every 10 days", ("drip-or-flood", "irrigation-interval", 2), +1),
+                            ("full mulch", ("mulch-shade", "mulch-only", 2), +1),
+                            ("cloud seeding", ("cloud-seeding", "seeding-intensity", 2), +1),
+                            ("air warming of 4 C", ("hotter", "warmer-climate", 3), -1),
+                            ("soil warming of 10 C (admitted runs)", ("hotter", "warmer-soil-only", 4), -1),
+                            ("full shade net", ("mulch-shade", "shade-only", 2), +1),
+                            ("full panel cover", ("solar-park", "panel-cover", 2), +1)):
+        o = en_out(*loc, "nstar_change_pct")
+        claim((o["frac_pos"] if sign > 0 else o["frac_neg"]) == 1.0, f"{name}: N* changes in the stated direction in every run")
     # six actions undetermined in the primary design
     for name, o in (("four showers", out("rain-pattern", "rain-schedule", 2)), ("daily drizzle", out("rain-pattern", "rain-schedule", 3)),
                     ("full panel cover", out("solar-park", "panel-cover", 2)), ("50 vehicle passes", out("compaction", "offroad-passes", 3)),
@@ -1731,6 +1817,7 @@ def main():
     build_registry_supplement()
     build_registry_recovered()
     build_registry_v09_results()
+    build_registry_v09_energy()
     build_allow_supplement()
     errors, verified, allowed = [], [], []
     covered = {f: [] for f in FILES}
