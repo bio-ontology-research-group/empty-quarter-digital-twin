@@ -57,6 +57,8 @@ def main(argv=None) -> int:
     step("floor_share", lambda: floor_share.main(["--jobs", __import__("os").environ.get("SLURM_CPUS_PER_TASK", "1")]))
     from reproducibility.v09 import run_checks
     step("convergence", lambda: run_checks.main([]))
+    from reproducibility.v09 import energy_exhibits
+    step("energy_exhibits", energy_exhibits.main)
     from reproducibility.v09.questions import build_questions
     step("questions", build_questions)
     from reproducibility.v09.paper_numbers import write_numbers_tex
@@ -66,6 +68,7 @@ def main(argv=None) -> int:
 
     inputs = sorted([ROOT / "data/external/twin_parameter_ranges.json", ROOT / "data/external/twin_scenario_ranges.json",
                      ROOT / "data/external/scenario_ranges.json", ROOT / "data/external/composition_constants.json",
+                     ROOT / "data/external/energy_parameters.json",
                      ROOT / "data/ontology/eq_biodt_v03.ofn", ROOT / "data/v03/entailed_memberships.json",
                      *(ROOT / "src/eq_biodt/v03").glob("*.py"), *(ROOT / "reproducibility/v09").glob("*.py")])
     outputs = sorted([*(ROOT / "reviews/v09").rglob("*.json"), *(ROOT / "paper/tables").glob("v09_*.tex"),

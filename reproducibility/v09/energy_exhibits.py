@@ -338,7 +338,15 @@ def memo(th: dict, rows: list[dict], bud: dict) -> str:
                  f"p_m {_share(r.get('maintenance_change_pct'))}")
     if not opp:
         L.append("- none")
-    L += ["", "## 7. Not verified or decided here", "",
+    rr = json.loads((ROOT / "reviews/v09/uq/run_record.json").read_text()) if (ROOT / "reviews/v09/uq/run_record.json").exists() else {}
+    ec = rr.get("energy_convergence")
+    if ec:
+        L += ["", "## 7. Convergence of the energy outputs", "",
+              f"N/2 against N (joint design, outputs {', '.join(ec['outputs'])}): {ec['levels_flagged']} of {ec['levels_checked']} levels "
+              f"and {ec['outputs_flagged']} outputs move by more than 5 % of the 5-95 % interval width."]
+        if ec["flagged"]:
+            L.append("Flagged: " + "; ".join(ec["flagged"][:40]) + (" ..." if len(ec["flagged"]) > 40 else ""))
+    L += ["", "## 8. Not verified or decided here", "",
           "- Ji et al. 2017 give no thermodynamic data source and no mixing ratios beyond 'ambient'; their -200.9 kJ/mol is reproduced "
           "to 0.4 kJ/mol only with the 298 K standard Gibbs energy (see 1).",
           "- Tijhuis et al. 1993: only the abstract was accessible (Ea 69 kJ/mol); the 1.68 kJ per C-mol per h at 10 C is taken as "

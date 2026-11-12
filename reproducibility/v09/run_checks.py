@@ -30,6 +30,30 @@ def convergence(uq_dir: Path = ROOT / "reviews/v09/uq/joint") -> dict:
             "rule": "5-95 % endpoints move > 5 % of the interval width between N/2 and N (headline outputs)"}
 
 
+ENERGY_HEADLINE = ("power_change_pct", "nstar_change_pct", "nstar_culture_cells_g", "nstar_basal_cells_g", "coverage_basal")
+
+
+def energy_convergence(uq_dir: Path = ROOT / "reviews/v09/uq/joint") -> dict:
+    """The same N/2 vs N rule for the energy outputs (v0.9 D9) of every level of the joint design."""
+    levels = flagged_levels = flagged = 0
+    hits = []
+    for f in sorted(uq_dir.glob("*.json")):
+        doc = json.loads(f.read_text())
+        for s in doc["series"]:
+            for lvl in s["levels"]:
+                en = lvl.get("energy")
+                if not en:
+                    continue
+                levels += 1
+                hit = [k for k in ENERGY_HEADLINE if (en["outputs"].get(k) or {}).get("convergence", {}).get("flagged")]
+                flagged += len(hit)
+                flagged_levels += bool(hit)
+                hits += [f"{doc['slug']}|{s['id']}|{lvl['level']}|{k}" for k in hit]
+    return {"design": "joint", "levels_checked": levels, "levels_flagged": flagged_levels, "outputs_flagged": flagged,
+            "outputs": list(ENERGY_HEADLINE), "flagged": hits,
+            "rule": "5-95 % endpoints move > 5 % of the interval width between N/2 and N (energy outputs)"}
+
+
 def _values(x, out):
     if isinstance(x, dict):
         for k in sorted(x):
@@ -67,6 +91,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     rec = json.loads(RECORD.read_text())
     rec["convergence"] = convergence()
+    en = energy_convergence()
+    if en["levels_checked"]:
+        rec["energy_convergence"] = en
     if a.raw and a.other:
         rec["cross_machine"] = {**cross_machine(a.raw, a.other), "machines": a.other_machine}
     RECORD.write_text(json.dumps(rec, indent=1) + "\n")
