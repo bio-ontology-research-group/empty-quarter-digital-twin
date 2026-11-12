@@ -675,7 +675,7 @@
     "share_of_runs": 0.5
    }
   },
-  "change": "Central seeding (+5 % rain)",
+  "change": "+5 % rain",
   "determined_in_every_stratum": true,
   "determined_jointly": true,
   "group_ST_joint": {
@@ -1123,7 +1123,7 @@
    "verified_in_source": 0.0
   },
   "level": 4,
-  "model_property": "follows from Q10 sampled on [1, 2]",
+  "model_property": null,
   "output": "h2_uptake_change_pct",
   "question": "Hotter",
   "series": "warmer-soil-only",
@@ -1473,7 +1473,7 @@
    "verified_in_source": 6.31668e-05
   },
   "level": 2,
-  "model_property": "shade modelled as cooling without less evaporation",
+  "model_property": null,
   "output": "h2_uptake_change_pct",
   "question": "Mulch or shade",
   "series": "shade-only",

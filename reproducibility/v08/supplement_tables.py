@@ -104,6 +104,9 @@ def constants_rows() -> str:
     return "\n".join(lines) + "\n"
 
 
+_SEED = next(c["value"] for c in json.loads((ROOT / "data/external/composition_constants.json").read_text())["constants"]
+             if c["id"] == "cloud_seeding_rain_increase_frac")       # rain increase at seeding intensity 1 (registry central)
+
 EXPERIMENTS = {
     "brackish_irrigation": ("Brackish irrigation", r"Alfalfa relative yield at 8 dS m$^{-1}$, daily irrigation", "fraction"),
     "drip_vs_flood": ("Drip or flood", r"H$_2$ uptake change, irrigation every 10 days", r"\% of baseline"),
@@ -113,7 +116,7 @@ EXPERIMENTS = {
     "carbon_fixation_bound": ("Carbon fixation bound", "Upper bound of carbon fixed by hydrogen oxidizers, sample with the highest autotroph share", r"g C m$^{-2}$ yr$^{-1}$"),
     "h2_leakage": ("Hydrogen leakage", r"H$_2$ uptake change at twice the background mixing ratio", r"\% of baseline"),
     "solar_park": ("Solar park", r"H$_2$ uptake change, full panel cover", r"\% of baseline"),
-    "cloud_seeding": ("Cloud seeding", r"H$_2$ uptake change, full-intensity seeding (+10\% rain on rain days)", r"\% of baseline"),
+    "cloud_seeding": ("Cloud seeding", r"H$_2$ uptake change, full-intensity seeding (+" + f"{100 * _SEED:g}" + r"\% rain on rain days)", r"\% of baseline"),
     "compaction": ("Vehicle compaction", r"H$_2$ uptake change, 50 passes", r"\% of baseline"),
     "warming": ("Climate warming", r"H$_2$ uptake change, +4 $^\circ$C with unchanged rainfall", r"\% of baseline"),
     "inoculated_alfalfa_salinity": ("Inoculated alfalfa", r"Inoculated alfalfa relative yield at 7.81 dS m$^{-1}$, salinity fitted to the field trial (fresh weight)", "fraction"),

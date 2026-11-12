@@ -1317,6 +1317,88 @@ def v9_macro_expectations(E):
                          ("nstar_basal_cells_g", "NstarBasal"), ("coverage_culture", "CoverageCulture"), ("coverage_basal", "CoverageBasal")):
             for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
                 E[f"Energy{name}{tag}{qn}"] = lambda d, li=li, out=out, q=q: sig(en_lvl(d, "rain-pattern", "rain-schedule", li)[out][q], 2)
+    # external test of the capacity-to-rate link (data/external/trace_gas_external/derived/external_test/*.tsv)
+    def xs(d):
+        if not hasattr(d, "_xs"):
+            d._xs = pd.read_csv(ROOT / "data/external/trace_gas_external/derived/external_test/external_test_statistics.tsv",
+                                sep="\t", dtype=str)
+        return d._xs
+
+    def xrow(d, section, gas, study, subset, pred, col):
+        t = xs(d)
+        r = t[(t.section == section) & (t.gas == gas) & (t.study == study) & (t.subset == subset) & (t.temperature_c == "10")
+              & t.predictor.fillna("").str.startswith(pred)]
+        assert len(r) == 1, (section, gas, study, subset, pred)
+        return float(r.iloc[0][col])
+    for name, args in {"ExtHutchHtwo": ("rank", "h2", "Hutchinson2026", "all 8 soils", "(a)"),
+                       "ExtHutchSixteen": ("rank", "h2", "Hutchinson2026", "all 8 soils", "(c)"),
+                       "ExtHutchCO": ("rank", "co", "Hutchinson2026", "all 8 soils", "(a)"),
+                       "ExtOrtizHtwo": ("rank", "h2", "Ortiz2021", "16 soils", "(a)"),
+                       "ExtOrtizCO": ("rank", "co", "Ortiz2021", "16 soils (3 below detection tied lowest)", "(a)"),
+                       "ExtRayHtwo": ("rank", "h2", "Ray2022", "6 site means", "(a)"),
+                       "ExtPooledHtwo": ("pooled", "h2", "pooled within-study ranks (H+O+R)", "all", "(a)"),
+                       "ExtPooledCO": ("pooled", "co", "pooled within-study ranks (H+O)", "all", "(a)")}.items():
+        E[name + "Rho"] = lambda d, a=args: xrow(d, *a, "estimate")
+        E[name + "P"] = lambda d, a=args: xrow(d, *a, "p_two_sided")
+    E["ExtHutchN"] = lambda d: xrow(d, "rank", "h2", "Hutchinson2026", "all 8 soils", "(a)", "n")
+    E["ExtOrtizN"] = lambda d: xrow(d, "rank", "h2", "Ortiz2021", "16 soils", "(a)", "n")
+    E["ExtRayN"] = lambda d: xrow(d, "rank", "h2", "Ray2022", "6 site means", "(a)", "n")
+    E["ExtPooledHtwoN"] = lambda d: xrow(d, "pooled", "h2", "pooled within-study ranks (H+O+R)", "all", "(a)", "n")
+    E["ExtPooledCON"] = lambda d: xrow(d, "pooled", "co", "pooled within-study ranks (H+O)", "all", "(a)", "n")
+
+    def xmag(d, study, gas):
+        t = xs(d)
+        r = t[(t.section == "magnitude") & (t.study == study) & (t.gas == gas) & (t.statistic == "median ratio predicted/measured")]
+        return float(r.iloc[0].estimate)
+    for name, a in {"ExtRatioHtwoHutch": ("Hutchinson2026", "h2"), "ExtRatioHtwoOrtiz": ("Ortiz2021", "h2"), "ExtRatioHtwoRay": ("Ray2022", "h2"),
+                    "ExtRatioCOHutch": ("Hutchinson2026", "co"), "ExtRatioCOOrtiz": ("Ortiz2021", "co")}.items():
+        E[name] = lambda d, a=a: xmag(d, *a)
+
+    def xq(d, gas, col):
+        t = xs(d)
+        r = t[(t.section == "temperature") & (t.gas == gas) & (t.subset == "pooled (9 soils)") & t.statistic.str.contains("0C_to_Topt")]
+        return float(r.iloc[0][col])
+    for name, gas in (("ExtQtenHtwo", "h2"), ("ExtQtenCO", "co")):
+        E[name] = lambda d, g=gas: xq(d, g, "estimate")
+        E[name + "Low"] = lambda d, g=gas: xq(d, g, "ci_low")
+        E[name + "High"] = lambda d, g=gas: xq(d, g, "ci_high")
+
+    def xper(d, gas, stat):
+        t = xs(d)
+        r = t[(t.section == "temperature") & (t.study == "Hutchinson2026") & (t.gas == gas) & (t.statistic == stat)]
+        return r.estimate.astype(float)
+    E["ExtOptHtwoLow"] = lambda d: xper(d, "h2", "topt").min()
+    E["ExtOptHtwoHigh"] = lambda d: xper(d, "h2", "topt").max()
+    E["ExtOptCOLow"] = lambda d: xper(d, "co", "topt").min()
+    E["ExtOptCOHigh"] = lambda d: xper(d, "co", "topt").max()
+    E["ExtTempSoils"] = lambda d: len(xper(d, "h2", "topt"))
+    E["ExtRatioScenHtwo"] = lambda d: sig(float(xper(d, "h2", "ratio_rak").median()), 2)
+    E["ExtRatioScenCO"] = lambda d: sig(float(xper(d, "co", "ratio_rak").median()), 2)
+    E["ExtModelRatioScen"] = lambda d: float(xs(d)[xs(d).statistic.fillna("").str.startswith("model Q10 factor")].iloc[0].estimate)
+    # D10: thermal fit and warming bands (reviews/v09/thermal_fit.json, reviews/v09/energy.json)
+    tf = lambda d: json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["summary"]
+    for g, tag in (("h2", "Htwo"), ("co", "CO")):
+        E[f"ThFit{tag}Median"] = lambda d, g=g: tf(d)[g]["th_c"]["median"]
+        E[f"DHd{tag}Median"] = lambda d, g=g: tf(d)[g]["dhd_kj_mol"]["median"]
+        E[f"DHd{tag}Low"] = lambda d, g=g: tf(d)[g]["dhd_kj_mol"]["q25"]
+        E[f"DHd{tag}High"] = lambda d, g=g: tf(d)[g]["dhd_kj_mol"]["q75"]
+    E["ThLow"] = lambda d: d.v8_params["high_temp_h2_c"]["low"]
+    E["ThHigh"] = lambda d: d.v8_params["high_temp_h2_c"]["high"]
+    ed = lambda d: json.loads((ROOT / "reviews/v09/energy.json").read_text())["d10"]
+    E["HotterFourBandCoolUptake"] = lambda d: pct_sig(ed(d)["plus4_by_temperature"][0]["h2_uptake_change_pct"]["median"])
+    E["HotterFourBandHotUptake"] = lambda d: pct_sig(ed(d)["plus4_by_temperature"][-1]["h2_uptake_change_pct"]["median"])
+    E["HotterFourBandCoolNstar"] = lambda d: pct_sig(ed(d)["plus4_by_temperature"][0]["nstar_change_pct"]["median"])
+    E["HotterFourBandHotNstar"] = lambda d: pct_sig(ed(d)["plus4_by_temperature"][-1]["nstar_change_pct"]["median"])
+    E["NstarCultureCool"] = lambda d: sig(ed(d)["nstar_by_temperature"][0]["nstar_culture_cells_g"]["median"], 2)
+    E["NstarCultureHot"] = lambda d: sig(ed(d)["nstar_by_temperature"][-1]["nstar_culture_cells_g"]["median"], 2)
+    E["HotterSoilTenAbstainPct"] = lambda d: 100 * ed(d)["plus10_soil"]["refusal_fraction"]
+    hn = lambda d: json.loads((ROOT / "reviews/v09/energy_direction_halfn.json").read_text())
+    E["EnergyDirHalfMinShare"] = lambda d: 100 * min(v["half_share"] for r in hn(d)["levels"].values() for v in r.values() if v["full_share"] >= .95)
+    E["EnergyDirMaxShareDiff"] = lambda d: max(100 * abs(v["full_share"] - v["half_share"]) for r in hn(d)["levels"].values()
+                                               for v in r.values() if v["full_share"] >= .95)
+    E["EnergyConvLevelsFlagged"] = lambda d: d.v8_run["energy_convergence"]["levels_flagged"]
+    E["EnergyConvLevelsChecked"] = lambda d: d.v8_run["energy_convergence"]["levels_checked"]
+    E["NstarPmCount"] = lambda d: len(json.loads((ROOT / "reviews/v09/energy.json").read_text())["nstar_determined_every_stratum"])
     # Sonoran statistics (reviews/v09/sonoran_stats.json)
     lo = lambda d: d.v9_son["loco"]["models"]
     pc = lambda d: d.v9_son["calibrated_vs_training_mean"]

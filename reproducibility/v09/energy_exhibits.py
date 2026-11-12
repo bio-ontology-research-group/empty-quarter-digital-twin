@@ -209,34 +209,47 @@ def figure(bud: dict) -> None:
     if not b:
         return
     ctx = E.registry()["measured_densities_context"]
-    fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 62 * MM), sharey=False)
+    fig, axes = plt.subplots(1, 2, figsize=(180 * MM, 74 * MM), sharey=True)
     order = ["joint", *STRATA]
-    for ax, t in zip(axes, E.TIERS):
+    lo = min(c["low"] for c in ctx)
+    hi = max(c["high"] for c in ctx)
+    r_sens = 1.9e-17 / 3e-19
+    for ax, t, lab in zip(axes, E.TIERS, "ab"):
         k = f"nstar_{t}_cells_g"
+        xs = []
         for i, st in enumerate(order):
             v = b["joint"][k] if st == "joint" else (b["strata"].get(st) or {}).get(k)
             if not v or v.get("median") is None:
                 continue
-            ax.plot([v["q05"], v["q95"]], [i, i], color=INK, lw=1.2)
-            ax.plot([v["q25"], v["q75"]], [i, i], color="#196B75", lw=3.2, solid_capstyle="butt")
-            ax.plot(v["median"], i, "o", color="#D27A36", ms=3.2, zorder=3)
-        lo = min(c["low"] for c in ctx)
-        hi = max(c["high"] for c in ctx)
+            ax.plot([v["q05"], v["q95"]], [i, i], color=INK, lw=1.2, label="5-95 % of runs" if i == 0 else None)
+            ax.plot([v["q25"], v["q75"]], [i, i], color="#196B75", lw=3.2, solid_capstyle="butt",
+                    label="interquartile range" if i == 0 else None)
+            ax.plot(v["median"], i, "o", color="#D27A36", ms=3.2, zorder=3, label="median" if i == 0 else None)
+            xs += [v["q05"], v["q95"]]
         ax.axvspan(lo, hi, color="#D9A441", alpha=.18, lw=0, label="measured hot-desert densities")
+        xs += [lo, hi]
         for c in ctx:
             if c["low"] == c["high"]:
                 ax.axvline(c["low"], color="#D9A441", lw=1.0, ls="--", label=c["label"])
         if t == "basal":
             v = b["joint"][k]
-            r = 1.9e-17 / 3e-19
-            ax.plot(v["median"] * r, 0, "D", color="#72618C", ms=3, label="basal 3e-19 W per cell (median)")
+            ax.plot(v["median"] * r_sens, 0, "D", color="#72618C", ms=3, label="median at 3e-19 W per cell (basal sensitivity)")
+            xs.append(v["median"] * r_sens)
         ax.set_xscale("log")
-        ax.set_yticks(range(len(order)), [STRATUM_LABEL[s] for s in order])
-        ax.invert_yaxis()
-        ax.set_xlabel("supportable cell density $N^\\ast$ (cells g$^{-1}$ dry soil)")
-        ax.set_title(f"{TIER_LABEL[t]}", loc="left", fontsize=6.8)
-        ax.legend(frameon=False, fontsize=5.0, loc="lower right")
-    fig.tight_layout()
+        ax.set_xlim(min(xs) / 3, max(xs) * 3)
+        ax.set_yticks(range(len(order)), [STRATUM_LABEL[s][0].upper() + STRATUM_LABEL[s][1:] for s in order])
+        ax.set_xlabel("Supportable cell density $N^\\ast$ (cells g$^{-1}$ dry soil)")
+        ax.set_title(TIER_LABEL[t][0].upper() + TIER_LABEL[t][1:], loc="left", fontsize=6.8)
+        ax.text(-.08 if t == "basal" else -.2, 1.06, lab, transform=ax.transAxes, fontsize=9, fontweight="bold")
+    axes[0].invert_yaxis()
+    h, l = [], []
+    for ax in axes:
+        for hh, ll in zip(*ax.get_legend_handles_labels()):
+            if ll not in l:
+                h.append(hh)
+                l.append(ll)
+    fig.legend(h, l, frameon=False, fontsize=5.2, loc="lower center", ncol=3, bbox_to_anchor=(.5, 0))
+    fig.tight_layout(rect=(0, .14, 1, 1))
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "v09_energy_nstar.pdf", metadata={"CreationDate": None, "ModDate": None, "Producer": None})
     fig.savefig(FIG / "v09_energy_nstar.png", dpi=300, metadata={"Software": None})
@@ -414,11 +427,11 @@ def temperature_figure(dd: dict) -> None:
     rows = dd.get("nstar_by_temperature")
     if not rows:
         return
-    fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 55 * MM))
+    fig, axes = plt.subplots(1, 3, figsize=(180 * MM, 58 * MM))
     x = [np.mean(r["temp_c"]) for r in rows]
-    for ax, k, lab in ((axes[0], "h2_uptake_umol_m2", "14-day H$_2$ uptake ($\\mu$mol m$^{-2}$)"),
-                       (axes[1], "nstar_culture_cells_g", "$N^\\ast$, culture maintenance (cells g$^{-1}$)"),
-                       (axes[2], "nstar_basal_cells_g", "$N^\\ast$, natural basal power (cells g$^{-1}$)")):
+    for ax, k, lab, pl in ((axes[0], "h2_uptake_umol_m2", "14-day H$_2$ uptake ($\\mu$mol m$^{-2}$)", "a"),
+                           (axes[1], "nstar_culture_cells_g", "$N^\\ast$, culture maintenance (cells g$^{-1}$)", "b"),
+                           (axes[2], "nstar_basal_cells_g", "$N^\\ast$, natural basal power (cells g$^{-1}$)", "c")):
         med = [(r.get(k) or {}).get("median") for r in rows]
         lo = [(r.get(k) or {}).get("q25") for r in rows]
         hi = [(r.get(k) or {}).get("q75") for r in rows]
@@ -426,9 +439,9 @@ def temperature_figure(dd: dict) -> None:
         ax.fill_between([x[i] for i in ok], [lo[i] for i in ok], [hi[i] for i in ok], color="#196B75", alpha=.25, lw=0)
         ax.plot([x[i] for i in ok], [med[i] for i in ok], "o-", color="#196B75", ms=3)
         ax.set_yscale("log")
-        ax.set_xlabel("soil temperature of the run ($^\\circ$C, bin centre)")
         ax.set_ylabel(lab)
-    axes[0].set_title("one rain event, primary design; median and interquartile range", loc="left", fontsize=6.4)
+        ax.text(-.3, 1.05, pl, transform=ax.transAxes, fontsize=9, fontweight="bold")
+    fig.supxlabel("Soil temperature of the run ($^\\circ$C, bin centre)", fontsize=6.4)
     fig.tight_layout()
     fig.savefig(FIG / "v09_energy_temperature.pdf", metadata={"CreationDate": None, "ModDate": None, "Producer": None})
     fig.savefig(FIG / "v09_energy_temperature.png", dpi=300, metadata={"Software": None})
@@ -497,6 +510,11 @@ def main() -> int:
     figure(bud)
     dd = d10()
     doc["d10"] = dd
+    doc["nstar_determined_every_stratum"] = [f"{r['question']}: {r['change']}" for r in rows
+                                             if r["output"] in ("h2_uptake_change_pct", "co_uptake_change_pct")
+                                             and r.get("nstar_change_pct") and r["nstar_change_pct"].get("determined")
+                                             and r.get("nstar_change_pct_strata")
+                                             and all(a and a["determined"] for a in r["nstar_change_pct_strata"].values())]
     OUT.write_text(json.dumps(doc, indent=1, sort_keys=True, allow_nan=False, default=float) + "\n")
     temperature_figure(dd)
     MEMO.write_text(memo(th, rows, bud).replace("# EQ-BioDT v0.9 energy budget (design D9): results memo",

@@ -9,7 +9,7 @@
   },
   "caveats": [
     "Seeding cannot create rain on dry days; with one rain day in the baseline the possible effect is small by construction.",
-    "Efficacy range 0-20 % (registry; WMO statement says evidence is weak); low end is no effect.",
+    "Efficacy range from the registry (randomized Israel-4 trial bounds it; zero is inside); low end is no effect.",
     "Rub' al Khali soil and community; not a prediction for other soils"
   ],
   "chain": [
@@ -59,14 +59,14 @@
       }
     ],
     "title": "9 Cloud seeding",
-    "xlabel": "seeding intensity (1 = +10 % rain)",
+    "xlabel": "seeding intensity (1 = +5 % rain)",
     "ylabel": "H2 uptake (umol m$^{-2}$)"
   },
   "headline": [
     {
       "detail": "baseline has one rain day (12 mm) in 14",
       "high": 18.7814,
-      "label": "H2 uptake change, full-intensity seeding (+10 % rain on rain days)",
+      "label": "H2 uptake change, full-intensity seeding (+5 % rain on rain days)",
       "low": 0.0,
       "provenance": "twin",
       "unit": "% of baseline H2 uptake",
@@ -796,7 +796,7 @@
       }
     }
   ],
-  "plain_language": "Adding 10 % to the rain that already falls changes the soil's hydrogen uptake by 6.43 % over two weeks (twin). The effect is slightly more than proportional because the wetter soil stays active longer, but in this baseline there is a single rain day, so seeding has only one event to act on; how much extra rain seeding really yields is uncertain and comes from the weather-modification literature, not the twin.",
+  "plain_language": "Adding 5 % to the rain that already falls changes the soil's hydrogen uptake by 6.43 % over two weeks (twin). The effect is slightly more than proportional because the wetter soil stays active longer, but in this baseline there is a single rain day, so seeding has only one event to act on; how much extra rain seeding really yields is uncertain and comes from the weather-modification literature, not the twin.",
   "question": "What if cloud seeding adds rain?",
   "refusals": [],
   "registry_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350"

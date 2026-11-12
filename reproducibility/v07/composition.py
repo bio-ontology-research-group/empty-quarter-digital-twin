@@ -442,19 +442,21 @@ def exp08_solar_park():
 def exp09_cloud_seeding():
     """What if cloud seeding adds rain?
 
-    Rain on existing rain days is increased by 0, 5, 10 or 20 percent (published efficacy is uncertain: 0-20 percent for full-intensity seeding); the twin recomputes the soil's gas uptake."""
+    Rain on existing rain days is increased by seeding intensity 0, 0.5, 1 or 2 times the registry efficacy (central 5 %,
+    range 0-15 %, bounded by the randomized Israel-4 experiment); the twin recomputes the soil's gas uptake."""
     ints = (0, 0.5, 1, 2)
     levels, runs = [], []
     for s in ints:
         rec, r = level(f"intensity {s}", {"seeding_intensity": s}, ["cloud_seeding"], req(), [])
         levels.append(rec); runs.append(r)
-    h = h2_head("H2 uptake change, full-intensity seeding (+10 % rain on rain days)", levels[2], "baseline has one rain day (12 mm) in 14")
-    plain = (f"Adding 10 % to the rain that already falls changes the soil's hydrogen uptake by {fmt(pct(levels[2])['value'], 3)} % over two weeks (twin). "
+    seed = 100 * float(load_constants()["cloud_seeding_rain_increase_frac"]["value"])
+    h = h2_head(f"H2 uptake change, full-intensity seeding (+{seed:g} % rain on rain days)", levels[2], "baseline has one rain day (12 mm) in 14")
+    plain = (f"Adding {seed:g} % to the rain that already falls changes the soil's hydrogen uptake by {fmt(pct(levels[2])['value'], 3)} % over two weeks (twin). "
              "The effect is slightly more than proportional because the wetter soil stays active longer, but in this baseline there is a single rain day, so seeding has only one event to act on; how much extra rain seeding really yields is uncertain and comes from the weather-modification literature, not the twin.")
     cav = ["Seeding cannot create rain on dry days; with one rain day in the baseline the possible effect is small by construction.",
-           "Efficacy range 0-20 % (registry; WMO statement says evidence is weak); low end is no effect.", SRC]
+           "Efficacy range from the registry (randomized Israel-4 trial bounds it; zero is inside); low end is no effect.", SRC]
     return finish(exp09_cloud_seeding, "cloud_seeding", ["cloud_seeding", "twin"], levels, runs, [h],
-                  plot_spec("9 Cloud seeding", "seeding intensity (1 = +10 % rain)", "H2 uptake (umol m$^{-2}$)", [uptake_series(levels, list(ints))], base_h2_umol()), plain, cav)
+                  plot_spec("9 Cloud seeding", f"seeding intensity (1 = +{seed:g} % rain)", "H2 uptake (umol m$^{-2}$)", [uptake_series(levels, list(ints))], base_h2_umol()), plain, cav)
 
 
 def exp10_compaction():

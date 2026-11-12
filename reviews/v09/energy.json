@@ -1244,7 +1244,7 @@
    }
   },
   {
-   "change": "Central seeding (+5 % rain)",
+   "change": "+5 % rain",
    "determined_opposite": false,
    "level": 2,
    "maintenance_change_pct": {
@@ -2250,7 +2250,7 @@
      "q95": 297.219
     }
    },
-   "model_property": "follows from Q10 sampled on [1, 2]",
+   "model_property": null,
    "nstar_change_ST": {
     "activation_shape": 0.0,
     "d_co_m2_s": 0.0,
@@ -3080,7 +3080,7 @@
      "q95": -28.1553
     }
    },
-   "model_property": "shade modelled as cooling without less evaporation",
+   "model_property": null,
    "nstar_change_ST": {
     "activation_shape": 0.000213856,
     "d_co_m2_s": 9.18835e-05,
@@ -10843,7 +10843,7 @@
     ]
    },
    {
-    "change": "Central seeding (+5 % rain)",
+    "change": "+5 % rain",
     "determined_in_every_stratum_new": true,
     "determined_in_every_stratum_old": true,
     "level": 2,
@@ -13300,6 +13300,16 @@
    }
   }
  },
+ "nstar_determined_every_stratum": [
+  "Drip or flood: Irrigation every 10 d vs reference",
+  "Cloud seeding: +5 % rain",
+  "Hotter: +4 C air with faster drying",
+  "Hotter: +10 C soil, fixed evaporation",
+  "Mulch or shade: Full mulch",
+  "Mulch or shade: Full shade net",
+  "Solar park: Full panel cover",
+  "Air hydrogen: Twice background H2"
+ ],
  "registry": "data/external/energy_parameters.json",
  "thermodynamics": {
   "co_dg_10c_in_situ_kj_mol_at_100ppbv": -237.02593388597575,

@@ -55,7 +55,7 @@ N* changes by the same factor in both tiers (the per-cell power cancels in the r
 | Rain pattern | Four 3 mm showers vs one event | 80% dec / 20% inc, median -26.3 % | 77% dec / 23% inc, median -22.2 % | 77% dec / 23% inc, median -22.2 % | 0% dec / 0% inc, median +0 % |  |
 | Rain pattern | Daily drizzle vs one event | 87% dec / 13% inc, median -50.5 % | 85% dec / 15% inc, median -46.7 % | 85% dec / 15% inc, median -46.7 % | 0% dec / 0% inc, median +0 % |  |
 | Drip or flood | Irrigation every 10 d vs reference | **0% dec / 100% inc, median +416 %** | **0% dec / 100% inc, median +357 %** | **0% dec / 100% inc, median +357 %** | 0% dec / 0% inc, median +0 % |  |
-| Cloud seeding | Central seeding (+5 % rain) | **0% dec / 100% inc, median +4.3 %** | **0% dec / 100% inc, median +3.86 %** | **0% dec / 100% inc, median +3.86 %** | 0% dec / 0% inc, median +0 % |  |
+| Cloud seeding | +5 % rain | **0% dec / 100% inc, median +4.3 %** | **0% dec / 100% inc, median +3.86 %** | **0% dec / 100% inc, median +3.86 %** | 0% dec / 0% inc, median +0 % |  |
 | Salty water | Daily irrigation, 8 dS/m | abstains | abstains | abstains | abstains |  |
 | Hotter | +4 C air with faster drying | 29% dec / 71% inc, median +7.33 % | 33% dec / 67% inc, median +5.48 % | **100% dec / 0% inc, median -33.9 %** | **0% dec / 100% inc, median +57.7 %** | yes |
 | Hotter | +10 C soil, fixed evaporation | 26% dec / 74% inc, median +47.1 % | 26% dec / 74% inc, median +39.9 % | **100% dec / 0% inc, median -56.3 %** | **0% dec / 100% inc, median +210 %** | yes |
@@ -69,7 +69,7 @@ N* changes by the same factor in both tiers (the per-cell power cancels in the r
 
 Not listed: the alfalfa yield, the CO uptake of sample V53PRr2 and the carbon bound are not interventions on the twin (baseline and intervened arms are the same run), so their power and N* changes are zero by construction; their budgets are in sections 3 and 4.
 
-Determined in every stratum (N*): Drip or flood (Irrigation every 10 d vs reference), Cloud seeding (Central seeding (+5 % rain)), Hotter (+4 C air with faster drying), Hotter (+10 C soil, fixed evaporation), Mulch or shade (Full mulch), Mulch or shade (Full shade net), Solar park (Full panel cover), Air hydrogen (Twice background H2)
+Determined in every stratum (N*): Drip or flood (Irrigation every 10 d vs reference), Cloud seeding (+5 % rain), Hotter (+4 C air with faster drying), Hotter (+10 C soil, fixed evaporation), Mulch or shade (Full mulch), Mulch or shade (Full shade net), Solar park (Full panel cover), Air hydrogen (Twice background H2)
 
 ## 6. Cases where uptake and N* move in opposite directions
 
@@ -121,7 +121,7 @@ N* against soil temperature (one rain event, primary design; median):
 | Rain pattern | Four 3 mm showers vs one event | 81% dec / 19% inc, median -26.3 % | 80% dec / 20% inc, median -26.3 % | not determined -> not determined | retention exponent $b$ 0.32, rain event depth 0.31, air-entry potential $\psi_e$ 0.17 |
 | Rain pattern | Daily drizzle vs one event | 87% dec / 13% inc, median -51.1 % | 87% dec / 13% inc, median -50.5 % | not determined -> not determined | rain event depth 0.43, retention exponent $b$ 0.40, air-entry potential $\psi_e$ 0.21 |
 | Drip or flood | Irrigation every 10 d vs reference | **0% dec / 100% inc, median +404 %** | **0% dec / 100% inc, median +416 %** | determined -> determined | rain event depth 0.72, dry-activity floor $a_0$ 0.45, H$_2$ rate constant $k_{\mathrm{H_2}}$ 0.27 |
-| Cloud seeding | Central seeding (+5 % rain) | **0% dec / 100% inc, median +6.61 %** | **0% dec / 100% inc, median +4.3 %** | determined -> determined | rain increase per seeding 0.51, dry-activity floor $a_0$ 0.32, rain event depth 0.22 |
+| Cloud seeding | +5 % rain | **0% dec / 100% inc, median +6.61 %** | **0% dec / 100% inc, median +4.3 %** | determined -> determined | rain increase per seeding 0.51, dry-activity floor $a_0$ 0.32, rain event depth 0.22 |
 | Salty water | Daily irrigation, 8 dS/m | abstains | abstains | abstains -> abstains | activation shape $a$ 0.00, crop water demand 0.00, free-air diffusivity 0.00 |
 | Hotter | +4 C air with faster drying | 37% dec / 63% inc, median +3.3 % | 29% dec / 71% inc, median +7.33 % | not determined -> not determined | H$_2$ inactivation temperature $T_h$ 0.70, soil temperature 0.60, temperature coefficient $Q_{10}$ 0.05 |
 | Hotter | +10 C soil, fixed evaporation | **0% dec / 100% inc, median +41.3 %** | 26% dec / 74% inc, median +47.1 % | determined -> not determined | soil temperature 0.97, activation shape $a$ 0.00, free-air diffusivity 0.00 |

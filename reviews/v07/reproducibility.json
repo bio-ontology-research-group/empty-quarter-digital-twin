@@ -5,7 +5,7 @@
     "data/external/de_zelicourt_2018/fig1_digitised.json": "bf4573360f45b29febce9ba3043e06795f66d340fe8335f9e7e3cc29626b08a9",
     "data/ontology/eq_biodt_v03.ofn": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
     "reproducibility/v06/analyse.py": "b6f7de8927e8c32b8e7f02e9a2560aea082da01be202d630f6b9065f69489feb",
-    "reproducibility/v07/composition.py": "754a51e6976dea2fdf610f81443f88837b48728a6604a91d90d72ebd13d4c25f",
+    "reproducibility/v07/composition.py": "3935e773abb6b78e648e5bf160d36eed9569f98b74de7637f9fcafb78758776c",
     "reproducibility/v07/digitise_fig1.py": "043548af04ad752d146c9b54b7a3eeb0f0f977162d79272647ce24ca8bfc5769",
     "reproducibility/v07/figures.py": "d17b81cb8f4cbd855ca5f09100e7c20c7fd60405a83a6b7718f3b7b1447a8dcb",
     "reproducibility/v07/reproduce.py": "e2aba5bb5125f3e6dda261bf3cab154df79df55a6ac6dabe93f46f2f3bc043a1",
@@ -17,13 +17,13 @@
   },
   "note": "All outputs are deterministic and byte-identical across runs (timings only here). reproduce.py itself is listed under inputs.",
   "outputs": {
-    "paper/figures/v07_composition.pdf": "64f318ad011cae5f105a673c095ba7c92d12856ba342bfec529eae94d1691cfd",
-    "paper/figures/v07_composition.png": "a61d8122cf7a3559c4ddbc47a2289f068dd3a96647515690163e41a507c6fbcb",
-    "paper/tables/v07_composition.tex": "c25aeb082023e13a2030dee29e94d05ec7ae3680eb5fbe820a5629aae6e45b82",
+    "paper/figures/v07_composition.pdf": "7a5cfe277583ad6ee55f3d4fc217679a330b31d4d8a6acfe484f68674ff83754",
+    "paper/figures/v07_composition.png": "074b5453c75caf9c63dcf46413ea8b7f7a64244f35b8c608513f1a41a04d11c7",
+    "paper/tables/v07_composition.tex": "aac8844f0c020fcfc5602ba964c2d659a14a23e553d98acb90bac51d4c57608d",
     "reviews/v07/composition/biochar.json": "fb253f2d9a2a782aa3ccb2184603773fd422c58ca237fe22fec4ba5cfd3fe179",
     "reviews/v07/composition/brackish_irrigation.json": "1d9647583ffc4b0630acedc2991e3e8ab99e2598d461f7d5003be75ed4faa631",
     "reviews/v07/composition/carbon_fixation_bound.json": "cc1274918ecd71816598b71ff9204ba555eabbfb2cc592b658e7b3f396583a82",
-    "reviews/v07/composition/cloud_seeding.json": "b026f37b502a6a0dba4fb2a69036a424e164ffed39b3d4092594ab713635ae62",
+    "reviews/v07/composition/cloud_seeding.json": "4fb9c2ef5a0672aa08a239762a6866fd6ed9f96113337b8b5f871ee21b19b318",
     "reviews/v07/composition/compaction.json": "d17c6c91f5a0b51fb4ce571473a699b1a8797fd7db567119209c90d8c3a17768",
     "reviews/v07/composition/drip_vs_flood.json": "9b0beadb04e2a15c2cfdc7152bbae2b56cd603e4b6d0fa0a2139b0f6b2272a70",
     "reviews/v07/composition/h2_leakage.json": "aaf05ca9613deaa90bf43a4acf4bd3b838e3d58e1d90b947dcbac66ab07fc12e",
@@ -31,13 +31,13 @@
     "reviews/v07/composition/inoculation.json": "b37a21ecb67e9ebf7c6e913c2720aed6b3375ebb85c6b0bca12814dafd253c4a",
     "reviews/v07/composition/mulch_shade.json": "41a6bcbe1fa2236a0d15960391615105bb6ca5a774168a95f69f7a7b4d585e00",
     "reviews/v07/composition/solar_park.json": "651b82bc363a4cd651f2272017cf07ff52ce317e33949639f8ee6c3c4dd8b73d",
-    "reviews/v07/composition/summary.json": "086db70552b5eea6d8c8fd5d6056d67abe7bfb16da74a6c5fd2ba852cbcec3c2",
+    "reviews/v07/composition/summary.json": "6015756cb4cf4443c3de74eb7bae1549edad0bd6e4d1a96a5b20a835e77ca114",
     "reviews/v07/composition/warming.json": "77f6cb1c9afcc719c7431981352290d9d064bf8410b8e2d0d9081ba33bceb527"
   },
   "release": "0.7.0-dev",
   "timings_seconds": {
-    "composition": 12.4,
-    "digitise_fig1": 0.5,
-    "figures": 4.1
+    "composition": 4.7,
+    "digitise_fig1": 0.2,
+    "figures": 1.7
   }
 }

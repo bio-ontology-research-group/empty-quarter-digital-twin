@@ -232,7 +232,7 @@ def collect_macros(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> list[tuple[st
         ("QDripThreeDay", "drip-or-flood", "irrigation-interval", 1, "h2_uptake_change_pct", "drip-or-flood: Every 3 days"),
         ("QDripTenDay", "drip-or-flood", "irrigation-interval", 2, "h2_uptake_change_pct", "drip-or-flood: Every 10 days (headline)"),
         # cloud-seeding (+5% = 1, +10% = 2 [headline], +20% = 3)
-        ("QCloudFive", "cloud-seeding", "seeding-intensity", 1, "h2_uptake_change_pct", "cloud-seeding: +5 % rain"),
+        ("QCloudFive", "cloud-seeding", "seeding-intensity", 1, "h2_uptake_change_pct", "cloud-seeding: half seeding intensity"),
         ("QCloudTen", "cloud-seeding", "seeding-intensity", 2, "h2_uptake_change_pct", "cloud-seeding: central seeding intensity, +5 % rain at the central efficacy (headline)"),
         ("QCloudTwenty", "cloud-seeding", "seeding-intensity", 3, "h2_uptake_change_pct", "cloud-seeding: +20 % rain"),
         # salty-water daily irrigation (0.5 dS/m = 0, 2 dS/m = 1, 4 dS/m = 2, 8 dS/m = 3 [headline])
@@ -482,6 +482,43 @@ def _sci_latex(val: float, sig: int = 2) -> str:
     return f"\\ensuremath{{{m}\\times10^{{{int(e)}}}}}"
 
 
+def v09_thermal_macros(d10: dict) -> list[tuple[str, str, str]]:
+    """D10: Sharpe-Schoolfield fit, sampled T_h range, thermal companion counts, warming by soil-temperature band."""
+    m: list[tuple[str, str, str]] = []
+    fit = d10.get("thermal_fit") or json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["summary"]
+    for g, tag in (("h2", "Htwo"), ("co", "CO")):
+        m.append((f"ThFit{tag}Median", f"{fit[g]['th_c']['median']:.1f}", f"fitted T_h, {g}, median over soils (C)"))
+        d = fit[g]["dhd_kj_mol"]
+        m += [(f"DHd{tag}Median", _fmt_thousands_int(round(d['median'])), f"fitted dH_d, {g}, median (kJ/mol)"),
+              (f"DHd{tag}Low", _fmt_thousands_int(round(d['q25'])), f"fitted dH_d, {g}, lower quartile (kJ/mol)"),
+              (f"DHd{tag}High", _fmt_thousands_int(round(d['q75'])), f"fitted dH_d, {g}, upper quartile (kJ/mol)")]
+    reg = {e["id"]: e for e in json.loads((ROOT / "data/external/twin_parameter_ranges.json").read_text())["parameters"]}
+    th = reg["high_temp_h2_c"]
+    m += [("ThLow", f"{th['low']:g}", "sampled T_h lower bound (C)"), ("ThHigh", f"{th['high']:g}", "sampled T_h upper bound (C)")]
+    src = th["source"]["page_or_table"]
+    col = re.search(r"CultureAllPositiveSixty = (\d+) of CultureAssayed = (\d+)", src)
+    if col:
+        m += [("ThermalColonies", col.group(1), "Rub' al-Khali cultures forming colonies at 60 C (thermal companion)"),
+              ("ThermalCultures", col.group(2), "Rub' al-Khali cultures assayed (thermal companion)")]
+    bands = d10.get("plus4_by_temperature") or []
+    if bands:
+        cool, hot = bands[0], bands[-1]
+        m += [("HotterFourBandCoolUptake", fmt_pct_value(cool["h2_uptake_change_pct"]["median"]), f"+4 C air, uptake change at {cool['temp_c']} C (%)"),
+              ("HotterFourBandHotUptake", fmt_pct_value(hot["h2_uptake_change_pct"]["median"]), f"+4 C air, uptake change at {hot['temp_c']} C (%)"),
+              ("HotterFourBandCoolNstar", fmt_pct_value(cool["nstar_change_pct"]["median"]), f"+4 C air, N* change at {cool['temp_c']} C (%)"),
+              ("HotterFourBandHotNstar", fmt_pct_value(hot["nstar_change_pct"]["median"]), f"+4 C air, N* change at {hot['temp_c']} C (%)")]
+    nb = d10.get("nstar_by_temperature") or []
+    if nb:
+        m += [("NstarCultureCool", _sci_latex(nb[0]["nstar_culture_cells_g"]["median"], 2), f"N* culture at {nb[0]['temp_c']} C (cells/g)"),
+              ("NstarCultureHot", _sci_latex(nb[-1]["nstar_culture_cells_g"]["median"], 2), f"N* culture at {nb[-1]['temp_c']} C (cells/g)")]
+        peak = max(nb, key=lambda b: (b.get("h2_uptake_umol_m2") or {}).get("median") or -1)
+        m.append(("UptakePeakBand", f"{peak['temp_c'][0]:g}--{peak['temp_c'][1]:g}", "soil-temperature band with the highest median uptake (C)"))
+    w = d10.get("plus10_soil") or {}
+    if w.get("refusal_fraction") is not None:
+        m.append(("HotterSoilTenAbstainPct", f"{100 * w['refusal_fraction']:.1f}", "+10 C soil: share of runs in which the model abstains (%)"))
+    return m
+
+
 def v09_energy_macros() -> list[tuple[str, str, str]]:
     """Energy budget (v0.9 D9) from reviews/v09/energy.json; empty when the file is absent."""
     f = ROOT / "reviews/v09/energy.json"
@@ -517,6 +554,19 @@ def v09_energy_macros() -> list[tuple[str, str, str]]:
             v = cf["net_ceiling_g_c_m2_yr"][t] or {}
             if v.get("median") is not None:
                 m.append((f"EnergyCeilingNet{tn}Median", _sci_latex(v["median"], 2), f"F14Dr1 net carbon ceiling, {t}, median (g C m-2 yr-1)"))
+    m += v09_thermal_macros(doc.get("d10") or {})
+    hn = ROOT / "reviews/v09/energy_direction_halfn.json"
+    if hn.exists():
+        h = json.loads(hn.read_text())
+        m += [("EnergyDirHalfMinShare", f"{100 * h['min_half_share']:.1f}", "smallest half-sample share among the determined energy directions (%)"),
+              ("EnergyDirMaxShareDiff", f"{h['max_abs_diff_pp']:.1f}", "largest half- vs full-sample share difference (percentage points)")]
+    ec = json.loads((ROOT / "reviews/v09/uq/run_record.json").read_text()).get("energy_convergence")
+    if ec:
+        m += [("EnergyConvLevelsFlagged", _int(ec["levels_flagged"]), "levels with an energy output shifting > 5 % between N/2 and N"),
+              ("EnergyConvLevelsChecked", _int(ec["levels_checked"]), "levels checked for the energy outputs")]
+    if "nstar_determined_every_stratum" in doc:
+        m.append(("NstarPmCount", _int(len(doc["nstar_determined_every_stratum"])),
+                  "interventions whose N* change is determined in every stratum"))
     for r in doc["answers"]:
         pre = ENERGY_PREFIXES.get((r["slug"], r["series"], int(r["level"])))
         if not pre:
