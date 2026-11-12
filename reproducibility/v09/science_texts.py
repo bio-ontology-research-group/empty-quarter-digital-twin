@@ -212,11 +212,13 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
     "hotter": {
         "title_science": "Soil warming and climate warming",
         "answer_science": (
-            "Warming the soil at fixed moisture raised 14-day H₂ uptake in every model run, by a median of "
-            "{warmer-soil-only/3:h2_uptake_change_pct:median|abspos} at +4 °C "
-            "({warmer-soil-only/3:h2_uptake_change_pct:ci90|abspos}) and "
-            "{warmer-soil-only/4:h2_uptake_change_pct:median|abspos} at +10 °C "
-            "({warmer-soil-only/4:h2_uptake_change_pct:ci90|abspos}), with Q10 explaining most of the variance "
+            "Warming the soil at fixed moisture changed 14-day H₂ uptake by a median of "
+            "{warmer-soil-only/3:h2_uptake_change_pct:median} at +4 °C "
+            "({warmer-soil-only/3:h2_uptake_change_pct:ci90}) and "
+            "{warmer-soil-only/4:h2_uptake_change_pct:median} at +10 °C "
+            "({warmer-soil-only/4:h2_uptake_change_pct:ci90}). Below the high-temperature inactivation point T_h the "
+            "rate rises with Q10; above it the rate collapses, so warming lowers uptake in hot scenarios. At +10 °C "
+            "the response depends most on {warmer-soil-only/4:h2_uptake_change_pct:st1name} "
             "(S_T = {warmer-soil-only/4:h2_uptake_change_pct:st1|idx}). Climate warming of the same magnitude also "
             "raises the evaporative demand, which shortens the wet period. At +4 °C with unchanged rainfall the two "
             "effects nearly cancel: the reference parameterisation gives "
@@ -229,8 +231,9 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
         ),
         "limits_science": (
             "Soil temperature follows air temperature one to one, and evaporative demand scales with warming after "
-            "Scheff and Frierson (2014). The kinetic temperature response is a single Q10 relation, valid within the "
-            "0 to 50 °C range of the twin."
+            "Scheff and Frierson (2014). The kinetic temperature response is a Q10 relation with Sharpe-Schoolfield "
+            "inactivation above a sampled T_h (35 to 60 °C, unmeasured for desert soils), valid within the 0 to 50 °C "
+            "range of the twin."
         ),
     },
     "mulch-shade": {
@@ -240,10 +243,10 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
             "{mulch-only/2:h2_uptake_change_pct:frac_pos|ppos} of model runs under the sampled assumptions, by a median of "
             "{mulch-only/2:h2_uptake_change_pct:median|ppos} (90 % interval "
             "{mulch-only/2:h2_uptake_change_pct:ci90|ppos}), because the reduced evaporation keeps "
-            "the soil above the activation threshold for longer. A full shade net lowered uptake by "
-            "{shade-only/2:h2_uptake_change_pct:median|absneg} ({shade-only/2:h2_uptake_change_pct:ci90|absneg}) "
-            "in every model run: the net cools the soil and slows the reaction through Q10 (S_T = "
-            "{shade-only/2:h2_uptake_change_pct:st1|idx}). Combining full mulch and shade changed uptake by "
+            "the soil above the activation threshold for longer. A full shade net changed uptake by a median of "
+            "{shade-only/2:h2_uptake_change_pct:median} ({shade-only/2:h2_uptake_change_pct:ci90}): the net cools the "
+            "soil, which slows the reaction through Q10 below the inactivation point and protects it above it "
+            "({shade-only/2:h2_uptake_change_pct:st1name}, S_T = {shade-only/2:h2_uptake_change_pct:st1|idx}). Combining full mulch and shade changed uptake by "
             "{mulch-and-shade/2:h2_uptake_change_pct:median}, with an interval that includes both directions "
             "({mulch-and-shade/2:h2_uptake_change_pct:ci90}). The mulch effect depends mostly on "
             "{mulch-only/2:h2_uptake_change_pct:st1name} (S_T = {mulch-only/2:h2_uptake_change_pct:st1|idx})."
