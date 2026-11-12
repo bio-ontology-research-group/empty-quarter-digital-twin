@@ -18,13 +18,17 @@ ELEMENTS = np.array([[0, 1, 0, 1, 0, 1], [2, 0, 0, 0, 2, 2],
 def resource_ceiling(*, h2: float, co: float, oxygen: float, external_co2: float,
                      capture_fraction: float, maintenance_w_m2: float,
                      synthesis_j_mol_c: float, pathway_supported: bool,
-                     co_oxidation_supported: bool = False) -> dict:
+                     co_oxidation_supported: bool = False,
+                     h2_yield_j_mol: float = 202000., co_yield_j_mol: float = 243000.) -> dict:
     """Maximise CH2O-C with explicit mol m-2 s-1 substrate supplies.
 
     This is a three-reaction, open-boundary resource ceiling. Pathway support
     permits a ceiling calculation; it provides no enzyme/biomass rate constraint.
     Maintenance is mandatory, independently specified, and energy is charged once.
+    The energy yields default to the v0.8 apparent yields; v0.9 (D9) passes in-situ Gibbs energies (energy.py).
     """
+    if min(h2_yield_j_mol, co_yield_j_mol) <= 0:
+        raise ValueError("Energy yields must be positive")
     vals = (h2, co, oxygen, external_co2, capture_fraction, maintenance_w_m2, synthesis_j_mol_c)
     if any(not math.isfinite(x) or x < 0 for x in vals) or not 0 <= capture_fraction <= 1 or synthesis_j_mol_c == 0:
         raise ValueError("Invalid resource/energy input")
@@ -33,10 +37,10 @@ def resource_ceiling(*, h2: float, co: float, oxygen: float, external_co2: float
                 "reason": "An incomplete annotation screen cannot establish a zero biological synthesis capacity."}
     # H2, CO, O2, external inorganic C, captured energy including maintenance.
     A = np.array([[1, 0, 2], [0, 1, 0], [.5, .5, 0], [0, -1, 1],
-                  [-202000*capture_fraction, -243000*capture_fraction, synthesis_j_mol_c]])
+                  [-h2_yield_j_mol*capture_fraction, -co_yield_j_mol*capture_fraction, synthesis_j_mol_c]])
     b = np.array([h2, co, oxygen, external_co2, -maintenance_w_m2])
     # Scale tiny physiological fluxes to O(1) before the numerical LP.
-    scale = max(h2, co, external_co2, maintenance_w_m2/202000, 1e-20)
+    scale = max(h2, co, external_co2, maintenance_w_m2/h2_yield_j_mol, 1e-20)
     row_scale = np.maximum(np.max(np.abs(A), axis=1), 1)
     fit = linprog([0, 0, -1], A_ub=A/row_scale[:, None], b_ub=b/scale/row_scale,
                   bounds=[(0, None), (0, None if co_oxidation_supported else 0), (0, None)], method="highs")

@@ -35,7 +35,8 @@ for p in (ROOT / "src", ROOT):
 from eq_biodt.v03.composition import constants_sha256  # noqa: E402
 from eq_biodt.v03.questions import QUESTIONS, evaluate  # noqa: E402
 from eq_biodt.v03.scenario import load_scenario_ranges, scenario_ranges_sha256  # noqa: E402
-from eq_biodt.v03.uq import analyse, design, evaluate_rows, groups_for, inputs_for_spec, task_seed  # noqa: E402
+from eq_biodt.v03.uq import (analyse, design, energy_central, energy_inputs, energy_settings, evaluate_rows,  # noqa: E402
+                             extended_energy_rows, groups_for, inputs_for_spec, task_seed)
 from eq_biodt.v03.uq_inputs import parameter_ranges_sha256  # noqa: E402
 from reproducibility.v08.gather import _add_relative_changes, _round_floats  # noqa: E402
 
@@ -76,7 +77,8 @@ def run_task(tasks, idx: int, out_dir: Path) -> Path:
     inps = inputs_for_spec(spec, design=t["design"])
     seed = task_seed(level_key(t["design"], t["slug"], t["series"], t["level"]))
     rows = design(inps, int(t["n"]), seed)[t["rows"][0]:t["rows"][1]]
-    outputs = evaluate_rows(spec, inps, rows, closure="reads")
+    en = energy_settings(inps, int(t["n"]), seed, t["rows"][0], t["rows"][1])     # v0.9 D9 energy budget
+    outputs = evaluate_rows(spec, inps, rows, closure="reads", energy=en)
     for o in outputs:                                           # keep the JSON small and serialisable
         o.pop("__capacity__", None)
     payload = {**t, "level_seed": seed, "constants_sha256": constants_sha256(),
@@ -154,11 +156,28 @@ def _gather_level(item) -> tuple:
         for sname, m in strata_masks(inps, base).items():
             strata[sname] = {"share_of_runs": float(m.mean()),
                              "outputs": {k: summarise([rows[i].get(k) for i in np.flatnonzero(m)]) for k in keys}}
+    energy = None
+    if "__energy__" in rows[0]:
+        ext = inps + energy_inputs()
+        erows = extended_energy_rows(rows, n, len(inps), groups_for(inps))
+        ekeys = [k for k in erows[0]]
+        energy = {"inputs": [asdict(i) for i in energy_inputs()],
+                  "outputs": analyse(ext, n, erows, ekeys, boot=boot, seed=seed),
+                  "joint": {k: summarise([r.get(k) for r in erows[: 2 * n]]) for k in ekeys}, "strata": {}}
+        if dname != "process":
+            base = design(inps, n, seed)[: 2 * n]
+            for sname, m in strata_masks(inps, base).items():
+                energy["strata"][sname] = {"share_of_runs": float(m.mean()),
+                                           "outputs": {k: summarise([erows[i].get(k) for i in np.flatnonzero(m)]) for k in ekeys}}
     lvl = {"level": li, "label": spec.label, "x": spec.x, "n": n, "d": len(inps), "level_seed": seed,
            "inputs": [asdict(i) for i in inps], "outputs": analysed, "strata": strata,
            "joint": {k: summarise([r.get(k) for r in rows[: 2 * n]]) for k in keys}}
+    if energy is not None:
+        lvl["energy"] = energy
     if dname == "process":
-        cen = evaluate(spec, params=central_params())
+        cen = evaluate(spec, params=central_params(), energy=[energy_central()] if energy is not None else None)
+        if energy is not None:
+            energy["central"] = (cen.get("__energy__") or [{}])[0]
         lvl.update({"central": {k: v for k, v in cen.items() if not k.startswith("__")},
                     "central_refused": cen.get("__refused__"), "central_deduced": cen.get("__deduced__", []),
                     "central_capacity": cen.get("__capacity__")})

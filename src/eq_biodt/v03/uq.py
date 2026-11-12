@@ -129,20 +129,105 @@ def design(inputs: list[Input], n: int, seed: int) -> np.ndarray:
     return np.vstack(blocks)
 
 
+# ---------------------------------------------------------------- energy inputs (v0.9 D9)
+ENERGY_RAW_KEYS = ("power_h2_w_m2", "power_co_w_m2", "power_w_m2", "power_fixed_yield_w_m2",
+                   "nstar_culture_cells_g", "nstar_basal_cells_g", "coverage_culture", "coverage_basal",
+                   "power_change_pct", "power_h2_change_pct", "power_co_change_pct", "nstar_change_pct",
+                   "maintenance_change_pct",
+                   "net_ceiling_culture_g_c_m2_yr", "net_ceiling_basal_g_c_m2_yr",
+                   "maintenance_exceeds_power_culture", "maintenance_exceeds_power_basal")
+ENERGY_SETTING = {"maintenance_activation_energy_kj_mol": "ea_kj_mol", "reference_cell_density_cells_g": "rho_ref_cells_g"}
+
+
+def energy_inputs() -> list[Input]:
+    """The two sampled energy-budget inputs, appended after the inputs of a level (they do not enter the simulation,
+    so the uptake design of the level is unchanged): Ea of maintenance and the reference total cell density."""
+    from . import energy as _en
+    m = _en.registry()
+    ea, rho = m["maintenance"]["activation_energy_kj_mol"], m["reference_cell_density_cells_g"]
+    return [Input("maintenance_activation_energy_kj_mol", "energy", ea["dist"], ea["low"], ea["value"], ea["high"], ea["status"]),
+            Input("reference_cell_density_cells_g", "energy", rho["dist"], rho["low"], rho["value"], rho["high"], rho["status"])]
+
+
+def energy_central() -> dict:
+    return {ENERGY_SETTING[i.name]: float(i.value) for i in energy_inputs()}
+
+
+def energy_settings(inputs: list[Input], n: int, seed: int, start: int, stop: int) -> list[list[dict]]:
+    """Energy settings for design rows start..stop-1 of `design(inputs, n, seed)`, extended by the energy inputs.
+
+    The extended design has the blocks [A, B, AB_1..AB_d, AB_e1..AB_ee, AB_G..] for inputs + energy_inputs(); the energy
+    columns come from a separate scrambled Sobol' stream, so the uptake rows are those of the v0.9 design. Every design
+    row gets its own setting (B and the group blocks that contain an energy input take that column from B); rows of
+    block A also get the settings of the blocks AB_ek (A with energy column k from B), which need no new simulation."""
+    ext = energy_inputs()
+    e = len(ext)
+    d = len(inputs)
+    groups = groups_for(inputs)
+    if groups != groups_for(inputs + ext):
+        raise ValueError("energy inputs would add an input group; the extended design is not block compatible")
+    sampler = qmc.Sobol(d=2 * e, scramble=True, seed=(seed + 0x9E3779B97F4A7C15) % (2 ** 63))
+    u = sampler.random(n)
+    a = np.column_stack([_icdf(u[:, j], inp) for j, inp in enumerate(ext)])
+    b = np.column_stack([_icdf(u[:, e + j], inp) for j, inp in enumerate(ext)])
+    names = [ENERGY_SETTING[i.name] for i in ext]
+
+    def st(vals):
+        return {k: float(v) for k, v in zip(names, vals)}
+
+    out = []
+    for k in range(start, stop):
+        blk, i = divmod(k, n)
+        if blk == 1:
+            row = b[i]
+        elif blk >= d + 2:
+            g = groups[blk - d - 2]
+            row = np.array([b[i, j] if _in_group(inp, g) else a[i, j] for j, inp in enumerate(ext)])
+        else:
+            row = a[i]
+        sets = [st(row)]
+        if blk == 0:
+            for j in range(e):
+                v = a[i].copy()
+                v[j] = b[i, j]
+                sets.append(st(v))
+        out.append(sets)
+    return out
+
+
+def extended_energy_rows(rows: list[dict], n: int, d: int, groups: tuple[str, ...]) -> list[dict]:
+    """Rows of the extended design for the energy outputs, built from raw rows carrying `__energy__` lists."""
+    e = len(energy_inputs())
+    own = [r.get("__energy__", [{}])[0] for r in rows]
+    blocks = [own[b * n:(b + 1) * n] for b in range(d + 2)]
+    for j in range(e):
+        blocks.append([(rows[i].get("__energy__") or [{}] * (e + 1))[1 + j] for i in range(n)])
+    for g in range(len(groups)):
+        b = d + 2 + g
+        blocks.append(own[b * n:(b + 1) * n])
+    out = []
+    for blk in blocks:
+        out.extend({k: r.get(k) for k in ENERGY_RAW_KEYS} for r in blk)
+    return out
+
+
 def evaluate_rows(spec: LevelSpec, inputs: list[Input], rows: np.ndarray, *, closure: str = "reads",
-                  fixed_params: dict | None = None) -> list[dict]:
+                  fixed_params: dict | None = None, energy: list[list[dict]] | None = None) -> list[dict]:
     """Evaluate `spec` on each row of `rows` (`shape = (m, len(inputs))`). `closure='mag_only'` is the v0.8 gate rule;
     `fixed_params` are held at the given values in every row (unless sampled)."""
     const_idx = [(j, inp.name) for j, inp in enumerate(inputs) if inp.kind == "constant"]
     param_idx = [(j, inp.name) for j, inp in enumerate(inputs) if inp.kind == "parameter"]
     scen_idx = [(j, inp.name) for j, inp in enumerate(inputs) if inp.kind == "scenario"]
     results: list[dict] = []
-    for row in rows:
+    for k, row in enumerate(rows):
         consts = {name: float(row[j]) for j, name in const_idx}
         params = {**(fixed_params or {}), **{name: float(row[j]) for j, name in param_idx}}
         scen = {name: float(row[j]) for j, name in scen_idx} or None
-        results.append(evaluate(spec, constants=consts, params=params, scenario=scen, closure=closure,
-                                keep_twin_result=False))
+        r = evaluate(spec, constants=consts, params=params, scenario=scen, closure=closure,
+                     keep_twin_result=False, energy=energy[k] if energy is not None else None)
+        if energy is not None:
+            r["__energy__"] = [{key: o.get(key) for key in ENERGY_RAW_KEYS} for o in r["__energy__"]]
+        results.append(r)
     return results
 
 

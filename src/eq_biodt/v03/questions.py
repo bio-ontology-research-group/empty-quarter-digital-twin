@@ -730,6 +730,25 @@ def _scenario_forcing(forcing: list[dict], built: dict) -> list[dict]:
     return [{**f, "temp_c": ref["temp_c"], "evaporation_mm": ref["evaporation_mm"]} for f in forcing]
 
 
+def _energy_outputs(spec: LevelSpec, r: dict, settings: list[dict], constants: dict | None) -> list[dict]:
+    """Energy budget outputs (v0.9 D9) of the twin result of one chain run, one dict per energy setting
+    ({'ea_kj_mol', 'rho_ref_cells_g'}); empty dicts when the twin did not run or abstained."""
+    from . import energy as _en
+    res = (r.get("twin") or {}).get("result")
+    if res is None or r["twin"]["outputs"]["h2_uptake_mol_m2"]["value"] is None:
+        return [{} for _ in settings]
+    shares = ((res.get("inoculation") or {}).get("shares") or (res.get("community") or {}).get("mag_shares")
+              or (res.get("community") or {}).get("shares"))
+    med = _comm.medians()
+    q_h2 = float(shares["H2CarrierMAG"]) if shares else float(med["H2CarrierMAG"])
+    q_cand = float(shares["H2AutotrophicCandidateMAG"]) if shares else float(med["H2AutotrophicCandidateMAG"])
+    ceiling = "knallgas_carbon_fixation" in spec.downstream
+    cap = float(res["intervened"]["parameters"]["energy_capture_fraction"])
+    return [_en.energy_outputs(res, ea_kj_mol=float(st["ea_kj_mol"]), rho_ref_cells_g=float(st["rho_ref_cells_g"]),
+                               carrier_share=q_h2, candidate_share=q_cand, capture_fraction=cap, ceiling=ceiling)
+            for st in settings]
+
+
 def evaluate(
     spec: LevelSpec,
     constants: dict[str, float] | None = None,
@@ -738,6 +757,7 @@ def evaluate(
     scenario: dict[str, float] | None = None,
     closure: str = "reads",
     keep_twin_result: bool = False,
+    energy: list[dict] | None = None,
 ) -> dict:
     """Evaluate one LevelSpec at the given constants, twin parameters and scenario settings (with envelope=False).
 
@@ -817,7 +837,7 @@ def evaluate(
         scenario="central",
         constants=constants,
         envelope=False,
-        keep_twin_result=keep_twin_result,
+        keep_twin_result=keep_twin_result or bool(energy),
         registry=_REG,
     )
 
@@ -914,6 +934,8 @@ def evaluate(
                 if f"{k}_low" in out:
                     out[f"{k}_low"] = 0.0 if (gate and st in ("unresolved", "closed")) else out.get(k)
     out["__capacity__"] = capacity_states
+    if energy:
+        out["__energy__"] = _energy_outputs(spec, r, energy, constants)
     if keep_twin_result:
         out["__twin__"] = r["twin"]
         out["__chain__"] = r
