@@ -40,7 +40,7 @@ def sig2(x: float) -> str:
     if "e" in s:
         m, e = s.split("e")
         return f"\\ensuremath{{{m}\\times10^{{{int(e)}}}}}"
-    return s.replace("-", "$-$") if s.startswith("-") else s
+    return s
 
 
 def g3(x: float) -> str:

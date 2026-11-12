@@ -1377,11 +1377,11 @@ def v9_macro_expectations(E):
     E["ExtModelRatioScen"] = lambda d: float(xs(d)[xs(d).statistic.fillna("").str.startswith("model Q10 factor")].iloc[0].estimate)
     # D10: thermal fit and warming bands (reviews/v09/thermal_fit.json, reviews/v09/energy.json)
     tf = lambda d: json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["summary"]
-    for g, tag in (("h2", "Htwo"), ("co", "CO")):
-        E[f"ThFit{tag}Median"] = lambda d, g=g: tf(d)[g]["th_c"]["median"]
-        E[f"DHd{tag}Median"] = lambda d, g=g: tf(d)[g]["dhd_kj_mol"]["median"]
-        E[f"DHd{tag}Low"] = lambda d, g=g: tf(d)[g]["dhd_kj_mol"]["q25"]
-        E[f"DHd{tag}High"] = lambda d, g=g: tf(d)[g]["dhd_kj_mol"]["q75"]
+    for gas, tag in (("h2", "Htwo"), ("co", "CO")):
+        E[f"ThFit{tag}Median"] = lambda d, gas=gas: tf(d)[gas]["th_c"]["median"]
+        E[f"DHd{tag}Median"] = lambda d, gas=gas: tf(d)[gas]["dhd_kj_mol"]["median"]
+        E[f"DHd{tag}Low"] = lambda d, gas=gas: tf(d)[gas]["dhd_kj_mol"]["q25"]
+        E[f"DHd{tag}High"] = lambda d, gas=gas: tf(d)[gas]["dhd_kj_mol"]["q75"]
     E["ThLow"] = lambda d: d.v8_params["high_temp_h2_c"]["low"]
     E["ThHigh"] = lambda d: d.v8_params["high_temp_h2_c"]["high"]
     ed = lambda d: json.loads((ROOT / "reviews/v09/energy.json").read_text())["d10"]
@@ -1398,6 +1398,26 @@ def v9_macro_expectations(E):
                                                for v in r.values() if v["full_share"] >= .95)
     E["EnergyConvLevelsFlagged"] = lambda d: d.v8_run["energy_convergence"]["levels_flagged"]
     E["EnergyConvLevelsChecked"] = lambda d: d.v8_run["energy_convergence"]["levels_checked"]
+    # energy thermodynamics, tiers, ceiling (data/external/energy_parameters.json via src/eq_biodt/v03/energy.py; reviews/v09/energy.json)
+    from eq_biodt.v03 import energy as _en
+    E["EnergyDGHtwoTen"] = lambda d: sig(_en.dg("h2", 283.15, p_gas_bar=0.53e-6, p_o2_bar=0.2095) / 1e3, 4)
+    E["EnergyDGHtwoTenStd"] = lambda d: sig(_en.dg("h2", 283.15, p_gas_bar=0.53e-6, p_o2_bar=0.2095, temperature_corrected=False) / 1e3, 4)
+    E["EnergyPCulture"] = lambda d: sig(_en.registry()["maintenance"]["tiers"]["culture"]["power_w_cell"], 3)
+    E["EnergyPBasal"] = lambda d: sig(_en.registry()["maintenance"]["tiers"]["basal"]["power_w_cell"], 2)
+    eb = lambda d: json.loads((ROOT / "reviews/v09/energy.json").read_text())["budget"]["carbon_fixation_F14Dr1"]
+    E["EnergyCeilingInfeasibleCulture"] = lambda d: 100 * eb(d)["infeasible_share"]["culture"]
+    E["EnergyCeilingInfeasibleBasal"] = lambda d: 100 * eb(d)["infeasible_share"]["basal"]
+    E["EnergyCeilingNetBasalMedian"] = lambda d: sig(eb(d)["net_ceiling_g_c_m2_yr"]["basal"]["median"], 2)
+    E["EnergyCeilingNetCultureMedian"] = lambda d: sig(eb(d)["net_ceiling_g_c_m2_yr"]["culture"]["median"], 2)
+    thermal_src = lambda d: re.search(r"CultureAllPositiveSixty = (\d+) of CultureAssayed = (\d+)",
+                                      d.v8_params["high_temp_h2_c"]["source"]["page_or_table"])
+    E["ThermalColonies"] = lambda d: int(thermal_src(d).group(1))
+    E["ThermalCultures"] = lambda d: int(thermal_src(d).group(2))
+
+    def peak_band(d):
+        b = max(ed(d)["nstar_by_temperature"], key=lambda r: r["h2_uptake_umol_m2"]["median"])
+        return f"{b['temp_c'][0]:g}--{b['temp_c'][1]:g}"
+    E["UptakePeakBand"] = peak_band
     E["NstarPmCount"] = lambda d: len(json.loads((ROOT / "reviews/v09/energy.json").read_text())["nstar_determined_every_stratum"])
     # Sonoran statistics (reviews/v09/sonoran_stats.json)
     lo = lambda d: d.v9_son["loco"]["models"]
@@ -1680,7 +1700,7 @@ def macro_defs():
     return defs
 
 
-BUILTIN_MACROS = {"FloatBarrier", "Bigl", "Bigr", "Phi"}
+BUILTIN_MACROS = {"FloatBarrier", "Bigl", "Bigr", "Phi", "Delta"}
 
 
 def main():
