@@ -85,6 +85,16 @@ def _state_override(spec: dict, temp_c: float, params: Parameters, record: list)
     return apply
 
 
+def shift_profile(profile: list, old_mean: float, new_mean: float) -> list:
+    """A clamped daily temperature on a day that carries sub-daily temperatures: every temperature-setting model of the
+    chain replaces the daily value T by T + c (warming, warmer soil) or by max(0, T - c) (shade net, panel cover), so the
+    same step c = new - old is applied to each sub-daily value, with the same floor at 0 C for a cooling step."""
+    step = new_mean - old_mean
+    if step < 0:
+        return [max(0., v + step) for v in profile]
+    return [v + step for v in profile]
+
+
 def _gas_totals(result):
     rows = result['trajectory']
     if any(r['gas'] is None for r in rows):
@@ -190,6 +200,8 @@ def _intervene_end(initial: State, forcing: list[dict], p: Parameters, intervent
         for v in replacements.values():
             _number(v, 'Forcing interventions')
         modified[d].update(replacements)
+        if 'temp_c' in replacements and 'temp_profile_c' in forcing[d]:
+            modified[d]['temp_profile_c'] = shift_profile(forcing[d]['temp_profile_c'], forcing[d]['temp_c'], replacements['temp_c'])
         targets.extend(f'forcing[{key}].{k}' for k in sorted(replacements))
     targets.extend('parameters.'+k for k in sorted(changes))
     # community selects evidence; it conditions both arms identically

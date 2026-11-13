@@ -157,10 +157,24 @@ def inactivation(temp_c: float, high_temp_c: float | None, deactivation_kj_mol: 
     return 0. if x > 700 else 1./(1.+exp(x))
 
 
+TEMP_DOMAIN_Q10_C = 50.            # upper end of the temperature domain of the monotone Q10 response
+TEMP_DOMAIN_INACTIVATION_C = 70.   # upper end when both inactivation temperatures are set (form fitted to uptake at 4 to 80 C)
+
+
+def temperature_domain(p: Parameters) -> tuple[float, float]:
+    """Admitted temperatures (C). 0 to 50 C for the monotone Q10 response; 0 to 70 C when the high-temperature
+    inactivation of both gases is set, because the response then has an upper limb (the Sharpe-Schoolfield form was
+    fitted to uptake measured from 4 to 80 C). Nothing is clamped: a temperature outside the domain is refused."""
+    both = p.high_temp_h2_c is not None and p.high_temp_co_c is not None
+    return 0., TEMP_DOMAIN_INACTIVATION_C if both else TEMP_DOMAIN_Q10_C
+
+
 def gas_exchange(theta: float, temp_c: float, p: Parameters, *,
                  osmotic_mpa: float = 0., measured_matric_mpa: float | None = None) -> dict:
-    if not isfinite(temp_c) or not 0 <= temp_c <= 50:
-        raise ValueError("Q10 scenario domain is 0–50 C; extrapolation needs a thermal model")
+    lo, hi = temperature_domain(p)
+    if not isfinite(temp_c) or not lo <= temp_c <= hi:
+        raise ValueError("Q10 scenario domain is 0–50 C (0–70 C with high-temperature inactivation of both gases); "
+                         "extrapolation needs a thermal model")
     psi = water_potential(theta, p)
     if measured_matric_mpa is not None:
         if not isfinite(measured_matric_mpa) or measured_matric_mpa > 0:
@@ -222,12 +236,13 @@ def simulate(initial: State, forcing: list[dict], p: Parameters, state_overrides
             if state.water_mm > capacity:
                 raise ValueError("State intervention exceeds pore storage")
             overridden[day] = asdict(state)
-        allowed = {"water_mm", "nacl_mol_l", "evaporation_mm", "temp_c", "h2_mol_m3", "co_mol_m3"}
+        allowed = {"water_mm", "nacl_mol_l", "evaporation_mm", "temp_c", "temp_profile_c", "h2_mol_m3", "co_mol_m3"}
         if set(f)-allowed:
             raise ValueError(f"Unsupported causal levers: {sorted(set(f)-allowed)}")
         if "temp_c" not in f or "evaporation_mm" not in f:
             raise ValueError("Each day requires temperature and prescribed evaporation")
-        if any(not isfinite(v) for v in f.values()):
+        profile = f.get("temp_profile_c")
+        if any(not isfinite(v) for k, v in f.items() if k != "temp_profile_c"):
             raise ValueError("Non-finite forcing")
         if min(f.get("h2_mol_m3", 0.), f.get("co_mol_m3", 0.)) < 0:
             raise ValueError("Invalid forcing")
@@ -236,8 +251,19 @@ def simulate(initial: State, forcing: list[dict], p: Parameters, state_overrides
         if "h2_mol_m3" in f or "co_mol_m3" in f:
             day_p = replace(p, h2_mol_m3=f.get("h2_mol_m3", p.h2_mol_m3), co_mol_m3=f.get("co_mol_m3", p.co_mol_m3))
         rain, salt_c, evap = (f.get("water_mm", 0.), f.get("nacl_mol_l", 0.), f["evaporation_mm"])
-        if min(rain, salt_c, evap) < 0 or not 0 <= f["temp_c"] <= 50:
+        t_lo, t_hi = temperature_domain(p)
+        if min(rain, salt_c, evap) < 0 or not t_lo <= f["temp_c"] <= t_hi:
             raise ValueError("Invalid forcing")
+        steps = p.integration_steps_per_day
+        if profile is not None:
+            # sub-daily temperature: len(profile) equal blocks of substeps (24 hourly values in practice); temp_c stays
+            # the daily mean and is not used by the gas exchange of this day
+            if (not isinstance(profile, (list, tuple)) or not profile or steps % len(profile)
+                    or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not isfinite(v) for v in profile)):
+                raise ValueError("temp_profile_c must be a list of finite numbers whose length divides the substeps per day")
+            if not all(t_lo <= v <= t_hi for v in profile):
+                raise ValueError("Invalid forcing: temperature profile outside the temperature domain")
+            block = steps // len(profile)
         mixed_water = state.water_mm + rain
         mixed_salt = state.salt_mol_m2 + rain*salt_c
         overflow = max(0., mixed_water-capacity)
@@ -245,12 +271,12 @@ def simulate(initial: State, forcing: list[dict], p: Parameters, state_overrides
         outsalt = mixed_salt*overflow/mixed_water if mixed_water else 0.
         water, salt = mixed_water-overflow, mixed_salt-outsalt
         evaporation = 0.
-        steps = p.integration_steps_per_day
         drain_fraction = 1-(1-p.drainage_fraction_day)**(1/steps)
         gas_sum = None
         undefined = set()
         chemistry_ok = True
-        for _ in range(steps):
+        for i in range(steps):
+            temp = f["temp_c"] if profile is None else profile[i // block]
             previous_water, previous_salt = water, salt
             drainage = max(0., water-capacity*p.field_capacity_fraction)*drain_fraction
             salt_loss = salt*drainage/water if water else 0.
@@ -268,8 +294,8 @@ def simulate(initial: State, forcing: list[dict], p: Parameters, state_overrides
                          and (salt == 0 or (end_c is not None and end_c <= p.osmotic_domain_mol_l)))
             chemistry_ok &= supported
             if supported:
-                osmotic = -2*p.osmotic_coefficient*(mid_c or 0)*1000*8.314462618*(f["temp_c"]+273.15)/1e6
-                sample = gas_exchange(mid_water/(1000*p.depth_m), f["temp_c"], day_p, osmotic_mpa=osmotic)
+                osmotic = -2*p.osmotic_coefficient*(mid_c or 0)*1000*8.314462618*(temp+273.15)/1e6
+                sample = gas_exchange(mid_water/(1000*p.depth_m), temp, day_p, osmotic_mpa=osmotic)
                 if gas_sum is None:
                     gas_sum = {k: 0. for k,v in sample.items() if isinstance(v, (int, float))}
                 undefined.update(k for k,v in sample.items() if v is None)

@@ -9,7 +9,9 @@ energies computed in situ, and compares it with the maintenance power of cells:
   1.4e14 cells per C-mol, as applied by Ji et al. 2017) and natural basal power (1.9e-17 W per cell, LaRowe & Amend
   2015). Both scale with temperature by Arrhenius with activation energy Ea, referenced at 10 C.
 * The supportable cell density N* = (energy over the trajectory) / (maintenance energy per cell over the same
-  trajectory) / (layer mass), so that a time-varying temperature is integrated, not averaged.
+  trajectory) / (layer mass), so that a time-varying temperature is integrated, not averaged. On a day with sub-daily
+  temperatures (forcing key temp_profile_c) the maintenance power is the mean over those temperatures; the Gibbs
+  energies use the daily mean temperature.
 
 `yields='fixed'` reproduces the v0.8 apparent yields (202 kJ per mol H2, 243 kJ per mol CO; theory node P).
 """
@@ -126,8 +128,12 @@ def arm_energy(sim: dict, *, ea_kj_mol: float, yields: str = "in_situ") -> dict 
             dg_used[g].append(-y)
             e[g] += flux[g] * y * SECONDS_PER_DAY
             e_fixed += flux[g] * FIXED_YIELD_J_MOL[g] * SECONDS_PER_DAY
+        prof = f.get("temp_profile_c")
         for t in m_int:
-            m_int[t] += maintenance_power(t_c, t, ea_kj_mol) * SECONDS_PER_DAY
+            if prof is None:
+                m_int[t] += maintenance_power(t_c, t, ea_kj_mol) * SECONDS_PER_DAY
+            else:       # mean over the sub-daily temperatures of the day (Arrhenius is convex: the daily mean understates it)
+                m_int[t] += sum(maintenance_power(float(v), t, ea_kj_mol) for v in prof) / len(prof) * SECONDS_PER_DAY
     dur = len(rows) * SECONDS_PER_DAY
     mass = layer_mass_g_m2(p["porosity"], p["depth_m"])
     total = e["h2"] + e["co"]
