@@ -1,0 +1,15 @@
+{
+ "source_directory": "life-on-air analysis of the ecology companion, results/inputs",
+ "files": {
+  "sample_ledger_dna.tsv": "559d84d185f920909c07344fd25d993b6d911ce1ecf50976d077d8e688ccd25a",
+  "rep_genome_size.tsv": "74a9305b42d1173f39e9c64a55ac086476e70c4e8f621cc16bb4f3ea968893e1",
+  "coverm_rep_abundance_long.tsv.gz": "2536800baa7479dea190acd4f903154c4481cb57a8c90af4dd816ba902925856"
+ },
+ "rule": "single distinct finite value per sample (six decimals); positive values used, zeros censored",
+ "counts": {
+  "positive": 272,
+  "zero": 33,
+  "conflicting": 0,
+  "absent": 246
+ }
+}
