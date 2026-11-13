@@ -649,7 +649,8 @@ def v09_weather_macros() -> list[tuple[str, str, str]]:
         c = cv.get(design)
         if not c:
             continue
-        m += [(f"{tag}N", _int(max(c["n"])), f"draws N of design {design}"),
+        m += [(f"{tag}N", _int(min(c["n"])), f"draws N per level of design {design}"),
+              (f"{tag}NMax", _int(max(c["n"])), f"largest N of a level of design {design} (levels extended for the half-sample check)"),
               (f"{tag}ConvLevels", _int(c["levels"]), f"{design}: levels checked at N/2 against N"),
               (f"{tag}ConvOutputsChecked", _int(c["outputs_checked"]), f"{design}: headline outputs checked"),
               (f"{tag}ConvMedianFlagged", _int(len(c["median_flagged"])), f"{design}: medians shifting > 5 %"),

@@ -1574,7 +1574,8 @@ def v9_weather_macro_expectations(E):
     from reproducibility.v09.weather_sweep import convergence as _conv
     conv = lambda: cache.setdefault("conv", _conv(ROOT / "reviews/v09/uq"))
     for design, tag in (("weather", "Wx"), ("weather_daily", "WxDaily"), ("weather_dry", "WxDry")):
-        E[f"{tag}N"] = lambda d, x=design: max(conv()[x]["n"])
+        E[f"{tag}N"] = lambda d, x=design: min(conv()[x]["n"])
+        E[f"{tag}NMax"] = lambda d, x=design: max(conv()[x]["n"])
         E[f"{tag}ConvLevels"] = lambda d, x=design: conv()[x]["levels"]
         E[f"{tag}ConvOutputsChecked"] = lambda d, x=design: conv()[x]["outputs_checked"]
         E[f"{tag}ConvMedianFlagged"] = lambda d, x=design: len(conv()[x]["median_flagged"])

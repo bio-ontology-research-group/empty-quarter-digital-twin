@@ -521,7 +521,8 @@ def memo(doc: dict) -> str:
     L += ["## 2. Directions and medians: before and after", "",
           "Old joint = Saltelli joint design before this change (uniform T_h 35 to 60 C; `reviews/v09/answers_v09_d10.json`). "
           "New joint = the same design with the new priors. Real weather = the `weather` design "
-          f"(N = {max(cv['weather']['n']) if cv.get('weather') else '-'} draws per level).", "",
+          f"(N = {min(cv['weather']['n']) if cv.get('weather') else '-'} draws per level; the salty-water levels, in which the "
+          f"model abstains in most runs, were extended to {max(cv['weather']['n']) if cv.get('weather') else '-'}).", "",
           "| Question | Change | Old joint | New joint | Real weather | Abstains in real weather (%) |", "|---|---|---|---|---|---|"]
     for r in doc["answers"]:
         o = (prev.get((r["slug"], r["series"], r["level"])) or {}).get("answers", {}).get("joint")
@@ -619,7 +620,7 @@ def memo(doc: dict) -> str:
         c = cv.get(design)
         if not c:
             continue
-        L.append(f"- `{design}`, N = {max(c['n'])}: {c['outputs_checked']} outputs checked"
+        L.append(f"- `{design}`, N = {', '.join(str(x) for x in c['n'])}: {c['outputs_checked']} outputs checked"
                  + (f" in {c['levels']} levels" if "levels" in c else "") + f"; medians flagged: {len(c['median_flagged'])}; "
                  f"5 or 95 % quantiles flagged: {len(c['outer_flagged'])}"
                  + (f" (in {c['levels_outer_flagged']} levels)" if "levels_outer_flagged" in c else "") + ".")
