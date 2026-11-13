@@ -2,20 +2,20 @@
  "definition": "floor share = 1 - U(a0 = 0) / U(a0) on the A and B rows of the design",
  "design": "joint",
  "floor_share_of_uptake": {
-  "median": 0.212695,
-  "q05": 0.0190009,
-  "q95": 0.805205
+  "median": 0.21081,
+  "q05": 0.0190001,
+  "q95": 0.804533
  },
  "level": "rain-pattern, one event (baseline of the joint design)",
  "n_rows": 2048,
  "uptake_from_floor_umol_m2": {
-  "median": 20.2023,
-  "q05": 1.03278,
-  "q95": 400.28
+  "median": 19.6105,
+  "q05": 0.908569,
+  "q95": 388.768
  },
  "uptake_umol_m2": {
-  "median": 132.982,
-  "q05": 9.60709,
-  "q95": 1143.35
+  "median": 127.863,
+  "q05": 8.52072,
+  "q95": 1114.09
  }
 }

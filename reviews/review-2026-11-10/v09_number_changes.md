@@ -13,15 +13,15 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QAddingFivePctHigh` | 3.1 | 4.6 |  |
 | `\QAddingFivePctLow` | 2.7 | 2.8 |  |
 | `\QAddingFivePctMedian` | 2.7 | 3.5 |  |
-| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.70 |  |
-| `\QAddingOnePctHigh` | 0.63 | 0.94 |  |
+| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.62 |  |
+| `\QAddingOnePctHigh` | 0.63 | 0.93 |  |
 | `\QAddingOnePctLow` | 0.55 | 0.56 |  |
 | `\QAddingOnePctMedian` | 0.55 | 0.70 |  |
 | `\QAddingOnePctRef` | 0.55 | 0.56 |  |
-| `\QAddingOnePctSTOne` | 0.91 | 0.48 |  |
+| `\QAddingOnePctSTOne` | 0.91 | 0.50 |  |
 | `\QAddingOnePctSTTwo` | 0.08 | 0.24 |  |
-| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.72 |  |
-| `\QAirHtwoDoubleSTOne` | 0.88 | 0.63 |  |
+| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.68 |  |
+| `\QAirHtwoDoubleSTOne` | 0.88 | 0.62 |  |
 | `\QAirHtwoDoubleSTTwo` | 0.13 | 0.15 |  |
 | `\QAlfalfaModelAPctMedian` | 32 | 32.2 |  |
 | `\QAlfalfaModelBPctMedian` | 101 | 67.1 |  |
@@ -31,37 +31,37 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QAlfalfaSaPctMedian` | 91.1 | 91 |  |
 | `\QAlfalfaVerifiedGroupST` | 0.96 | 1.00 |  |
 | `\QAlfalfaVerifiedGroupSTPct` | 96.1 | 100 |  |
-| `\QBaseHtwoHigh` | 4{,}670 | 1{,}140 |  |
-| `\QBaseHtwoLow` | 121 | 9.61 |  |
-| `\QBaseHtwoMedian` | 926 | 133 |  |
+| `\QBaseHtwoHigh` | 4{,}670 | 1{,}110 |  |
+| `\QBaseHtwoLow` | 121 | 8.52 |  |
+| `\QBaseHtwoMedian` | 926 | 128 |  |
 | `\QBaseHtwoRef` | 1{,}102 | 1{,}128 |  |
 | `\QBaseHtwoSTb` | 0.13 | 0.06 |  |
-| `\QBaseHtwoSTkHtwo` | 0.86 | 0.74 |  |
+| `\QBaseHtwoSTkHtwo` | 0.86 | 0.73 |  |
 | `\QBiocharFiveGroupSTAssum` | 0.96 | 0.30 |  |
-| `\QBiocharFiveHigh` | 4.1 | 2.6 |  |
+| `\QBiocharFiveHigh` | 4.1 | 2.5 |  |
 | `\QBiocharFiveLow` | -12.8 | -20.6 |  |
-| `\QBiocharFiveMedian` | -2.0 | -6.4 |  |
-| `\QBiocharFivePneg` | 70.2 | 88.2 |  |
-| `\QBiocharFivePpos` | 29.8 | 11.8 |  |
+| `\QBiocharFiveMedian` | -2.0 | -6.5 |  |
+| `\QBiocharFivePneg` | 70.2 | 88.4 |  |
+| `\QBiocharFivePpos` | 29.8 | 11.6 |  |
 | `\QBiocharFiveRef` | -2.3 | -2.6 |  |
 | `\QBiocharFiveSTOne` | 0.42 | 0.56 |  |
 | `\QBiocharOneHigh` | 0.87 | 0.59 |  |
-| `\QBiocharOneLow` | -2.5 | -4.8 |  |
+| `\QBiocharOneLow` | -2.5 | -4.9 |  |
 | `\QBiocharOneMedian` | -0.35 | -1.3 |  |
-| `\QBiocharOnePneg` | 67.1 | 88.1 |  |
-| `\QBiocharOnePpos` | 32.9 | 11.9 |  |
+| `\QBiocharOnePneg` | 67.1 | 88.2 |  |
+| `\QBiocharOnePpos` | 32.9 | 11.8 |  |
 | `\QBiocharOneRef` | -0.37 | -0.45 |  |
 | `\QBiocharTwoHigh` | 1.8 | 1.0 |  |
-| `\QBiocharTwoLow` | -5.3 | -9.4 |  |
-| `\QBiocharTwoMedian` | -0.76 | -2.6 |  |
-| `\QBiocharTwoPneg` | 68.8 | 87.9 |  |
-| `\QBiocharTwoPpos` | 31.2 | 12.1 |  |
+| `\QBiocharTwoLow` | -5.3 | -9.5 |  |
+| `\QBiocharTwoMedian` | -0.76 | -2.7 |  |
+| `\QBiocharTwoPneg` | 68.8 | 88.1 |  |
+| `\QBiocharTwoPpos` | 31.2 | 11.9 |  |
 | `\QBiocharTwoRef` | -0.78 | -0.94 |  |
-| `\QCarbonBoundGroupSTAssum` | 0.96 | 0.91 |  |
-| `\QCarbonBoundHigh` | 0.27 | 0.066 |  |
-| `\QCarbonBoundLow` | 0.0062 | 0.00047 |  |
-| `\QCarbonBoundMedian` | 0.050 | 0.0070 |  |
-| `\QCarbonBoundPctTen` | 0.50 | 0.070 |  |
+| `\QCarbonBoundGroupSTAssum` | 0.96 | 0.86 |  |
+| `\QCarbonBoundHigh` | 0.27 | 0.064 |  |
+| `\QCarbonBoundLow` | 0.0062 | 0.00043 |  |
+| `\QCarbonBoundMedian` | 0.050 | 0.0066 |  |
+| `\QCarbonBoundPctTen` | 0.50 | 0.066 |  |
 | `\QCarbonBoundRef` | 0.058 | 0.059 |  |
 | `\QCarbonBoundRefPctTen` | 0.58 | 0.59 |  |
 | `\QCarbonBoundSTOne` | 0.83 | 0.79 |  |
@@ -71,98 +71,98 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QCloudFiveMedian` | 6.5 | 2.2 |  |
 | `\QCloudFiveRef` | 6.4 | 3.1 |  |
 | `\QCloudTenGroupSTAssum` | 0.98 | 0.20 |  |
-| `\QCloudTenHigh` | 31.2 | 12.7 |  |
-| `\QCloudTenLow` | 3.6 | 0.84 |  |
+| `\QCloudTenHigh` | 31.2 | 12.8 |  |
+| `\QCloudTenLow` | 3.6 | 0.85 |  |
 | `\QCloudTenMedian` | 12.8 | 4.3 |  |
 | `\QCloudTenRef` | 12.7 | 6.2 |  |
 | `\QCloudTenSTOne` | 0.43 | 0.51 |  |
 | `\QCloudTenSTTwo` | 0.29 | 0.32 |  |
 | `\QCloudTwentyHigh` | 64.7 | 25.5 |  |
-| `\QCloudTwentyLow` | 5.5 | 1.6 |  |
-| `\QCloudTwentyMedian` | 22.9 | 8.5 |  |
+| `\QCloudTwentyLow` | 5.5 | 1.7 |  |
+| `\QCloudTwentyMedian` | 22.9 | 8.6 |  |
 | `\QCloudTwentyPneg` | 0.7 | 0.0 |  |
 | `\QCloudTwentyPpos` | 99.3 | 100.0 |  |
 | `\QCloudTwentyRef` | 24.7 | 12.3 |  |
 | `\QCompactionDirectHigh` | 39.7 | 518 |  |
-| `\QCompactionDirectLow` | -19.2 | -4.0 |  |
-| `\QCompactionDirectMedian` | -0.18 | 63.7 |  |
-| `\QCompactionDirectPneg` | 50.6 | 6.3 |  |
-| `\QCompactionDirectPpos` | 49.4 | 93.7 |  |
+| `\QCompactionDirectLow` | -19.2 | -3.8 |  |
+| `\QCompactionDirectMedian` | -0.18 | 63.8 |  |
+| `\QCompactionDirectPneg` | 50.6 | 6.2 |  |
+| `\QCompactionDirectPpos` | 49.4 | 93.8 |  |
 | `\QCompactionDirectRef` | -2.1 | 0.50 |  |
 | `\QCompactionFiftyGroupSTAssum` | 0.99 | 0.72 |  |
-| `\QCompactionFiftyHigh` | 40.3 | 447 |  |
-| `\QCompactionFiftyLow` | -19 | -5.0 |  |
-| `\QCompactionFiftyMedian` | 0.21 | 53.4 |  |
-| `\QCompactionFiftyPneg` | 49.3 | 8.0 |  |
-| `\QCompactionFiftyPpos` | 50.7 | 92.0 |  |
+| `\QCompactionFiftyHigh` | 40.3 | 446 |  |
+| `\QCompactionFiftyLow` | -19 | -4.8 |  |
+| `\QCompactionFiftyMedian` | 0.21 | 53.7 |  |
+| `\QCompactionFiftyPneg` | 49.3 | 7.9 |  |
+| `\QCompactionFiftyPpos` | 50.7 | 92.1 |  |
 | `\QCompactionFiftyRef` | -1.5 | 0.91 |  |
 | `\QCompactionFiftySTOne` | 0.36 | 0.59 |  |
 | `\QCompactionFiftySTTwo` | 0.34 | 0.41 |  |
-| `\QCompactionOneHigh` | 6.7 | 13.3 |  |
+| `\QCompactionOneHigh` | 6.7 | 13.4 |  |
 | `\QCompactionOneLow` | -2.4 | -1.4 |  |
 | `\QCompactionOneMedian` | 0.69 | 3.6 |  |
-| `\QCompactionOnePneg` | 36.0 | 12.0 |  |
-| `\QCompactionOnePpos` | 64.0 | 88.0 |  |
+| `\QCompactionOnePneg` | 36.0 | 11.7 |  |
+| `\QCompactionOnePpos` | 64.0 | 88.3 |  |
 | `\QCompactionOneRef` | 0.80 | 1.1 |  |
 | `\QCompactionTenHigh` | 31.3 | 272 |  |
 | `\QCompactionTenLow` | -15 | -6.2 |  |
-| `\QCompactionTenMedian` | 1.9 | 29.7 |  |
-| `\QCompactionTenPneg` | 44.1 | 9.7 |  |
-| `\QCompactionTenPpos` | 55.9 | 90.3 |  |
+| `\QCompactionTenMedian` | 1.9 | 29.9 |  |
+| `\QCompactionTenPneg` | 44.1 | 9.6 |  |
+| `\QCompactionTenPpos` | 55.9 | 90.4 |  |
 | `\QCompactionTenRef` | -0.31 | 1.6 |  |
 | `\QDripDailyHigh` | 136 | 3{,}600 |  |
-| `\QDripDailyLow` | -72.6 | 196 |  |
-| `\QDripDailyMedian` | -28.9 | 868 |  |
+| `\QDripDailyLow` | -72.6 | 198 |  |
+| `\QDripDailyMedian` | -28.9 | 882 |  |
 | `\QDripDailyPneg` | 71.2 | 0.1 |  |
 | `\QDripDailyPpos` | 28.8 | 99.9 |  |
 | `\QDripDailyRef` | -38.4 | -39.8 |  |
-| `\QDripTenDayGroupSTAssum` | 0.98 | 0.62 |  |
-| `\QDripTenDayHigh` | 175 | 1{,}880 |  |
-| `\QDripTenDayLow` | -47.9 | 90.8 |  |
-| `\QDripTenDayMedian` | 2.5 | 416 |  |
+| `\QDripTenDayGroupSTAssum` | 0.98 | 0.58 |  |
+| `\QDripTenDayHigh` | 175 | 1{,}900 |  |
+| `\QDripTenDayLow` | -47.9 | 91.8 |  |
+| `\QDripTenDayMedian` | 2.5 | 421 |  |
 | `\QDripTenDayPneg` | 48.0 | 0.0 |  |
 | `\QDripTenDayPpos` | 52.0 | 100.0 |  |
 | `\QDripTenDayRef` | -5.5 | -7.7 |  |
-| `\QDripTenDaySTOne` | 0.61 | 0.72 |  |
-| `\QDripTenDaySTTwo` | 0.40 | 0.45 |  |
-| `\QDripThreeDayHigh` | 129 | 3{,}830 |  |
+| `\QDripTenDaySTOne` | 0.61 | 0.73 |  |
+| `\QDripTenDaySTTwo` | 0.40 | 0.46 |  |
+| `\QDripThreeDayHigh` | 129 | 3{,}850 |  |
 | `\QDripThreeDayLow` | -68.3 | 193 |  |
-| `\QDripThreeDayMedian` | -26.6 | 831 |  |
+| `\QDripThreeDayMedian` | -26.6 | 840 |  |
 | `\QDripThreeDayPneg` | 69.8 | 0.05 |  |
 | `\QDripThreeDayPpos` | 30.2 | 99.95 |  |
 | `\QDripThreeDayRef` | -37.3 | -38.7 |  |
-| `\QHotterFourGroupSTAssum` | 0.85 | 0.71 |  |
-| `\QHotterFourHigh` | 9.97 | 27.8 |  |
-| `\QHotterFourLow` | -13.2 | -86.8 |  |
-| `\QHotterFourMedian` | -2.6 | 7.3 |  |
-| `\QHotterFourPneg` | 63.3 | 29.0 |  |
-| `\QHotterFourPpos` | 36.7 | 71.0 |  |
+| `\QHotterFourGroupSTAssum` | 0.85 | 0.01 |  |
+| `\QHotterFourHigh` | 9.97 | 26.8 |  |
+| `\QHotterFourLow` | -13.2 | -91.9 |  |
+| `\QHotterFourMedian` | -2.6 | 5.0 |  |
+| `\QHotterFourPneg` | 63.3 | 37.5 |  |
+| `\QHotterFourPpos` | 36.7 | 62.5 |  |
 | `\QHotterFourRef` | 7.2 | 7.6 |  |
-| `\QHotterFourSTOne` | 0.75 | 0.70 |  |
-| `\QHotterFourSTTwo` | 0.15 | 0.60 |  |
-| `\QHotterSoilFourHigh` | 26.3 | 36.3 |  |
-| `\QHotterSoilFourLow` | 1.5 | -78.5 |  |
-| `\QHotterSoilFourMedian` | 13.2 | 19.4 |  |
-| `\QHotterSoilFourPneg` | 0.0 | 16.6 |  |
-| `\QHotterSoilFourPpos` | 100.0 | 83.4 |  |
+| `\QHotterFourSTOne` | 0.75 | 0.65 |  |
+| `\QHotterFourSTTwo` | 0.15 | 0.59 |  |
+| `\QHotterSoilFourHigh` | 26.3 | 35.8 |  |
+| `\QHotterSoilFourLow` | 1.5 | -89 |  |
+| `\QHotterSoilFourMedian` | 13.2 | 17 |  |
+| `\QHotterSoilFourPneg` | 0.0 | 24.8 |  |
+| `\QHotterSoilFourPpos` | 100.0 | 75.2 |  |
 | `\QHotterSoilFourRef` | 24.3 | 24.4 |  |
-| `\QHotterSoilTenHigh` | 77.8 | 111 |  |
-| `\QHotterSoilTenLow` | 3.8 | -99.7 |  |
-| `\QHotterSoilTenMedian` | 35.5 | 47.1 |  |
-| `\QHotterSoilTenPneg` | 0.0 | 25.9 |  |
-| `\QHotterSoilTenPpos` | 100.0 | 74.1 |  |
-| `\QHotterSoilTenRef` | 69.1 | 69.5 |  |
-| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.71 |  |
-| `\QMissingCOOpenHigh` | 501 | 163 |  |
-| `\QMissingCOOpenLow` | 21.1 | 1.60 |  |
-| `\QMissingCOOpenMedian` | 126 | 20.6 |  |
+| `\QHotterSoilTenHigh` | 77.8 | 106 |  |
+| `\QHotterSoilTenLow` | 3.8 | -100 |  |
+| `\QHotterSoilTenMedian` | 35.5 | 24.2 |  |
+| `\QHotterSoilTenPneg` | 0.0 | 43.0 |  |
+| `\QHotterSoilTenPpos` | 100.0 | 57.0 |  |
+| `\QHotterSoilTenRef` | 69.1 | 69 |  |
+| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.68 |  |
+| `\QMissingCOOpenHigh` | 501 | 164 |  |
+| `\QMissingCOOpenLow` | 21.1 | 1.71 |  |
+| `\QMissingCOOpenMedian` | 126 | 20.9 |  |
 | `\QMissingCOOpenRef` | 144 | 149 |  |
-| `\QMissingCOOpenSTOne` | 0.84 | 0.64 |  |
+| `\QMissingCOOpenSTOne` | 0.84 | 0.65 |  |
 | `\QMissingCOOpenSTTwo` | 0.14 | 0.15 |  |
 | `\QMulchFullGroupSTAssum` | 0.98 | 0.48 |  |
 | `\QMulchFullHigh` | 91.8 | 109 |  |
 | `\QMulchFullLow` | 11.2 | 16.6 |  |
-| `\QMulchFullMedian` | 50.1 | 62.9 |  |
+| `\QMulchFullMedian` | 50.1 | 63.2 |  |
 | `\QMulchFullPneg` | 0.9 | 0.0 |  |
 | `\QMulchFullPpos` | 99.1 | 100.0 |  |
 | `\QMulchFullRef` | 50.1 | 46.8 |  |
@@ -174,24 +174,24 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QMulchHalfPneg` | 0.05 | 0.0 |  |
 | `\QMulchHalfPpos` | 99.95 | 100.0 |  |
 | `\QMulchHalfRef` | 31.1 | 28.6 |  |
-| `\QMulchShadeFullHigh` | 70.2 | 112 |  |
-| `\QMulchShadeFullLow` | -6.2 | -15 |  |
-| `\QMulchShadeFullMedian` | 28.2 | 29.5 |  |
-| `\QMulchShadeFullPneg` | 9.9 | 15.6 |  |
-| `\QMulchShadeFullPpos` | 90.1 | 84.4 |  |
+| `\QMulchShadeFullHigh` | 70.2 | 201 |  |
+| `\QMulchShadeFullLow` | -6.2 | -14.7 |  |
+| `\QMulchShadeFullMedian` | 28.2 | 31.2 |  |
+| `\QMulchShadeFullPneg` | 9.9 | 14.4 |  |
+| `\QMulchShadeFullPpos` | 90.1 | 85.6 |  |
 | `\QMulchShadeFullRef` | 14.1 | 11.6 |  |
-| `\QRainDrizzleHigh` | -50.9 | 68.4 |  |
+| `\QRainDrizzleHigh` | -50.9 | 65.4 |  |
 | `\QRainDrizzleLow` | -100 | -91.5 |  |
-| `\QRainDrizzleMedian` | -99.9 | -50.5 |  |
-| `\QRainDrizzlePneg` | 99.98 | 86.6 |  |
-| `\QRainDrizzlePpos` | 0.02 | 13.4 |  |
+| `\QRainDrizzleMedian` | -99.9 | -50.9 |  |
+| `\QRainDrizzlePneg` | 99.98 | 86.7 |  |
+| `\QRainDrizzlePpos` | 0.02 | 13.3 |  |
 | `\QRainDrizzleRef` | -99.7 | -53.7 |  |
-| `\QRainFourGroupSTAssum` | 1.00 | 0.64 |  |
-| `\QRainFourHigh` | -2.8 | 43.1 |  |
-| `\QRainFourLow` | -100 | -75.8 |  |
-| `\QRainFourMedian` | -68.7 | -26.3 |  |
-| `\QRainFourPneg` | 96.3 | 80.4 |  |
-| `\QRainFourPpos` | 3.7 | 19.6 |  |
+| `\QRainFourGroupSTAssum` | 1.00 | 0.63 |  |
+| `\QRainFourHigh` | -2.8 | 42.1 |  |
+| `\QRainFourLow` | -100 | -75.9 |  |
+| `\QRainFourMedian` | -68.7 | -26.6 |  |
+| `\QRainFourPneg` | 96.3 | 80.5 |  |
+| `\QRainFourPpos` | 3.7 | 19.5 |  |
 | `\QRainFourRef` | -63.2 | -42.3 |  |
 | `\QRainFourSTOne` | 0.69 | 0.32 |  |
 | `\QRainFourSTTwo` | 0.26 | 0.31 |  |
@@ -209,49 +209,49 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QSaltyEightSTOne` | 0.52 | 0.60 |  |
 | `\QSaltyEightSTTwo` | 0.41 | 0.27 |  |
 | `\QSaltyFourHigh` | 112 | 2{,}000 |  |
-| `\QSaltyFourLow` | -73.2 | -5.9 |  |
+| `\QSaltyFourLow` | -73.2 | -5.3 |  |
 | `\QSaltyFourMedian` | -32.9 | 207 |  |
 | `\QSaltyFourPneg` | 74.1 | 6.7 |  |
 | `\QSaltyFourPpos` | 25.9 | 93.3 |  |
 | `\QSaltyFourRef` | -40.7 | -42.1 |  |
-| `\QSaltyFreshDailyHigh` | 133 | 3{,}410 |  |
-| `\QSaltyFreshDailyLow` | -71.8 | 131 |  |
-| `\QSaltyFreshDailyMedian` | -29.3 | 757 |  |
+| `\QSaltyFreshDailyHigh` | 133 | 3{,}440 |  |
+| `\QSaltyFreshDailyLow` | -71.8 | 134 |  |
+| `\QSaltyFreshDailyMedian` | -29.3 | 768 |  |
 | `\QSaltyFreshDailyPneg` | 70.4 | 0.3 |  |
 | `\QSaltyFreshDailyPpos` | 29.6 | 99.7 |  |
 | `\QSaltyFreshDailyRef` | -38.4 | -39.8 |  |
-| `\QSaltyTwoHigh` | 132 | 3{,}430 |  |
-| `\QSaltyTwoLow` | -72.4 | 59.7 |  |
-| `\QSaltyTwoMedian` | -30.7 | 510 |  |
+| `\QSaltyTwoHigh` | 132 | 3{,}440 |  |
+| `\QSaltyTwoLow` | -72.4 | 60.4 |  |
+| `\QSaltyTwoMedian` | -30.7 | 529 |  |
 | `\QSaltyTwoPneg` | 71.5 | 1.2 |  |
 | `\QSaltyTwoPpos` | 28.5 | 98.8 |  |
 | `\QSaltyTwoRef` | -38.6 | -40 |  |
-| `\QShadeFullHigh` | -1.7 | 26.2 |  |
-| `\QShadeFullLow` | -27.9 | -36.4 |  |
-| `\QShadeFullMedian` | -13.7 | -20.8 |  |
-| `\QShadeFullPneg` | 100.0 | 92.5 |  |
-| `\QShadeFullPpos` | 0.0 | 7.5 |  |
+| `\QShadeFullHigh` | -1.7 | 89.2 |  |
+| `\QShadeFullLow` | -27.9 | -36.1 |  |
+| `\QShadeFullMedian` | -13.7 | -19.9 |  |
+| `\QShadeFullPneg` | 100.0 | 89.2 |  |
+| `\QShadeFullPpos` | 0.0 | 10.8 |  |
 | `\QShadeFullRef` | -24.8 | -24.9 |  |
-| `\QShadeHalfHigh` | -0.90 | 28.3 |  |
-| `\QShadeHalfLow` | -15.4 | -20.1 |  |
-| `\QShadeHalfMedian` | -7.0 | -10.6 |  |
-| `\QShadeHalfPneg` | 100.0 | 90.7 |  |
-| `\QShadeHalfPpos` | 0.0 | 9.3 |  |
+| `\QShadeHalfHigh` | -0.90 | 71.6 |  |
+| `\QShadeHalfLow` | -15.4 | -19.9 |  |
+| `\QShadeHalfMedian` | -7.0 | -10.2 |  |
+| `\QShadeHalfPneg` | 100.0 | 87.5 |  |
+| `\QShadeHalfPpos` | 0.0 | 12.5 |  |
 | `\QShadeHalfRef` | -13.1 | -13.2 |  |
-| `\QSolarFullGroupSTAssum` | 1.05 | 0.77 |  |
-| `\QSolarFullHigh` | 51.8 | 84.7 |  |
-| `\QSolarFullLow` | 0.35 | -11.3 |  |
-| `\QSolarFullMedian` | 23.4 | 16.1 |  |
-| `\QSolarFullPneg` | 4.7 | 19.4 |  |
-| `\QSolarFullPpos` | 95.3 | 80.6 |  |
+| `\QSolarFullGroupSTAssum` | 1.05 | 0.52 |  |
+| `\QSolarFullHigh` | 51.8 | 129 |  |
+| `\QSolarFullLow` | 0.35 | -10.8 |  |
+| `\QSolarFullMedian` | 23.4 | 17.2 |  |
+| `\QSolarFullPneg` | 4.7 | 17.9 |  |
+| `\QSolarFullPpos` | 95.3 | 82.1 |  |
 | `\QSolarFullRef` | 16.6 | 14.2 |  |
-| `\QSolarFullSTOne` | 0.41 | 4.48 |  |
-| `\QSolarFullSTTwo` | 0.29 | 0.98 |  |
-| `\QSolarHalfHigh` | 23.6 | 43.7 |  |
-| `\QSolarHalfLow` | 2.1 | -7.2 |  |
-| `\QSolarHalfMedian` | 12.5 | 5.6 |  |
-| `\QSolarHalfPneg` | 2.1 | 25.8 |  |
-| `\QSolarHalfPpos` | 97.9 | 74.2 |  |
+| `\QSolarFullSTOne` | 0.41 | 5.38 |  |
+| `\QSolarFullSTTwo` | 0.29 | 0.84 |  |
+| `\QSolarHalfHigh` | 23.6 | 70.2 |  |
+| `\QSolarHalfLow` | 2.1 | -7.0 |  |
+| `\QSolarHalfMedian` | 12.5 | 6.4 |  |
+| `\QSolarHalfPneg` | 2.1 | 24.2 |  |
+| `\QSolarHalfPpos` | 97.9 | 75.8 |  |
 | `\QSolarHalfRef` | 9.4 | 9.0 |  |
 | `\UQEvaluations` | 2{,}285{,}568 | 8{,}078{,}592 |  |
 | `\UQHeadlinesAssumGeEightyFive` | 13 | 2 |  |
@@ -259,7 +259,7 @@ joint analysis (process parameters and scenario settings, observed event depths)
 
 Macros without a v0.9 value: `\QMissingCOClosedSamples`, `\QMissingCOOpenSamples`
 
-New v0.9 macros: 1198 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
+New v0.9 macros: 2722 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
 
 ## v03_numbers.tex (0 changed)
 
@@ -318,41 +318,138 @@ New v0.9 macros: 1198 (reference scenario, joint 12 mm, second rain product and 
 ### v07_composition.tex
 
 - old: `9 & cloud seeding & H2 uptake change, full-intensity seeding (+10 \% rain on rain days) & 12.7 [0, 24.7] & \% of baseline & twin \\`
-  new: `9 & cloud seeding & H2 uptake change, full-intensity seeding (+10 \% rain on rain days) & 6.43 [0, 18.8] & \% of baseline & twin \\`
+  new: `9 & cloud seeding & H2 uptake change, full-intensity seeding (+5 \% rain on rain days) & 6.43 [0, 18.8] & \% of baseline & twin \\`
+
+### v08_constants_rows.tex
+
+- old: `27 & rain increase per seeding & 0.1 [0, 0.2] & fraction & WMO (2025) & modeller assumption \\`
+  new: `27 & rain increase per seeding & 0.05 [0, 0.15] & fraction & Benjamini et al. (2023) & bounded by literature \\`
+
+### v08_envelopes.tex
+
+- old: `9 & Cloud seeding & H$_2$ uptake change, full-intensity seeding (+10\% rain on rain days) & 12.7 [0, 24.7] & \% of baseline & twin \\`
+  new: `9 & Cloud seeding & H$_2$ uptake change, full-intensity seeding (+5\% rain on rain days) & 6.43 [0, 18.8] & \% of baseline & twin \\`
 
 ## New generated v0.9 files
 
+- `paper/tables/v09_annual_budget.tex`
 - `paper/tables/v09_answers.tex`
+- `paper/tables/v09_answers_saltelli.tex`
+- `paper/tables/v09_biomass_numbers.tex`
 - `paper/tables/v09_candidate_gates.tex`
 - `paper/tables/v09_energy_answers.tex`
+- `paper/tables/v09_energy_answers_saltelli.tex`
 - `paper/tables/v09_energy_budget.tex`
+- `paper/tables/v09_energy_budget_saltelli.tex`
 - `paper/tables/v09_external.tex`
+- `paper/tables/v09_external_test_numbers.tex`
 - `paper/tables/v09_hydrogenase_groups.tex`
 - `paper/tables/v09_numbers.tex`
 - `paper/tables/v09_parameters.tex`
 - `paper/tables/v09_scenario_ranges.tex`
 - `paper/tables/v09_sonoran_numbers.tex`
+- `paper/figures/v09_annual_transect.pdf`
+- `paper/figures/v09_biomass.pdf`
 - `paper/figures/v09_carbon_bound.pdf`
 - `paper/figures/v09_directions.pdf`
 - `paper/figures/v09_dry_floor.pdf`
 - `paper/figures/v09_energy_nstar.pdf`
 - `paper/figures/v09_energy_temperature.pdf`
+- `paper/figures/v09_external_test.pdf`
 - `paper/figures/v09_gate_states.pdf`
 - `paper/figures/v09_scenarios.pdf`
 - `paper/figures/v09_sobol.pdf`
+- `paper/figures/v09_weather_directions.pdf`
+- `paper/figures/v09_weather_nstar.pdf`
+- `paper/figures/v09_weather_temperature.pdf`
 
 ## Manuscript verifier (reproducibility/v06/verify_manuscript.py) on the regenerated outputs
 
 ```
-Traceback (most recent call last):
-  File "/scratch/hohndor/eqbdt_regen_18512/twin/reproducibility/v06/verify_manuscript.py", line 1745, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/scratch/hohndor/eqbdt_regen_18512/twin/reproducibility/v06/verify_manuscript.py", line 1722, in main
-    tcount, tbad = table_checks(d)
-                   ~~~~~~~~~~~~^^^
-  File "/scratch/hohndor/eqbdt_regen_18512/twin/reproducibility/v06/verify_manuscript.py", line 1481, in table_checks
-    if r[5] != status_text[c["status"]]:
-               ~~~~~~~~~~~^^^^^^^^^^^^^
-KeyError: 'literature_bounded_assumption'
+prose/caption literals verified against outputs: 645
+literals allow-listed (design inputs, definitions, constants): 135
+value macros used in the text recomputed from outputs: 296 of 351
+generated table cells cross-checked: 581
+derived claims (directions, counts, orderings) checked: 29
+
+FAILED: 79 problem(s)
+ - STALE registry entry (no match in the text): '$Q_{10}$ between [[a]] and [[b]]'
+ - STALE registry entry (no match in the text): 'formed colonies at [[a]] $^\\circ$C'
+ - STALE registry entry (no match in the text): 'the surface of the sampled sites exceeds [[a]] $^\\circ$C at midday'
+ - UNREGISTERED literal '0.10' in main.tex: ...'noran Desert incubation, uptake increased between 0.10 and 0.20 g g$^{-1}$ gravimetr'
+ - UNREGISTERED literal '0.20' in main.tex: ...'ert incubation, uptake increased between 0.10 and 0.20 g g$^{-1}$ gravimetric water '
+ - UNREGISTERED literal '1.3' in main.tex: ...'COHigh kJ mol$^{-1}$ for CO) and $Q_{10}$ between 1.3 and 2.4. The fitted inactivat'
+ - UNREGISTERED literal '2.4' in main.tex: ...'J mol$^{-1}$ for CO) and $Q_{10}$ between 1.3 and 2.4. The fitted inactivation temp'
+ - UNREGISTERED literal '60' in main.tex: ...'w{} to \\ThPriorCOHigh). This range lies below the 60 $^\\circ$C at which \\ThermalCo'
+ - UNREGISTERED literal '7' in main.tex: ...' whereas the daily maximum temperature of the top 7 cm exceeds 50 $^\\circ$C on \\S'
+ - UNREGISTERED literal '50' in main.tex: ...'daily maximum temperature of the top 7 cm exceeds 50 $^\\circ$C on \\ScenSoilMaxAbov'
+ - UNREGISTERED literal '551' in main.tex: ...'ntrations agree and the value is positive. Of the 551 libraries, \\BioNPositive{} ma'
+ - UNREGISTERED literal '0.9' in main.tex: ...'d \\BioNAbsent{} have none. DNA was extracted from 0.9--1.2 g of soil and eluted in '
+ - UNREGISTERED literal '1.2' in main.tex: ...'oNAbsent{} have none. DNA was extracted from 0.9--1.2 g of soil and eluted in 50 $\\'
+ - UNREGISTERED literal '50' in main.tex: ...'s extracted from 0.9--1.2 g of soil and eluted in 50 $\\mu$L  . Genome copies per g'
+ - UNREGISTERED literal '1.05' in main.tex: ...'n $c$, the elution volume $V$, a soil mass $m$ of 1.05 g, the mapped-read-weighted m'
+ - UNREGISTERED literal '650' in main.tex: ...'edian \\BioMeanGenomeMb Mb across samples), and $w=650$ g mol$^{-1}$ per base pair. '
+ - UNREGISTERED literal '0.88' in main.tex: ...' mass range changes the value by a factor between 0.88 and 1.17. The value counts ev'
+ - UNREGISTERED literal '1.17' in main.tex: ...'ge changes the value by a factor between 0.88 and 1.17. The value counts every recov'
+ - UNREGISTERED literal '0.01' in main.tex: ...'edians of two compartments, with a pseudocount of 0.01 for genome equivalents as in '
+ - UNREGISTERED literal '95%' in main.tex: ...'averaged within sites and then across sites, with 95% intervals from 4,000 bootstra'
+ - UNREGISTERED literal '4,000' in main.tex: ...'es and then across sites, with 95% intervals from 4,000 bootstrap resamples of sites.'
+ - UNREGISTERED literal '1.3' in main.tex: ...'of the per-soil fits. $Q_{10}$ is sampled between 1.3 and 2.4, a range that contain'
+ - UNREGISTERED literal '2.4' in main.tex: ...'er-soil fits. $Q_{10}$ is sampled between 1.3 and 2.4, a range that contains the fi'
+ - UNREGISTERED literal '42' in main.tex: ...'bf{1}[m^\\star\\in D_K(E)(C)]$. The registry of the 42 external constants with their'
+ - macro \BioExpN is used in the text but has no independent source computation in MACROS
+ - macro \BioExpOneH is used in the text but has no independent source computation in MACROS
+ - macro \BioExpOneL is used in the text but has no independent source computation in MACROS
+ - macro \BioExpOneLHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioExpOneLLow is used in the text but has no independent source computation in MACROS
+ - macro \BioExpTwoA is used in the text but has no independent source computation in MACROS
+ - macro \BioGenomesAll is used in the text but has no independent source computation in MACROS
+ - macro \BioGenomesAllHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioGenomesAllLow is used in the text but has no independent source computation in MACROS
+ - macro \BioMeanGenomeMb is used in the text but has no independent source computation in MACROS
+ - macro \BioNAbsent is used in the text but has no independent source computation in MACROS
+ - macro \BioNPositive is used in the text but has no independent source computation in MACROS
+ - macro \BioNZero is used in the text but has no independent source computation in MACROS
+ - macro \BioRootAbsCoxLFold is used in the text but has no independent source computation in MACROS
+ - macro \BioRootAbsOneHFold is used in the text but has no independent source computation in MACROS
+ - macro \BioRootAbsOneLFold is used in the text but has no independent source computation in MACROS
+ - macro \BioRootAbsOneLHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioRootAbsOneLLow is used in the text but has no independent source computation in MACROS
+ - macro \BioRootAbsTwoAFold is used in the text but has no independent source computation in MACROS
+ - macro \BioRootDnaFold is used in the text but has no independent source computation in MACROS
+ - macro \BioRootDnaHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioRootDnaLow is used in the text but has no independent source computation in MACROS
+ - macro \BioRootGeOneLInverse is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSameKitAbsOneLFold is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSameKitAbsOneLHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSameKitAbsOneLLow is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSameKitDnaFold is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSameKitDnaHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSameKitDnaLow is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSameKitVisits is used in the text but has no independent source computation in MACROS
+ - macro \BioRootSites is used in the text but has no independent source computation in MACROS
+ - macro \BioRootVisits is used in the text but has no independent source computation in MACROS
+ - macro \BioSurfAbsOneLFold is used in the text but has no independent source computation in MACROS
+ - macro \BioSurfAbsOneLHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioSurfAbsOneLLow is used in the text but has no independent source computation in MACROS
+ - macro \BioSurfDnaFold is used in the text but has no independent source computation in MACROS
+ - macro \BioSurfDnaHigh is used in the text but has no independent source computation in MACROS
+ - macro \BioSurfDnaLow is used in the text but has no independent source computation in MACROS
+ - macro \OgtCarrierCOMedian is used in the text but has no independent source computation in MACROS
+ - macro \OgtCarrierHtwoHigh is used in the text but has no independent source computation in MACROS
+ - macro \OgtCarrierHtwoLow is used in the text but has no independent source computation in MACROS
+ - macro \OgtCarrierHtwoMedian is used in the text but has no independent source computation in MACROS
+ - macro \OgtCatalogueMedian is used in the text but has no independent source computation in MACROS
+ - macro \OgtPolarMedian is used in the text but has no independent source computation in MACROS
+ - macro \OgtPolarN is used in the text but has no independent source computation in MACROS
+ - macro \OgtRmse is used in the text but has no independent source computation in MACROS
+ - macro \ThPolarHtwoHigh is used in the text but has no independent source computation in MACROS
+ - macro \ThPolarHtwoLow is used in the text but has no independent source computation in MACROS
+ - macro \ThPriorCOHigh is used in the text but has no independent source computation in MACROS
+ - macro \ThPriorCOLow is used in the text but has no independent source computation in MACROS
+ - macro \ThPriorCOMedian is used in the text but has no independent source computation in MACROS
+ - macro \ThPriorHtwoHigh is used in the text but has no independent source computation in MACROS
+ - macro \ThPriorHtwoLow is used in the text but has no independent source computation in MACROS
+ - macro \ThPriorHtwoMedian is used in the text but has no independent source computation in MACROS
+ - macro \ThShiftHtwo is used in the text but has no independent source computation in MACROS
 ```

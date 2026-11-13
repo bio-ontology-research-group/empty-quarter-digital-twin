@@ -79,13 +79,13 @@
     "full": {
      "frac_neg": 0.0,
      "frac_pos": 1.0,
-     "n": 1856
+     "n": 2048
     },
     "full_share": 1.0,
     "half": {
      "frac_neg": 0.0,
      "frac_pos": 1.0,
-     "n": 928
+     "n": 1024
     },
     "half_share": 1.0
    },
@@ -95,13 +95,13 @@
     "full": {
      "frac_neg": 1.0,
      "frac_pos": 0.0,
-     "n": 1856
+     "n": 2048
     },
     "full_share": 1.0,
     "half": {
      "frac_neg": 1.0,
      "frac_pos": 0.0,
-     "n": 928
+     "n": 1024
     },
     "half_share": 1.0
    }
