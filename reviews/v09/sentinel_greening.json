@@ -1,0 +1,11 @@
+{
+ "events": 313,
+ "sites": 66,
+ "median_change_after_median": 0.0011400000000000021,
+ "median_change_low": -0.0007500000000000007,
+ "median_change_high": 0.0022900000000000004,
+ "share_events_change_above_0p02": 0.006389776357827476,
+ "median_ndvi_before": 0.07229,
+ "spearman_rain_change": -0.2725263925511604,
+ "definition": "NDVI median over the 2 km window; before: scenes before the event; after: scenes in the 90 days after; events: daily rain of at least 5 mm, merged runs"
+}

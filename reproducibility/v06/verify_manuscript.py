@@ -29,6 +29,7 @@ paper/assumptions.tex (rendered from the executable contract by reproducibility/
 import argparse
 import ast
 import json
+import os
 import re
 import sys
 from decimal import InvalidOperation, ROUND_HALF_UP, Decimal
@@ -292,6 +293,7 @@ def template_regex(t):
     return re.compile(rx)
 
 
+CTX = int(os.environ.get("VERIFY_CONTEXT", "50"))   # characters of context printed around an unregistered literal
 REGISTRY = []   # (template, {group: expr}, min_matches)
 ALLOW = []      # (template, reason, check, min_matches)
 
@@ -312,9 +314,7 @@ def build_registry():
     # ---- abstract
 
     # ---- results: primary observations
-    chk("contribute [[a]], [[b]] and [[c]] metagenomes, respectively",
-        a=lambda d: d.pc["compartments"]["Surface"], b=lambda d: d.pc["compartments"]["Deep"],
-        c=lambda d: d.pc["compartments"]["PlantRoot"])
+
 
     # ---- results: deduction
     chk("a carbohydrate-carbon ceiling of [[a]] nmol",
@@ -539,8 +539,8 @@ def build_registry_restructured():
     nq = lambda d: len(d.v8_idx["questions"])
     # ---- abstract and introduction
     # ---- results 1: primary observations and deduction
-    chk(r"The data descriptor provides [[a]] shotgun metagenome libraries collected during five campaigns between March 2023 and October 2025 at [[b]] site--campaign visits, covering [[c]] of the [[e]] core sites",
-        a=lambda d: d.pc["samples"], b=lambda d: d.pc["site_campaigns"], c=lambda d: d.pc["core_sites"], e=lambda d: len(_ledger_core_sites()))
+    chk(r"The data descriptor provides [[a]] shotgun metagenomes from [[b]] site visits in five campaigns",
+        a=lambda d: d.pc["samples"], b=lambda d: d.pc["site_campaigns"])
     chk(r"a screen for Rubisco alone admits [[a]] MAGs", a=lambda d: d.ont["entailed_class_counts"]["RuBisCOMAG"])
     chk(r"(median width [[a]] percentage points)", a=lambda d: d.pc["median_overlap_interval_percentage_points"])
     chk(r"raises the ceiling [[a]]-fold, to [[b]]",
@@ -601,7 +601,7 @@ def build_registry_restructured():
         a=OneOf(lambda d: {l["x"] for l in d.v8_q["drip-or-flood"]["series"][0]["levels"]}),
         b=OneOf(lambda d: {l["x"] for l in d.v8_q["drip-or-flood"]["series"][0]["levels"]}),
         c=OneOf(lambda d: {l["x"] for l in d.v8_q["drip-or-flood"]["series"][0]["levels"]}))
-    chk(r"follow log-uniform distributions on $[[[a]],[[b]]]$ s$^{-1}$ around $[[c]]$ s$^{-1}$; $\psi_e$ and $\psi_w$ follow log-uniform distributions on magnitude over $[-[[e]],-[[f]]]$ and $[-[[g]],-[[h]]]$ MPa; $Q_{10}$ is uniform on $[[[i]],[[j]]]$; $a_0$ is log-uniform over the range of Suppl. Table",
+    chk(r"follow log-uniform distributions on $[[[a]],[[b]]]$ s$^{-1}$ around $[[c]]$ s$^{-1}$; $\psi_e$ and $\psi_w$ follow log-uniform distributions on magnitude over $[-[[e]],-[[f]]]$ and $[-[[g]],-[[h]]]$ MPa; $Q_{10}$ is uniform on $[[[i]],[[j]]]$; $a_0$ is log-uniform over the range of Table",
         a=lambda d: d.v8_param("k_h2_s", "low"), b=lambda d: d.v8_param("k_h2_s", "high"), c=lambda d: d.v8_param("k_h2_s", "value"),
         e=lambda d: -d.v8_param("psi_entry_mpa", "low"), f=lambda d: -d.v8_param("psi_entry_mpa", "high"),
         g=lambda d: -d.v8_param("wet_activation_mpa", "low"), h=lambda d: -d.v8_param("wet_activation_mpa", "high"),
@@ -943,8 +943,8 @@ def build_registry_v09_results():
     chk(r"from [[a]]-day hydrogen uptake under proportional coupling", a=_days)
     chk(r"a [[a]] mm event every [[b]] days. Lines",
         a=lambda d: float(re.search(r"(\d+) mm every", cb(d)).group(1)), b=lambda d: float(re.search(r"every (\d+) days", cb(d)).group(1)))
-    chk(r"One well-mixed [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
-    chk(r"because [[a]] of the \CBBFull{} CBB-supported", a=lambda d: d.v9_hg["cbb_mag_counts"]["h2_1l"])
+    chk(r"one well-mixed layer of [[a]] cm", a=lambda d: d.defaults["depth_m"] * 100)
+    chk(r"first-order uptake in a [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
     chk(r"written for a [[a]] mm event and are scaled by the ratio of the sampled event depth to [[b]] mm", a=_tw, b=_tw)
     conv = lambda d: float(re.search(r">\s*([\d.]+)\s*%", d.v8_run["convergence"]["rule"]).group(1))
     chk(r"shifted by more than [[a]] of the interval width", a=conv)
@@ -955,7 +955,7 @@ def build_registry_v09_results():
           lambda d: "Table 19" in d.v8_params["evaporable_water_stage2_mm"]["source"]["page_or_table"])
     chk(r"Absolute [[a]]-day hydrogen uptake after a", a=_days)
     chk(r"the indices refer to the paired [[a]]-day uptake contrast", a=_days)
-    chk(r"Headline outputs of the [[a]] questions in the primary analysis", a=nq)
+    chk(r"Headline outputs of the [[a]] questions in the independent-settings design", a=nq)
     # headline table of the supplement (row descriptors)
     chk(r"Irrigation every [[a]] days (%)", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
     chk(r"+[[a]] rain (%)", a=lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2))
@@ -977,7 +977,8 @@ def build_registry_v09_energy():
     sr = lambda d: json.loads((ROOT / "data/external/scenario_ranges.json").read_text())
     ed = lambda d: json.loads((ROOT / "reviews/v09/energy.json").read_text())["d10"]
     st = lambda d, s_: sum(1 for c in d.v7_reg.values() if c["status"] == s_)
-    chk(r"Irrigation every [[a]] days, organic mulch and cloud", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"Irrigation every [[a]] days and organic mulch increase", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"Irrigation every [[a]] days increased uptake in", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
     chk(r"The [[a]] constants of the external models are recorded with their sources; we verified [[b]] against the cited source, [[c]] are modeller assumptions, [[e]] is an assumption bounded by the literature and [[f]] could not be checked",
         a=lambda d: len(d.v7_reg), b=lambda d: st(d, "verified_in_source"), c=lambda d: st(d, "modeller_assumption"),
         e=lambda d: st(d, "literature_bounded_assumption"), f=lambda d: st(d, "source_not_checked"))
@@ -991,13 +992,12 @@ def build_registry_v09_energy():
         a=lambda d: d.v8_params["q10"]["value"], b=lambda d: tq(d)["p05"], c=lambda d: tq(d)["p95"])
     chk(r"the measured hydrogen uptake at [[a]] $^\circ$C was a median \ExtRatioScenHtwo{} of that at [[b]] $^\circ$C",
         a=lambda d: tq(d)["p95"], b=lambda d: tq(d)["p05"])
-    chk(r"$Q_{10}$ between [[a]] and [[b]]", n=2, a=lambda d: d.v8_params["q10"]["low"], b=lambda d: d.v8_params["q10"]["high"])
-    chk(r"formed colonies at [[a]] $^\circ$C",
+    chk(r"$Q_{10}$ between [[a]] and [[b]]", a=lambda d: d.v8_params["q10"]["low"], b=lambda d: d.v8_params["q10"]["high"])
+    chk(r"This range lies below the [[a]] $^\circ$C at which",
         a=lambda d: float(re.search(r"formed colonies at (\d+) C", d.v8_params["high_temp_h2_c"]["culture_context"]).group(1)))
     allow(r"Sonoran incubation response between [[a]] and [[b]] g g$^{-1}$", "moisture levels of the cited Sonoran incubation (Buzzard et al.)")
     chk(r"which adds [[a]] to each rain event", a=lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2))
     chk(r"Raising soil temperature by [[a]] $^\circ$C at fixed evaporative demand", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
-    chk(r"stayed within the [[a]] to [[b]] $^\circ$C domain of the model", a=lambda d: sr(d)["model_domain"]["temp_c"][0], b=lambda d: sr(d)["model_domain"]["temp_c"][1])
     b0 = lambda d, i: ed(d)["plus4_by_temperature"][0]["temp_c"][i]
     b1 = lambda d, i: ed(d)["plus4_by_temperature"][-1]["temp_c"][i]
     n0 = lambda d, i: ed(d)["nstar_by_temperature"][0]["temp_c"][i]
@@ -1018,12 +1018,7 @@ def build_registry_v09_energy():
     chk(r"Warming the soil by [[a]] $^\circ$C decreased $N^\ast$", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
     chk(r"Chemical power is averaged over the [[a]] days after one rain event or over [[b]] days without rain", a=_days, b=_days)
     chk(r"Lines join medians in [[a]] $^\circ$C bins", a=lambda d: ed(d)["nstar_by_temperature"][0]["temp_c"][1] - ed(d)["nstar_by_temperature"][0]["temp_c"][0])
-    chk(r"Irrigation at [[a]]-day intervals, organic mulch", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
-    chk(r"so its answers apply to the [[a]] days after an action", a=_days)
-    chk(r"daily mean temperature of a [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
-    chk(r"the surface of the sampled sites exceeds [[a]] $^\circ$C at midday", a=lambda d: sr(d)["model_domain"]["temp_c"][1]
-        if "fraction_above_50c" in json.dumps(sr(d)) else None)
-    allow(r"Uptake assays of Rub' al-Khali soil between [[a]] and [[b]] $^\circ$C", "proposed experiment spanning the sampled soil temperatures and the upper bound of T_h (60 C)",
+    allow(r"uptake assays of Rub' al-Khali soil between [[a]] and [[b]] $^\circ$C", "proposed experiment spanning the sampled soil temperatures and the upper bound of T_h (60 C)",
           lambda d: d.v8_params["high_temp_h2_c"]["previous_range"]["high"] == 60)
     chk(r"soils of Hutchinson et al.\ between [[a]] and [[b]] $^\circ$C, separately for hydrogen and CO",
         a=lambda d: float(re.search(r"(\d+)-(\d+) C", json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["model"]).group(1)),
@@ -1053,6 +1048,121 @@ def build_registry_v09_energy():
 
 
 
+
+def build_registry_v09_short():
+    """Numbers of the shortened main text and of the supplement sections on site weather, decision conditions,
+    biomass and Sentinel-2 (v0.9)."""
+    X = _lvl_x
+    from eq_biodt.v03 import energy as _en
+    from eq_biodt.v03 import process as _pr
+    R = lambda rel: (ROOT / rel).read_text()
+    JS = lambda rel: json.loads(R(rel))
+    bio = lambda d: JS("data/external/biomass/biomass_results.json")["constants"]
+    ea = _en.registry()["maintenance"]["activation_energy_kj_mol"]
+    q10 = lambda d, k: d.v8_params["q10"][k]
+    upper = lambda d: JS("data/external/scenario_ranges.json")["model_domain"]["temp_c"][1]
+    seed = lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2)
+
+    # windows and durations
+    for t in (r"we simulated the [[a]] days from the event", r"a spin-up over the preceding [[a]] days",
+              r"\WxDryWindows{} [[a]]-day windows without rain", r"in the [[a]] days from an event",
+              r"$\mu$mol m$^{-2}$ in [[a]] days without rain", r"falls within [[a]] days after an event",
+              r"and in [[a]] days without rain", r"Each compares the [[a]] days from a real rain event",
+              r"the sign of the change in [[a]]-day hydrogen uptake", r"is run through the [[a]] days before the event",
+              r"Dry windows are [[a]]-day periods", r"in a real [[a]]-day event window",
+              r"a complete record for the [[a]] preceding", r"Dry windows (\WxDryWindows) are [[a]]-day periods",
+              r"runs through the [[a]] days before the event", r"on the first of [[a]] days at a constant",
+              r"Under site weather, [[a]]-day CO uptake"):
+        chk(t, a=_days)
+    chk(r"in the [[a]] days from a rain event", n=4, a=_days)
+    allow(r"and the [[a]] that follow with their recorded rain", "window length minus the event day", check=lambda d: _days(d) == 14)
+    allow(r"preceding and the [[a]] following days", "window length minus the event day", check=lambda d: _days(d) == 14)
+    allow(r"An event window starts on a day with at least [[a]] mm of rain", "event threshold of the scenario registry",
+          check=lambda d: "2.34" in R("reproducibility/v09/scenario_registry.py"), n=2)
+    allow(r"periods without a day of [[a]] mm or more", "definition of a dry day in the weather library")
+    allow(r"starts air-dry on [[a]] January", "calendar date", n=1)
+    allow(r"start air-dry on [[a]] January", "calendar date", n=1)
+    allow(r"each local day from 2022 to [[a]],", "years of the weather library",
+          check=lambda d: JS("data/external/weather_library/weather_library.provenance.json")["days"] == 1461)
+    allow(r"and the [[a]] hourly soil temperatures", "hours of a day")
+    allow(r"the hourly temperature of the top [[a]] cm of soil", "depth of the Open-Meteo soil temperature layer (0 to 7 cm)")
+    allow(r"the soil temperature is that of the top [[a]] cm", "depth of the Open-Meteo soil temperature layer (0 to 7 cm)")
+    allow(r"hourly soil temperature at [[a]]--[[b]] cm", "depth of the Open-Meteo soil temperature layer (0 to 7 cm)")
+    allow(r"hourly soil temperatures at [[a]]--[[b]] cm", "depth of the Open-Meteo soil temperature layer (0 to 7 cm)")
+    allow(r"no hour is below [[a]] $^\circ$C", "lower end of the model domain", check=lambda d: _pr.TEMP_DOMAIN_INACTIVATION_C == 70.)
+
+    # temperature domain and sensitivities
+    for t in (r"The soil exceeds [[a]] $^\circ$C at some hour", r"cm, and above [[a]] $^\circ$C the $Q_{10}$",
+              r"have an hour with soil above [[a]] $^\circ$C", r"are admitted; above [[a]] $^\circ$C the $Q_{10}$ relation",
+              r"the presence of an hour above [[a]] $^\circ$C"):
+        chk(t, a=upper)
+    allow(r"temperatures between [[a]] and [[b]] $^\circ$C are admitted", "temperature domain with inactivation (process.py)",
+          check=lambda d: _pr.TEMP_DOMAIN_INACTIVATION_C == 70., n=2)
+    allow(r"soils of Hutchinson et al.\ between [[a]] and [[b]] $^\circ$C", "incubation temperatures of the cited study")
+    allow(r"was fitted to measurements up to [[a]] $^\circ$C", "highest incubation temperature of the cited study")
+    allow(r"Between [[a]] and [[b]] $^\circ$C the published activation energies", "interval over which the two Q10 values are compared",
+          check=lambda d: "25" in R("reproducibility/v09/conditions.py") and "35" in R("reproducibility/v09/conditions.py"))
+    chk(r"activation energies of maintenance, [[a]] to [[b]] kJ mol$^{-1}$", a=lambda d: ea["low"], b=lambda d: ea["high"])
+    chk(r"activation energy sampled between [[a]] and [[b]] kJ mol$^{-1}$", a=lambda d: ea["low"], b=lambda d: ea["high"])
+    chk(r"$Q_{10}$ is sampled between [[a]] and [[b]]", n=2, a=lambda d: q10(d, "low"), b=lambda d: q10(d, "high"))
+    chk(r"the inactivation of uptake about [[a]] $^\circ$C above that of polar soils",
+        a=lambda d: JS("data/external/thermal_prior/thermal_prior.json")["th_prior"]["h2"]["shift_c"])
+    chk(r"A day has [[a]] substeps", a=lambda d: d.defaults["integration_steps_per_day"])
+
+    # interventions (levels of the question files)
+    chk(r"Warming the soil by [[a]] $^\circ$C raised uptake", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
+    chk(r"For air warming by [[a]] $^\circ$C the same margin", a=lambda d: X(d, "hotter", "warmer-climate", 3))
+    chk(r"under air warming by [[a]] $^\circ$C. Lines join", a=lambda d: X(d, "hotter", "warmer-climate", 3))
+    chk(r"Cloud seeding at its central efficacy of [[a]] more rain", a=seed)
+    chk(r"Compaction by [[a]] vehicle passes", a=lambda d: X(d, "compaction", "offroad-passes", 3))
+    chk(r"Compaction, [[a]] passes", a=lambda d: X(d, "compaction", "offroad-passes", 3))
+    chk(r"biochar at [[a]] w/w did the reverse", a=lambda d: X(d, "biochar", "biochar-dose", 3))
+    chk(r"Biochar, [[a]] w/w & rain in the window", a=lambda d: X(d, "biochar", "biochar-dose", 3))
+    allow(r"one plus its efficacy ([[a]], [[b]] and [[c]] in the annual design)", "efficacies of cloud seeding in the annual design")
+    allow(r"and the [[a]] mm storm of the carbon-fixation question", "storm depth of the carbon-fixation question (question file)")
+    chk(r"a dryland biocrust reference of [[a]] g C m$^{-2}$ yr$^{-1}$", a=lambda d: d.v7_const("biocrust_net_c_fixation_g_c_m2_yr"))
+
+    # decision conditions and convergence
+    cond_ok = lambda d: "minor >= 0.05" in R("reproducibility/v09/conditions.py") and ">= 0.3)" in R("reproducibility/v09/conditions.py")
+    allow(r"both of its sides hold at least [[a]] of the runs and their shares of increasing runs differ by at least [[b]] percentage points",
+          "criterion for reporting a threshold (conditions.py)", check=cond_ok)
+    allow(r"each side holds at least [[a]] of the runs and the shares of increasing runs differ by at least [[b]] percentage points",
+          "criterion for reporting a threshold (conditions.py)", check=cond_ok)
+    allow(r"all runs of a level, against [[a]] of the 5--95% range", "tolerance of the half-sample check",
+          check=lambda d: "SHIFT_LIMIT = 0.05" in R("reproducibility/v09/weather_sweep.py"))
+
+    # biomass from extract DNA
+    chk(r"Of the [[a]] libraries, \BioNPositive{}", n=2, a=lambda d: d.pc["samples"])
+    chk(r"DNA was extracted from [[a]]--[[b]] g of soil and eluted in [[c]] $\mu$L", n=2,
+        a=lambda d: bio(d)["soil_mass_range_g"][0], b=lambda d: bio(d)["soil_mass_range_g"][1], c=lambda d: bio(d)["elution_ul"])
+    chk(r"a soil mass $m$ of [[a]] g", n=2, a=lambda d: bio(d)["soil_mass_g"])
+    allow(r"$w=[[a]]$ g mol$^{-1}$ per base pair", "molar mass of a base pair", n=2,
+          check=lambda d: abs(bio(d)["ng_per_bp"] - 650.0 / 6.02214076e23 * 1e9) < 1e-20)
+    chk(r"changes the value by a factor between [[a]] and [[b]]",
+        a=lambda d: bio(d)["soil_mass_factor_range"][0], b=lambda d: bio(d)["soil_mass_factor_range"][1])
+    chk(r"with a pseudocount of [[a]] for genome equivalents", a=lambda d: bio(d)["pseudocount_ge"])
+    chk(r"intervals from [[a]] bootstrap resamples of sites", n=2, a=lambda d: bio(d)["bootstrap"])
+    allow(r"then across sites, with [[a]] intervals from", "confidence level", n=2)
+
+    # literature and companion values
+    chk(r"increased atmospheric hydrogen oxidation [[a]]- to [[b]]-fold", a=lambda d: d.namib("C14-4").fold, b=lambda d: d.namib("C14-2").fold)
+    allow(r"uptake increased between [[a]] and [[b]] g g$^{-1}$ gravimetric water content", "moisture levels of the cited Sonoran incubation (Buzzard et al.)")
+    allow(r"we processed [[a]] shotgun metagenome runs", "runs downloaded for the external test (data/external/trace_gas_external/ena_run_metadata)")
+    allow(r"Spearman's $\rho$ between [[a]] and [[b]]), converted", "concordance with published abundances (data/external/trace_gas_external/derived/concordance_spearman.tsv)")
+    allow(r"after wetter [[a]]-day periods when antecedent rain", "ecology companion: antecedent-rain window")
+    allow(r"Spearman's $\rho=[[a]]$ across [[b]] site visits", "ecology companion: agreement of the two rain products")
+    chk(r"The registry of the [[a]] external constants", a=lambda d: len(d.v7_reg))
+
+    # Sentinel-2 summary
+    sdef = lambda d: JS("reviews/v09/sentinel_greening.json")["definition"]
+    allow(r"in Sentinel-[[a]] surface reflectance of a [[b]] km window", "name of the satellite and the window of the extraction",
+          check=lambda d: "2 km window" in sdef(d))
+    allow(r"rain events of at least [[a]] mm at \SentSites{} sites", "event definition of the summary", check=lambda d: "at least 5 mm" in sdef(d))
+    allow(r"in the [[a]] days before an event, and its median changed by \SentChange{} in the [[b]] days after ([[c]] interval",
+          "periods and confidence level of the summary", check=lambda d: "90 days after" in sdef(d))
+    allow(r"it rose by more than [[a]] after", "threshold of the summary", check=lambda d: "share_events_change_above_0p02" in JS("reviews/v09/sentinel_greening.json"))
+
+
 def build_allow_supplement():
     allow("(Table [[a]])", "table number in the cited FAO evapotranspiration paper (source page of the alfalfa slope in the constants registry)",
           lambda d: "Table 23" in d.v7_reg["mh_alfalfa_slope_pct_per_dS_m"]["source"]["authors"], n=1)
@@ -1070,7 +1180,7 @@ def build_allow():
     # Literals that are definitions, arithmetic constants or fixed inputs of the cited experiments or the sampling programme.
     # v0.9: companion-paper literals (not computed by the twin)
     allow("ecology study analyses [[a]] of the mapped samples",
-          "ecology companion: core-transect metagenome cohort (alt_stats.tex M:4; reviews/review-2026-11-10/companions/ecology.md section 3.1)", n=2)
+          "ecology companion: core-transect metagenome cohort (alt_stats.tex M:4; reviews/review-2026-11-10/companions/ecology.md section 3.1)", n=1)
     allow("where the descriptor's current GTDB release resolves [[a]]",
           "data descriptor (04_data_records.tex: GTDB R232, 51 phyla; reviews/review-2026-11-10/companions/data.md)")
     chk("which resolves [[a]] phyla among the representatives",
@@ -1513,7 +1623,30 @@ def v9_macro_expectations(E):
     E["SonoranVNineSignFlipP"] = lambda d: pc(d)["sign_flip_permutation_16_exact"]["p_two_sided_rmse"]
     E["SonoranVNineLopoRmseCalibrated"] = lambda d: d.v9_son["lopo"]["models"]["calibrated_retention"]["rmse"]
     E["SonoranVNineLopoRmseSameCampaignMean"] = lambda d: d.v9_son["lopo"]["models"]["same_campaign_training_mean"]["rmse"]
+    v9_companion_macro_expectations(E)
     return v9_weather_macro_expectations(E)
+
+
+def v9_companion_macro_expectations(E):
+    """Macros of the biomass, thermal-prior, decision-condition and Sentinel-2 summaries (Bio..., Ogt..., Th..., Cond...,
+    Sent...). Their generators format the values from stored result files (data/external/biomass/biomass_results.json,
+    data/external/thermal_prior/thermal_prior.json, reviews/v09/conditions.json, data/external/sentinel2/
+    diag_rain_events.tsv). The check regenerates each macro from those files and requires the text of the macro file to
+    be identical, so a macro file that is older than its result file is caught. It does not recompute the result files:
+    the per-run tables behind conditions.json are not in the repository."""
+    sys.path.insert(0, str(ROOT))
+    from reproducibility.v09.biomass.paper_numbers import M as bio
+    from reproducibility.v09.conditions import macros as cond_macros
+    from reproducibility.v09.sentinel2.greening_summary import m as sent
+    cond = dict(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}\{([^\n]*)\}", cond_macros(json.loads((ROOT / "reviews/v09/conditions.json").read_text()))))
+    for src in (bio, cond, sent):
+        for k, v in src.items():
+            E[k] = lambda d, v=v: _as_macro_value(v)
+
+
+def _as_macro_value(text):
+    """A generated macro body in the form in which the verifier reads the macro file (compared as text)."""
+    return text.replace("\\%", "%").replace("{,}", ",").strip()
 
 
 def v9_weather_macro_expectations(E):
@@ -1587,6 +1720,8 @@ def v9_weather_macro_expectations(E):
     E["AnnualConvOuterFlagged"] = lambda d: len(conv()["annual"]["outer_flagged"])
 
     def direction(b):
+        if b.get("frac_neg") is None:            # the twin abstains in every run of this level
+            return "not determined"
         return "decrease" if b["frac_neg"] >= .95 else "increase" if b["frac_pos"] >= .95 else "not determined"
     items = [(slug, sid, li, key) for _, _, slug, sid, li, key, _ in ITEMS]
     E["WxItems"] = lambda d: len(items)
@@ -1985,6 +2120,7 @@ def main():
     build_registry_recovered()
     build_registry_v09_results()
     build_registry_v09_energy()
+    build_registry_v09_short()
     build_allow_supplement()
     errors, verified, allowed = [], [], []
     covered = {f: [] for f in FILES}
@@ -2039,7 +2175,7 @@ def main():
     for f in FILES:
         for m in NUM.finditer(masks[f]):
             if not any(a <= m.start() and m.end() <= b for a, b in covered[f]):
-                errors.append(f"UNREGISTERED literal {m.group()!r} in {f}: ...{texts[f][max(0, m.start() - 50):m.end() + 30]!r}".replace("\\n", " "))
+                errors.append(f"UNREGISTERED literal {m.group()!r} in {f}: ...{texts[f][max(0, m.start() - CTX):m.end() + CTX]!r}".replace("\\n", " "))
 
     # macros: defined, and value macros tied to sources
     defs = macro_defs()

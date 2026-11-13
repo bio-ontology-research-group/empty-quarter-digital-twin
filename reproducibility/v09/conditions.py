@@ -20,7 +20,11 @@ import math
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
+
+try:  # the macros can be rewritten from the stored JSON without pandas
+    import pandas as pd
+except ImportError:  # pragma: no cover
+    pd = None
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -167,7 +171,7 @@ def macros(res: dict) -> str:
 
     for key, r in res["questions"].items():
         f = r["first"]
-        m(f"Cond{key}Thr", fmt(f["threshold"]))
+        m(f"Cond{key}Thr", fmt(f["threshold"], 2))
         m(f"Cond{key}Acc", f"{100 * f['test_accuracy']:.1f}")
         m(f"Cond{key}Majority", f"{100 * r['majority_accuracy_test']:.1f}")
         m(f"Cond{key}TwoAcc", f"{100 * r['two_level_test_accuracy']:.1f}")
@@ -180,7 +184,7 @@ def macros(res: dict) -> str:
             if s is None:
                 continue
             tag = "SecA" if side == "above" else "SecB"
-            m(f"Cond{key}{tag}Thr", fmt(s["threshold"]))
+            m(f"Cond{key}{tag}Thr", fmt(s["threshold"], 2))
             for nm, k in (("UpAbove", "share_increase_above"), ("UpBelow", "share_increase_below")):
                 m(f"Cond{key}{tag}{nm}", "n/a" if s[k] is None else f"{100 * s[k]:.1f}")
     for key, r in res["maintenance"].items():
@@ -195,11 +199,17 @@ def macros(res: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", required=True)
+    ap.add_argument("--runs")
+    ap.add_argument("--macros-only", action="store_true", help="rewrite the macros from the stored JSON")
     ap.add_argument("--out", default=str(ROOT / "reviews/v09/conditions.json"))
     ap.add_argument("--macros", default=str(ROOT / "paper/tables/v09_conditions_numbers.tex"))
     ap.add_argument("--seed", type=int, default=20261113)
     a = ap.parse_args()
+    if a.macros_only:
+        Path(a.macros).write_text(macros(json.loads(Path(a.out).read_text())))
+        return
+    if not a.runs:
+        raise SystemExit("--runs is required")
     res = {"output": OUTPUT, "design": "weather", "seed": a.seed, "questions": {}, "maintenance": {}}
     for key, (stem, level, label) in LEVELS.items():
         files = glob.glob(f"{a.runs}/weather/{stem}__{level}.parquet")

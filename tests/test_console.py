@@ -45,7 +45,9 @@ def test_transfer_numbers_match_manuscript():
                     "training_mean": 0.79, "linear_moisture_temperature": 1.35, "calibrated_retention": 0.69}
     # the manuscript quotes the Namib folds; its Sonoran numbers come from the campaign-held-out analysis of v0.9
     # (paper/tables/v09_external.tex, checked against reviews/v09/sonoran_stats.json by verify_manuscript.py)
-    tex = (ROOT/"paper"/"main.tex").read_text()
+    # the main text gives them rounded (19- to 41-fold); the supplement gives the values with their intervals
+    tex = (ROOT/"paper"/"supplementary.tex").read_text()
+    assert "19- to 41-fold" in (ROOT/"paper"/"main.tex").read_text()
     for token in ("41.3", "19.4"):
         assert token in tex
     assert {r["soil"] for r in t["temperate"]["rmse"]} == {"Forest", "Meadow", "PB_sand"}
