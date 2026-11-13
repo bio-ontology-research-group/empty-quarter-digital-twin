@@ -1,0 +1,5 @@
+# per-run tables of the real-weather designs (Parquet, several hundred MB): not in git.
+# Written by: python reproducibility/v09/weather_sweep.py tables --raw RAW --out reviews/v09/runs
+# A copy is kept on unimatrix (see reviews/v09/uq/run_record.json, weather_run.runs_storage).
+*
+!.gitignore

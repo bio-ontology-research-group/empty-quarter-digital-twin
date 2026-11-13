@@ -267,3 +267,79 @@ def test_annual_draw_and_event_share():
     sim = {"trajectory": [{"gas": {"h2_mol_m2_s": 1.}} for _ in range(40)]}
     f = [{"water_mm": 5. if d_ in (3, 30) else 0.} for d_ in range(40)]
     assert UW.event_share(sim, f) == pytest.approx((14 + 10) / 40)
+
+
+# ---------------------------------------------------------------- D: half-sample check, tasks, gathering
+
+def _sweep():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from reproducibility.v09 import weather_sweep
+    return weather_sweep
+
+
+def test_half_sample_check_flags_shifts_above_five_percent_of_the_width():
+    S = _sweep()
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=4000).tolist()
+    ok = S.half_sample(x)
+    assert ok["checked"] and not ok["median_flagged"] and not ok["outer_flagged"]
+    drift = (rng.normal(size=2000) + 1.0).tolist() + rng.normal(size=2000).tolist()      # first half shifted by one sd
+    bad = S.half_sample(drift)
+    assert bad["median_flagged"] and bad["median_shift"] > .05
+    whole = S.half_sample([float(v) for v in rng.integers(0, 14, size=4000)])
+    assert whole["discrete"] and not whole["median_flagged"] and not whole["outer_flagged"]   # integer-valued: not flagged
+    assert S.half_sample([None, 1.0])["checked"] is False
+    assert S.half_sample([0.0] * 100)["median_shift"] == 0.0
+    s = S.summarise([-1.0] * 96 + [1.0] * 4 + [None] * 5)
+    assert (s["direction"], s["determined"], s["refused"], s["n"]) == ("decrease", True, 5, 100)
+
+
+def test_tasks_extend_a_run_without_touching_its_draws(tmp_path):
+    S = _sweep()
+    first = S.enumerate_tasks({"weather": 2048, "annual": 32}, chunk={"weather": 1024, "annual": 16})
+    more = S.enumerate_tasks({"weather": 4096, "annual": 64}, start={"weather": 2048, "annual": 32}, chunk={"weather": 1024, "annual": 16})
+    assert not {t["key"] for t in first} & {t["key"] for t in more}
+    assert sum(t["design"] == "weather" for t in first) == 111 * 2 and sum(t["design"] == "annual" for t in more) == 2
+    lv = [t for t in first + more if t["design"] == "weather" and (t["slug"], t["series"], t["level"]) == ("biochar", "biochar-dose", 3)]
+    assert sorted(t["rows"] for t in lv) == [[0, 1024], [1024, 2048], [2048, 3072], [3072, 4096]]
+    assert S.levels_of("weather_daily") == [("hotter", s.id, i) for s in QUESTIONS["hotter"].series for i in range(len(s.levels))]
+
+
+def test_run_gather_and_tables_on_a_small_run(tmp_path):
+    pd = pytest.importorskip("pandas")
+    pytest.importorskip("pyarrow")
+    S = _sweep()
+    tasks = [{"key": f"weather|cloud-seeding|seeding-intensity|2|{c}", "design": "weather", "slug": "cloud-seeding",
+              "series": "seeding-intensity", "level": 2, "rows": [8 * c, 8 * c + 8]} for c in range(2)]
+    tasks += [{"key": "weather_daily|hotter|warmer-climate|3|0", "design": "weather_daily", "slug": "hotter", "series": "warmer-climate",
+               "level": 3, "rows": [0, 4]},
+              {"key": "weather_dry|baseline|dry-window|0|0", "design": "weather_dry", "slug": "baseline", "series": "dry-window",
+               "level": 0, "rows": [0, 4]}]
+    raw = tmp_path / "raw"
+    for i in range(len(tasks)):
+        S.run_task(tasks, i, raw)
+    whole = S.run_task([{**tasks[0], "key": "weather|cloud-seeding|seeding-intensity|2|9", "rows": [0, 16]}], 0, tmp_path / "whole")
+    a = json.loads(whole.read_text())["outputs"]
+    b = [r for c in range(2) for r in json.loads((raw / f"weather__cloud-seeding__seeding-intensity__2__{c}.json").read_text())["outputs"]]
+    assert a == b                                                   # chunking does not change a draw
+    daily = json.loads((raw / "weather_daily__hotter__warmer-climate__3__0.json").read_text())
+    assert daily["common_seed"] == json.loads(whole.read_text())["common_seed"]     # the same draws as the weather design
+    written = S.gather(raw, tmp_path / "uq")
+    doc = json.loads((tmp_path / "uq/weather/cloud-seeding.json").read_text())
+    lvl = doc["series"][0]["levels"][0]
+    assert lvl["n"] == 16 and lvl["level"] == 2 and "h2_uptake_change_pct" in lvl["joint"] and "base_nstar_basal_cells_g" in lvl["joint"]
+    assert set(lvl["strata"]) == set(W.strata("event")) and len(written) == 3
+    dry = json.loads((tmp_path / "uq/weather_dry/baseline.json").read_text())["series"][0]["levels"][0]
+    assert dry["joint"]["h2_uptake_change_pct"]["frac_zero"] == 1.0          # no intervention in a dry window
+    files = S.tables(raw, tmp_path / "runs")
+    t = pd.read_parquet(tmp_path / "runs/weather/cloud-seeding__seeding-intensity__2.parquet")
+    assert len(files) == 3 and len(t) == 16
+    need = {"draw", "window_index", "window_id", "site", "window_mean_soil_temp_c", "window_event_mm", "window_season",
+            "stratum_hot", "in_psi_air_dry_mpa", "in_ea_kj_mol", "in_rho_ref_cells_g", "in_k_h2_s", "in_high_temp_h2_c",
+            "const_cloud_seeding_rain_increase_frac", "refused", "h2_uptake_umol_m2", "base_h2_umol_m2", "int_h2_umol_m2",
+            "base_power_w_m2", "int_power_w_m2", "base_nstar_basal_cells_g", "int_nstar_culture_cells_g",
+            "base_maintenance_basal_w_cell", "int_maintenance_culture_w_cell", "nstar_change_pct"}
+    assert need <= set(t.columns), need - set(t.columns)
+    assert t["window_event_mm"].min() >= W.EVENT_THRESHOLD_MM and not t["refused"].any()
+    assert (t["int_h2_umol_m2"] - t["h2_uptake_umol_m2"]).abs().max() < 1e-6

@@ -2,8 +2,10 @@
 
 Reads the gathered sweep (reviews/v09/uq/<design>/<slug>.json, level key 'energy') and writes
   reviews/v09/energy.json                       all numbers of the memo, the tables and the macros
-  paper/tables/v09_energy_answers.tex           change in uptake, chemical power and supportable cell density per intervention
-  paper/tables/v09_energy_budget.tex            baseline power, supportable density per tier, coverage, carbon ceiling
+  paper/tables/v09_energy_answers_saltelli.tex  change in uptake, chemical power and supportable cell density per intervention
+  paper/tables/v09_energy_budget_saltelli.tex   baseline power, supportable density per tier, coverage, carbon ceiling
+                                                (Saltelli joint design; the tables of the paper, v09_energy_answers.tex and
+                                                v09_energy_budget.tex, are written by weather_exhibits.py from real weather)
   paper/figures/v09_energy_nstar.{pdf,png}      supportable density per tier and stratum against measured desert densities
   reviews/review-2026-11-10/v09_energy_results.md   results memo
 Shares are shares of model runs under the sampled assumptions; 'determined' means at least 95 % of runs share a sign.
@@ -174,7 +176,7 @@ def write_tables(rows: list[dict], bud: dict) -> None:
                      f" & {_cell(r.get('nstar_change_pct'))} & {_cell(r.get('maintenance_change_pct'))} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     TAB.mkdir(parents=True, exist_ok=True)
-    (TAB / "v09_energy_answers.tex").write_text("\n".join(lines))
+    (TAB / "v09_energy_answers_saltelli.tex").write_text("\n".join(lines))
 
     b, f = bud.get("baseline_single_event", {}), bud.get("dry_floor_no_rain", {})
 
@@ -201,7 +203,7 @@ def write_tables(rows: list[dict], bud: dict) -> None:
             lines.append(f"Carbon ceiling net of {TIER_LABEL[t]}, F14Dr1 (g C m$^{{-2}}$ yr$^{{-1}}$) & "
                          f"{_g(net.get('median')) if net.get('median') is not None else '--'} [{_g(net.get('q05'))}, {_g(net.get('q95'))}] & \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
-    (TAB / "v09_energy_budget.tex").write_text("\n".join(lines))
+    (TAB / "v09_energy_budget_saltelli.tex").write_text("\n".join(lines))
 
 
 def figure(bud: dict) -> None:
@@ -459,8 +461,11 @@ def d10_memo(dd: dict) -> str:
                      f"fitted T_h median {s['th_c']['median']:.1f} C (IQR {s['th_c']['q25']:.1f}-{s['th_c']['q75']:.1f}); Q10 median {s['q10']['median']:.2f}; "
                      f"fitted optimum median {s['t_opt_fit_c']['median']:.1f} C; median R2 {s['r2']['median']:.2f}"
                      + (f"; fits at a bound: {s['soils_at_a_bound']}" if s.get("soils_at_a_bound") else ""))
-        L.append("- Desert T_h sampled uniformly on [35, 60] C for each gas (assumption; 60 of 76 Rub' al-Khali cultures formed colonies at 60 C, "
-                 "thermal companion study in preparation); Q10 sampled on [1.3, 2.4].")
+        reg = {e["id"]: e for e in json.loads((ROOT / "data/external/twin_parameter_ranges.json").read_text())["parameters"]}
+        th = {g: reg[f"high_temp_{g}_c"] for g in ("h2", "co")}
+        L.append("- Desert T_h: " + "; ".join(f"{g.upper()} {th[g]['dist']} [{th[g]['low']:g}, {th[g]['value']:g}, {th[g]['high']:g}] C" for g in th)
+                 + f" (status {th['h2']['status']}: polar fits shifted by the difference in genome-predicted optimal growth "
+                 "temperature of the carriers, data/external/thermal_prior); Q10 sampled on [1.3, 2.4].")
     for name, lab in (("plus4_air", "+4 C air with faster drying"), ("plus10_soil", "+10 C soil at fixed evaporation")):
         w = dd.get(name)
         if not w:

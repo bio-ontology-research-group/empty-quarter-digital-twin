@@ -1,11 +1,12 @@
 """Reproduce the v0.9 outputs (registries, analyses, question files, tables, figures) and record digests.
 
 The reasoner stage and the earlier chains run through reproducibility/v06/reproduce.py (which runs v05 and v03); the
-uncertainty sweep runs on a cluster (reproducibility/v09/slurm/uq_array.sbatch, reproducibility/v09/uq.py) and is
-gathered here from --raw. Without --raw the stored summaries in reviews/v09/uq are used.
+uncertainty sweeps run on a cluster (reproducibility/v09/slurm/; Saltelli designs: reproducibility/v09/uq.py, real-weather
+designs: reproducibility/v09/weather_sweep.py) and are gathered here from --raw and --raw-weather. Without them the
+stored summaries in reviews/v09/uq are used.
 
 Usage:
-  uv run python reproducibility/v09/reproduce.py [--raw DIR] [--skip-analyses]
+  uv run python reproducibility/v09/reproduce.py [--raw DIR] [--raw-weather DIR] [--runs DIR] [--skip-analyses]
 """
 from __future__ import annotations
 
@@ -28,7 +29,10 @@ def digest(path: Path) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--raw", type=Path, default=None)
+    ap.add_argument("--raw", type=Path, default=None, help="raw files of the Saltelli designs (reproducibility/v09/uq.py)")
+    ap.add_argument("--raw-weather", type=Path, default=None,
+                    help="raw files of the real-weather designs (reproducibility/v09/weather_sweep.py)")
+    ap.add_argument("--runs", type=Path, default=None, help="directory for the per-run tables (default: not written)")
     ap.add_argument("--skip-analyses", action="store_true", help="reuse candidate, hydrogenase and Sonoran outputs")
     args = ap.parse_args(argv)
     t0 = time.time()
@@ -40,8 +44,11 @@ def main(argv=None) -> int:
         timings[name] = round(time.time() - t, 1)
         print(f"[v09] {name}: {timings[name]} s", flush=True)
 
-    from reproducibility.v09 import scenario_registry
+    jobs = int(__import__("os").environ.get("SLURM_CPUS_PER_TASK", "1"))
+    from reproducibility.v09 import derived_priors, scenario_registry, weather_library
+    step("derived_priors", derived_priors.main)              # T_h and cell density from the committed analyses
     step("scenario_registry", scenario_registry.main)
+    step("weather_library", weather_library.main)
     if not args.skip_analyses:
         from reproducibility.v09 import candidate_gates, hydrogenase_groups, sonoran_stats
         step("candidate_gates", candidate_gates.main)
@@ -55,6 +62,11 @@ def main(argv=None) -> int:
     if args.raw is not None:
         from reproducibility.v09.uq import gather
         step("gather", lambda: gather(args.raw, jobs=int(__import__("os").environ.get("SLURM_CPUS_PER_TASK", "1"))))
+    if args.raw_weather is not None:
+        from reproducibility.v09 import weather_sweep
+        step("gather_weather", lambda: weather_sweep.gather(args.raw_weather, jobs=jobs))
+        if args.runs is not None:
+            step("run_tables", lambda: weather_sweep.tables(args.raw_weather, args.runs, jobs=jobs))
     from reproducibility.v09 import floor_share
     step("floor_share", lambda: floor_share.main(["--jobs", __import__("os").environ.get("SLURM_CPUS_PER_TASK", "1")]))
     from reproducibility.v09 import run_checks
@@ -67,11 +79,17 @@ def main(argv=None) -> int:
     step("uq_exhibits", uq_exhibits.main)
     from reproducibility.v09 import energy_exhibits          # D9/D10: reads answers.json of uq_exhibits
     step("energy_exhibits", energy_exhibits.main)
+    from reproducibility.v09 import weather_exhibits         # real-weather designs: primary answers, budget, annual
+    step("weather_exhibits", weather_exhibits.main)
     step("numbers_energy", lambda: write_numbers_tex(ROOT / "reviews/v09/questions"))
+    step("weather_memo", weather_exhibits.write_memo)
 
     inputs = sorted([ROOT / "data/external/twin_parameter_ranges.json", ROOT / "data/external/twin_scenario_ranges.json",
                      ROOT / "data/external/scenario_ranges.json", ROOT / "data/external/composition_constants.json",
                      ROOT / "data/external/energy_parameters.json",
+                     ROOT / "data/external/thermal_prior/thermal_prior.json", ROOT / "data/external/biomass/biomass_results.json",
+                     ROOT / "data/external/weather_library/weather_library.npz",
+                     ROOT / "data/external/weather_library/weather_library.provenance.json",
                      ROOT / "data/ontology/eq_biodt_v03.ofn", ROOT / "data/v03/entailed_memberships.json",
                      *(ROOT / "src/eq_biodt/v03").glob("*.py"), *(ROOT / "reproducibility/v09").glob("*.py")])
     outputs = sorted([*(ROOT / "reviews/v09").rglob("*.json"), *(ROOT / "paper/tables").glob("v09_*.tex"),

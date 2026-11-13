@@ -585,8 +585,209 @@ def v09_energy_macros() -> list[tuple[str, str, str]]:
     return m
 
 
+# ---------------------------------------------------------------- real-weather designs (reviews/v09/weather.json)
+WX_PREFIXES = {**ENERGY_PREFIXES, ("alfalfa-bacterium", "C_fitted_fresh", 4): "QAlfalfaSa",
+               ("missing-co-genes", "co-gate-samples", 6): "QMissingCOOpen", ("carbon-fixation", "baseline-12mm", 1): "QCarbonBound"}
+WX_STRATA = {"hot": "Hot", "mild": "Mild", "small_event": "SmallEvent", "large_event": "LargeEvent",
+             "soil_above_50": "SoilAboveFifty", "soil_below_50": "SoilBelowFifty", "season_djf": "Djf", "season_mam": "Mam",
+             "season_jja": "Jja", "season_son": "Son"}
+WX_ENERGY = {"power_change_pct": "Power", "nstar_change_pct": "Nstar", "maintenance_change_pct": "Maint"}
+WX_BUDGET = {"h2_uptake_umol_m2": "UptakeHtwo", "power_h2_w_m2": "PowerHtwo", "power_co_w_m2": "PowerCO",
+             "nstar_culture_cells_g": "NstarCulture", "nstar_basal_cells_g": "NstarBasal", "coverage_culture": "CoverageCulture",
+             "coverage_basal": "CoverageBasal"}
+ANNUAL_BASE = {"h2_mmol_m2_yr": ("Htwo", 1.), "co_mmol_m2_yr": ("CO", 1.), "power_w_m2": ("Power", 1.),
+               "nstar_culture_cells_g": ("NstarCulture", 1.), "nstar_basal_cells_g": ("NstarBasal", 1.),
+               "event_share_h2": ("EventShare", 100.), "days_max_above_th_h2": ("HotDays", 1.)}
+ANNUAL_LEVELS = {"cloud_seeding_low": "SeedLow", "cloud_seeding_central": "SeedCentral", "cloud_seeding_high": "SeedHigh",
+                 "irrigation_10d": "IrrigTen", "mulch_full": "MulchFull", "shade_full": "ShadeFull", "panel_full": "PanelFull",
+                 "air_plus_4": "AirPlusFour"}
+
+
+def wx_value(key: str, v: float) -> str:
+    """Format of a weather-design quantile: percentage changes as elsewhere, other outputs with 3 significant digits."""
+    return fmt_pct_value(v) if key.endswith("_pct") else _sci_latex(v, 3)
+
+
+def v09_weather_macros() -> list[tuple[str, str, str]]:
+    """Macros of the real-weather designs; empty when reviews/v09/weather.json is absent. Names: Wx<item>... for the
+    weather design (item = the question prefix without the leading Q), Annual... for the annual design, Sampled... for
+    the priors as sampled, WxConv... / AnnualConv... for the half-sample check."""
+    f = ROOT / "reviews/v09/weather.json"
+    if not f.exists():
+        return []
+    doc = json.loads(f.read_text())
+    m: list[tuple[str, str, str]] = []
+    lib = doc["library"]
+    m += [("WxSites", _int(lib["sites"]), "sites of the weather library"),
+          ("WxSiteDays", _int(lib["site_days"]), "site-days of the weather library"),
+          ("WxEventWindows", _int(lib["event_windows"]), "event windows (site-days with rain >= 2.34 mm and a complete window)"),
+          ("WxEventSites", _int(lib["event_windows_sites"]), "sites with at least one event window"),
+          ("WxDryWindows", _int(lib["dry_windows"]), "dry windows"),
+          ("WxSiteYears", _int(lib["site_years"]), "site-years with complete data"),
+          ("WxEventSoilAboveFiftyPct", f"{100 * lib['event_windows_soil_above_50_share']:.1f}",
+           "event windows with daily maximum soil temperature above 50 C on at least one day (%)"),
+          ("WxSiteDaysSoilAboveFiftyPct", f"{100 * lib['temperature']['site_days_max_above_50_share']:.1f}",
+           "site-days with daily maximum soil temperature above 50 C (%)"),
+          ("WxSiteDaysBelowZero", _int(lib["temperature"]["site_days_any_hour_below_0"]), "site-days with an hour below 0 C"),
+          ("WxSoilMax", f"{lib['temperature']['max_c']:.1f}", "highest hourly soil temperature of the library (C)"),
+          ("WxSoilMin", f"{lib['temperature']['min_c']:.1f}", "lowest hourly soil temperature of the library (C)"),
+          ("WxDailyRange", f"{lib['temperature']['mean_daily_range_c']:.1f}", "mean daily range of soil temperature (C)")]
+    reg = {e["id"]: e for e in json.loads((ROOT / "data/external/twin_parameter_ranges.json").read_text())["parameters"]}
+    for g, tag in (("h2", "Htwo"), ("co", "CO")):
+        e = reg[f"high_temp_{g}_c"]
+        m += [(f"SampledTh{tag}Low", f"{e['low']:.1f}", f"sampled T_h of {g}, lower end (C)"),
+              (f"SampledTh{tag}Mode", f"{e['value']:.1f}", f"sampled T_h of {g}, mode (C)"),
+              (f"SampledTh{tag}High", f"{e['high']:.1f}", f"sampled T_h of {g}, upper end (C)")]
+    rho = json.loads((ROOT / "data/external/energy_parameters.json").read_text())["reference_cell_density_cells_g"]
+    bio = json.loads((ROOT / "data/external/biomass/biomass_results.json").read_text())["density"]["all"]["genomes_g"]
+    m += [("SampledDensityLow", _sci_latex(rho["low"], 2), "sampled cell density, lower end (cells/g)"),
+          ("SampledDensityMedian", _sci_latex(rho["value"], 2), "sampled cell density, median (cells/g)"),
+          ("SampledDensityHigh", _sci_latex(rho["high"], 2), "sampled cell density, upper end (cells/g)"),
+          ("SampledDensitySamples", _int(bio["n"]), "samples with extract DNA behind the density prior")]
+    cv = doc["convergence"]
+    for design, tag in (("weather", "Wx"), ("weather_daily", "WxDaily"), ("weather_dry", "WxDry")):
+        c = cv.get(design)
+        if not c:
+            continue
+        m += [(f"{tag}N", _int(max(c["n"])), f"draws N of design {design}"),
+              (f"{tag}ConvLevels", _int(c["levels"]), f"{design}: levels checked at N/2 against N"),
+              (f"{tag}ConvOutputsChecked", _int(c["outputs_checked"]), f"{design}: headline outputs checked"),
+              (f"{tag}ConvMedianFlagged", _int(len(c["median_flagged"])), f"{design}: medians shifting > 5 %"),
+              (f"{tag}ConvOuterFlagged", _int(len(c["outer_flagged"])), f"{design}: 5 or 95 % quantiles shifting > 5 %"),
+              (f"{tag}ConvLevelsOuterFlagged", _int(c["levels_outer_flagged"]), f"{design}: levels with an outer quantile shifting > 5 %")]
+    if cv.get("annual"):
+        c = cv["annual"]
+        m += [("AnnualN", _int(max(c["n"])), "draws N of the annual design"),
+              ("AnnualConvOutputsChecked", _int(c["outputs_checked"]), "annual: outputs checked"),
+              ("AnnualConvMedianFlagged", _int(len(c["median_flagged"])), "annual: medians shifting > 5 %"),
+              ("AnnualConvOuterFlagged", _int(len(c["outer_flagged"])), "annual: outer quantiles shifting > 5 %")]
+    m += [("WxDetermined", _int(doc["determined"]), "items with a determined direction in real weather"),
+          ("WxItems", _int(len(doc["answers"])), "items of the answers table"),
+          ("WxDeterminedEveryStratum", _int(len(doc["determined_in_every_stratum"])), "items determined in every stratum"),
+          ("WxDisagreeSaltelli", _int(len(doc["disagree_with_saltelli"])), "items whose direction differs from the Saltelli design")]
+    for r in doc["answers"]:
+        pre = WX_PREFIXES.get((r["slug"], r["series"], int(r["level"])))
+        a = r.get("weather")
+        if not pre or not a or a.get("median") is None:
+            continue
+        w = "Wx" + pre[1:]
+        key = r["output"]
+        m += [(f"{w}Median", wx_value(key, a["median"]), f"{w}: {key}, real weather, median"),
+              (f"{w}Low", wx_value(key, a["q05"]), f"{w}: {key}, 5th percentile"),
+              (f"{w}High", wx_value(key, a["q95"]), f"{w}: {key}, 95th percentile"),
+              (f"{w}Pneg", fmt_frac_pct(a["frac_neg"]), f"{w}: share of runs decreasing (%)"),
+              (f"{w}Ppos", fmt_frac_pct(a["frac_pos"]), f"{w}: share of runs increasing (%)"),
+              (f"{w}AbstainPct", f"{100 * r['refusal_fraction']:.1f}", f"{w}: share of runs in which the model abstains (%)")]
+        for st, sn in WX_STRATA.items():
+            x = r["strata"].get(st)
+            if x and x.get("median") is not None:
+                m += [(f"{w}{sn}Median", wx_value(key, x["median"]), f"{w}: median in stratum {st}"),
+                      (f"{w}{sn}Pneg", fmt_frac_pct(x["frac_neg"]), f"{w}: share decreasing in stratum {st} (%)"),
+                      (f"{w}{sn}Ppos", fmt_frac_pct(x["frac_pos"]), f"{w}: share increasing in stratum {st} (%)")]
+        for k, tag in WX_ENERGY.items():
+            e = (r.get("energy") or {}).get(k)
+            if not e or e.get("median") is None:
+                continue
+            m += [(f"{w}{tag}Median", fmt_pct_value(e["median"]), f"{w}: {k}, real weather, median (%)"),
+                  (f"{w}{tag}Pneg", fmt_frac_pct(e["frac_neg"]), f"{w}: {k} share decreasing (%)"),
+                  (f"{w}{tag}Ppos", fmt_frac_pct(e["frac_pos"]), f"{w}: {k} share increasing (%)")]
+            if k == "nstar_change_pct":
+                for st, sn in WX_STRATA.items():
+                    x = r["energy_strata"][k].get(st)
+                    if x and x.get("median") is not None:
+                        m += [(f"{w}{tag}{sn}Median", fmt_pct_value(x["median"]), f"{w}: {k} median in stratum {st} (%)"),
+                              (f"{w}{tag}{sn}Pneg", fmt_frac_pct(x["frac_neg"]), f"{w}: {k} share decreasing in stratum {st} (%)"),
+                              (f"{w}{tag}{sn}Ppos", fmt_frac_pct(x["frac_pos"]), f"{w}: {k} share increasing in stratum {st} (%)")]
+    bud = doc["budget"]
+    for name, key in (("WxBase", "event_windows"), ("WxDry", "dry_windows")):
+        b = bud.get(key)
+        if not b:
+            continue
+        m.append((f"{name}AbstainPct", f"{100 * b['refusal_fraction']:.1f}", f"{key}: share of runs in which the model abstains (%)"))
+        for out, tag in WX_BUDGET.items():
+            v = b["all"].get(out) or {}
+            if v.get("median") is None:
+                continue
+            for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
+                m.append((f"{name}{tag}{qn}", _sci_latex(v[q], 2), f"{key} {out} {q}"))
+            for st, sn in WX_STRATA.items():
+                x = (b["strata"].get(st) or {}).get(out) or {}
+                if x.get("median") is not None and out in ("nstar_culture_cells_g", "nstar_basal_cells_g", "h2_uptake_umol_m2"):
+                    m.append((f"{name}{tag}{sn}Median", _sci_latex(x["median"], 2), f"{key} {out} median in stratum {st}"))
+    ls = (bud.get("event_windows") or {}).get("basal_low_sensitivity_nstar") or {}
+    if ls:
+        m.append(("WxBaseNstarBasalSensMedian", _sci_latex(ls["median"], 2), "N* at 3e-19 W per cell, event windows, median (cells/g)"))
+    cf = bud.get("carbon_fixation_F14Dr1") or {}
+    for t, tn in (("culture", "Culture"), ("basal", "Basal")):
+        if cf.get("infeasible_share", {}).get(t) is not None:
+            m.append((f"WxCeilingInfeasible{tn}", fmt_frac_pct(cf["infeasible_share"][t]), f"F14Dr1 runs with maintenance above power, {t}, real weather (%)"))
+            v = cf["net_ceiling_g_c_m2_yr"][t] or {}
+            if v.get("median") is not None:
+                m.append((f"WxCeilingNet{tn}Median", _sci_latex(v["median"], 2), f"F14Dr1 net carbon ceiling, {t}, real weather, median (g C m-2 yr-1)"))
+    tp = doc.get("temperature") or {}
+    for name, tag in (("hourly", "Hourly"), ("daily_mean", "DailyMean")):
+        t = tp.get(name)
+        if not t:
+            continue
+        for k, kn in (("h2_uptake_change_pct", "Uptake"), ("nstar_change_pct", "Nstar")):
+            a = t["all"].get(k) or {}
+            if a.get("median") is not None:
+                m += [(f"WxHotterFour{tag}{kn}Median", fmt_pct_value(a["median"]), f"+4 C air, {k}, {name} temperature, median (%)"),
+                      (f"WxHotterFour{tag}{kn}Pneg", fmt_frac_pct(a["frac_neg"]), f"+4 C air, {k}, {name}: share decreasing (%)"),
+                      (f"WxHotterFour{tag}{kn}Ppos", fmt_frac_pct(a["frac_pos"]), f"+4 C air, {k}, {name}: share increasing (%)")]
+        for k, kn in (("base_h2_umol_m2", "BaseUptake"), ("base_nstar_basal_cells_g", "BaseNstarBasal")):
+            a = t["all"].get(k) or {}
+            if a.get("median") is not None:
+                m.append((f"Wx{tag}{kn}Median", _sci_latex(a["median"], 2), f"baseline {k}, {name} temperature, median"))
+        bins = [b for b in t["bins"] if (b.get("h2_uptake_change_pct") or {}).get("median") is not None]
+        if bins:
+            cool, hot = bins[0], bins[-1]
+            m += [(f"WxHotterFour{tag}CoolBand", f"{cool['temp_c'][0]:g}--{cool['temp_c'][1]:g}", "coolest band of window mean soil temperature (C)"),
+                  (f"WxHotterFour{tag}HotBand", f"{hot['temp_c'][0]:g}--{hot['temp_c'][1]:g}", "hottest band of window mean soil temperature (C)"),
+                  (f"WxHotterFour{tag}CoolUptake", fmt_pct_value(cool["h2_uptake_change_pct"]["median"]), "+4 C air, uptake change in the coolest band (%)"),
+                  (f"WxHotterFour{tag}HotUptake", fmt_pct_value(hot["h2_uptake_change_pct"]["median"]), "+4 C air, uptake change in the hottest band (%)"),
+                  (f"WxHotterFour{tag}CoolNstar", fmt_pct_value(cool["nstar_change_pct"]["median"]), "+4 C air, N* change in the coolest band (%)"),
+                  (f"WxHotterFour{tag}HotNstar", fmt_pct_value(hot["nstar_change_pct"]["median"]), "+4 C air, N* change in the hottest band (%)")]
+    ann = doc.get("annual")
+    if ann:
+        m += [("AnnualSiteYears", _int(ann["site_years"]), "site-years of the annual design"),
+              ("AnnualAbstainPct", f"{100 * ann['baseline_refusal_fraction']:.1f}", "annual runs in which the model abstains (%)")]
+        for k, (tag, scale) in ANNUAL_BASE.items():
+            v = ann["baseline"].get(k) or {}
+            if v.get("median") is None:
+                continue
+            for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
+                m.append((f"Annual{tag}{qn}", _sci_latex(v[q] * scale, 2), f"annual {k} {q}"))
+        for name, tag in ANNUAL_LEVELS.items():
+            lv = ann["levels"][name]
+            m.append((f"Annual{tag}AbstainPct", f"{100 * lv['refusal_fraction']:.1f}", f"annual, {name}: runs in which the model abstains (%)"))
+            for k, kn in (("h2_change_pct", "Uptake"), ("nstar_change_pct", "Nstar")):
+                a = lv["outputs"].get(k) or {}
+                if a.get("median") is None:
+                    continue
+                m += [(f"Annual{tag}{kn}Median", fmt_pct_value(a["median"]), f"annual, {name}: {k} median (%)"),
+                      (f"Annual{tag}{kn}Low", fmt_pct_value(a["q05"]), f"annual, {name}: {k} 5th percentile (%)"),
+                      (f"Annual{tag}{kn}High", fmt_pct_value(a["q95"]), f"annual, {name}: {k} 95th percentile (%)"),
+                      (f"Annual{tag}{kn}Pneg", fmt_frac_pct(a["frac_neg"]), f"annual, {name}: {k} share decreasing (%)"),
+                      (f"Annual{tag}{kn}Ppos", fmt_frac_pct(a["frac_pos"]), f"annual, {name}: {k} share increasing (%)")]
+        sites = [s for s in ann["per_site"] if (s.get("nstar_basal_cells_g") or {}).get("median") is not None]
+        if sites:
+            nb = [s["nstar_basal_cells_g"]["median"] for s in sites]
+            hu = [s["h2_mmol_m2_yr"]["median"] for s in sites]
+            m += [("AnnualSites", _int(len(sites)), "sites with annual runs"),
+                  ("AnnualSiteNstarBasalMin", _sci_latex(min(nb), 2), "lowest site median of annual N* at basal power (cells/g)"),
+                  ("AnnualSiteNstarBasalMax", _sci_latex(max(nb), 2), "highest site median of annual N* at basal power (cells/g)"),
+                  ("AnnualSiteHtwoMin", _sci_latex(min(hu), 2), "lowest site median of annual H2 uptake (mmol m-2 yr-1)"),
+                  ("AnnualSiteHtwoMax", _sci_latex(max(hu), 2), "highest site median of annual H2 uptake (mmol m-2 yr-1)")]
+    return m
+
+
 def render_numbers_tex(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> str:
-    macros = collect_macros(questions_dir) + v09_extra_macros() + v09_energy_macros()
+    macros = collect_macros(questions_dir) + v09_extra_macros() + v09_energy_macros() + v09_weather_macros()
+    names = [n for n, _, _ in macros]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        raise ValueError(f"duplicate macro names: {dup}")
     lines = ["% Generated by reproducibility/v09/paper_numbers.py; do not edit by hand."]
     for name, val, _ in macros:
         lines.append(f"\\newcommand{{\\{name}}}{{{val}}}")

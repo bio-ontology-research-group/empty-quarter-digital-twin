@@ -2,7 +2,9 @@
 
 Reads reviews/v09/uq/<design>/<slug>.json (and the stored v0.8.3 summaries in reviews/v08/uq for continuity); writes
   reviews/v09/answers.json                         every item, v0.8.3 and v0.9 answers jointly and by stratum
-  paper/tables/v09_answers.tex                     Table 3: one column per answer and scenario stratum, model-property flag
+  paper/tables/v09_answers_saltelli.tex            Saltelli designs: one column per answer and scenario stratum, model-property
+                                                   flag (the answers table of the paper, v09_answers.tex, is written by
+                                                   weather_exhibits.py from the real-weather design with the joint column)
   paper/figures/v09_directions.{pdf,png}           Fig. 6a: share of runs by direction, per intervention and stratum
   paper/figures/v09_sobol.{pdf,png}                Fig. 6b: total-order Sobol indices including the scenario inputs
 Direction shares are shares of model runs under the sampled assumptions, not probabilities; 'determined' means at least
@@ -171,7 +173,7 @@ def write_table(rows: list[dict]) -> None:
         lines.append(f"{_tex(r['question'])} & {_tex(r['change'])}{mark} & " + " & ".join(_cell(r["answers"].get(c)) for c in cols) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     TAB.mkdir(parents=True, exist_ok=True)
-    (TAB / "v09_answers.tex").write_text("\n".join(lines))
+    (TAB / "v09_answers_saltelli.tex").write_text("\n".join(lines))
 
 
 def _save(fig, stem):

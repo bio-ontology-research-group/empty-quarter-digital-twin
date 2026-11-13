@@ -4,7 +4,9 @@ convergence: for every level of the joint design, the headline outputs whose 5-9
 than 5 % of the interval width between N/2 and N (uq.analyse, non-discrete outputs) are flagged.
 cross-machine: tasks recomputed on a second machine (python reproducibility/v09/uq.py run ... --out OTHER) are compared
 with the sweep's raw files value by value (largest relative difference).
-Usage: python reproducibility/v09/run_checks.py [--raw RAW --other OTHER]
+weather: the half-sample check of the real-weather designs (weather_sweep.convergence) and, with --raw-weather and
+--other-weather, the same cross-machine comparison for their tasks.
+Usage: python reproducibility/v09/run_checks.py [--raw RAW --other OTHER] [--raw-weather RAW --other-weather OTHER]
 """
 from __future__ import annotations
 
@@ -88,6 +90,8 @@ def main(argv=None) -> int:
     ap.add_argument("--raw", type=Path)
     ap.add_argument("--other", type=Path)
     ap.add_argument("--other-machine", default="")
+    ap.add_argument("--raw-weather", type=Path)
+    ap.add_argument("--other-weather", type=Path)
     a = ap.parse_args(argv)
     rec = json.loads(RECORD.read_text())
     rec["convergence"] = convergence()
@@ -96,6 +100,15 @@ def main(argv=None) -> int:
         rec["energy_convergence"] = en
     if a.raw and a.other:
         rec["cross_machine"] = {**cross_machine(a.raw, a.other), "machines": a.other_machine}
+    if (ROOT / "reviews/v09/uq/weather").exists():
+        import sys
+        for p in (ROOT / "src", ROOT):
+            if str(p) not in sys.path:
+                sys.path.insert(0, str(p))
+        from reproducibility.v09.weather_sweep import convergence as weather_convergence
+        rec["weather_convergence"] = weather_convergence(ROOT / "reviews/v09/uq")
+    if a.raw_weather and a.other_weather:
+        rec["weather_cross_machine"] = {**cross_machine(a.raw_weather, a.other_weather), "machines": a.other_machine}
     RECORD.write_text(json.dumps(rec, indent=1) + "\n")
     print(json.dumps({k: rec[k] for k in ("convergence",) + (("cross_machine",) if "cross_machine" in rec else ())}))
     return 0

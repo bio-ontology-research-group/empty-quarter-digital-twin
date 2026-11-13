@@ -232,8 +232,9 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
         "limits_science": (
             "Soil temperature follows air temperature one to one, and evaporative demand scales with warming after "
             "Scheff and Frierson (2014). The kinetic temperature response is a Q10 relation with Sharpe-Schoolfield "
-            "inactivation above a sampled T_h (35 to 60 °C, unmeasured for desert soils), valid within the 0 to 50 °C "
-            "range of the twin."
+            "inactivation above a sampled T_h (unmeasured for desert soils; transferred from polar soils by the "
+            "difference in genome-predicted growth optima of the carriers), valid within the 0 to 70 °C range of the "
+            "twin with inactivation."
         ),
     },
     "mulch-shade": {

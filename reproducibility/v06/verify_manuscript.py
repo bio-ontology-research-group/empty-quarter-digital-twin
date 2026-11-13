@@ -992,7 +992,8 @@ def build_registry_v09_energy():
     chk(r"the measured hydrogen uptake at [[a]] $^\circ$C was a median \ExtRatioScenHtwo{} of that at [[b]] $^\circ$C",
         a=lambda d: tq(d)["p95"], b=lambda d: tq(d)["p05"])
     chk(r"$Q_{10}$ between [[a]] and [[b]]", n=2, a=lambda d: d.v8_params["q10"]["low"], b=lambda d: d.v8_params["q10"]["high"])
-    chk(r"formed colonies at [[a]] $^\circ$C", a=lambda d: d.v8_params["high_temp_h2_c"]["high"])
+    chk(r"formed colonies at [[a]] $^\circ$C",
+        a=lambda d: float(re.search(r"formed colonies at (\d+) C", d.v8_params["high_temp_h2_c"]["culture_context"]).group(1)))
     allow(r"Sonoran incubation response between [[a]] and [[b]] g g$^{-1}$", "moisture levels of the cited Sonoran incubation (Buzzard et al.)")
     chk(r"which adds [[a]] to each rain event", a=lambda d: 100 * d.v7_const("cloud_seeding_rain_increase_frac") * X(d, "cloud-seeding", "seeding-intensity", 2))
     chk(r"Raising soil temperature by [[a]] $^\circ$C at fixed evaporative demand", a=lambda d: X(d, "hotter", "warmer-soil-only", 4))
@@ -1023,7 +1024,7 @@ def build_registry_v09_energy():
     chk(r"the surface of the sampled sites exceeds [[a]] $^\circ$C at midday", a=lambda d: sr(d)["model_domain"]["temp_c"][1]
         if "fraction_above_50c" in json.dumps(sr(d)) else None)
     allow(r"Uptake assays of Rub' al-Khali soil between [[a]] and [[b]] $^\circ$C", "proposed experiment spanning the sampled soil temperatures and the upper bound of T_h (60 C)",
-          lambda d: d.v8_params["high_temp_h2_c"]["high"] == 60)
+          lambda d: d.v8_params["high_temp_h2_c"]["previous_range"]["high"] == 60)
     chk(r"soils of Hutchinson et al.\ between [[a]] and [[b]] $^\circ$C, separately for hydrogen and CO",
         a=lambda d: float(re.search(r"(\d+)-(\d+) C", json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["model"]).group(1)),
         b=lambda d: float(re.search(r"(\d+)-(\d+) C", json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())["model"]).group(2)))
@@ -1512,6 +1513,171 @@ def v9_macro_expectations(E):
     E["SonoranVNineSignFlipP"] = lambda d: pc(d)["sign_flip_permutation_16_exact"]["p_two_sided_rmse"]
     E["SonoranVNineLopoRmseCalibrated"] = lambda d: d.v9_son["lopo"]["models"]["calibrated_retention"]["rmse"]
     E["SonoranVNineLopoRmseSameCampaignMean"] = lambda d: d.v9_son["lopo"]["models"]["same_campaign_training_mean"]["rmse"]
+    return v9_weather_macro_expectations(E)
+
+
+def v9_weather_macro_expectations(E):
+    """Sources of the real-weather macros (Wx..., Annual..., Sampled...): the gathered summaries reviews/v09/uq/{weather,
+    weather_daily,weather_dry}/<slug>.json and reviews/v09/uq/annual/annual.json, the weather library and its provenance,
+    and the registries. The macro names are those of reproducibility/v09/paper_numbers.py; the values are read here
+    from the summaries, not from reviews/v09/weather.json."""
+    sys.path.insert(0, str(ROOT))
+    from reproducibility.v09.paper_numbers import (ANNUAL_BASE, ANNUAL_LEVELS, WX_BUDGET, WX_ENERGY, WX_PREFIXES, WX_STRATA)
+    from reproducibility.v09.uq_exhibits import ITEMS
+    cache = {}
+
+    def J(rel):
+        if rel not in cache:
+            cache[rel] = json.loads((ROOT / rel).read_text())
+        return cache[rel]
+
+    def lvl(design, slug, sid, li):
+        doc = J(f"reviews/v09/uq/{design}/{slug}.json")
+        return next(l for s_ in doc["series"] if s_["id"] == sid for l in s_["levels"] if int(l["level"]) == int(li))
+
+    def summ(design, loc, key, stratum=None):
+        l = lvl(design, *loc)
+        return (l["joint"] if stratum is None else l["strata"][stratum]["outputs"])[key]
+
+    val = lambda key, v: pct_sig(v) if key.endswith("_pct") else sig(v, 3)
+    prov = lambda: J("data/external/weather_library/weather_library.provenance.json")
+
+    def lib():
+        if "lib" not in cache:
+            z = np.load(ROOT / "data/external/weather_library/weather_library.npz")
+            cache["lib"] = {k: z[k] for k in z.files}
+        return cache["lib"]
+    soil_max = lambda: lib()["soil_temperature_dc"].max(axis=2) / 10.0
+    E["WxSites"] = lambda d: len(lib()["sites"])
+    E["WxSiteDays"] = lambda d: int(soil_max().size)
+    E["WxEventWindows"] = lambda d: len(lib()["event_windows"])
+    E["WxEventSites"] = lambda d: len(set(lib()["event_windows"][:, 0].tolist()))
+    E["WxDryWindows"] = lambda d: len(lib()["dry_windows"])
+    E["WxSiteYears"] = lambda d: len(lib()["site_years"])
+    E["WxEventSoilAboveFiftyPct"] = lambda d: 100 * float(np.mean([(soil_max()[i, j:j + 14] > 50).any() for i, j in lib()["event_windows"]]))
+    E["WxSiteDaysSoilAboveFiftyPct"] = lambda d: 100 * float((soil_max() > 50).mean())
+    E["WxSiteDaysBelowZero"] = lambda d: int((lib()["soil_temperature_dc"].min(axis=2) < 0).sum())
+    E["WxSoilMax"] = lambda d: float(lib()["soil_temperature_dc"].max()) / 10
+    E["WxSoilMin"] = lambda d: float(lib()["soil_temperature_dc"].min()) / 10
+    E["WxDailyRange"] = lambda d: float((lib()["soil_temperature_dc"].max(axis=2) - lib()["soil_temperature_dc"].min(axis=2)).mean()) / 10
+    thp = lambda g: J("data/external/thermal_prior/thermal_prior.json")["th_prior"][g]
+    for g, tag in (("h2", "Htwo"), ("co", "CO")):
+        E[f"SampledTh{tag}Low"] = lambda d, g=g: thp(g)["th_q05"]
+        E[f"SampledTh{tag}Mode"] = lambda d, g=g: thp(g)["th_median"]
+        E[f"SampledTh{tag}High"] = lambda d, g=g: thp(g)["th_q95"]
+    bio = lambda: J("data/external/biomass/biomass_results.json")["density"]["all"]["genomes_g"]
+    E["SampledDensityLow"] = lambda d: sig(bio()["q05"], 2)
+    E["SampledDensityMedian"] = lambda d: sig(bio()["median"], 2)
+    E["SampledDensityHigh"] = lambda d: sig(bio()["q95"], 2)
+    E["SampledDensitySamples"] = lambda d: bio()["n"]
+
+    from reproducibility.v09.weather_sweep import convergence as _conv
+    conv = lambda: cache.setdefault("conv", _conv(ROOT / "reviews/v09/uq"))
+    for design, tag in (("weather", "Wx"), ("weather_daily", "WxDaily"), ("weather_dry", "WxDry")):
+        E[f"{tag}N"] = lambda d, x=design: max(conv()[x]["n"])
+        E[f"{tag}ConvLevels"] = lambda d, x=design: conv()[x]["levels"]
+        E[f"{tag}ConvOutputsChecked"] = lambda d, x=design: conv()[x]["outputs_checked"]
+        E[f"{tag}ConvMedianFlagged"] = lambda d, x=design: len(conv()[x]["median_flagged"])
+        E[f"{tag}ConvOuterFlagged"] = lambda d, x=design: len(conv()[x]["outer_flagged"])
+        E[f"{tag}ConvLevelsOuterFlagged"] = lambda d, x=design: conv()[x]["levels_outer_flagged"]
+    E["AnnualN"] = lambda d: J("reviews/v09/uq/annual/annual.json")["n"]
+    E["AnnualConvOutputsChecked"] = lambda d: conv()["annual"]["outputs_checked"]
+    E["AnnualConvMedianFlagged"] = lambda d: len(conv()["annual"]["median_flagged"])
+    E["AnnualConvOuterFlagged"] = lambda d: len(conv()["annual"]["outer_flagged"])
+
+    def direction(b):
+        return "decrease" if b["frac_neg"] >= .95 else "increase" if b["frac_pos"] >= .95 else "not determined"
+    items = [(slug, sid, li, key) for _, _, slug, sid, li, key, _ in ITEMS]
+    E["WxItems"] = lambda d: len(items)
+    E["WxDetermined"] = lambda d: sum(direction(summ("weather", it[:3], it[3])) != "not determined" for it in items)
+
+    def every(it):
+        return all(direction(b) != "not determined" for b in
+                   [summ("weather", it[:3], it[3])] + [summ("weather", it[:3], it[3], st) for st in WX_STRATA])
+    E["WxDeterminedEveryStratum"] = lambda d: sum(every(it) for it in items)
+
+    def differs(it):
+        j = lvl("joint", *it[:3])["joint"].get(it[3])
+        return bool(j and j.get("frac_neg") is not None and direction(j) != direction(summ("weather", it[:3], it[3])))
+    E["WxDisagreeSaltelli"] = lambda d: sum(differs(it) for it in items)
+    key_of = {(slug, sid, li): key for slug, sid, li, key in items}
+    for loc, pre in WX_PREFIXES.items():
+        w, key = "Wx" + pre[1:], key_of[loc]
+        E[w + "Median"] = lambda d, loc=loc, key=key: val(key, summ("weather", loc, key)["median"])
+        E[w + "Low"] = lambda d, loc=loc, key=key: val(key, summ("weather", loc, key)["q05"])
+        E[w + "High"] = lambda d, loc=loc, key=key: val(key, summ("weather", loc, key)["q95"])
+        E[w + "Pneg"] = lambda d, loc=loc, key=key: 100 * summ("weather", loc, key)["frac_neg"]
+        E[w + "Ppos"] = lambda d, loc=loc, key=key: 100 * summ("weather", loc, key)["frac_pos"]
+        E[w + "AbstainPct"] = lambda d, loc=loc: 100 * lvl("weather", *loc)["refusal_fraction"]
+        for st, sn in WX_STRATA.items():
+            E[w + sn + "Median"] = lambda d, loc=loc, key=key, st=st: val(key, summ("weather", loc, key, st)["median"])
+            E[w + sn + "Pneg"] = lambda d, loc=loc, key=key, st=st: 100 * summ("weather", loc, key, st)["frac_neg"]
+            E[w + sn + "Ppos"] = lambda d, loc=loc, key=key, st=st: 100 * summ("weather", loc, key, st)["frac_pos"]
+        for k, tag in WX_ENERGY.items():
+            E[w + tag + "Median"] = lambda d, loc=loc, k=k: pct_sig(summ("weather", loc, k)["median"])
+            E[w + tag + "Pneg"] = lambda d, loc=loc, k=k: 100 * summ("weather", loc, k)["frac_neg"]
+            E[w + tag + "Ppos"] = lambda d, loc=loc, k=k: 100 * summ("weather", loc, k)["frac_pos"]
+            if k == "nstar_change_pct":
+                for st, sn in WX_STRATA.items():
+                    E[w + tag + sn + "Median"] = lambda d, loc=loc, k=k, st=st: pct_sig(summ("weather", loc, k, st)["median"])
+                    E[w + tag + sn + "Pneg"] = lambda d, loc=loc, k=k, st=st: 100 * summ("weather", loc, k, st)["frac_neg"]
+                    E[w + tag + sn + "Ppos"] = lambda d, loc=loc, k=k, st=st: 100 * summ("weather", loc, k, st)["frac_pos"]
+    base_loc = {"WxBase": ("weather", ("rain-pattern", "rain-schedule", 1)), "WxDry": ("weather_dry", ("baseline", "dry-window", 0))}
+    for name, (design, loc) in base_loc.items():
+        E[name + "AbstainPct"] = lambda d, design=design, loc=loc: 100 * lvl(design, *loc)["refusal_fraction"]
+        for out, tag in WX_BUDGET.items():
+            for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
+                E[f"{name}{tag}{qn}"] = lambda d, design=design, loc=loc, out=out, q=q: sig(summ(design, loc, out)[q], 2)
+            if out in ("nstar_culture_cells_g", "nstar_basal_cells_g", "h2_uptake_umol_m2"):
+                for st, sn in WX_STRATA.items():
+                    E[f"{name}{tag}{sn}Median"] = lambda d, design=design, loc=loc, out=out, st=st: sig(summ(design, loc, out, st)["median"], 2)
+    from eq_biodt.v03 import energy as _en
+    tiers = _en.registry()["maintenance"]["tiers"]
+    E["WxBaseNstarBasalSensMedian"] = lambda d: sig(summ("weather", ("rain-pattern", "rain-schedule", 1), "nstar_basal_cells_g")["median"]
+                                                      * tiers["basal"]["power_w_cell"] / tiers["basal_low_sensitivity"]["power_w_cell"], 2)
+    cf = ("carbon-fixation", "baseline-12mm", 1)
+    for t, tn in (("culture", "Culture"), ("basal", "Basal")):
+        E[f"WxCeilingInfeasible{tn}"] = lambda d, t=t: 100 * summ("weather", cf, f"maintenance_exceeds_power_{t}")["frac_pos"]
+        E[f"WxCeilingNet{tn}Median"] = lambda d, t=t: sig(summ("weather", cf, f"net_ceiling_{t}_g_c_m2_yr")["median"], 2)
+    hot = ("hotter", "warmer-climate", 3)
+    for design, tag in (("weather", "Hourly"), ("weather_daily", "DailyMean")):
+        for k, kn in (("h2_uptake_change_pct", "Uptake"), ("nstar_change_pct", "Nstar")):
+            E[f"WxHotterFour{tag}{kn}Median"] = lambda d, design=design, k=k: pct_sig(summ(design, hot, k)["median"])
+            E[f"WxHotterFour{tag}{kn}Pneg"] = lambda d, design=design, k=k: 100 * summ(design, hot, k)["frac_neg"]
+            E[f"WxHotterFour{tag}{kn}Ppos"] = lambda d, design=design, k=k: 100 * summ(design, hot, k)["frac_pos"]
+        for k, kn in (("base_h2_umol_m2", "BaseUptake"), ("base_nstar_basal_cells_g", "BaseNstarBasal")):
+            E[f"Wx{tag}{kn}Median"] = lambda d, design=design, k=k: sig(summ(design, hot, k)["median"], 2)
+
+        def bins(design=design):
+            return [b for b in lvl(design, *hot)["by_temperature"] if b["outputs"]["h2_uptake_change_pct"].get("median") is not None]
+        band = lambda b: f"{b['temp_c'][0]:g}--{b['temp_c'][1]:g}"
+        E[f"WxHotterFour{tag}CoolBand"] = lambda d, bins=bins: band(bins()[0])
+        E[f"WxHotterFour{tag}HotBand"] = lambda d, bins=bins: band(bins()[-1])
+        E[f"WxHotterFour{tag}CoolUptake"] = lambda d, bins=bins: pct_sig(bins()[0]["outputs"]["h2_uptake_change_pct"]["median"])
+        E[f"WxHotterFour{tag}HotUptake"] = lambda d, bins=bins: pct_sig(bins()[-1]["outputs"]["h2_uptake_change_pct"]["median"])
+        E[f"WxHotterFour{tag}CoolNstar"] = lambda d, bins=bins: pct_sig(bins()[0]["outputs"]["nstar_change_pct"]["median"])
+        E[f"WxHotterFour{tag}HotNstar"] = lambda d, bins=bins: pct_sig(bins()[-1]["outputs"]["nstar_change_pct"]["median"])
+    ann = lambda: J("reviews/v09/uq/annual/annual.json")
+    E["AnnualSiteYears"] = lambda d: len(lib()["site_years"])
+    E["AnnualAbstainPct"] = lambda d: 100 * ann()["baseline_refusal_fraction"]
+    for k, (tag, scale) in ANNUAL_BASE.items():
+        for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
+            E[f"Annual{tag}{qn}"] = lambda d, k=k, q=q, scale=scale: sig(ann()["baseline"][k][q] * scale, 2)
+    for name, tag in ANNUAL_LEVELS.items():
+        E[f"Annual{tag}AbstainPct"] = lambda d, name=name: 100 * ann()["levels"][name]["refusal_fraction"]
+        for k, kn in (("h2_change_pct", "Uptake"), ("nstar_change_pct", "Nstar")):
+            o = lambda name=name, k=k: ann()["levels"][name]["outputs"][k]
+            E[f"Annual{tag}{kn}Median"] = lambda d, o=o: pct_sig(o()["median"])
+            E[f"Annual{tag}{kn}Low"] = lambda d, o=o: pct_sig(o()["q05"])
+            E[f"Annual{tag}{kn}High"] = lambda d, o=o: pct_sig(o()["q95"])
+            E[f"Annual{tag}{kn}Pneg"] = lambda d, o=o: 100 * o()["frac_neg"]
+            E[f"Annual{tag}{kn}Ppos"] = lambda d, o=o: 100 * o()["frac_pos"]
+    site = lambda k: [s[k]["median"] for s in ann()["per_site"] if s[k].get("median") is not None]
+    E["AnnualSites"] = lambda d: len(site("nstar_basal_cells_g"))
+    E["AnnualSiteNstarBasalMin"] = lambda d: sig(min(site("nstar_basal_cells_g")), 2)
+    E["AnnualSiteNstarBasalMax"] = lambda d: sig(max(site("nstar_basal_cells_g")), 2)
+    E["AnnualSiteHtwoMin"] = lambda d: sig(min(site("h2_mmol_m2_yr")), 2)
+    E["AnnualSiteHtwoMax"] = lambda d: sig(max(site("h2_mmol_m2_yr")), 2)
     return E
 
 

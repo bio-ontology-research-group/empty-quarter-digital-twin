@@ -45,7 +45,7 @@ DEFAULT_UQ_DIR = ROOT / "reviews" / "v09" / "uq" / "joint"
 DEFAULT_OUT_DIR = ROOT / "reviews" / "v09" / "questions"
 UQ_ROOT = ROOT / "reviews" / "v09" / "uq"
 ANSWER_DESIGNS = {"reference_scenario": "process", "joint_12mm": "joint12", "joint_wc0": "joint_wc0", "joint": "joint",
-                  "joint_nasa": "joint_nasa"}
+                  "joint_nasa": "joint_nasa", "weather": "weather"}
 
 
 def _load_design_docs(slug: str) -> dict[str, dict]:
@@ -78,6 +78,9 @@ def _answers_block(designs: dict[str, dict], sid: str, li: int, key: str) -> dic
         if name == "joint" and l.get("strata"):
             out["strata"] = {st: {"share_of_runs": v["share_of_runs"], **(v["outputs"].get(key) or {})}
                              for st, v in l["strata"].items()}
+        if name == "weather" and l.get("strata"):          # real-weather design: strata from window attributes
+            out["weather_strata"] = {st: {"share_of_runs": v["share_of_runs"], **(v["outputs"].get(key) or {})}
+                                     for st, v in l["strata"].items()}
     return out
 
 PAPER_SECTIONS: dict[str, str] = {
