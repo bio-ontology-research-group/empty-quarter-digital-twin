@@ -720,9 +720,13 @@ def _rescale_intervention(iv: dict, scen: dict) -> dict:
     for key, day in iv.get("forcing", {}).items():
         ref = scen["forcing"][int(key)]
         if "water_mm" in day:
-            day["water_mm"] = float(day["water_mm"]) * k
-            if real and int(key) > 0:
-                day["water_mm"] += float(ref.get("water_mm", 0.0))
+            if real:
+                # share of the reference event times the real depth: the one-event schedule returns the depth exactly
+                day["water_mm"] = float(day["water_mm"]) / _scen.REFERENCE["event_mm"] * scen["event_mm"]
+                if int(key) > 0:
+                    day["water_mm"] += float(ref.get("water_mm", 0.0))
+            else:
+                day["water_mm"] = float(day["water_mm"]) * k
         if "temp_c" in day:
             day["temp_c"] = float(day["temp_c"]) + (ref["temp_c"] - _scen.REFERENCE["temp_c"])
     return iv

@@ -182,8 +182,10 @@ def test_rain_splitting_redistributes_the_day0_event_only():
     base, iv, _, _ = _arms("rain-pattern", "rain-schedule", 0)               # no event: later rain stays
     assert [f["water_mm"] for f in iv] == pytest.approx([0.] + [f["water_mm"] for f in base[1:]])
     base, iv, _, r = _arms("rain-pattern", "rain-schedule", 1)               # one event: the window itself
-    assert [f["water_mm"] for f in iv] == pytest.approx([f["water_mm"] for f in base])
-    assert r["h2_uptake_contrast_umol_m2"] == pytest.approx(0., abs=1e-9)
+    assert iv == base                                                        # exactly: no rounding of the depth
+    assert r["h2_uptake_contrast_umol_m2"] == 0.
+    for depth in (2.34, 7.3, 13.1, 66.8):                                    # depths that 12 * (depth / 12) does not return
+        assert 12. / 12. * depth == depth
 
 
 def test_other_interventions_on_real_forcing_act_as_in_the_scenario_design():
