@@ -18,7 +18,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.8, "axes.spine
                      "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.dpi": 300, "mathtext.fontset": "dejavusans"})
 INK, SHARE, AMOUNT, GREY = "#26323A", "#B5651D", "#1F6F8B", "#8A949B"
 B = json.loads((ROOT / "data/external/biomass/biomass_results.json").read_text())
-EN = json.loads((ROOT / "reviews/v09/energy.json").read_text())["budget"]["baseline_single_event"]["joint"]
+EN = json.loads((ROOT / "reviews/v09/weather.json").read_text())["annual"]["baseline"]  # whole site-years
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1.15, 1]})
 p = B["paired"]["root_vs_bulk"]
@@ -52,8 +52,8 @@ for r in csv.DictReader(open(ROOT / "data/external/biomass/sample_density.tsv"),
         continue
     if h > 0:
         by[r["compartment"]].append(h)
-for (lo, hi, col, lab), key in (((None, None, "#D9E6EC", "$N^*$, basal power"), "nstar_basal_cells_g"),
-                                ((None, None, "#F0E2D2", "$N^*$, culture maintenance"), "nstar_culture_cells_g")):
+for (lo, hi, col, lab), key in (((None, None, "#D9E6EC", "$N^*$ over a year, basal power"), "nstar_basal_cells_g"),
+                                ((None, None, "#F0E2D2", "$N^*$ over a year, culture maintenance"), "nstar_culture_cells_g")):
     n = EN[key]
     b.axhspan(n["q05"], n["q95"], color=col, lw=0, label=lab + " (5-95 %)")
     b.axhline(n["median"], color=INK, lw=0.7, ls="--")

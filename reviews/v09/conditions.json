@@ -1,0 +1,859 @@
+{
+ "output": "h2_uptake_change_pct",
+ "design": "weather",
+ "seed": 20261113,
+ "questions": {
+  "WarmSoil": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.743896484375,
+   "median_change_pct": 26.912511366011117,
+   "majority_accuracy_test": 0.7398195562058034,
+   "ranking": [
+    {
+     "predictor": "margin_mean_c",
+     "threshold": 7.932685948275807,
+     "increase_side": "above",
+     "train_accuracy": 0.9101686629186018,
+     "test_accuracy": 0.9072177517678615
+    },
+    {
+     "predictor": "margin_max_c",
+     "threshold": -8.97561965192132,
+     "increase_side": "above",
+     "train_accuracy": 0.8780249327792715,
+     "test_accuracy": 0.8685686417946842
+    },
+    {
+     "predictor": "in_high_temp_h2_c",
+     "threshold": 38.71730903567812,
+     "increase_side": "above",
+     "train_accuracy": 0.8150818870691763,
+     "test_accuracy": 0.8162643257742014
+    },
+    {
+     "predictor": "window_mean_soil_temp_c",
+     "threshold": 36.53690476190476,
+     "increase_side": "below",
+     "train_accuracy": 0.7648496700073332,
+     "test_accuracy": 0.7488417459156304
+    },
+    {
+     "predictor": "window_days_soil_above_50",
+     "threshold": 7.0,
+     "increase_side": "below",
+     "train_accuracy": 0.754705450989978,
+     "test_accuracy": 0.7464033162643258
+    },
+    {
+     "predictor": "window_et0_mean_mm",
+     "threshold": 8.39857142857143,
+     "increase_side": "below",
+     "train_accuracy": 0.7533610364214128,
+     "test_accuracy": 0.737381126554499
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 26.8,
+     "increase_side": "below",
+     "train_accuracy": 0.7531165974089464,
+     "test_accuracy": 0.7449402584735431
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 53.0,
+     "increase_side": "below",
+     "train_accuracy": 0.7520166218528477,
+     "test_accuracy": 0.7327481102170202
+    }
+   ],
+   "first": {
+    "predictor": "margin_mean_c",
+    "threshold": 7.932685948275807,
+    "increase_side": "above",
+    "train_accuracy": 0.9101686629186018,
+    "test_accuracy": 0.9072177517678615
+   },
+   "share_runs_above": 0.76220703125,
+   "share_increase_above": 0.9280909673286355,
+   "share_increase_below": 0.15349075975359344,
+   "median_change_above_pct": 37.87327599931669,
+   "median_change_below_pct": -27.1879618410887,
+   "informative": true,
+   "second": {
+    "above": null,
+    "below": null
+   },
+   "two_level_test_accuracy": 0.9072177517678615,
+   "level": "hotter__warmer-soil-only__4",
+   "label": "soil +10 C at fixed evaporation"
+  },
+  "WarmAir": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.618408203125,
+   "median_change_pct": 2.9205048140480594,
+   "majority_accuracy_test": 0.6185076810534016,
+   "ranking": [
+    {
+     "predictor": "margin_mean_c",
+     "threshold": 8.62882575146238,
+     "increase_side": "above",
+     "train_accuracy": 0.7625274993889025,
+     "test_accuracy": 0.7637161667885881
+    },
+    {
+     "predictor": "margin_max_c",
+     "threshold": -7.8764983412043605,
+     "increase_side": "above",
+     "train_accuracy": 0.734661451967734,
+     "test_accuracy": 0.7343330894903682
+    },
+    {
+     "predictor": "in_q10",
+     "threshold": 1.5914495206438004,
+     "increase_side": "above",
+     "train_accuracy": 0.7246394524566121,
+     "test_accuracy": 0.7153133382101926
+    },
+    {
+     "predictor": "in_high_temp_h2_c",
+     "threshold": 40.08407357352756,
+     "increase_side": "above",
+     "train_accuracy": 0.7052065509655341,
+     "test_accuracy": 0.7150694952450621
+    },
+    {
+     "predictor": "window_mean_soil_temp_c",
+     "threshold": 32.56815476190476,
+     "increase_side": "below",
+     "train_accuracy": 0.6576631630408213,
+     "test_accuracy": 0.6565471836137527
+    },
+    {
+     "predictor": "window_et0_mean_mm",
+     "threshold": 8.126428571428571,
+     "increase_side": "below",
+     "train_accuracy": 0.6544854558787583,
+     "test_accuracy": 0.6445988783223604
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 47.9,
+     "increase_side": "below",
+     "train_accuracy": 0.6531410413101931,
+     "test_accuracy": 0.6461838575957084
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 21.1,
+     "increase_side": "below",
+     "train_accuracy": 0.647396724517233,
+     "test_accuracy": 0.6445988783223604
+    }
+   ],
+   "first": {
+    "predictor": "margin_mean_c",
+    "threshold": 8.62882575146238,
+    "increase_side": "above",
+    "train_accuracy": 0.7625274993889025,
+    "test_accuracy": 0.7637161667885881
+   },
+   "share_runs_above": 0.73162841796875,
+   "share_increase_above": 0.7607408025360808,
+   "share_increase_below": 0.2303843529679327,
+   "median_change_above_pct": 5.7186370429501405,
+   "median_change_below_pct": -6.548420305316611,
+   "informative": true,
+   "second": {
+    "above": {
+     "predictor": "in_q10",
+     "threshold": 1.4871890487149357,
+     "increase_side": "above",
+     "share_runs_above": 0.8303161758571787,
+     "share_increase_above": 0.8551190595800261,
+     "share_increase_below": 0.29891838741396265
+    },
+    "below": null
+   },
+   "two_level_test_accuracy": 0.8077298219946355,
+   "level": "hotter__warmer-climate__3",
+   "label": "air +4 C with faster drying"
+  },
+  "Shade": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.03668212890625,
+   "median_change_pct": -18.150875116685796,
+   "majority_accuracy_test": 0.9624481833699098,
+   "ranking": [
+    {
+     "predictor": "margin_mean_c",
+     "threshold": -0.09206620008113475,
+     "increase_side": "below",
+     "train_accuracy": 0.9704228794915668,
+     "test_accuracy": 0.964155084125823
+    },
+    {
+     "predictor": "margin_max_c",
+     "threshold": -19.546589623523403,
+     "increase_side": "below",
+     "train_accuracy": 0.9672451723295038,
+     "test_accuracy": 0.9639112411606925
+    },
+    {
+     "predictor": "in_dry_threshold_mpa",
+     "threshold": -99.83737595231074,
+     "increase_side": "below",
+     "train_accuracy": 0.9643119041799071,
+     "test_accuracy": 0.9624481833699098
+    },
+    {
+     "predictor": "in_k_co_s",
+     "threshold": 0.00010005409034823958,
+     "increase_side": "below",
+     "train_accuracy": 0.9643119041799071,
+     "test_accuracy": 0.9623262618873446
+    },
+    {
+     "predictor": "window_mean_soil_temp_c",
+     "threshold": 40.48869047619048,
+     "increase_side": "above",
+     "train_accuracy": 0.9641896846736739,
+     "test_accuracy": 0.9624481833699098
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 56.1,
+     "increase_side": "above",
+     "train_accuracy": 0.9641896846736739,
+     "test_accuracy": 0.9607412826139966
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 29.8,
+     "increase_side": "above",
+     "train_accuracy": 0.9641896846736739,
+     "test_accuracy": 0.9624481833699098
+    },
+    {
+     "predictor": "window_days_soil_above_50",
+     "threshold": 13.0,
+     "increase_side": "above",
+     "train_accuracy": 0.9641896846736739,
+     "test_accuracy": 0.9624481833699098
+    }
+   ],
+   "first": {
+    "predictor": "margin_mean_c",
+    "threshold": -0.09206620008113475,
+    "increase_side": "below",
+    "train_accuracy": 0.9704228794915668,
+    "test_accuracy": 0.964155084125823
+   },
+   "share_runs_above": 0.97357177734375,
+   "share_increase_above": 0.02206758196978246,
+   "share_increase_below": 0.5750577367205543,
+   "median_change_above_pct": -18.43191859669896,
+   "median_change_below_pct": 2.082249845696728,
+   "informative": false,
+   "second": {
+    "above": null,
+    "below": null
+   },
+   "two_level_test_accuracy": 0.964155084125823,
+   "level": "mulch-shade__shade-only__2",
+   "label": "full shade net"
+  },
+  "Panel": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.89361572265625,
+   "median_change_pct": 17.917685219743092,
+   "majority_accuracy_test": 0.889295293830773,
+   "ranking": [
+    {
+     "predictor": "in_rho_ref_cells_g",
+     "threshold": 128024.75545463465,
+     "increase_side": "above",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.889295293830773
+    },
+    {
+     "predictor": "in_deactivation_co_kj_mol",
+     "threshold": 1385.657992393896,
+     "increase_side": "below",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.8891733723482077
+    },
+    {
+     "predictor": "in_drainage_fraction_day",
+     "threshold": 0.30532171264015495,
+     "increase_side": "above",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.8889295293830773
+    },
+    {
+     "predictor": "in_evaporable_water_stage2_mm",
+     "threshold": 9.893499751661874,
+     "increase_side": "below",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.889295293830773
+    },
+    {
+     "predictor": "in_field_capacity_fraction",
+     "threshold": 0.4019518943724341,
+     "increase_side": "above",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.8889295293830773
+    },
+    {
+     "predictor": "in_k_h2_s",
+     "threshold": 0.00010001053966678407,
+     "increase_side": "above",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.889295293830773
+    },
+    {
+     "predictor": "in_q10",
+     "threshold": 2.3992228116840124,
+     "increase_side": "below",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.888807607900512
+    },
+    {
+     "predictor": "in_wet_activation_mpa",
+     "threshold": -0.03005313035100652,
+     "increase_side": "below",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.8886856864179469
+    }
+   ],
+   "first": {
+    "predictor": "in_rho_ref_cells_g",
+    "threshold": 128024.75545463465,
+    "increase_side": "above",
+    "train_accuracy": 0.8980689318015155,
+    "test_accuracy": 0.889295293830773
+   },
+   "share_runs_above": 0.99993896484375,
+   "share_increase_above": 0.8936702679606909,
+   "share_increase_below": 0.0,
+   "median_change_above_pct": 17.91816263545527,
+   "median_change_below_pct": -3.3079488102692887,
+   "informative": false,
+   "second": {
+    "above": null,
+    "below": null
+   },
+   "two_level_test_accuracy": 0.889295293830773,
+   "level": "solar-park__panel-cover__2",
+   "label": "full panel cover"
+  },
+  "Showers": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.271240234375,
+   "median_change_pct": -15.182110743565893,
+   "majority_accuracy_test": 0.7517678614971958,
+   "ranking": [
+    {
+     "predictor": "window_event_mm",
+     "threshold": 14.7,
+     "increase_side": "above",
+     "train_accuracy": 0.8175262771938402,
+     "test_accuracy": 0.8113874664715923
+    },
+    {
+     "predictor": "window_rain_total_mm",
+     "threshold": 26.700000000000003,
+     "increase_side": "above",
+     "train_accuracy": 0.8103153263260816,
+     "test_accuracy": 0.7868812484759815
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 25.4,
+     "increase_side": "above",
+     "train_accuracy": 0.7859936445856759,
+     "test_accuracy": 0.7856620336503292
+    },
+    {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 15.2,
+     "increase_side": "above",
+     "train_accuracy": 0.7798826692740162,
+     "test_accuracy": 0.800536454523287
+    },
+    {
+     "predictor": "window_event_days",
+     "threshold": 3.0,
+     "increase_side": "above",
+     "train_accuracy": 0.7286726961623075,
+     "test_accuracy": 0.7573762496951963
+    },
+    {
+     "predictor": "in_retention_b",
+     "threshold": 2.732894363588972,
+     "increase_side": "below",
+     "train_accuracy": 0.7241505744316793,
+     "test_accuracy": 0.7634723238234576
+    },
+    {
+     "predictor": "in_psi_air_dry_mpa",
+     "threshold": -126.49700961096782,
+     "increase_side": "above",
+     "train_accuracy": 0.7066731850403324,
+     "test_accuracy": 0.7512801755669349
+    },
+    {
+     "predictor": "in_evaporable_water_stage2_mm",
+     "threshold": 9.676160285648617,
+     "increase_side": "above",
+     "train_accuracy": 0.7066731850403324,
+     "test_accuracy": 0.7511582540843696
+    }
+   ],
+   "first": {
+    "predictor": "window_event_mm",
+    "threshold": 14.7,
+    "increase_side": "above",
+    "train_accuracy": 0.8175262771938402,
+    "test_accuracy": 0.8113874664715923
+   },
+   "share_runs_above": 0.1353759765625,
+   "share_increase_above": 0.8165013525698828,
+   "share_increase_below": 0.18586757023859946,
+   "median_change_above_pct": 46.583091462374526,
+   "median_change_below_pct": -19.347094494491344,
+   "informative": true,
+   "second": {
+    "above": {
+     "predictor": "window_rain_total_mm",
+     "threshold": 26.6,
+     "increase_side": "above",
+     "share_runs_above": 0.7060414788097386,
+     "share_increase_above": 0.9782886334610472,
+     "share_increase_below": 0.4279141104294479
+    },
+    "below": {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 31.8,
+     "increase_side": "above",
+     "share_runs_above": 0.04122546943385571,
+     "share_increase_above": 0.8955479452054794,
+     "share_increase_below": 0.15535267265498454
+    }
+   },
+   "two_level_test_accuracy": 0.8441843452816387,
+   "level": "rain-pattern__rain-schedule__2",
+   "label": "four showers against one event"
+  },
+  "Drizzle": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.21966552734375,
+   "median_change_pct": -24.294585756813177,
+   "majority_accuracy_test": 0.8049256278956352,
+   "ranking": [
+    {
+     "predictor": "window_event_mm",
+     "threshold": 14.7,
+     "increase_side": "above",
+     "train_accuracy": 0.8545587875824981,
+     "test_accuracy": 0.8530846135089003
+    },
+    {
+     "predictor": "window_rain_total_mm",
+     "threshold": 34.599999999999994,
+     "increase_side": "above",
+     "train_accuracy": 0.8425812759716451,
+     "test_accuracy": 0.8208973421116801
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 25.4,
+     "increase_side": "above",
+     "train_accuracy": 0.8259594231239306,
+     "test_accuracy": 0.8319921970251158
+    },
+    {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 31.8,
+     "increase_side": "above",
+     "train_accuracy": 0.824370569542899,
+     "test_accuracy": 0.8593026091197269
+    },
+    {
+     "predictor": "window_event_days",
+     "threshold": 3.0,
+     "increase_side": "above",
+     "train_accuracy": 0.7730383769249572,
+     "test_accuracy": 0.7998049256278956
+    },
+    {
+     "predictor": "in_retention_b",
+     "threshold": 2.622781715053324,
+     "increase_side": "below",
+     "train_accuracy": 0.765338548032266,
+     "test_accuracy": 0.811753230919288
+    },
+    {
+     "predictor": "in_psi_air_dry_mpa",
+     "threshold": -126.49700961096782,
+     "increase_side": "above",
+     "train_accuracy": 0.7561720850647763,
+     "test_accuracy": 0.8041940990002439
+    },
+    {
+     "predictor": "in_d_co_m2_s",
+     "threshold": 1.6879058215662253e-05,
+     "increase_side": "below",
+     "train_accuracy": 0.75592764605231,
+     "test_accuracy": 0.80480370641307
+    }
+   ],
+   "first": {
+    "predictor": "window_event_mm",
+    "threshold": 14.7,
+    "increase_side": "above",
+    "train_accuracy": 0.8545587875824981,
+    "test_accuracy": 0.8530846135089003
+   },
+   "share_runs_above": 0.1353759765625,
+   "share_increase_above": 0.7714156898106402,
+   "share_increase_below": 0.13327686008753353,
+   "median_change_above_pct": 47.04779222512482,
+   "median_change_below_pct": -29.375983911860462,
+   "informative": true,
+   "second": {
+    "above": {
+     "predictor": "window_rain_total_mm",
+     "threshold": 26.6,
+     "increase_side": "above",
+     "share_runs_above": 0.7060414788097386,
+     "share_increase_above": 0.9259259259259259,
+     "share_increase_below": 0.4003067484662577
+    },
+    "below": {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 31.8,
+     "increase_side": "above",
+     "share_runs_above": 0.04122546943385571,
+     "share_increase_above": 0.8595890410958904,
+     "share_increase_below": 0.10204682668237373
+    }
+   },
+   "two_level_test_accuracy": 0.8844184345281638,
+   "level": "rain-pattern__rain-schedule__3",
+   "label": "daily drizzle against one event"
+  },
+  "Seed": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.87060546875,
+   "median_change_pct": 3.703830940726623,
+   "majority_accuracy_test": 0.8860034138015118,
+   "ranking": [
+    {
+     "predictor": "window_rain_total_mm",
+     "threshold": 36.0,
+     "increase_side": "below",
+     "train_accuracy": 0.9188462478611586,
+     "test_accuracy": 0.897829797610339
+    },
+    {
+     "predictor": "window_event_mm",
+     "threshold": 18.8,
+     "increase_side": "below",
+     "train_accuracy": 0.8992911268638475,
+     "test_accuracy": 0.8923433308949037
+    },
+    {
+     "predictor": "window_event_days",
+     "threshold": 4.0,
+     "increase_side": "below",
+     "train_accuracy": 0.8799804448790027,
+     "test_accuracy": 0.8956352109241649
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 25.4,
+     "increase_side": "below",
+     "train_accuracy": 0.8692251283304816,
+     "test_accuracy": 0.8799073396732504
+    },
+    {
+     "predictor": "const_cloud_seeding_rain_increase_frac",
+     "threshold": 0.006618587306430232,
+     "increase_side": "above",
+     "train_accuracy": 0.8579809337570277,
+     "test_accuracy": 0.889295293830773
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 56.0,
+     "increase_side": "below",
+     "train_accuracy": 0.8556587631385969,
+     "test_accuracy": 0.8835649841502072
+    },
+    {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 93.1,
+     "increase_side": "below",
+     "train_accuracy": 0.8554143241261305,
+     "test_accuracy": 0.878078517434772
+    },
+    {
+     "predictor": "in_deactivation_h2_kj_mol",
+     "threshold": 175.2364364862442,
+     "increase_side": "above",
+     "train_accuracy": 0.8554143241261305,
+     "test_accuracy": 0.8856376493538162
+    }
+   ],
+   "first": {
+    "predictor": "window_rain_total_mm",
+    "threshold": 36.0,
+    "increase_side": "below",
+    "train_accuracy": 0.9188462478611586,
+    "test_accuracy": 0.897829797610339
+   },
+   "share_runs_above": 0.1357421875,
+   "share_increase_above": 0.36106115107913667,
+   "share_increase_below": 0.950635593220339,
+   "median_change_above_pct": -2.9292347171807766e-06,
+   "median_change_below_pct": 4.481157803169658,
+   "informative": true,
+   "second": {
+    "above": {
+     "predictor": "window_event_mm",
+     "threshold": 79.7,
+     "increase_side": "above",
+     "share_runs_above": 0.05935251798561151,
+     "share_increase_above": 1.0,
+     "share_increase_below": 0.3207456978967495
+    },
+    "below": null
+   },
+   "two_level_test_accuracy": 0.903194342843209,
+   "level": "cloud-seeding__seeding-intensity__2",
+   "label": "cloud seeding, central efficacy"
+  },
+  "Compact": {
+   "n": 16378,
+   "windows": 754,
+   "share_increase": 0.7884357064354622,
+   "median_change_pct": 31.162746476085083,
+   "majority_accuracy_test": 0.8008779417144251,
+   "ranking": [
+    {
+     "predictor": "window_rain_total_mm",
+     "threshold": 26.7,
+     "increase_side": "below",
+     "train_accuracy": 0.8648648648648649,
+     "test_accuracy": 0.8605048164857945
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 24.9,
+     "increase_side": "below",
+     "train_accuracy": 0.8471322000733765,
+     "test_accuracy": 0.8397756371174248
+    },
+    {
+     "predictor": "window_event_mm",
+     "threshold": 15.7,
+     "increase_side": "below",
+     "train_accuracy": 0.8459092576739635,
+     "test_accuracy": 0.8418485550542617
+    },
+    {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 31.700000000000003,
+     "increase_side": "below",
+     "train_accuracy": 0.8258530023235906,
+     "test_accuracy": 0.8336788196561395
+    },
+    {
+     "predictor": "window_event_days",
+     "threshold": 3.0,
+     "increase_side": "below",
+     "train_accuracy": 0.8060413354531002,
+     "test_accuracy": 0.8313620290208511
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 55.7,
+     "increase_side": "below",
+     "train_accuracy": 0.7820716644246056,
+     "test_accuracy": 0.8031947323497135
+    },
+    {
+     "predictor": "in_dry_threshold_mpa",
+     "threshold": -71.0239210497047,
+     "increase_side": "below",
+     "train_accuracy": 0.7769353063470711,
+     "test_accuracy": 0.7999024509206194
+    },
+    {
+     "predictor": "in_retention_b",
+     "threshold": 2.1974697001670247,
+     "increase_side": "above",
+     "train_accuracy": 0.7768130121071297,
+     "test_accuracy": 0.8012437507621022
+    }
+   ],
+   "first": {
+    "predictor": "window_rain_total_mm",
+    "threshold": 26.7,
+    "increase_side": "below",
+    "train_accuracy": 0.8648648648648649,
+    "test_accuracy": 0.8605048164857945
+   },
+   "share_runs_above": 0.18329466357308585,
+   "share_increase_above": 0.2974683544303797,
+   "share_increase_below": 0.8986244019138756,
+   "median_change_above_pct": -8.436123155018418,
+   "median_change_below_pct": 43.450827163609766,
+   "informative": true,
+   "second": {
+    "above": {
+     "predictor": "const_offroad_bd_max_increase_g_cm3",
+     "threshold": 0.2672712549408703,
+     "increase_side": "above",
+     "share_runs_above": 0.28281145902731514,
+     "share_increase_above": 0.6065959952885748,
+     "share_increase_below": 0.1755689735253135
+    },
+    "below": null
+   },
+   "two_level_test_accuracy": 0.8724545787099134,
+   "level": "compaction__offroad-passes__3",
+   "label": "50 vehicle passes"
+  },
+  "Biochar": {
+   "n": 16384,
+   "windows": 754,
+   "share_increase": 0.27313232421875,
+   "median_change_pct": -4.861921795581395,
+   "majority_accuracy_test": 0.7409168495488905,
+   "ranking": [
+    {
+     "predictor": "window_rain_total_mm",
+     "threshold": 18.6,
+     "increase_side": "above",
+     "train_accuracy": 0.8980689318015155,
+     "test_accuracy": 0.8771031455742502
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 24.2,
+     "increase_side": "above",
+     "train_accuracy": 0.8673918357369836,
+     "test_accuracy": 0.855035357229944
+    },
+    {
+     "predictor": "window_event_mm",
+     "threshold": 14.7,
+     "increase_side": "above",
+     "train_accuracy": 0.8556587631385969,
+     "test_accuracy": 0.8288222384784198
+    },
+    {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 20.3,
+     "increase_side": "above",
+     "train_accuracy": 0.7969934001466634,
+     "test_accuracy": 0.8087051938551573
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 48.7,
+     "increase_side": "above",
+     "train_accuracy": 0.7846492300171107,
+     "test_accuracy": 0.7974884174591563
+    },
+    {
+     "predictor": "window_days_soil_above_50",
+     "threshold": 0.0,
+     "increase_side": "above",
+     "train_accuracy": 0.769127352725495,
+     "test_accuracy": 0.7970007315288954
+    },
+    {
+     "predictor": "window_event_days",
+     "threshold": 2.0,
+     "increase_side": "above",
+     "train_accuracy": 0.7672940601319971,
+     "test_accuracy": 0.7617654230675445
+    },
+    {
+     "predictor": "window_mean_soil_temp_c",
+     "threshold": 31.904761904761905,
+     "increase_side": "above",
+     "train_accuracy": 0.759716450745539,
+     "test_accuracy": 0.7276274079492807
+    }
+   ],
+   "first": {
+    "predictor": "window_rain_total_mm",
+    "threshold": 18.6,
+    "increase_side": "above",
+    "train_accuracy": 0.8980689318015155,
+    "test_accuracy": 0.8771031455742502
+   },
+   "share_runs_above": 0.25335693359375,
+   "share_increase_above": 0.8171524933750903,
+   "share_increase_below": 0.08853102264366876,
+   "median_change_above_pct": 4.917096112365674,
+   "median_change_below_pct": -6.902020505872225,
+   "informative": true,
+   "second": {
+    "above": {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 17.1,
+     "increase_side": "above",
+     "share_runs_above": 0.8489520597446398,
+     "share_increase_above": 0.9327468785471056,
+     "share_increase_below": 0.1674641148325359
+    },
+    "below": {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 31.700000000000003,
+     "increase_side": "above",
+     "share_runs_above": 0.031880977683315624,
+     "share_increase_above": 0.8923076923076924,
+     "share_increase_below": 0.062061977539474796
+    }
+   },
+   "two_level_test_accuracy": 0.9296513045598634,
+   "level": "biochar__biochar-dose__3",
+   "label": "biochar 5 % w/w"
+  }
+ },
+ "maintenance": {
+  "WarmSoil": {
+   "maintenance_q10_min": 2.4677305894219947,
+   "maintenance_q10_max": 4.220575543237949,
+   "uptake_q10_min": 1.3000214121304452,
+   "uptake_q10_max": 2.399974549468607,
+   "ea_min_kj_mol": 69.00215759966522,
+   "ea_max_kj_mol": 109.99807081837207,
+   "share_maintenance_more_sensitive": 1.0,
+   "share_nstar_decrease": 1.0,
+   "share_nstar_decrease_where_uptake_more_sensitive": null
+  },
+  "WarmAir": {
+   "maintenance_q10_min": 2.4677305894219947,
+   "maintenance_q10_max": 4.220575543237949,
+   "uptake_q10_min": 1.3000214121304452,
+   "uptake_q10_max": 2.399974549468607,
+   "ea_min_kj_mol": 69.00215759966522,
+   "ea_max_kj_mol": 109.99807081837207,
+   "share_maintenance_more_sensitive": 1.0,
+   "share_nstar_decrease": 1.0,
+   "share_nstar_decrease_where_uptake_more_sensitive": null
+  }
+ }
+}

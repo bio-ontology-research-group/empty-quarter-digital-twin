@@ -1,7 +1,7 @@
 """Biomass from extract DNA and its comparison with the supportable population N*.
 
 Inputs: data/external/biomass/sample_dna.tsv (build_inputs.py), data/v03/sample_evidence.tsv (read-level
-genome equivalents, GE, of each marker per genome) and reviews/v09/energy.json (N* of the primary analysis).
+genome equivalents, GE, of each marker per genome) and reviews/v09/weather.json (N* of the real-weather designs: event windows, dry windows, site-years).
 Outputs: data/external/biomass/sample_density.tsv and data/external/biomass/biomass_results.json.
 
 Genome copies per gram of soil = c * V / m / (L * w): extract concentration c (ng/uL), elution volume
@@ -159,11 +159,13 @@ def main():
     res["scaling"] = {m: {"ge_on_biomass": slope_within(rows, m, rng, False), "copies_on_biomass": slope_within(rows, m, rng, True)}
                       for m in MARKERS}
     # comparison with N* of the primary analysis (median and 5-95 % range across runs)
-    en = json.loads((ROOT / "reviews/v09/energy.json").read_text())["budget"]
+    wx = json.loads((ROOT / "reviews/v09/weather.json").read_text())
+    en = {"after_rain": wx["budget"]["event_windows"]["all"], "no_rain": wx["budget"]["dry_windows"]["all"],
+          "annual": wx["annual"]["baseline"]}
     comp = {}
-    for scen, key in (("after_rain", "baseline_single_event"), ("no_rain", "dry_floor_no_rain")):
+    for scen in ("after_rain", "no_rain", "annual"):
         for tier in ("culture", "basal"):
-            n = en[key]["joint"][f"nstar_{tier}_cells_g"]
+            n = en[scen][f"nstar_{tier}_cells_g"]
             for c in ("Surface", "Deep", "PlantRoot"):
                 x = [r for r in pos if r["compartment"] == c and r["ge"] is not None]
                 tot = [r["genomes_g"] for r in x]

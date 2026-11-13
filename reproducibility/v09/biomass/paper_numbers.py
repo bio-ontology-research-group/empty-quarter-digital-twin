@@ -1,7 +1,7 @@
 """Macros for the biomass and thermal-prior results: paper/tables/v09_biomass_numbers.tex.
 
 Reads data/external/biomass/biomass_results.json (analysis.py) and data/external/thermal_prior/thermal_prior.json
-(thermal_prior.py). Run analysis.py first, so that the comparison with N* uses the current reviews/v09/energy.json.
+(thermal_prior.py). Run analysis.py first, so that the comparison with N* uses the current reviews/v09/weather.json.
 Run: python3 -I reproducibility/v09/biomass/paper_numbers.py
 """
 import json
@@ -55,7 +55,7 @@ for m, n in (("hydB_1l", "OneL"), ("hydB_1h", "OneH"), ("hydB_2a", "TwoA"), ("co
     s = B["scaling"][m]["copies_on_biomass"]
     M[f"BioExp{n}"] = f(s["slope"]); M[f"BioExp{n}Low"] = f(s["low"]); M[f"BioExp{n}High"] = f(s["high"])
 M["BioExpN"] = str(B["scaling"]["hydB_1l"]["copies_on_biomass"]["n"])
-for scen, st in (("after_rain", "Rain"), ("no_rain", "Dry")):
+for scen, st in (("after_rain", "Rain"), ("no_rain", "Dry"), ("annual", "Year")):
     for tier, tt in (("culture", "Culture"), ("basal", "Basal")):
         for cc, ct in (("Surface", "Surface"), ("Deep", "Bulk"), ("PlantRoot", "Root")):
             v = B["nstar_comparison"][f"{scen}/{tier}/{cc}"]
