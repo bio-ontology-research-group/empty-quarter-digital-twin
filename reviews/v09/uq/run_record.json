@@ -1,11 +1,11 @@
 {
- "evaluations": 8078592,
- "tasks": 8221,
+ "evaluations": 8334336,
+ "tasks": 8514,
  "chunk_rows": 1000,
  "designs": {
   "process": {
    "n": 512,
-   "meaning": "v0.8 reference scenario; process parameters (19: incl. a0, W_c, T_h and dH_d per gas) and chain constants sampled"
+   "meaning": "v0.8 reference scenario; process parameters (19: incl. a0, W_c, T_h and dH_d per gas; T_h from the derived prior) and chain constants sampled"
   },
   "joint12": {
    "n": 512,
@@ -30,29 +30,25 @@
   "purpose": "inspect the effect of the scenario layer before the full sweep"
  },
  "full_run": {
-  "start": "2026-11-12T16:34+03:00",
-  "end": "2026-11-12T18:12+03:00",
-  "raw_storage": "unimatrix01:~/eq-biodt-v09/sweeps/full_d10/raw (/home, local ext4), not in git",
+  "start": "2026-11-13T14:21+03:00",
+  "end": "2026-11-13T16:55+03:00",
+  "raw_storage": "unimatrix01:~/eq-biodt-v09/sweeps/saltelli_wx/raw (/home, local ext4), not in git",
   "unimatrix": {
    "jobs": [
-    17593
+    18534
    ],
-   "tasks_completed": 8221,
-   "script": "~/eq-biodt-v09/uq_um_par_d9.sbatch (tree twin-d9, 9 tasks per element, %85)",
-   "nodes": "node002-node008 (AMD Ryzen Threadripper PRO 5965WX, 48 threads, 251 GB)",
-   "access": "submitted through ws-ts (laptop network to unimatrix was down)"
+   "tasks_completed": 8514,
+   "script": "reproducibility/v09/slurm/wx_array_unimatrix.sbatch with SWEEP_SCRIPT=reproducibility/v09/uq.py (tree twin-wx, 9 tasks per element, 50 to 64 elements at a time)",
+   "nodes": "node002-node005, node007, node008 and the head node (partition debug)"
   },
-  "ibex": {
-   "jobs": [],
-   "note": "not used (IBEX unreachable from the laptop at submission time)"
-  },
+  "priors": "T_h triangular from data/external/thermal_prior, cell density from data/external/biomass; daily temperatures; temperature domain 0 to 70 C",
   "resumable": "each task writes <design>__<slug>__<series>__<level>__<chunk>.json; finished tasks are skipped"
  },
  "gather": {
-  "job": 16437,
-  "node": "unimatrix node008, 16 cores",
-  "seconds": 567,
-  "command": "regen_um.sbatch with SKIP_CHAIN=1, RAW=~/eq-biodt-v09/sweeps/full_d8/raw (reproduce.py, web bundle, verifier, number changes, memo; 9 min 27 s)"
+  "job": 19762,
+  "node": "unimatrix, 16 cores",
+  "seconds": 2290,
+  "command": "reproducibility/v09/slurm/regen_unimatrix.sbatch with RAW, RAW_WEATHER, RUNS, OTHER, OTHER_WEATHER (reproduce.py, checks, verifier, number changes, memos)"
  },
  "reasoner": {
   "job": 12268,
@@ -70,13 +66,14 @@
   "unimatrix_job": 14069,
   "result": "256 passed in 36 min (separate tree twin-test)",
   "ibex_job": 55482118,
-  "ibex_result": "249 passed, 5 failed on an earlier tree; the five tests were updated to the v0.9 semantics afterwards"
+  "ibex_result": "249 passed, 5 failed on an earlier tree; the five tests were updated to the v0.9 semantics afterwards",
+  "weather_design": "308 passed, 1 failed on ws (tree without git history: tests/test_web_bundle.py::test_manifest_digests needs the commit id); 49 of them are new (priors, hourly temperature, weather library and designs, generated outputs)"
  },
  "convergence": {
   "design": "joint",
   "levels_checked": 111,
-  "levels_flagged": 25,
-  "outputs_flagged": 34,
+  "levels_flagged": 24,
+  "outputs_flagged": 31,
   "rule": "5-95 % endpoints move > 5 % of the interval width between N/2 and N (headline outputs)"
  },
  "superseded_run_wc0": {
@@ -109,11 +106,10 @@
   "purpose": "effect of two-stage evaporation before the full sweep"
  },
  "cross_machine": {
-  "tasks": 3,
-  "values": 30000,
-  "max_relative_difference": 1.689354751479282e-15,
-  "machines": "ws (Intel Xeon E5-2680 v4) vs unimatrix nodes (AMD Threadripper PRO 5965WX)",
-  "note": "tasks 88, 2000 and 6000 of sweeps/full_d10/tasks.json recomputed on ws and compared value by value, energy outputs included (run sequentially; a parallel attempt hit a MemoryError on the shared workstation)"
+  "tasks": 16,
+  "values": 190457,
+  "max_relative_difference": 7.733165283158276e-14,
+  "machines": "ws (Intel Xeon E5-2680 v4) against unimatrix (AMD Threadripper PRO 5965WX)"
  },
  "joint_wc0_rerun": {
   "purpose": "four-shower level of rain-pattern in the W_c = 0 joint design on the primary schedule",
@@ -177,8 +173,8 @@
  "energy_convergence": {
   "design": "joint",
   "levels_checked": 111,
-  "levels_flagged": 66,
-  "outputs_flagged": 116,
+  "levels_flagged": 64,
+  "outputs_flagged": 123,
   "outputs": [
    "power_change_pct",
    "nstar_change_pct",
@@ -187,22 +183,22 @@
    "coverage_basal"
   ],
   "flagged": [
+   "adding-microbes|51PRr3-gate|0|coverage_basal",
    "adding-microbes|51PRr3-gate|1|coverage_basal",
    "adding-microbes|51PRr3-gate|2|coverage_basal",
    "adding-microbes|51PRr3-proportional|1|nstar_culture_cells_g",
    "adding-microbes|51PRr3-proportional|1|nstar_basal_cells_g",
+   "adding-microbes|51PRr3-proportional|1|coverage_basal",
    "adding-microbes|V53PRr2-gate|1|nstar_culture_cells_g",
    "adding-microbes|V53PRr2-gate|1|nstar_basal_cells_g",
-   "adding-microbes|V53PRr2-proportional|1|coverage_basal",
    "adding-microbes|V53PRr2-proportional|2|coverage_basal",
    "adding-microbes|51PRr3-control-gate|1|nstar_culture_cells_g",
    "adding-microbes|51PRr3-control-gate|1|nstar_basal_cells_g",
-   "adding-microbes|51PRr3-control-gate|2|coverage_basal",
-   "adding-microbes|51PRr3-control-proportional|1|nstar_culture_cells_g",
-   "adding-microbes|51PRr3-control-proportional|1|nstar_basal_cells_g",
+   "adding-microbes|51PRr3-control-gate|1|coverage_basal",
    "adding-microbes|51PRr3-control-proportional|2|nstar_culture_cells_g",
    "adding-microbes|51PRr3-control-proportional|2|nstar_basal_cells_g",
    "adding-microbes|51PRr3-control-proportional|2|coverage_basal",
+   "air-hydrogen|h2-multiplier|0|coverage_basal",
    "air-hydrogen|h2-multiplier|1|nstar_culture_cells_g",
    "air-hydrogen|h2-multiplier|1|nstar_basal_cells_g",
    "air-hydrogen|h2-multiplier|1|coverage_basal",
@@ -212,74 +208,81 @@
    "alfalfa-bacterium|A_fao_fixed_leaching|2|nstar_basal_cells_g",
    "alfalfa-bacterium|A_fao_fixed_leaching|2|coverage_basal",
    "alfalfa-bacterium|A_fao_fixed_leaching|3|coverage_basal",
-   "alfalfa-bacterium|A_fao_fixed_leaching|4|coverage_basal",
    "alfalfa-bacterium|A_fao_fixed_leaching|5|coverage_basal",
    "alfalfa-bacterium|A_fao_fixed_leaching|6|coverage_basal",
    "alfalfa-bacterium|B_twin_physics|0|power_change_pct",
    "alfalfa-bacterium|B_twin_physics|0|nstar_change_pct",
    "alfalfa-bacterium|B_twin_physics|0|nstar_culture_cells_g",
    "alfalfa-bacterium|B_twin_physics|0|nstar_basal_cells_g",
+   "alfalfa-bacterium|B_twin_physics|0|coverage_basal",
    "alfalfa-bacterium|B_twin_physics|1|coverage_basal",
    "alfalfa-bacterium|B_twin_physics|2|coverage_basal",
    "alfalfa-bacterium|B_twin_physics|3|coverage_basal",
    "alfalfa-bacterium|C_fitted_fresh|0|coverage_basal",
    "alfalfa-bacterium|C_fitted_fresh|1|coverage_basal",
    "alfalfa-bacterium|C_fitted_fresh|2|coverage_basal",
-   "alfalfa-bacterium|C_fitted_fresh|5|coverage_basal",
    "alfalfa-bacterium|C_fitted_dry|0|coverage_basal",
-   "alfalfa-bacterium|C_fitted_dry|4|coverage_basal",
    "alfalfa-bacterium|C_fitted_dry|5|coverage_basal",
+   "alfalfa-bacterium|C_fitted_dry|6|coverage_basal",
    "biochar|biochar-dose|2|coverage_basal",
    "biochar|biochar-dose|3|nstar_culture_cells_g",
    "biochar|biochar-dose|3|nstar_basal_cells_g",
-   "carbon-fixation|baseline-12mm|0|nstar_culture_cells_g",
-   "carbon-fixation|baseline-12mm|0|nstar_basal_cells_g",
-   "carbon-fixation|baseline-12mm|1|coverage_basal",
+   "carbon-fixation|baseline-12mm|0|coverage_basal",
    "cloud-seeding|seeding-intensity|0|coverage_basal",
    "cloud-seeding|seeding-intensity|2|nstar_culture_cells_g",
    "cloud-seeding|seeding-intensity|2|nstar_basal_cells_g",
    "cloud-seeding|seeding-intensity|2|coverage_basal",
    "compaction|offroad-passes|0|nstar_culture_cells_g",
    "compaction|offroad-passes|0|nstar_basal_cells_g",
-   "compaction|offroad-passes|2|nstar_culture_cells_g",
-   "compaction|offroad-passes|2|nstar_basal_cells_g",
+   "compaction|offroad-passes|0|coverage_basal",
+   "compaction|offroad-passes|1|coverage_basal",
+   "compaction|offroad-passes|2|coverage_basal",
    "compaction|direct-porosity-v06|0|coverage_basal",
+   "drip-or-flood|irrigation-interval|0|coverage_basal",
+   "drip-or-flood|irrigation-interval|1|coverage_basal",
    "hotter|warmer-soil-only|0|coverage_basal",
-   "hotter|warmer-soil-only|2|nstar_change_pct",
+   "hotter|warmer-soil-only|1|power_change_pct",
+   "hotter|warmer-soil-only|1|nstar_change_pct",
+   "hotter|warmer-soil-only|1|nstar_culture_cells_g",
+   "hotter|warmer-soil-only|1|nstar_basal_cells_g",
+   "hotter|warmer-soil-only|1|coverage_basal",
+   "hotter|warmer-soil-only|3|nstar_culture_cells_g",
+   "hotter|warmer-soil-only|3|nstar_basal_cells_g",
    "hotter|warmer-soil-only|3|coverage_basal",
    "hotter|warmer-soil-only|4|nstar_culture_cells_g",
    "hotter|warmer-soil-only|4|nstar_basal_cells_g",
-   "hotter|warmer-soil-only|4|coverage_basal",
-   "hotter|warmer-climate|1|power_change_pct",
-   "hotter|warmer-climate|1|coverage_basal",
    "hotter|warmer-climate|3|nstar_culture_cells_g",
    "hotter|warmer-climate|3|nstar_basal_cells_g",
+   "hotter|warmer-climate|3|coverage_basal",
+   "missing-co-genes|co-gate-samples|0|coverage_basal",
    "missing-co-genes|co-gate-samples|3|nstar_culture_cells_g",
    "missing-co-genes|co-gate-samples|3|nstar_basal_cells_g",
    "missing-co-genes|co-gate-samples|3|coverage_basal",
-   "missing-co-genes|co-gate-samples|5|coverage_basal",
    "missing-co-genes|co-gate-samples|6|coverage_basal",
    "mulch-shade|mulch-only|0|nstar_culture_cells_g",
    "mulch-shade|mulch-only|0|nstar_basal_cells_g",
    "mulch-shade|mulch-only|0|coverage_basal",
-   "mulch-shade|mulch-only|1|coverage_basal",
+   "mulch-shade|mulch-only|2|coverage_basal",
    "mulch-shade|shade-only|0|coverage_basal",
-   "mulch-shade|shade-only|1|power_change_pct",
    "mulch-shade|shade-only|1|nstar_change_pct",
    "mulch-shade|shade-only|1|coverage_basal",
-   "mulch-shade|shade-only|2|coverage_basal",
+   "mulch-shade|mulch-and-shade|0|coverage_basal",
+   "mulch-shade|mulch-and-shade|1|power_change_pct",
+   "mulch-shade|mulch-and-shade|1|nstar_change_pct",
    "mulch-shade|mulch-and-shade|1|nstar_culture_cells_g",
    "mulch-shade|mulch-and-shade|1|nstar_basal_cells_g",
    "mulch-shade|mulch-and-shade|1|coverage_basal",
+   "mulch-shade|mulch-and-shade|2|power_change_pct",
    "mulch-shade|mulch-and-shade|2|nstar_culture_cells_g",
    "mulch-shade|mulch-and-shade|2|nstar_basal_cells_g",
-   "mulch-shade|mulch-and-shade|2|coverage_basal",
    "rain-pattern|rain-schedule|0|nstar_culture_cells_g",
    "rain-pattern|rain-schedule|0|nstar_basal_cells_g",
    "rain-pattern|rain-schedule|0|coverage_basal",
+   "rain-pattern|rain-schedule|1|coverage_basal",
    "rain-pattern|rain-schedule|2|coverage_basal",
-   "rain-pattern|rain-schedule|3|nstar_culture_cells_g",
-   "rain-pattern|rain-schedule|3|nstar_basal_cells_g",
+   "salty-water|salty-rain-once|0|nstar_culture_cells_g",
+   "salty-water|salty-rain-once|0|nstar_basal_cells_g",
+   "salty-water|salty-rain-once|0|coverage_basal",
    "salty-water|salty-rain-once|1|nstar_culture_cells_g",
    "salty-water|salty-rain-once|1|nstar_basal_cells_g",
    "salty-water|salty-rain-once|1|coverage_basal",
@@ -292,6 +295,7 @@
    "salty-water|salty-rain-once|4|coverage_basal",
    "salty-water|daily-irrigation|0|nstar_culture_cells_g",
    "salty-water|daily-irrigation|0|nstar_basal_cells_g",
+   "salty-water|daily-irrigation|0|coverage_basal",
    "salty-water|daily-irrigation|1|power_change_pct",
    "salty-water|daily-irrigation|1|nstar_change_pct",
    "salty-water|daily-irrigation|1|nstar_culture_cells_g",
@@ -301,9 +305,128 @@
    "salty-water|daily-irrigation|2|nstar_culture_cells_g",
    "salty-water|daily-irrigation|2|nstar_basal_cells_g",
    "salty-water|daily-irrigation|2|coverage_basal",
-   "solar-park|panel-cover|0|coverage_basal",
    "solar-park|panel-cover|1|coverage_basal"
   ],
   "rule": "5-95 % endpoints move > 5 % of the interval width between N/2 and N (energy outputs)"
+ },
+ "weather_convergence": {
+  "rule": "median, 5 % and 95 % quantile of the first N/2 draws against all N draws; flagged when the shift exceeds 5 % of the 5-95 % width of all draws (integer-valued outputs excluded)",
+  "weather": {
+   "n": [
+    16384,
+    32768
+   ],
+   "levels": 111,
+   "outputs_checked": 1311,
+   "median_flagged": [],
+   "outer_flagged": [
+    "alfalfa-bacterium|B_twin_physics|2|co_uptake_change_pct",
+    "alfalfa-bacterium|B_twin_physics|2|h2_uptake_change_pct",
+    "alfalfa-bacterium|B_twin_physics|2|nstar_change_pct",
+    "alfalfa-bacterium|B_twin_physics|2|power_change_pct",
+    "alfalfa-bacterium|B_twin_physics|2|power_co_change_pct",
+    "alfalfa-bacterium|B_twin_physics|2|power_h2_change_pct",
+    "alfalfa-bacterium|B_twin_physics|3|co_uptake_change_pct",
+    "alfalfa-bacterium|B_twin_physics|3|h2_uptake_change_pct",
+    "alfalfa-bacterium|B_twin_physics|3|nstar_change_pct",
+    "alfalfa-bacterium|B_twin_physics|3|power_change_pct",
+    "alfalfa-bacterium|B_twin_physics|3|power_co_change_pct",
+    "alfalfa-bacterium|B_twin_physics|3|power_h2_change_pct",
+    "salty-water|salty-rain-once|4|h2_uptake_contrast_umol_m2",
+    "salty-water|salty-rain-once|4|nstar_culture_cells_g",
+    "salty-water|salty-rain-once|4|nstar_basal_cells_g",
+    "salty-water|daily-irrigation|2|h2_uptake_change_pct",
+    "salty-water|daily-irrigation|2|power_h2_change_pct"
+   ],
+   "levels_median_flagged": 0,
+   "levels_outer_flagged": 4
+  },
+  "weather_daily": {
+   "n": [
+    16384
+   ],
+   "levels": 9,
+   "outputs_checked": 108,
+   "median_flagged": [],
+   "outer_flagged": [],
+   "levels_median_flagged": 0,
+   "levels_outer_flagged": 0
+  },
+  "weather_dry": {
+   "n": [
+    16384
+   ],
+   "levels": 1,
+   "outputs_checked": 10,
+   "median_flagged": [],
+   "outer_flagged": [],
+   "levels_median_flagged": 0,
+   "levels_outer_flagged": 0
+  },
+  "annual": {
+   "n": [
+    2048
+   ],
+   "outputs_checked": 76,
+   "median_flagged": [],
+   "outer_flagged": []
+  }
+ },
+ "weather_cross_machine": {
+  "tasks": 14,
+  "values": 467795,
+  "max_relative_difference": 1.6005442542065672e-13,
+  "machines": "ws (Intel Xeon E5-2680 v4) against unimatrix (AMD Threadripper PRO 5965WX)"
+ },
+ "previous_full_run": {
+  "start": "2026-11-12T16:34+03:00",
+  "end": "2026-11-12T18:12+03:00",
+  "raw_storage": "unimatrix01:~/eq-biodt-v09/sweeps/full_d10/raw (/home, local ext4), not in git",
+  "unimatrix": {
+   "jobs": [
+    17593
+   ],
+   "tasks_completed": 8221,
+   "script": "~/eq-biodt-v09/uq_um_par_d9.sbatch (tree twin-d9, 9 tasks per element, %85)",
+   "nodes": "node002-node008 (AMD Ryzen Threadripper PRO 5965WX, 48 threads, 251 GB)",
+   "access": "submitted through ws-ts (laptop network to unimatrix was down)"
+  },
+  "ibex": {
+   "jobs": [],
+   "note": "not used (IBEX unreachable from the laptop at submission time)"
+  },
+  "resumable": "each task writes <design>__<slug>__<series>__<level>__<chunk>.json; finished tasks are skipped"
+ },
+ "weather_run": {
+  "commit": "sweeps at 0afeba9 (rain-pattern levels and all later draws at c9480e6); regeneration at 10c95a7",
+  "cluster": "unimatrix, partition debug; submitted from the laptop over ssh",
+  "designs": {
+   "weather": {
+    "n": 16384,
+    "levels": 111,
+    "note": "the 9 salty-water levels carry 32768 draws"
+   },
+   "weather_daily": {
+    "n": 16384,
+    "levels": 9
+   },
+   "weather_dry": {
+    "n": 16384,
+    "levels": 1
+   },
+   "annual": {
+    "n": 2048,
+    "levels": 8
+   }
+  },
+  "weather_jobs": "18533 (N = 8192 and annual 2048, 1096 tasks, 14:21 to 15:02), 18761 (rain-pattern levels rerun with the exact one-event schedule), array of 15:07 (draws 8192 to 16383, 968 tasks, to about 16:10), array of 16:17 (salty-water draws 16384 to 32767, 144 tasks); pilot 18515 (N = 64)",
+  "saltelli_jobs": "18534 (8514 tasks, 8,334,336 evaluations)",
+  "doubling": "N = 8192: 2 medians flagged (N* per tier, salty-water daily irrigation at 4 dS/m, where the model abstains in 98.4 % of runs); N = 16384: the same 2; the salty-water levels alone at N = 32768: none",
+  "raw_storage": "unimatrix01:~/eq-biodt-v09/sweeps/wx_full/raw (2208 files; the 32 superseded rain-pattern files in raw_superseded), not in git",
+  "runs_storage": "per-run tables: unimatrix01:~/eq-biodt-v09/runs_wx (1.2 GB, Parquet) and a local copy in reviews/v09/runs (git-ignored)",
+  "regeneration": "job 19762 on unimatrix (38 min)",
+  "cross_machine_note": "14 real-weather and 16 Saltelli tasks recomputed on ws",
+  "tests": "308 passed, 1 failed on ws (tree without git history: tests/test_web_bundle.py::test_manifest_digests needs the commit id); 49 of them are new (priors, hourly temperature, weather library and designs, generated outputs)",
+  "verifier": "run on ws against the paper text of 2026-11-13: 80 problems, none in a real-weather macro (the text does not use them yet): 55 macros of the new biomass and growth-temperature text have no registered source, 21 literals of edited sentences are unregistered, 3 registered sentences are no longer in the text, and the count of evaluations was stale (fixed by rebuilding the question index). 295 of 351 macros used in the text were recomputed from the outputs."
  }
 }
