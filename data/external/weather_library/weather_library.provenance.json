@@ -1,0 +1,419 @@
+{
+ "schema": "eq-biodt weather library v1",
+ "built_by": "reproducibility/v09/weather_library.py",
+ "source": {
+  "provider": "Open-Meteo historical weather API (archive), CC BY 4.0; see data/external/openmeteo_sites/README.md",
+  "variables": {
+   "soil_temperature_dc": "hourly soil_temperature_0_to_7cm",
+   "rain_cmm": "daily precipitation_sum",
+   "et0_cmm": "daily et0_fao_evapotranspiration"
+  },
+  "units": {
+   "soil": "\u00b0C",
+   "rain": "mm",
+   "et0": "mm"
+  },
+  "timezone": [
+   "Asia/Riyadh"
+  ],
+  "utc_offset_seconds": [
+   10800
+  ],
+  "local_day": "the 24 hourly values of each local date (requested with timezone=auto)",
+  "files": {
+   "site_1.json.gz": {
+    "sha256": "f2c046e1bd00cd417ff38bbc026e739bb26a8c84f535e0480773205bccbb1908",
+    "site": "1",
+    "accessed_utc": "2026-11-11T09:16:31+00:00"
+   },
+   "site_2.json.gz": {
+    "sha256": "f0c21889e99c04fb3663ced8536c57de28d4d0f232426c086d29b71962eb212d",
+    "site": "2",
+    "accessed_utc": "2026-11-11T09:17:06+00:00"
+   },
+   "site_3.json.gz": {
+    "sha256": "7b2e9f806ca90064a3bb16bfa6d37a919c4e0f231578df55262ad2743a637bea",
+    "site": "3",
+    "accessed_utc": "2026-11-11T09:17:43+00:00"
+   },
+   "site_4.json.gz": {
+    "sha256": "55a3550104af15a31b31492810e8fc2f882e26317986d156f79becaef69ea1fb",
+    "site": "4",
+    "accessed_utc": "2026-11-11T09:18:43+00:00"
+   },
+   "site_5.json.gz": {
+    "sha256": "f4f1506cd73369195f261b684b4588e0ac0a877ed12b3873533b67c7354d61a4",
+    "site": "5",
+    "accessed_utc": "2026-11-11T09:18:53+00:00"
+   },
+   "site_6.json.gz": {
+    "sha256": "94cea73a39c5c5553d57e83df1e25072ee6106fc398cd45fa58f156ce1b46b35",
+    "site": "6",
+    "accessed_utc": "2026-11-11T09:20:04+00:00"
+   },
+   "site_7.json.gz": {
+    "sha256": "e767908be0fcfda8e9178382a1b87bba932ea997fa0eb52d42602f414c120c4b",
+    "site": "7",
+    "accessed_utc": "2026-11-11T09:20:15+00:00"
+   },
+   "site_8.json.gz": {
+    "sha256": "ff7a6d664bd238e45032a3bc3a7401bff3762468c85c0d29befed0c55145b14c",
+    "site": "8",
+    "accessed_utc": "2026-11-11T09:20:26+00:00"
+   },
+   "site_9.json.gz": {
+    "sha256": "10bbdde1b3fd09bce960352a6c7f5ecb55eb27f831e8de097f5b38589bbd05c1",
+    "site": "9",
+    "accessed_utc": "2026-11-11T09:20:37+00:00"
+   },
+   "site_10.json.gz": {
+    "sha256": "212a8bfcad810940057f4e169daabc2619f8b3910258fd271abd91cd3deedb33",
+    "site": "10",
+    "accessed_utc": "2026-11-11T09:20:47+00:00"
+   },
+   "site_11.json.gz": {
+    "sha256": "ece40c3df8bfd6ae2a3b456bff707575da21b7e4a6e7872a56e4851796385acd",
+    "site": "11",
+    "accessed_utc": "2026-11-11T09:20:58+00:00"
+   },
+   "site_12.json.gz": {
+    "sha256": "c157b9fd5f3b4cfb1178132f81c742270066ca52cb42f3f33cf12ac4d50e7905",
+    "site": "12",
+    "accessed_utc": "2026-11-11T09:21:46+00:00"
+   },
+   "site_13.json.gz": {
+    "sha256": "9b80334d495998a1065fa6d27e1aa32bf600d7c552a26a83012678cba11db2f8",
+    "site": "13",
+    "accessed_utc": "2026-11-11T09:21:56+00:00"
+   },
+   "site_14.json.gz": {
+    "sha256": "323cea28895cbae4837a61f698b49386d52b886b35512f21789f092a4a42d435",
+    "site": "14",
+    "accessed_utc": "2026-11-11T09:22:39+00:00"
+   },
+   "site_15.json.gz": {
+    "sha256": "32e619655ce1ef3e114ac100c472b71b80de22322ece171a8e5b4bbdd1047705",
+    "site": "15",
+    "accessed_utc": "2026-11-11T09:23:23+00:00"
+   },
+   "site_16.json.gz": {
+    "sha256": "68cab29d655d0e2fcea773b79da69c63b40b93335b0cff8400e6955e12290cc7",
+    "site": "16",
+    "accessed_utc": "2026-11-11T09:23:35+00:00"
+   },
+   "site_17.json.gz": {
+    "sha256": "7a93c0c4d2dc472a731ee2a6348eec89b1b830280451f846492ed16b8142227c",
+    "site": "17",
+    "accessed_utc": "2026-11-11T09:23:45+00:00"
+   },
+   "site_18.json.gz": {
+    "sha256": "82fbd1054b73e622e62bb7cab2657960dd2a0b6af66fe56f59c18657b68aa148",
+    "site": "18",
+    "accessed_utc": "2026-11-11T09:24:36+00:00"
+   },
+   "site_19.json.gz": {
+    "sha256": "8da9c3c1170fdbaf6f936db43628e84adac3910c0f98426ae54fb5e10fc83f33",
+    "site": "19",
+    "accessed_utc": "2026-11-11T09:25:49+00:00"
+   },
+   "site_20.json.gz": {
+    "sha256": "895995967213fbaeb0fc38ffeea2cc4aa94ee5542c3b6438d784a963d40eeae4",
+    "site": "20",
+    "accessed_utc": "2026-11-11T09:26:42+00:00"
+   },
+   "site_21.json.gz": {
+    "sha256": "7ffcdc6a65ec54a1f51afe381aaabf71b4c63a9153f3c30f7d0e42981b237160",
+    "site": "21",
+    "accessed_utc": "2026-11-11T09:27:29+00:00"
+   },
+   "site_22.json.gz": {
+    "sha256": "e205987bd20ae6942423a0a4101779ff095a9b6bdfbd2290520a9f225c769546",
+    "site": "22",
+    "accessed_utc": "2026-11-11T09:28:09+00:00"
+   },
+   "site_23.json.gz": {
+    "sha256": "be33dfb83d75364148a0278750c90c41d92cdb141a2fdb26f6609101369b3b8d",
+    "site": "23",
+    "accessed_utc": "2026-11-11T09:29:07+00:00"
+   },
+   "site_24.json.gz": {
+    "sha256": "ffd94320691220d009f2ba2388c06e3606680bd1eedfc0e93a7f3d768b4c91be",
+    "site": "24",
+    "accessed_utc": "2026-11-11T09:29:18+00:00"
+   },
+   "site_25.json.gz": {
+    "sha256": "6aa7da90f411837b99f207daade65cbaa29b81f8314eb528d62d9c85ce148466",
+    "site": "25",
+    "accessed_utc": "2026-11-11T09:30:49+00:00"
+   },
+   "site_26.json.gz": {
+    "sha256": "cb307b111a56bd95400c8b31bc64b14aa8eca64c8e5933a17697eceeb1836ff4",
+    "site": "26",
+    "accessed_utc": "2026-11-11T09:31:00+00:00"
+   },
+   "site_27.json.gz": {
+    "sha256": "d02c2cb8a0571b4d36a9e492ef9859ef897195f774b4625fd05a7274a59fb9fe",
+    "site": "27",
+    "accessed_utc": "2026-11-11T09:32:23+00:00"
+   },
+   "site_28.json.gz": {
+    "sha256": "1c3b94e098a54d564d2388b8b8edb09a190678986874df4f7b4121a59bdea44d",
+    "site": "28",
+    "accessed_utc": "2026-11-11T09:32:33+00:00"
+   },
+   "site_29.json.gz": {
+    "sha256": "9603d1a7ff07e99243a6214dffa4f9b101305827eef55e9bd7fe918de4c3adb6",
+    "site": "29",
+    "accessed_utc": "2026-11-11T09:33:30+00:00"
+   },
+   "site_30.json.gz": {
+    "sha256": "86f5ba20c8f2b97c3673d5193f09e4d507d903f1b1a8591785095225f663f2f6",
+    "site": "30",
+    "accessed_utc": "2026-11-11T09:33:41+00:00"
+   },
+   "site_31.json.gz": {
+    "sha256": "82a41fcc9edec5e01b0abfc040e5f885c8a2bec3112318cc254dc8e1601d821a",
+    "site": "31",
+    "accessed_utc": "2026-11-11T09:33:51+00:00"
+   },
+   "site_32.json.gz": {
+    "sha256": "ad8c382e18a0c3525c163708cde3393eb395dd0889f1f1374e3d24c5b01fe773",
+    "site": "32",
+    "accessed_utc": "2026-11-11T09:34:01+00:00"
+   },
+   "site_33.json.gz": {
+    "sha256": "a9132499684ab42c50c4a9169951781283a12baffa647417cead7ebd4a59cdee",
+    "site": "33",
+    "accessed_utc": "2026-11-11T09:35:05+00:00"
+   },
+   "site_34.json.gz": {
+    "sha256": "c0167de8a69977f884a38bedf641e0eced7ef6e2c7394fef311557c649fd6557",
+    "site": "34",
+    "accessed_utc": "2026-11-11T09:35:19+00:00"
+   },
+   "site_35.json.gz": {
+    "sha256": "98c0c05af3f828841237fdf82b7ea95ee2b8ff03ee0326c6556f34eb9fc19640",
+    "site": "35",
+    "accessed_utc": "2026-11-11T09:35:29+00:00"
+   },
+   "site_36.json.gz": {
+    "sha256": "5e5e39899023ba000c472850ba9bb87ae9a3c5ca40afeb6f07fd08e01c458122",
+    "site": "36",
+    "accessed_utc": "2026-11-11T09:36:12+00:00"
+   },
+   "site_37.json.gz": {
+    "sha256": "3bfbdf672c7157dcfa3222cc1c3eec3fb34e92d67ab1928cf5786f05df6038a2",
+    "site": "37",
+    "accessed_utc": "2026-11-11T09:36:22+00:00"
+   },
+   "site_38.json.gz": {
+    "sha256": "3a070d1217041c25f16419a61c99778b04abab51ff7b9e8799aadc2a413660c7",
+    "site": "38",
+    "accessed_utc": "2026-11-11T09:37:13+00:00"
+   },
+   "site_39.json.gz": {
+    "sha256": "1b3858f49a4cf00f03df04b96bdb28b01b31cad05155f571405e46916dafb49a",
+    "site": "39",
+    "accessed_utc": "2026-11-11T09:37:28+00:00"
+   },
+   "site_40.json.gz": {
+    "sha256": "adce1bbe5fc0ff18f17462b07773c8568fc58eeff9ca8632aebf28af38c06caf",
+    "site": "40",
+    "accessed_utc": "2026-11-11T09:37:56+00:00"
+   },
+   "site_41.json.gz": {
+    "sha256": "75f6e1e8cb870bbadad15997df4eb1002837874767dbc62aa09f4d1870b95d14",
+    "site": "41",
+    "accessed_utc": "2026-11-11T09:38:13+00:00"
+   },
+   "site_42.json.gz": {
+    "sha256": "ca85afcefa778e9708be820c3223447b97fef6b4d1d8c5b214f6d9bf70cd18eb",
+    "site": "42",
+    "accessed_utc": "2026-11-11T09:38:27+00:00"
+   },
+   "site_43.json.gz": {
+    "sha256": "302df1720f78edd2cfa21767cd00a3e45be4b92219811df8d413bd5ddf5ac984",
+    "site": "43",
+    "accessed_utc": "2026-11-11T09:38:38+00:00"
+   },
+   "site_44.json.gz": {
+    "sha256": "af5982979158111a52be410be9e346f24a0919be377625739b7ddfaa05198563",
+    "site": "44",
+    "accessed_utc": "2026-11-11T09:38:48+00:00"
+   },
+   "site_45.json.gz": {
+    "sha256": "6a212fde239f8a0324ac859390b7d72406b77074b8aa9f984b07e55c1dd2aa50",
+    "site": "45",
+    "accessed_utc": "2026-11-11T09:39:00+00:00"
+   },
+   "site_46.json.gz": {
+    "sha256": "b2bd86679cee856c15f6796b0ea1d6994375d655321442c7317ae94927f66495",
+    "site": "46",
+    "accessed_utc": "2026-11-11T09:39:11+00:00"
+   },
+   "site_47.json.gz": {
+    "sha256": "d406a88bacee2b0dc308e3bc800fb4a456f71ed519018723546f7ceb5b401347",
+    "site": "47",
+    "accessed_utc": "2026-11-11T09:39:23+00:00"
+   },
+   "site_48.json.gz": {
+    "sha256": "fc37534a7ac3e7f2a7f6a6026a6413d213eb1b7f65a9b81335ab03b599dd6b83",
+    "site": "48",
+    "accessed_utc": "2026-11-11T09:39:35+00:00"
+   },
+   "site_49.json.gz": {
+    "sha256": "97c403bb35cf4d4f2fe252a1a17245d97ffdd2ca1e7e04ee38727457c548bcbd",
+    "site": "49",
+    "accessed_utc": "2026-11-11T09:40:25+00:00"
+   },
+   "site_50.json.gz": {
+    "sha256": "2f0da491dab1e2928d19e4fb262a6314ae55815f1be6c85a44ca3e0ffe436ebf",
+    "site": "50",
+    "accessed_utc": "2026-11-11T09:40:58+00:00"
+   },
+   "site_51.json.gz": {
+    "sha256": "838f6382b74c0c48b8205157f8e20192f03e654bea99316317f385869a38bf10",
+    "site": "51",
+    "accessed_utc": "2026-11-11T09:41:32+00:00"
+   },
+   "site_52.json.gz": {
+    "sha256": "b70e19e4b95b31178c7fcc4c33a19b8cf72f77fac52d31c056e727fb8bb0ce3e",
+    "site": "52",
+    "accessed_utc": "2026-11-11T09:42:09+00:00"
+   },
+   "site_53.json.gz": {
+    "sha256": "ac1b5a65b49d0631bc7a8024ce242e384582869b96c3911ca69ed5fd40c6865a",
+    "site": "53",
+    "accessed_utc": "2026-11-11T09:42:20+00:00"
+   },
+   "site_54.json.gz": {
+    "sha256": "24d2f5299a6b342a0418e0055f9200e1de8943453811eeb9863e8d1972146a16",
+    "site": "54",
+    "accessed_utc": "2026-11-11T09:42:57+00:00"
+   },
+   "site_55.json.gz": {
+    "sha256": "f8fcfd6513378a850f0d698e2327a0f570e0202f5514971fb6324dafc3c24a01",
+    "site": "55",
+    "accessed_utc": "2026-11-11T09:43:07+00:00"
+   },
+   "site_56.json.gz": {
+    "sha256": "bee61cf6870f081997d4cf236e5e0b0b84cf498646b17877ad220163f6fb1867",
+    "site": "56",
+    "accessed_utc": "2026-11-11T09:43:18+00:00"
+   },
+   "site_57.json.gz": {
+    "sha256": "cb137a945d9f8bdb24675438d6d896bb375a88a3767aeead45505a43f3ce3824",
+    "site": "57",
+    "accessed_utc": "2026-11-11T09:43:29+00:00"
+   },
+   "site_58.json.gz": {
+    "sha256": "e4723821ebc2ecedcd3f11deadf4dcec03c0ac6e81e8a440fb7f3bcbab833250",
+    "site": "58",
+    "accessed_utc": "2026-11-11T09:43:41+00:00"
+   },
+   "site_59.json.gz": {
+    "sha256": "e4e898d12a9a67a026e0400b511d7f46ae6b02728dec0beef7eae1625bc9317f",
+    "site": "59",
+    "accessed_utc": "2026-11-11T09:43:51+00:00"
+   },
+   "site_60.json.gz": {
+    "sha256": "4c83540c425b2e7e39054fb0755175ac7b098a3b2b3677bac1d1999bd3804c6b",
+    "site": "60",
+    "accessed_utc": "2026-11-11T09:44:03+00:00"
+   },
+   "site_19.5.json.gz": {
+    "sha256": "d5b09ae65b1ff232ec1bc5c703806b1b0ef27006371ed20e4da0bdb576a1bf87",
+    "site": "19.5",
+    "accessed_utc": "2026-11-11T09:44:14+00:00"
+   },
+   "site_Camel1.json.gz": {
+    "sha256": "2d4d5ecc50c171abd1061ba39029ceb6a1ba04a4570a887f383c0cb1daba43da",
+    "site": "Camel1",
+    "accessed_utc": "2026-11-11T09:44:24+00:00"
+   },
+   "site_camground.json.gz": {
+    "sha256": "bd72f580cff816eec1abec8439670a5caa4579c6f9a2f489d7d3034c1f72082f",
+    "site": "camground",
+    "accessed_utc": "2026-11-11T09:45:22+00:00"
+   },
+   "site_hot_spring.json.gz": {
+    "sha256": "1526f29cd1861e8b3158bf79dc84215fab075e8e1dd3e2c95d3fc201e778b6e4",
+    "site": "hot spring",
+    "accessed_utc": "2026-11-11T09:45:33+00:00"
+   },
+   "site_oill_spill.json.gz": {
+    "sha256": "2fd6294c42b70c0eac378029d1cf80ffa45b4a47b061e692adffa41500ae8dbc",
+    "site": "oill spill",
+    "accessed_utc": "2026-11-11T09:45:43+00:00"
+   },
+   "site_plant_gradient.json.gz": {
+    "sha256": "21774165a0a8b2c0789321e96a524569017f975b5a188ac930d071c31f6eca0e",
+    "site": "plant gradient",
+    "accessed_utc": "2026-11-11T09:45:53+00:00"
+   }
+  }
+ },
+ "period": [
+  "2022-01-01",
+  "2025-12-31"
+ ],
+ "sites": 66,
+ "days": 1461,
+ "site_days": 96426,
+ "missing": {
+  "per_site": {},
+  "soil_temperature_hours": 0,
+  "rain_days": 0,
+  "et0_days": 0,
+  "site_days_incomplete": 0
+ },
+ "rules": {
+  "event_threshold_mm": 2.34,
+  "dry_threshold_mm": 0.1,
+  "window_days": 14,
+  "spinup_days": 14,
+  "dry_windows_per_site_and_season": 8,
+  "event_window": "every site-day with rain >= event threshold that has a complete spin-up and window in the period",
+  "dry_window": "start days whose 14 days have no rain >= dry threshold; per site and season of the start day the candidates at evenly spaced ranks",
+  "site_year": "site and calendar year with complete rain, ET0 and hourly soil temperature"
+ },
+ "counts": {
+  "event_windows": 754,
+  "event_windows_sites": 66,
+  "event_days_without_complete_window": 49,
+  "event_windows_dropped_for_missing_data": 0,
+  "event_windows_per_season": {
+   "DJF": 127,
+   "MAM": 355,
+   "JJA": 220,
+   "SON": 52
+  },
+  "event_windows_soil_above_50": 205,
+  "event_windows_soil_above_50_share": 0.2718832891246684,
+  "dry_windows": 2112,
+  "dry_windows_sites": 66,
+  "dry_windows_per_season": {
+   "DJF": 528,
+   "MAM": 528,
+   "JJA": 528,
+   "SON": 528
+  },
+  "site_years": 264,
+  "site_years_sites": 66
+ },
+ "temperature": {
+  "site_days_any_hour_below_0": 0,
+  "site_days_mean_below_0": 0,
+  "hours_below_0": 0,
+  "min_c": 2.3,
+  "max_c": 59.9,
+  "site_days_max_above_50": 21050,
+  "site_days_max_above_50_share": 0.21830211768610125,
+  "site_days_max_above_60": 0,
+  "site_days_max_above_66": 0,
+  "site_days_max_above_70": 0,
+  "site_days_mean_above_50": 0,
+  "mean_daily_range_c": 19.53300458382594
+ },
+ "npz_sha256": "72ea2c3650b90557e09de0173fecf3aa37cf4cfca9fe73d50aec91a382ddaf78"
+}

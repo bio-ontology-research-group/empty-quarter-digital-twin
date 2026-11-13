@@ -23,6 +23,10 @@ PARAMS = ROOT / "data/external/twin_parameter_ranges.json"
 ENERGY = ROOT / "data/external/energy_parameters.json"
 STATUS_TH = "derived_from_companion_predictions"
 GAS_NAME = {"h2": "H2", "co": "CO"}
+# culture observation of the thermal companion study (the upper bound of the range sampled before); kept as context
+CULTURE_CONTEXT = ("CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C "
+                   "(CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion "
+                   "study, in preparation)")
 
 
 def sig3(x: float) -> float:
@@ -52,6 +56,7 @@ def update_parameters() -> None:
             e["previous_range"] = {"dist": e["dist"], "low": e["low"], "value": e["value"], "high": e["high"],
                                    "status": e["status"]}
         e.update({"dist": "triangular", **v, "status": STATUS_TH})
+        e.setdefault("culture_context", CULTURE_CONTEXT)
         e["source"] = {
             "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; thermal companion study (in preparation)",
             "year": 2026,
@@ -60,7 +65,8 @@ def update_parameters() -> None:
             "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json "
                           "(Hutchinson et al. 2026, ISME J 20 wrag020)",
             "page_or_table": f"th_prior.{gas}: th_q05 {t['th_q05']:.2f}, th_median {t['th_median']:.2f}, th_q95 {t['th_q95']:.2f} C; "
-                             f"shift {t['shift_c']:.2f} C; nine polar soils, median T_h {t['polar_th_median']:.2f} C"}
+                             f"shift {t['shift_c']:.2f} C; nine polar soils, median T_h {t['polar_th_median']:.2f} C. "
+                             f"Context, not used for the range: {e['culture_context']}"}
         e["note"] = (f"Derived, not measured in a desert soil. T_h of {GAS_NAME[gas]} uptake = T_h of the nine polar soils "
                      "(Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth "
                      f"temperature of the Rub' al-Khali {GAS_NAME[gas]} carriers (mapped-read-weighted sample means) and of polar "

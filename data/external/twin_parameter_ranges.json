@@ -299,7 +299,7 @@
     "year": 2026,
     "title": "Inactivation temperature of uptake transferred from polar soils by the difference in genome-predicted optimal growth temperature of the carriers",
     "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json (Hutchinson et al. 2026, ISME J 20 wrag020)",
-    "page_or_table": "th_prior.h2: th_q05 30.81, th_median 44.70, th_q95 55.33 C; shift 10.82 C; nine polar soils, median T_h 35.24 C"
+    "page_or_table": "th_prior.h2: th_q05 30.81, th_median 44.70, th_q95 55.33 C; shift 10.82 C; nine polar soils, median T_h 35.24 C. Context, not used for the range: CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)"
    },
    "note": "Derived, not measured in a desert soil. T_h of H2 uptake = T_h of the nine polar soils (Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth temperature of the Rub' al-Khali H2 carriers (mapped-read-weighted sample means) and of polar soil genomes (10.82 C) + a normal error with the genus-held-out RMSE of the growth-temperature model (4.078 C). Triangular over the 5 and 95 % quantiles with the median as mode, rounded to 0.1 C. The transfer assumes that the inactivation temperature of uptake shifts with the growth optimum of the carriers by the same number of degrees; no uptake measurement in a desert soil tests this. Sampled independently for the two gases. reference_value null = no inactivation (monotone Q10). The range sampled before (uniform 35 to 60 C, modeller assumption) is kept under previous_range.",
    "previous_range": {
@@ -308,7 +308,8 @@
     "value": 47.5,
     "high": 60.0,
     "status": "modeller_assumption"
-   }
+   },
+   "culture_context": "CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)"
   },
   {
    "id": "high_temp_co_c",
@@ -326,7 +327,7 @@
     "year": 2026,
     "title": "Inactivation temperature of uptake transferred from polar soils by the difference in genome-predicted optimal growth temperature of the carriers",
     "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json (Hutchinson et al. 2026, ISME J 20 wrag020)",
-    "page_or_table": "th_prior.co: th_q05 33.39, th_median 45.11, th_q95 57.68 C; shift 9.35 C; nine polar soils, median T_h 36.63 C"
+    "page_or_table": "th_prior.co: th_q05 33.39, th_median 45.11, th_q95 57.68 C; shift 9.35 C; nine polar soils, median T_h 36.63 C. Context, not used for the range: CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)"
    },
    "note": "Derived, not measured in a desert soil. T_h of CO uptake = T_h of the nine polar soils (Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth temperature of the Rub' al-Khali CO carriers (mapped-read-weighted sample means) and of polar soil genomes (9.35 C) + a normal error with the genus-held-out RMSE of the growth-temperature model (4.078 C). Triangular over the 5 and 95 % quantiles with the median as mode, rounded to 0.1 C. The transfer assumes that the inactivation temperature of uptake shifts with the growth optimum of the carriers by the same number of degrees; no uptake measurement in a desert soil tests this. Sampled independently for the two gases. reference_value null = no inactivation (monotone Q10). The range sampled before (uniform 35 to 60 C, modeller assumption) is kept under previous_range.",
    "previous_range": {
@@ -335,7 +336,8 @@
     "value": 47.5,
     "high": 60.0,
     "status": "modeller_assumption"
-   }
+   },
+   "culture_context": "CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)"
   },
   {
    "id": "deactivation_h2_kj_mol",

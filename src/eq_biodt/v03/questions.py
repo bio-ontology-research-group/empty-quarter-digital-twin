@@ -713,21 +713,36 @@ QUESTIONS_V08: dict[str, Question] = _build_questions(FOUR_SHOWER_DAYS_V08)     
 def _rescale_intervention(iv: dict, scen: dict) -> dict:
     """Level interventions are written for the reference scenario (12 mm event, 25 C). Under a sampled scenario, rain
     schedules keep their shape and total relative to the event (x event/12) and clamped temperatures keep their offset
-    from the scenario temperature (+ (T - 25))."""
+    from the scenario temperature of the day (+ (T - 25)). In a real-weather window (weather.build) the schedule
+    redistributes the depth of the day-0 event only: the actual rain of the later days stays and is added."""
     k = scen["event_mm"] / _scen.REFERENCE["event_mm"]
-    dt = scen["temp_c"] - _scen.REFERENCE["temp_c"]
-    for day in iv.get("forcing", {}).values():
+    real = scen.get("window") is not None
+    for key, day in iv.get("forcing", {}).items():
+        ref = scen["forcing"][int(key)]
         if "water_mm" in day:
             day["water_mm"] = float(day["water_mm"]) * k
+            if real and int(key) > 0:
+                day["water_mm"] += float(ref.get("water_mm", 0.0))
         if "temp_c" in day:
-            day["temp_c"] = float(day["temp_c"]) + dt
+            day["temp_c"] = float(day["temp_c"]) + (ref["temp_c"] - _scen.REFERENCE["temp_c"])
     return iv
 
 
 def _scenario_forcing(forcing: list[dict], built: dict) -> list[dict]:
-    """Explicit level forcing (e.g. the 36 mm storm) keeps its water and takes the scenario temperature and demand."""
-    ref = built["forcing"][0]
-    return [{**f, "temp_c": ref["temp_c"], "evaporation_mm": ref["evaporation_mm"]} for f in forcing]
+    """Explicit level forcing (e.g. the 36 mm storm) keeps its water and takes the scenario temperature and demand of
+    each day. In a real-weather window it replaces the day-0 event only: later days keep their actual rain, and the
+    hourly temperatures of the window are kept."""
+    real = built.get("window") is not None
+    out = []
+    for d, f in enumerate(forcing):
+        ref = built["forcing"][d]
+        g = {**f, "temp_c": ref["temp_c"], "evaporation_mm": ref["evaporation_mm"]}
+        if "temp_profile_c" in ref:
+            g["temp_profile_c"] = ref["temp_profile_c"]
+        if real and d > 0:
+            g["water_mm"] = float(f.get("water_mm", 0.0)) + float(ref.get("water_mm", 0.0))
+        out.append(g)
+    return out
 
 
 def _energy_outputs(spec: LevelSpec, r: dict, settings: list[dict], constants: dict | None) -> list[dict]:
@@ -758,11 +773,14 @@ def evaluate(
     closure: str = "reads",
     keep_twin_result: bool = False,
     energy: list[dict] | None = None,
+    window: dict | None = None,
 ) -> dict:
     """Evaluate one LevelSpec at the given constants, twin parameters and scenario settings (with envelope=False).
 
     `scenario` maps scenario inputs (scenario.REFERENCE keys) to values; None is the v0.8 reference scenario.
     `closure` is the gate rule: 'reads' (v0.9: closure needs a zero read-level marker) or 'mag_only' (v0.8).
+    `window` is a real-weather window (weather.window): the baseline is then its actual forcing with hourly soil
+    temperature after a spin-up, and `scenario` may hold the air-dry potential and the pressure only.
     Returns a flat dictionary mapping output port names (plus derived contrasts and annualised bounds)
     to float | None, along with `"__refused__": str | None`, `"__deduced__": list[str]` and, for community levels,
     `"__capacity__": {class: state}` with `<gas>_uptake_{low,high}_umol_m2` interval ends.
@@ -800,7 +818,11 @@ def evaluate(
         all_output_keys += [f"{k}_low" for k in (*downstream_ports, *extra_ports)]
     try:
         p_obj = Parameters(**base_kw)
-        built = _scen.build(scenario, p_obj)
+        if window is not None:
+            from . import weather as _wx
+            built = _wx.build(window, scenario, p_obj)
+        else:
+            built = _scen.build(scenario, p_obj)
     except ValueError as exc:
         out = {k: None for k in all_output_keys}
         out["__refused__"] = str(exc)
@@ -812,7 +834,7 @@ def evaluate(
     iv = deepcopy(spec.twin.get("intervention", {}))
     if "params" in spec.twin:
         iv.setdefault("parameters", {}).update(spec.twin["params"])
-    if scenario is None:
+    if scenario is None and window is None:
         forcing = deepcopy(spec.twin.get("forcing", DEFAULT_FORCING))
     else:
         forcing = _scenario_forcing(spec.twin["forcing"], built) if "forcing" in spec.twin else built["forcing"]
