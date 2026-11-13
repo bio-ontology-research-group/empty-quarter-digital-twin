@@ -41,8 +41,14 @@
      "source_high": {"authors": "Price PB, Sowers T", "year": 2004, "title": "Temperature dependence of metabolic rates for microbial growth, maintenance, and survival", "doi_or_url": "https://doi.org/10.1073/pnas.0400522101", "page_or_table": "Abstract: single activation energy of about 110 kJ"},
      "checked": "Tijhuis abstract (Europe PMC) and Price & Sowers text (PMC384798) checked; value is the midpoint, used only as the central setting"}
  },
- "reference_cell_density_cells_g": {"dist": "loguniform", "low": 1.0e5, "value": 1.0e6, "high": 1.0e7, "status": "modeller_assumption",
-   "note": "total cell density of the soil, multiplied by the carrier share of the sample to give the carrier density; an assumption spanning the measured hot-desert band below"},
+ "reference_cell_density_cells_g": {"dist": "loguniform",
+   "low": 128000.0,
+   "value": 4580000.0,
+   "high": 120000000.0,
+   "status": "derived_from_measurement",
+   "source": "data/external/biomass/biomass_results.json, density.all.genomes_g (reproducibility/v09/biomass/): genome copies per gram of soil from the DNA mass of the extracts of 271 samples of the ecology companion and the mean genome length of the mapped genomes; 5 % quantile, median and 95 % quantile, three significant digits",
+   "note": "total cell density of the soil (one genome copy counted as one cell), multiplied by the carrier share of the sample to give the carrier density. Loguniform over the 5 to 95 % range of the measured samples. Extraction losses make this a lower estimate of the cells present. The carbon ceiling of sample F14Dr1 uses this sampled density, not the sample's own extract, which is near the detection range.",
+   "previous": {"dist": "loguniform", "low": 100000.0, "value": 1000000.0, "high": 10000000.0, "status": "modeller_assumption"}},
  "particle_density_g_cm3": {"value": 2.65, "source": "data/external/composition_constants.json particle_density_g_cm3", "note": "layer mass per area = (1 - porosity) x particle density x Parameters.depth_m"},
  "synthesis_cost_j_mol_c": {"value": 500000.0, "status": "modeller_assumption", "source": "data/v03/example_resource.json (worked resource query of the v0.5 analysis)"},
  "measured_densities_context": [

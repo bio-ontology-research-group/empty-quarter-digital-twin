@@ -38,7 +38,9 @@ def test_registry_d10_entries_and_release_ranges():
     r = load_parameter_ranges()
     assert (r["q10"]["low"], r["q10"]["high"]) == (1.3, 2.4)
     for g in ("h2", "co"):
-        assert (r[f"high_temp_{g}_c"]["low"], r[f"high_temp_{g}_c"]["high"]) == (35., 60.)
+        e = r[f"high_temp_{g}_c"]
+        assert (e["dist"], e["status"]) == ("triangular", "derived_from_companion_predictions")
+        assert e["previous_range"] == {"dist": "uniform", "low": 35., "value": 47.5, "high": 60., "status": "modeller_assumption"}
         assert r[f"high_temp_{g}_c"]["reference_value"] is None and r[f"high_temp_{g}_c"]["since"] == "0.9"
     q08 = next(i for i in inputs_for(release="0.8") if i.name == "q10")
     assert (q08.low, q08.high, q08.status) == (1.0, 2.0, "modeller_assumption")

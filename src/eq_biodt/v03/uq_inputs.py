@@ -18,7 +18,7 @@ from .process import Parameters
 PARAM_REGISTRY_PATH = Path(__file__).resolve().parents[3] / "data" / "external" / "twin_parameter_ranges.json"
 DISTS = {"triangular", "uniform", "loguniform"}
 STATUSES = {"verified_in_source", "modeller_assumption", "source_not_checked", "derived_from_measurement",
-            "literature_bounded_assumption"}
+            "literature_bounded_assumption", "derived_from_companion_predictions"}
 SOURCE_KEYS = {"authors", "year", "title", "doi_or_url", "page_or_table"}
 
 _PARAM_CACHE: dict[str, dict[str, dict]] = {}

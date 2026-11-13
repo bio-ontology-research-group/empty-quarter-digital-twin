@@ -49,6 +49,7 @@ STATUS_COLOURS = {
     "source_not_checked": "#4E8FA6",
     "derived_from_measurement": "#72618C",
     "literature_bounded_assumption": "#D9A441",
+    "derived_from_companion_predictions": "#8A9A3B",
 }
 STATUS_LABELS = {
     "modeller_assumption": "modeller assumption",
@@ -56,6 +57,7 @@ STATUS_LABELS = {
     "source_not_checked": "source not checked",
     "derived_from_measurement": "derived from measurement",
     "literature_bounded_assumption": "bounded by literature",
+    "derived_from_companion_predictions": "derived from companion predictions",
 }
 
 PARAM_UNITS = {
