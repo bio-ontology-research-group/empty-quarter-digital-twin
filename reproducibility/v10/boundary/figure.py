@@ -40,7 +40,7 @@ def main():
     sw = rows(REVIEWS / "boundary_sweeps.tsv")
     ref = rows(REVIEWS / "boundary_reference.tsv")
     mp = rows(REVIEWS / "boundary_map.tsv")
-    pub = [r for r in rows(REVIEWS / "published_exponents.tsv") if r["b"]]
+    pub = [r for r in rows(REVIEWS / "published_exponents.tsv") if r["b"] and r["soil"] == "sand"]
     fig = plt.figure(figsize=(7.4, 6.4))
     gs = fig.add_gridspec(1, 4, wspace=.45, left=.085, right=.985, top=.95, bottom=.60)
     gb = fig.add_gridspec(1, 5, width_ratios=[1, 1, .05, .75, 2.3], wspace=.3, left=.085, right=.985, top=.45, bottom=.085)
@@ -72,7 +72,7 @@ def main():
             ax.legend(frameon=False, fontsize=5.8, loc="upper left")
         ax.text(0, 1.04, "abcd"[j], transform=ax.transAxes, fontweight="bold")
     fig.text(.085, .525, "Top row: solid, $a_0$ at its reference; dashed, $a_0$ = 0; a gap means no sign change between $b$ = 2 and 6; "
-             "dotted lines, published exponents for sand and loamy sand.", fontsize=5.8, color=INK)
+             "horizontal lines, published exponents for sand (2.79 and 4.05).", fontsize=5.8, color=INK)
     # maps
     for j, key in enumerate(("four", "panel")):
         ax = fig.add_subplot(gb[0, j])
@@ -114,10 +114,8 @@ def main():
         ax.stairs(h / max(h.max(), 1), bins, color=COL[key], lw=1.2, label=f"$b^*$, {LABELS[key]} ({len(v)} of {len(d)} draws)")
         ax.axvline(np.median(v), color=COL[key], lw=.8, ls="--")
     for i, p in enumerate(pub):
-        unv = p["verified"] == "no"
-        ax.axvline(float(p["b"]), color=INK, lw=.9, ls=":" if unv else "-")
-        ax.text(float(p["b"]) + (.03 if float(p["b"]) < 3.5 else -.03), 2.38 - .17 * i, f"{p['source'].split()[0]} {p['source'].split()[-1]}, {p['soil']}: {float(p['b']):.2f}" + (" (unverified)" if unv else ""),
-                rotation=0, ha="left" if float(p["b"]) < 3.5 else "right", va="center", fontsize=5.2, color=INK)
+        ax.axvline(float(p["b"]), color=INK, lw=.9, ls=("-", "-.")[i % 2],
+                   label=f"{p['source']}, {p['soil']}: {float(p['b']):.2f}")
     ax.set_ylim(0, 2.5)
     ax.set_xlim(2, 6)
     ax.set_yticks([0, .5, 1])
