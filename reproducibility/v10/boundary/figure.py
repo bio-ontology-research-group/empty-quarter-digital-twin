@@ -72,7 +72,7 @@ def main():
             ax.legend(frameon=False, fontsize=5.8, loc="upper left")
         ax.text(0, 1.04, "abcd"[j], transform=ax.transAxes, fontweight="bold")
     fig.text(.085, .525, "Top row: solid, $a_0$ at its reference; dashed, $a_0$ = 0; a gap means no sign change between $b$ = 2 and 6; "
-             "dotted lines, published sand exponents (unverified).", fontsize=5.8, color=INK)
+             "dotted lines, published exponents for sand and loamy sand.", fontsize=5.8, color=INK)
     # maps
     for j, key in enumerate(("four", "panel")):
         ax = fig.add_subplot(gb[0, j])
