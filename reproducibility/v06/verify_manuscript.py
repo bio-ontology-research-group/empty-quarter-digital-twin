@@ -32,7 +32,7 @@ import json
 import os
 import re
 import sys
-from decimal import InvalidOperation, ROUND_HALF_UP, Decimal
+from decimal import InvalidOperation, ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 from itertools import product
 from pathlib import Path
 
@@ -271,7 +271,12 @@ def literal_matches(lit, value):
     try:
         if "E" in lit:
             return float(parse(lit)) == float(value)
-        return rounded(value, dec_places(lit)) == parse(lit)
+        places = dec_places(lit)
+        if rounded(value, places) == parse(lit):
+            return True
+        # an exact tie (31.25 printed to one decimal) may be printed by Python's round-half-even formatting
+        exact = Decimal(repr(round(float(value), 9)))
+        return (exact * 2 * Decimal(10) ** places) % 2 == 1 and exact.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_EVEN) == parse(lit)
     except (InvalidOperation, ValueError):       # a non-numeric literal (for example a dash) is a mismatch, not a crash
         return False
 
@@ -569,7 +574,7 @@ def build_registry_restructured():
         a=lambda d: d.v7_const("sa187_ecw_high_dS_m"), b=lambda d: d.v7_const("sa187_ecw_low_dS_m"))
     # ---- results 5-7: joint uncertainty
     chk(r"We posed [[a]] questions about desert land management", a=nq)
-    chk(r"knallgas CBB stoichiometry of [[a]]/[[b]] mol CO$_2$ per mol H$_2$",
+    chk(r"the yield of [[a]]/[[b]] mol CO$_2$ per mol H$_2$ measured for a knallgas",
         a=lambda d: 1, b=lambda d: 1.0 / d.v7_const("knallgas_co2_per_h2"))
     chk(r"of a [[a]] g C m$^{-2}$ yr$^{-1}$ dryland biocrust reference flux", a=lambda d: d.v7_const("biocrust_net_c_fixation_g_c_m2_yr"))
     chk(r"above the [[a]] ppm background", a=lambda d: d.v7_const("h2_background_ppm"))
@@ -759,7 +764,7 @@ def build_registry_supplement():
         k=lambda d: d.v7_lvl("h2_leakage", h2_multiplier=10)["upstream_ppm"]["value"],
         l=lambda d: d.v7_lvl("h2_leakage", h2_multiplier=10)["oxygen_used_over_supply_max"] * 100,
         m=lambda d: d.v7_lvl("h2_leakage", h2_multiplier=10)["twin"]["co_uptake_mol_m2"]["value"] * UM)
-    chk("knallgas CBB stoichiometry ([[a]]/[[b]] mol CO$_2$ per mol H$_2$) under the deductive gate gives an annualised carbon-fixation upper bound in the sample with the highest autotroph share ([[c]] autotroph share) of [[e]] g C m$^{-2}$ yr$^{-1}$ (envelope [[f]] to [[g]] g C m$^{-2}$ yr$^{-1}$; [[h]] $\\mu$mol CO$_2$ m$^{-2}$ over [[i]] days), equivalent to [[j]] of a [[k]] g C m$^{-2}$ yr$^{-1}$ dryland biocrust reference flux",
+    chk("knallgas CBB stoichiometry ([[a]]/[[b]] mol CO$_2$ per mol H$_2$) under the deductive gate gives an annualised gross carbon fixation at the culture yield in the sample with the highest autotroph share ([[c]] autotroph share) of [[e]] g C m$^{-2}$ yr$^{-1}$ (envelope [[f]] to [[g]] g C m$^{-2}$ yr$^{-1}$; [[h]] $\\mu$mol CO$_2$ m$^{-2}$ over [[i]] days), equivalent to [[j]] of a [[k]] g C m$^{-2}$ yr$^{-1}$ dryland biocrust reference flux",
         a=lambda d: 1, b=lambda d: 1.0 / d.v7_const("knallgas_co2_per_h2"),
         c=lambda d: d.v7_lvl("carbon_fixation_bound", sample="F14Dr1", scenario="baseline (12 mm pulse)")["h2_autotroph_share"] * 100,
         e=lambda d: d.v7_head("carbon_fixation_bound")["value"] / 1e6, f=lambda d: d.v7_head("carbon_fixation_bound")["low"] / 1e6,
@@ -768,7 +773,7 @@ def build_registry_supplement():
         i=lambda d: d.v7["carbon_fixation_bound"]["baseline"]["period_days"],
         j=lambda d: d.v7_lvl("carbon_fixation_bound", sample="F14Dr1", scenario="baseline (12 mm pulse)")["bound_over_context"] * 100,
         k=lambda d: d.v7_const("biocrust_net_c_fixation_g_c_m2_yr"))
-    chk("In a sample with [[a]] mapped CO-carrier share and a closed CO gate ([[b]] $\\mu$mol m$^{-2}$ uptake), introducing a CO-carrier MAG at [[c]], [[e]] or [[f]] share opens the gate and increases [[g]]-day CO uptake to [[h]] $\\mu$mol m$^{-2}$ under gate coupling, or to [[i]], [[j]] and [[k]] $\\mu$mol m$^{-2}$ under proportional coupling",
+    chk("In a sample with [[a]] mapped CO-carrier share, evaluated at the lower end of its unresolved CO gate ([[b]] $\\mu$mol m$^{-2}$ uptake), introducing a CO-carrier MAG at [[c]], [[e]] or [[f]] share opens the gate and increases [[g]]-day CO uptake to [[h]] $\\mu$mol m$^{-2}$ under gate coupling, or to [[i]], [[j]] and [[k]] $\\mu$mol m$^{-2}$ under proportional coupling",
         a=lambda d: float(d.ps[d.ps["sample"] == "51PRr3"].q_co.iloc[0]) * 100, b=lambda d: d.v7["inoculation"]["gate"]["co_uptake_before_umol_m2"],
         c=lambda d: d.v7_lvl("inoculation", sample="51PRr3", coupling="gate", share=0.001)["share"] * 100,
         e=lambda d: d.v7_lvl("inoculation", sample="51PRr3", coupling="gate", share=0.01)["share"] * 100,
@@ -824,7 +829,7 @@ def build_registry_supplement():
             r=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["A_fao_fixed_leaching"]["value"],
             s=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["A_fao_fixed_leaching"]["low"],
             t=lambda d: d.v7["inoculated_alfalfa_salinity"]["headline_other_models"]["A_fao_fixed_leaching"]["high"])
-    chk("Model C fits $f$ in $\\mathrm{EC_e}=f \\mathrm{EC_w}$ so that the Maas--Hoffman mock yield ratio between [[a]] and [[b]] dS m$^{-1}$ matches the digitised first-season mock ratio, yielding $f=[[c]]$ ([[e]] to [[f]]) for fresh weight and $f=[[g]]$ ([[h]] to [[i]]) for dry biomass. At $\\mathrm{EC_w}=[[j]]$ dS m$^{-1}$, these fitted factors imply root-zone $\\mathrm{EC_e}=[[k]]$ dS m$^{-1}$ ([[l]] to [[m]] dS m$^{-1}$, fresh) and $[[o]]$ dS m$^{-1}$ ([[p]] to [[q]] dS m$^{-1}$, dry), which matches the measured site soil conductivity of [[r]] dS m$^{-1}$, and predict inoculated relative yields at [[s]] dS m$^{-1}$ of [[t]] ([[u]] to [[v]]) for fresh weight and [[w]] ([[x]] to [[y]]) for dry biomass",
+    chk("Model C fits $f$ in $\\mathrm{EC_e}=f \\mathrm{EC_w}$ so that the Maas--Hoffman mock yield ratio between [[a]] and [[b]] dS m$^{-1}$ matches the digitised first-season mock ratio, yielding $f=[[c]]$ ([[e]] to [[f]]) for fresh weight and $f=[[g]]$ ([[h]] to [[i]]) for dry biomass. At $\\mathrm{EC_w}=[[j]]$ dS m$^{-1}$, these fitted factors imply root-zone $\\mathrm{EC_e}=[[k]]$ dS m$^{-1}$ ([[l]] to [[m]] dS m$^{-1}$, fresh) and $[[o]]$ dS m$^{-1}$ ([[p]] to [[q]] dS m$^{-1}$, dry), which is compatible with the soil conductivity of [[r]] dS m$^{-1}$ that the trial reports as a descriptor of the site, and predict inoculated relative yields at [[s]] dS m$^{-1}$ of [[t]] ([[u]] to [[v]]) for fresh weight and [[w]] ([[x]] to [[y]]) for dry biomass",
             a=lambda d: d.v7_const("sa187_ecw_high_dS_m"),
             b=lambda d: d.v7_const("sa187_ecw_low_dS_m"),
             c=lambda d: d.v7["inoculated_alfalfa_salinity"]["fitted_leaching"]["fresh"]["f_central"],
@@ -943,8 +948,6 @@ def build_registry_v09_results():
     chk(r"from [[a]]-day hydrogen uptake under proportional coupling", a=_days)
     chk(r"a [[a]] mm event every [[b]] days. Lines",
         a=lambda d: float(re.search(r"(\d+) mm every", cb(d)).group(1)), b=lambda d: float(re.search(r"every (\d+) days", cb(d)).group(1)))
-    chk(r"one well-mixed layer of [[a]] cm", a=lambda d: d.defaults["depth_m"] * 100)
-    chk(r"first-order uptake in a [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
     chk(r"written for a [[a]] mm event and are scaled by the ratio of the sampled event depth to [[b]] mm", a=_tw, b=_tw)
     conv = lambda d: float(re.search(r">\s*([\d.]+)\s*%", d.v8_run["convergence"]["rule"]).group(1))
     chk(r"shifted by more than [[a]] of the interval width", a=conv)
@@ -1010,7 +1013,7 @@ def build_registry_v09_energy():
     allow(r"agrees with the $-[[a]]$ kJ mol$^{-1}$ reported by Ji", "value reported by Ji et al. 2017 (Methods), doi 10.1038/nature25014")
     chk(r"Averaged over the [[a]] days after one rain event", a=_days)
     chk(r"\EnergyPCulture W per cell at [[a]] $^\circ$C", a=lambda d: enreg["maintenance"]["reference_temperature_c"])
-    chk(r"Irrigation every [[a]] days (median change", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"irrigation every [[a]] days in \QDripTenDayNstarPpos% of runs", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
     ea = enreg["maintenance"]["activation_energy_kj_mol"]
     chk(r"activation energy between [[a]] and [[b]] kJ mol$^{-1}$", a=lambda d: ea["low"], b=lambda d: ea["high"])
     chk(r"activation energy sampled uniformly between [[a]] kJ mol$^{-1}$ and [[b]] kJ mol$^{-1}$", a=lambda d: ea["low"], b=lambda d: ea["high"])
@@ -1028,7 +1031,6 @@ def build_registry_v09_energy():
         a=lambda d: enreg["atmosphere"]["h2_mixing_ratio"]["value"] * 1e6,
         b=lambda d: d.defaults["co_mol_m3"] / _en.N_AIR_REF * 1e9, c=lambda d: enreg["atmosphere"]["o2_mixing_ratio"]["value"] * 100)
     chk(r"captured over the [[a]]-day trajectory", a=_days)
-    chk(r"by the dry mass of the [[a]] cm layer", a=lambda d: d.defaults["depth_m"] * 100)
     allow(r"Culture maintenance is [[a]] kJ per C-mol of biomass per hour at [[b]] $^\circ$C", "Ji et al. 2017 (main text and Methods; Tijhuis et al. 1993), data/external/energy_parameters.json")
     chk(r"Arrhenius relation referenced at [[a]] $^\circ$C", a=lambda d: enreg["maintenance"]["reference_temperature_c"])
     chk(r"a capture fraction of [[a]] and a synthesis cost of [[b]] kJ per mol of carbon",
@@ -1141,7 +1143,7 @@ def build_registry_v09_short():
     chk(r"changes the value by a factor between [[a]] and [[b]]",
         a=lambda d: bio(d)["soil_mass_factor_range"][0], b=lambda d: bio(d)["soil_mass_factor_range"][1])
     chk(r"with a pseudocount of [[a]] for genome equivalents", a=lambda d: bio(d)["pseudocount_ge"])
-    chk(r"intervals from [[a]] bootstrap resamples of sites", n=2, a=lambda d: bio(d)["bootstrap"])
+    chk(r"intervals from [[a]] bootstrap resamples of sites. Restricting", n=2, a=lambda d: bio(d)["bootstrap"])
     allow(r"then across sites, with [[a]] intervals from", "confidence level", n=2)
 
     # literature and companion values
@@ -1149,8 +1151,6 @@ def build_registry_v09_short():
     allow(r"uptake increased between [[a]] and [[b]] g g$^{-1}$ gravimetric water content", "moisture levels of the cited Sonoran incubation (Buzzard et al.)")
     allow(r"we processed [[a]] shotgun metagenome runs", "runs downloaded for the external test (data/external/trace_gas_external/ena_run_metadata)")
     allow(r"Spearman's $\rho$ between [[a]] and [[b]]), converted", "concordance with published abundances (data/external/trace_gas_external/derived/concordance_spearman.tsv)")
-    allow(r"after wetter [[a]]-day periods when antecedent rain", "ecology companion: antecedent-rain window")
-    allow(r"Spearman's $\rho=[[a]]$ across [[b]] site visits", "ecology companion: agreement of the two rain products")
     chk(r"The registry of the [[a]] external constants", a=lambda d: len(d.v7_reg))
 
     # Sentinel-2 summary
@@ -1175,16 +1175,124 @@ def build_allow_supplement():
           lambda d: "Fig 1" in d.v7_fig1["source"])
 
 
+# ----------------------------------------------------------------------------------------------- registry, v0.10 text
+def build_registry_v10():
+    """Literals of the v0.10 text: replay of the biological state (campaign indices, mapping depth and rules, resampling),
+    sign stability, abstention rule, retention boundary, baseline porosity and the sources cited in the revision."""
+    X = _lvl_x
+    R = lambda rel: (ROOT / rel).read_text()
+    camp = lambda d: sorted(int(x) for x in d.ev.trip_num.unique()) == [1, 2, 3, 4, 5]
+    CAMP = "campaign index (campaigns 1 to 5 of the data descriptor; trip_num in data/v03/sample_evidence.tsv)"
+    pairs_m = lambda d: int(re.search(r"head -n (\d+)", R("reproducibility/revision_20261124/holdout/map_chunk.sbatch")).group(1)) / 4 / 1e6
+    ident = lambda d: float(re.search(r"--min-read-percent-identity (\d+)", R("reproducibility/revision_20261124/holdout/map_chunk.sbatch")).group(1))
+    mincov = lambda d: 100 * json.loads(R("reviews/revision-20261124/holdout_remap/holdout_summary.json"))["min_covered_fraction"]
+    boot = lambda d, k: int(re.search(rf"^{k}\s*=\s*(\d+)", R("reproducibility/v10/state/common.py"), re.M).group(1))
+    det = lambda d: float(re.search(r"DETERMINED\s*=\s*([\d.]+)", d.src["reproducibility/v09/uq.py"]).group(1)) * 100
+    ss = lambda: json.loads(R("reviews/v09/uq/sign_stability.json"))
+    band = lambda d, i: [90.0, 99.0][i] if "[0.9, 0.99)" in ss()["rule"] else None
+    reg = lambda d, pid, k: d.v8_params[pid][k]
+    bsw = lambda d, var, fn: fn(float(r["value"]) for r in pd.read_csv(ROOT / "reviews/v10/boundary/boundary_sweeps.tsv", sep="\t").to_dict("records") if r["varied"] == var)
+
+    def sign_shift(d):
+        """Largest move of the majority-sign share of a replicate away from the primary design (percentage points)."""
+        worst = 0.0
+        for x in ss()["levels"]:
+            doc = json.loads(R(f"reviews/v09/uq/weather/{x['slug']}.json"))
+            l = next(l for s_ in doc["series"] if s_["id"] == x["series"] for l in s_["levels"] if int(l["level"]) == x["level"])
+            j = l["joint"]["h2_uptake_change_pct"]
+            p = max(j["frac_neg"], j["frac_pos"])
+            worst = max(worst, max(abs(r["share"] - p) for r in x["replicates"]))
+        return 100 * worst
+
+    allow(r"under the weather that the sites had from 2022 to [[a]],", "years of the weather library",
+          lambda d: json.loads(R("data/external/weather_library/weather_library.provenance.json"))["days"] == 1461)
+    # ---- main text: replay of the biological state
+    chk(r"a genome counts as present when reads cover at least [[a]] of its length", a=mincov)
+    chk(r"When only the first [[a]] million read pairs of a library are mapped", a=pairs_m)
+    allow(r"the species with a genome bin from campaigns [[a]] to $k$", CAMP, camp)
+    allow(r"in campaign $k+1$, for $k=[[a]]$ and $k=[[b]]$", CAMP, camp)
+    allow(r"carries the shift between campaign [[a]] and the earlier campaigns forward to campaign [[b]];", CAMP, camp)
+    allow(r"visits of campaign [[a]], the root-mean-square error", CAMP, camp)
+    allow(r"for the compartment mean of campaigns [[a]] to [[b]] (difference", CAMP, camp)
+    allow(r"Every predictor was too low for campaigns [[a]] and [[b]] (bias", CAMP, camp)
+    allow(r"times higher in campaigns [[a]] and [[b]] than in campaigns [[c]] to [[e]] (", CAMP, camp)
+    allow(r"Campaigns [[a]] and [[b]] differ from the earlier ones", CAMP, camp)
+    allow(r"clusters at [[a]] average nucleotide identity of the genome bins",
+          "species definition of the data descriptor (dRep clusters at 95% ANI; reproducibility/revision_20261124/holdout/README.md)",
+          lambda d: "dRep clusters" in R("reproducibility/revision_20261124/holdout/README.md"))
+    allow(r"with at least one bin from campaigns [[a]] to $k$", CAMP, camp)
+    allow(r"species for $k=[[a]]$, [[b]] and [[c]])", CAMP, camp)
+    chk(r"The first [[a]] million read pairs of every library were mapped", a=pairs_m)
+    chk(r"through CoverM v0.6.1 at [[a]] identity, and a genome was counted in a library when at least [[b]] of its length was covered",
+        a=ident, b=mincov)
+    allow(r"between the visits of campaign [[a]] and the state of campaigns [[b]] to [[c]] and adds it to the prediction for campaign [[e]].", CAMP, camp)
+    chk(r"come from [[a]] bootstrap resamples of sites with all their visits, and from [[b]] resamples of six blocks",
+        a=lambda d: boot(d, "B_SITE"), b=lambda d: boot(d, "B_BLOCK"))
+    # ---- main text: revision additions
+    allow(r"Drying experiments on topsoils from [[a]] sites place the peak of hydrogen uptake at intermediate moisture, between [[b]] and [[c]] of water-filled pore space",
+          "constants of the cited source (Drewer et al. 2026, abstract: 11 sites, peak between 10 and 40% water-filled pore space)")
+    chk(r"whose more frequent sign held in [[a]] to [[b]] of runs", n=2, a=lambda d: band(d, 0), b=lambda d: band(d, 1))
+    chk(r"moved the share by at most [[a]] percentage points", a=sign_shift)
+    chk(r"In a reference scenario with one [[a]] mm event, four showers", a=_tw)
+    chk(r"outer quantiles moved by more than [[a]] of their 5--95% range",
+        a=lambda d: 100 * float(re.search(r"SHIFT_LIMIT = ([\d.]+)", R("reproducibility/v09/weather_sweep.py")).group(1)))
+    # ---- supplement: reproduction, replay and state
+    chk(r"and the mapping of the first [[a]] million read pairs of each library to the three campaign catalogues", a=pairs_m)
+    allow(r"restricts the catalogue to the species known after campaigns [[a]] to [[b]] and [[c]] to [[e]] and predicts", CAMP, camp)
+    allow(r"update, the same with the shift of campaign [[a]] carried forward; compartment means of campaigns [[b]] to [[c]], of campaigns [[e]] to [[f]] and of the latest campaign",
+          CAMP, camp)
+    allow(r"\cmidrule(lr){[[a]]-[[b]]}", "column range of a table rule (definition of the table layout)", n=3)
+    allow(r"& Site state & Update & [[a]]--[[b]] & [[c]]--[[e]] & latest & Target", CAMP, camp)
+    allow(r"between the site state and the compartment mean of campaigns [[a]] to [[b]], and between the updated state and the compartment mean of campaigns [[c]] to [[e]], with [[f]] intervals",
+          CAMP + "; interval level of the percentile bootstrap (reproducibility/v10/state/holdout.py)", camp)
+    chk(r"intervals from [[a]] bootstrap resamples of sites and of blocks of neighbouring sites", a=lambda d: boot(d, "B_SITE"))
+    chk(r"explains about as much variance as the site, a factor with [[a]] levels", a=lambda d: d.ev.site.astype(str).nunique())
+    chk(r"Under the mapping of the first [[a]] million read pairs, the counts for the", a=pairs_m)
+    allow(r"Adding the genomes of campaign [[a]] to the catalogue opened the CO gate", CAMP, camp)
+    allow(r"adding the genomes of campaign [[a]] opened \StGateCoOpenedFive{} CO gates", CAMP, camp)
+    chk(r"Cohort ([[a]] libraries), catalogue of", a=lambda d: d.pc["samples"])
+    allow(r"the mapping of all read pairs with the [[a]] covered-fraction rule (",
+          "coverage rule of the mapping product of the data descriptor (genomes with at least 10% of their length covered); "
+          "the replay applies the same rule (holdout_summary.json min_covered_fraction)", lambda d: mincov(d) == 10)
+    chk(r"Mapping of the first [[a]] million read pairs to the catalogues", a=pairs_m)
+    allow(r"to the catalogues of campaigns [[a]]--[[b]], [[c]]--[[e]] and [[f]]--[[g]] (", CAMP, camp)
+    chk(r"Of the mapped libraries, [[a]] come from the core transect",
+        a=lambda d: int(d.ps.site.astype(int).isin(_ledger_core_sites()).sum()))
+    allow(r"genomes with at least [[a]] of their length covered), read-screen",
+          "coverage rule of the mapping product of the data descriptor; the replay applies the same rule", lambda d: mincov(d) == 10)
+    allow(r"far below the water potential of about $-[[a]]$ MPa at which heterotrophic activity ceases",
+          "constant of the cited source (Manzoni et al. 2012, abstract: about -14 MPa in mineral soils)")
+    # ---- supplement: abstention mark of the generated weather tables
+    chk(r"marks abstention in more than [[a]] of runs, with the share of abstaining runs", n=2,
+        a=lambda d: 100 * float(re.search(r"^ABSTAIN = ([\d.]+)", R("reproducibility/v09/uq_exhibits.py"), re.M).group(1)))
+    # ---- supplement: retention boundary
+    chk(r"The Campbell retention exponent $b$ is sampled between [[a]] and [[b]], and several",
+        a=lambda d: reg(d, "retention_b", "low"), b=lambda d: reg(d, "retention_b", "high"))
+    chk(r"the boundary $b^\ast$ at which the change in [[a]]-day hydrogen uptake is zero", a=_days)
+    chk(r"in the reference scenario of one [[a]] mm event: four showers", a=_tw)
+    chk(r"Across layer depths between [[a]] and [[b]] cm it lies",
+        a=lambda d: 100 * bsw(d, "depth_m", min), b=lambda d: 100 * bsw(d, "depth_m", max))
+    chk(r"Across event depths between [[a]] and [[b]] mm it lies", a=lambda d: bsw(d, "event_mm", min), b=lambda d: bsw(d, "event_mm", max))
+    chk(r"at which the change in [[a]]-day hydrogen uptake is zero in the reference scenario", a=_days)
+    chk(r"the sign does not change between [[a]] and [[b]], and horizontal lines",
+        a=lambda d: reg(d, "retention_b", "low"), b=lambda d: reg(d, "retention_b", "high"))
+    # ---- supplement: baseline porosity, sign stability
+    chk(r"at reference parameters, [[a]] vehicle passes change [[b]]-day uptake by", a=lambda d: X(d, "compaction", "offroad-passes", 3), b=_days)
+    chk(r"at baseline porosities of [[a]], [[b]] and [[c]], and biochar at [[e]] w/w by",
+        a=lambda d: reg(d, "porosity", "low"), b=lambda d: reg(d, "porosity", "value"), c=lambda d: reg(d, "porosity", "high"),
+        e=lambda d: X(d, "biochar", "biochar-dose", 3))
+    chk(r"A share near the [[a]] line can cross it by sampling alone", a=det)
+    chk(r"The share crossed [[a]] for \SignStabCrossing{} answer, daily irrigation with water of [[b]] dS m$^{-1}$",
+        a=det, b=lambda d: X(d, "salty-water", "daily-irrigation", 0))
+    chk(r"for irrigation every [[a]] days the share ranged from", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    allow(r"A 5--95% range across runs contains [[a]] of the runs", "arithmetic: the 95th minus the 5th percentile")
+    chk(r"whose direction is determined by the [[a]] rule", a=det)
+
+
 # ----------------------------------------------------------------------------------------------- allow-list
 def build_allow():
     # Literals that are definitions, arithmetic constants or fixed inputs of the cited experiments or the sampling programme.
     # v0.9: companion-paper literals (not computed by the twin)
-    allow("ecology study analyses [[a]] of the mapped samples",
-          "ecology companion: core-transect metagenome cohort (alt_stats.tex M:4; reviews/review-2026-11-10/companions/ecology.md section 3.1)", n=1)
-    allow("where the descriptor's current GTDB release resolves [[a]]",
-          "data descriptor (04_data_records.tex: GTDB R232, 51 phyla; reviews/review-2026-11-10/companions/data.md)")
-    chk("which resolves [[a]] phyla among the representatives",
-        a=lambda d: d.v9_mag[d.v9_mag.phylum.fillna("").ne("")].phylum.nunique())
     # ---- v0.9 Results (a): capacity gates, hydrogenase groups, candidate gates (reviews/v09/*.json)
     gs = lambda d, c, st: d.v9_ex["gate_states"]["state_counts"][c][st]
     chk(r"The CO-carrier gate is open in [[a]] samples and unresolved in [[b]], each of which",
@@ -1894,7 +2002,236 @@ def v10_macro_expectations(E):
     for x in (json.loads(f.read_text())["levels"] if f.exists() else []):
         E[f"{x['prefix']}SignShareMin"] = lambda d, x=x: 100 * min([primary_share(x)] + [r["share"] for r in x["replicates"]])
         E[f"{x['prefix']}SignShareMax"] = lambda d, x=x: 100 * max([primary_share(x)] + [r["share"] for r in x["replicates"]])
+    return v10_module_expectations(unused_macro_expectations(E))
+
+
+def unused_macro_expectations(E):
+    """Sources of the macros that the macro files define for other exhibits or earlier drafts and that the text does
+    not use; they are checked with --check-files. Each is recomputed from the same stored output as its generator
+    reads (reproducibility/v03/reproduce.py, v06/tables.py, v09/paper_numbers.py, v09/sonoran_stats.py)."""
+    from eq_biodt.v03 import energy as _en
+    # v03_numbers.tex (reproducibility/v03/reproduce.py)
+    E.setdefault("ArchaealRuBisCO", lambda d: d.ont["entailed_class_counts"]["ArchaealRuBisCOMAG"])
+    E.setdefault("HtwoCarriers", lambda d: d.ont["entailed_class_counts"]["H2CarrierMAG"])
+    E.setdefault("MultiHtwoMAGs", lambda d: d.ont["ablations"]["additive_hydrogenase_guilds_without_carrier_union"]["multi_hydrogenase_mags_double_counted"])
+    E.setdefault("JustAxioms", lambda d: d.ont["example_candidate_justification"]["axiom_count"])
+    E.setdefault("ForecastVisits", lambda d: d.res["forecast_visits"])
+    E.setdefault("RankReversals", lambda d: d.res["uptake_rank_reversals"])
+    # v09_sonoran_numbers.tex (reviews/v09/sonoran_stats.json)
+    lo = lambda d: d.v9_son["loco"]["models"]
+    pc = lambda d: d.v9_son["calibrated_vs_training_mean"]
+    lp = lambda d: d.v9_son["lopo"]["models"]
+    son = {"RtwoLinear": lambda d: lo(d)["linear_moisture_temperature"]["r2_oof"], "RtwoFrozen": lambda d: lo(d)["frozen_reference"]["r2_oof"],
+           "MseDiff": lambda d: pc(d)["observed"]["mse_diff"], "MaeDiff": lambda d: pc(d)["observed"]["mae_diff"],
+           "PairedMaeDiffLow": lambda d: pc(d)["paired_bootstrap_16"]["mae_diff_ci95"][0],
+           "PairedMaeDiffHigh": lambda d: pc(d)["paired_bootstrap_16"]["mae_diff_ci95"][1],
+           "CampaignMaeDiffLow": lambda d: pc(d)["campaign_cluster_bootstrap_exact_256"]["mae_diff_ci95"][0],
+           "CampaignMaeDiffHigh": lambda d: pc(d)["campaign_cluster_bootstrap_exact_256"]["mae_diff_ci95"][1],
+           "CampaignProbWorse": lambda d: pc(d)["campaign_cluster_bootstrap_exact_256"]["prob_cal_worse_or_equal"],
+           "SignFlipPOneSided": lambda d: pc(d)["sign_flip_permutation_16_exact"]["p_one_sided_rmse"],
+           "SignFlipPMae": lambda d: pc(d)["sign_flip_permutation_16_exact"]["p_two_sided_mae"],
+           "CampaignSignFlipP": lambda d: pc(d)["sign_flip_permutation_4_campaigns_exact"]["p_two_sided_rmse"],
+           "LopoRmseTrainingMean": lambda d: lp(d)["training_mean"]["rmse"],
+           "LopoRtwoCalibrated": lambda d: lp(d)["calibrated_retention"]["r2_oof"],
+           "LopoRtwoSameCampaignMean": lambda d: lp(d)["same_campaign_training_mean"]["r2_oof"]}
+    for k, fn in son.items():
+        E.setdefault("SonoranVNine" + k, fn)
+    # v09_numbers.tex (reproducibility/v09/paper_numbers.py from reviews/v09/questions and reviews/v09/energy.json)
+    s8 = lambda d, k: d.v8_q_out("salty-water", "daily-irrigation", 3, k)
+    E.setdefault("QSaltyEightRefusedPct", lambda d: 100 * s8(d, "h2_uptake_change_pct")["refusal_fraction"])
+    for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High")):
+        E.setdefault(f"QSaltyEightAlfalfa{qn}", lambda d, q=q: sig(s8(d, "relative_yield_alfalfa")[q], 3))
+    cf = lambda d: d.v8_q_out("carbon-fixation", "baseline-12mm", 1, "c_fixed_upper_bound_g_m2_yr")
+    E.setdefault("QCarbonBoundRefPctTen", lambda d: sig(100.0 * cf(d)["reference"] / 10.0, 2))
+    E.setdefault("QMissingCOOpenRef", lambda d: sig(d.v8_q_out("missing-co-genes", "co-gate-samples", 6, "co_uptake_umol_m2")["reference"], 3))
+    alf = lambda d, sid="C_fitted_fresh", k="relative_yield_alfalfa_sa187": d.v8_q_out("alfalfa-bacterium", sid, 4, k)
+    E.setdefault("QAlfalfaSaRef", lambda d: sig(alf(d)["reference"], 3))
+    for q, qn in (("median", "Median"), ("q05", "Low"), ("q95", "High"), ("reference", "Ref")):
+        E.setdefault(f"QAlfalfaSaPct{qn}", lambda d, q=q: pct_sig(100.0 * alf(d)[q]))
+    E.setdefault("QAlfalfaUninocPctMedian", lambda d: pct_sig(100.0 * alf(d, k="relative_yield_alfalfa")["median"]))
+    E.setdefault("QAlfalfaModelAPctMedian", lambda d: pct_sig(100.0 * alf(d, sid="A_fao_fixed_leaching")["median"]))
+    E.setdefault("QAlfalfaModelBPctMedian", lambda d: pct_sig(100.0 * alf(d, sid="B_twin_physics")["median"]))
+    th = lambda d: json.loads((ROOT / "reviews/v09/energy.json").read_text())["thermodynamics"]
+    E.setdefault("EnergyDGCOTen", lambda d: sig(_en.dg("co", 283.15, p_gas_bar=100e-9, p_o2_bar=0.2095,
+                                                       p_co2_bar=_en.registry()["atmosphere"]["co2_mixing_ratio"]["value"]) / 1e3, 4))
+    E.setdefault("EnergyCOppbvJi", lambda d: round(th(d)["co_ppbv_for_ji_minus_236_2_in_situ"]))
+    E.setdefault("EnergyMaintPlusFourLow", lambda d: round(100 * (th(d)["maintenance_ratio_plus4c_from_10c"]["ea_69"] - 1)))
+    E.setdefault("EnergyMaintPlusFourHigh", lambda d: round(100 * (th(d)["maintenance_ratio_plus4c_from_10c"]["ea_110"] - 1)))
+    E.setdefault("EnergyBaseNstarBasalSensMedian", lambda d: sig(
+        json.loads((ROOT / "reviews/v09/energy.json").read_text())["budget"]["baseline_single_event"]["basal_low_sensitivity_nstar"]["median"], 2))
+    for k, fn in v06_expectations().items():
+        E.setdefault(k, fn)
     return E
+
+
+def v06_expectations() -> dict:
+    """Every macro of paper/tables/v06_numbers.tex from reviews/v06/*.json (the rules of reproducibility/v06/tables.py)."""
+    O = ROOT / "reviews/v06"
+    jl = lambda n: json.loads((O / n).read_text())
+    summ, tv, vr = jl("paired_regimes_summary.json"), jl("treatment_versions.json")["summary"], jl("version_relevance.json")
+    adm = pd.read_csv(O / "admissibility.tsv", sep="\t", keep_default_na=False)
+    comp = {"Surface": "Surface", "Deep": "Deep", "PlantRoot": "Root"}
+    sched = {"single_pulse": "Single", "four_pulses": "Four", "daily_pulses": "Daily"}
+    E = {}
+    cg = summ["closed_gates"]
+    E["MappedSamples"] = lambda d: summ["samples"]
+    E["ClosedCOGates"] = lambda d: cg["co_closed_count"]
+    E["ClosedHtwoGates"] = lambda d: cg["h2_closed_count"]
+    E["ClosedCOAllZero"] = lambda d: "yes" if cg["co_effect_exactly_zero_all_schedules_gate_and_proportional"] else "NO"
+    for key, v in summ["by_compartment"].items():
+        gas, mode, sch, c = key.split("|")
+        if sch not in sched:
+            continue
+        tag = {"h2": "Htwo", "co": "CO"}[gas] + {"gate": "Gate", "proportional": "Prop"}[mode] + sched[sch]
+        for stat, name in (("median", "Median"), ("q1", "QOne"), ("q3", "QThree")):
+            E[f"{tag}{name}{comp[c]}"] = lambda d, x=v[stat]: x * UM
+        E[f"{tag}N{comp[c]}"] = lambda d, x=v["n"]: x
+    for s_, name in sched.items():
+        E[f"RefHtwo{name}"] = lambda d, x=summ["reference_uptake_mol_m2"][s_]["h2"]: x * UM
+        E[f"RefCO{name}"] = lambda d, x=summ["reference_uptake_mol_m2"][s_]["co"]: x * UM
+    names = {"Deep minus PlantRoot": "DeepRoot", "Deep minus Surface": "DeepSurface", "PlantRoot minus Surface": "RootSurface"}
+    for c in summ["contrasts"]:
+        n = names[c["contrast"]]
+        if c["coupling"] == "proportional":
+            E[f"Contrast{n}Est"] = lambda d, x=c["mean_difference_mol_m2"]: x * UM
+            E[f"Contrast{n}Low"] = lambda d, x=c["site_bootstrap_95_percentile"][0]: x * UM
+            E[f"Contrast{n}High"] = lambda d, x=c["site_bootstrap_95_percentile"][1]: x * UM
+            E[f"Contrast{n}Visits"] = lambda d, x=c["matched_site_campaigns"]: x
+            E[f"Contrast{n}Sites"] = lambda d, x=c["sites"]: x
+        elif c["coupling"] == "gate":
+            E[f"GateContrast{n}Est"] = lambda d, x=c["mean_difference_mol_m2"]: x * UM
+    gq = summ["gamma_proportional_quantiles"]
+    E["GammaPropMinCO"], E["GammaPropMaxCO"] = (lambda d: gq["co"][0]), (lambda d: gq["co"][4])
+    E["GammaPropMinHtwo"], E["GammaPropMaxHtwo"] = (lambda d: gq["h2"][0]), (lambda d: gq["h2"][4])
+    E["VersionMembers"] = lambda d: tv["members"]
+    E["VersionSingleFirst"] = lambda d: tv["members_where_single_beats_four"]
+    E["VersionFourFirst"] = lambda d: tv["members_where_four_beats_single"]
+    E["VersionDailyLowest"] = lambda d: tv["members_where_daily_is_lowest"]
+    E["VersionRankings"] = lambda d: len(tv["distinct_rankings"])
+    E["VersionEffectLow"] = lambda d: tv["effect_vs_control_range_mol_m2"][0] * UM
+    E["VersionEffectHigh"] = lambda d: tv["effect_vs_control_range_mol_m2"][1] * UM
+    for v, tag in (("single_pulse", "Single"), ("four_pulses", "Four"), ("daily_pulses", "Daily")):
+        E[f"VersionEffect{tag}Low"] = lambda d, v=v: tv["effect_range_by_version_mol_m2"][v][0] * UM
+        E[f"VersionEffect{tag}High"] = lambda d, v=v: tv["effect_range_by_version_mol_m2"][v][1] * UM
+    for t in vr["targets"]:
+        tag = "Strong" if t["psi_mpa"] == -1.0 else "Mild"
+        for ver, vtag in (("matric", "Matric"), ("osmotic", "Osmotic")):
+            x = t["versions"][ver]
+            E[f"Psi{tag}{vtag}A"] = lambda d, x=x: x["A"]
+            E[f"Psi{tag}{vtag}DHtwo"] = lambda d, x=x: x["D_h2_m2_s"] * 1e6
+            E[f"Psi{tag}{vtag}JHtwo"] = lambda d, x=x: x["J_h2_mol_m2_s"] * 1e9
+            E[f"Psi{tag}{vtag}Water"] = lambda d, x=x: x["water_mm"]
+            E[f"Psi{tag}{vtag}Salt"] = lambda d, x=x: x["nacl_mol_l"]
+        E[f"Psi{tag}JRatio"] = lambda d, t=t: t["J_h2_ratio_matric_over_osmotic"]
+        E[f"Psi{tag}AEqual"] = lambda d, t=t: "yes" if t["A_equal"] else "no"
+        x = t["versions"]
+        if all(x[v]["h2_uptake_3d_mol_m2"] is not None for v in x):
+            E[f"Psi{tag}UptakeMatric"] = lambda d, x=x: x["matric"]["h2_uptake_3d_mol_m2"] * UM
+            E[f"Psi{tag}UptakeOsmotic"] = lambda d, x=x: x["osmotic"]["h2_uptake_3d_mol_m2"] * UM
+    E["PsiStateWater"] = lambda d: vr["state_entering_day_1"]["water_mm"]
+    for k in ("A", "J_h2", "D_h2"):
+        E["PsiRelevant" + k.replace("_h2", "Htwo").replace("_", "")] = lambda d, k=k: "yes" if vr["relevance"][k]["relevant"] else "no"
+    E["GraphNodes"] = lambda d: len(adm)
+    E["AdmissibleNodes"] = lambda d: int((adm.verdict == "admissible").sum())
+    E["RefusedNodes"] = lambda d: int((adm.verdict == "refused").sum())
+    E["AdmissibleInputs"] = lambda d: int(((adm.verdict == "admissible") & adm.zone.eq("exogenous_manipulable")).sum())
+    E["AdmissibleStates"] = lambda d: int(((adm.verdict == "admissible") & adm.zone.eq("causal")).sum())
+    return E
+
+
+def _printed(v: str) -> str:
+    """A printed macro value in the form in which the checker reads a macro definition (percent sign, thousands
+    separator and scientific notation normalised as in `main`)."""
+    lit = v.replace("\\%", "%").replace("{,}", ",")
+    return re.sub(r"^\\ensuremath\{(-?[\d.]+)\\times10\^\{(-?\d+)\}\}$", r"\1E\2", lit)
+
+
+def v10_module_expectations(E):
+    """Sources of the macros of the two v0.10 modules and of the replay catalogue:
+    \\St... (v10_state_numbers.tex): reproducibility/v10/state/state_numbers.expectations(), recomputed from reviews/v10/state/*.json;
+    \\Bd... (v10_boundary_numbers.tex): reproducibility/v10/boundary/numbers.expectations(), recomputed from reviews/v10/boundary/;
+    \\Rh, \\Rk, \\Rb, \\Rg, \\Rq (r24_numbers.tex): recomputed here from reviews/revision-20261124/holdout_remap/holdout_summary.json,
+    reviews/revision-20261124/{regime_summary,quality_sensitivity}.json and reviews/v10/state/genomic_ablation.json."""
+    import importlib.util
+    for rel in ("reproducibility/v10/state/state_numbers.py", "reproducibility/v10/boundary/numbers.py"):
+        path = ROOT / rel
+        sys.path.insert(0, str(path.parent))            # the modules import their own `common`
+        sys.modules.pop("common", None)
+        spec = importlib.util.spec_from_file_location(f"_v10_{path.parent.name}_numbers", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        sys.path.remove(str(path.parent))
+        sys.modules.pop("common", None)
+        for k, v in mod.expectations().items():
+            E[k] = lambda d, v=v: _printed(v)
+    for k, v in r24_expectations().items():
+        E[k] = lambda d, v=v: _printed(v)
+    return E
+
+
+def r24_expectations() -> dict:
+    """Every macro of paper/tables/r24_numbers.tex, recomputed from the stored outputs of the 24 Nov 2026 revision and
+    of the state module (the formatting rules of reproducibility/revision_20261124/make_numbers.py)."""
+    R = ROOT / "reviews/revision-20261124"
+    jl = lambda p: json.loads(Path(p).read_text())
+    reg, ga, qs = jl(R / "regime_summary.json"), jl(ROOT / "reviews/v10/state/genomic_ablation.json"), jl(R / "quality_sensitivity.json")
+    ho = jl(R / "holdout_remap/holdout_summary.json")
+    f = lambda x, n=1: f"{x:.{n}f}"
+    sg = lambda x, n=0: ("$-$" if x < 0 else "") + f"{abs(x):.{n}f}"
+    M = {}
+    kd, bf = reg["k_dependence"], reg["boundary_floor"]
+    for tag, key in (("RkRainFour", "rain-pattern|rain-schedule|four"), ("RkMulch", "mulch-shade|mulch-only|1.0")):
+        M[tag + "Low"], M[tag + "High"] = sg(kd[key]["min"]), sg(kd[key]["max"])
+    for tag, key in (("RbRain", "rain-pattern|rain-schedule|four"), ("RbMulch", "mulch-shade|mulch-only|1.0"), ("RbSolar", "solar-park|panel-cover|1.0")):
+        v = [bf[f"{key}|b={b}"]["floor_at_sign_change"] for b in (3, 4, 5, 6)]
+        M[tag + "Low"], M[tag + "High"] = f(min(v), 2), f(max(v), 2)
+    p = ga["proportional"]
+    M["RgSamples"], M["RgBaseLow"], M["RgBaseHigh"] = str(ga["samples"]), f(p["base_h2"]["p5"], 0), f"{p['base_h2']['p95']:,.0f}"
+    M["RgRainLow"], M["RgRainHigh"] = sg(p["rain_four_pct"]["min"]), sg(p["rain_four_pct"]["max"])
+    M["RgMulchLow"], M["RgMulchHigh"] = sg(p["mulch_full_pct"]["min"]), sg(p["mulch_full_pct"]["max"])
+    for k in ("pass", "flagged", "unscored"):
+        M["Rq" + k.capitalize()] = f"{qs['status_counts'][k]:,}"
+    for k, n in (("cbb", "Cbb"), ("h2cbb", "HtwoCbb"), ("co", "Co"), ("dual", "Dual"), ("h2cbb_hq", "HtwoCbbHq")):
+        for st in ("pass", "flagged", "unscored"):
+            M[f"Rq{n}{st.capitalize()}"] = str(qs["candidates"][k].get(st, 0))
+    ct = qs["contrast"]["pass_only"]["deep_minus_root_cbb"]
+    M["RqContrastPass"], M["RqContrastPassLow"], M["RqContrastPassHigh"] = f(ct["estimate"], 2), f(ct["lo"], 2), f(ct["hi"], 2)
+    M["RqCoClosedAll"], M["RqCoClosedPass"] = str(qs["gates"]["all"]["co_closed"]), str(qs["gates"]["pass_only"]["co_closed"])
+    words = {"3": "Three", "4": "Four", "5": "Five"}
+    for k, w in words.items():
+        x = ho["catalogue"]["C" + k]
+        M[f"RhSpecies{w}"], M[f"RhLater{w}"] = f"{x['species']:,}", str(x["representative_from_later_campaign"])
+        M[f"RhCbb{w}"], M[f"RhHtwoCbb{w}"], M[f"RhCo{w}"], M[f"RhHtwo{w}"] = str(x["cbb"]), str(x["h2cbb"]), str(x["co"]), f"{x['h2']:,}"
+    for w, g in (("Four", ho["gates"]["campaign4_C3_to_C4"]), ("Five", ho["gates"]["campaign5_C4_to_C5"])):
+        M[f"RhLib{w}"], M[f"RhMappedBefore{w}"], M[f"RhMappedAfter{w}"] = str(g["libraries"]), f(g["mapped_median_before"]), f(g["mapped_median_after"])
+        M[f"RhCoClosedBefore{w}"], M[f"RhCoClosedAfter{w}"], M[f"RhCoOpened{w}"] = str(g["co_closed_before"]), str(g["co_closed_after"]), str(g["opened_by_update"])
+        M[f"RhZeroBefore{w}"], M[f"RhZeroAfter{w}"] = str(g["h2cbb_zero_before"]), str(g["h2cbb_zero_after"])
+        M[f"RhRhoLow{w}"] = f(min(g[k + "_spearman"] for k in ("h2", "cbb", "h2cbb", "co")), 2)
+        M[f"RhCbbShift{w}"], M[f"RhHtwoShift{w}"] = sg(g["cbb_median_change_pp"], 2), sg(g["h2_median_change_pp"], 2)
+    F = {(r["label"], r["endpoint"]): r for r in ho["forecast"]}
+    U = {r["endpoint"]: r for r in ho["update_value"]}
+    u = U["h2"]
+    M["RhHtwoFrozen"], M["RhHtwoUpdated"], M["RhHtwoProtocol"] = f(u["rmse_frozen"]), f(u["rmse_updated"]), f(u["rmse_updated_protocol_term"])
+    M["RhHtwoBiasFrozen"], M["RhHtwoBiasProtocol"] = sg(u["bias_frozen"], 1), sg(u["bias_updated_protocol_term"], 1)
+    M["RhHtwoGainLow"], M["RhHtwoGainHigh"] = f(-u["protocol_minus_frozen_ci"][1], 1), f(-u["protocol_minus_frozen_ci"][0], 1)
+    r = F[("twin3_predicts_4_own_terms", "h2")]
+    M["RhHtwoFourTwin"], M["RhHtwoFourComp"] = f(r["twin"]["rmse"]), f(r["compartment_mean"]["rmse"])
+    M["RhHtwoFourBias"], M["RhFourVisits"], M["RhFiveVisits"] = f(abs(r["twin"]["bias"]), 1), str(r["twin"]["n"]), str(u["n"])
+    cov = [x["coverage90"] for (lab, e), x in F.items() if "coverage90" in x and lab in ("twin3_predicts_4_own_terms", "twin4_predicts_5_own_terms")]
+    M["RhCoverageLow"], M["RhCoverageHigh"] = f(100 * min(cov), 0), f(100 * max(cov), 0)
+    M["RhUpdatesImproved"] = str(sum(U[e]["protocol_minus_frozen_ci"][1] < 0 for e in ("h2", "cbb", "h2cbb", "co")))
+    stt = ho["state"]["deep_minus_root_cbb"]
+    for k, n in (("twin3_campaigns_1_3", "Train"), ("campaign4_under_C3", "Four"), ("campaign5_under_C4", "Five"), ("all_under_C5", "All")):
+        M[f"RhContrast{n}"], M[f"RhContrast{n}Low"], M[f"RhContrast{n}High"] = f(stt[k]["estimate"], 2), f(stt[k]["lo"], 2), f(stt[k]["hi"], 2)
+        M[f"RhContrast{n}N"] = str(stt[k]["n"])
+    strict = ho["catalogue"].get("C3_strict")
+    M["RhStrictRhoLow"] = f(min(v for k, v in strict.items() if "spearman" in k), 2) if strict else "0.00"
+    M["RhDiscussionSentence"] = ("The hold-out shows what this cycle does and does not buy: the state of a site carried no information "
+                                 "beyond the mean of its compartment, while the update that carried the shift of the new campaign forward "
+                                 f"lowered the error of the next campaign by {M['RhHtwoGainLow']} to {M['RhHtwoGainHigh']} points of "
+                                 "hydrogenase-carrier share, so the value of the cycle here lies in tracking the level of the whole survey "
+                                 "rather than the trajectory of individual sites.")
+    return M
 
 
 def derived_checks(d):
@@ -1915,16 +2252,21 @@ def derived_checks(d):
         return a.get(k) or (a.get("strata") or {}).get(k)
 
     sites = ("joint", "joint_12mm", "joint_nasa", "hot_fast", "mild_slow", "dry_start", "wet_start", "small_event", "large_event")
-    # Results: two actions determined in every design with site conditions and in every stratum, in every run
+    det = float(re.search(r"DETERMINED\s*=\s*([\d.]+)", d.src["reproducibility/v09/uq.py"]).group(1))
+    # Supplement, independent settings: "Two management actions have a determined direction in every scenario stratum ...
+    # hold for hot and mild scenarios, drier and wetter initial states, small and large events and with the second rain product"
     for name, o in (("irrigation every 10 days", out("drip-or-flood", "irrigation-interval", 2)),
                     ("full organic mulch", out("mulch-shade", "mulch-only", 2))):
-        claim(all(ans(o, k) and ans(o, k)["frac_pos"] == 1.0 for k in sites),
-              f"{name} increases uptake in every run of every site-condition design and stratum")
-    # three consistency checks hold in every run of the primary design
+        claim(all(ans(o, k) and ans(o, k)["frac_pos"] >= det for k in sites),
+              f"{name} increases uptake in at least 95% of runs of every site-condition design and stratum")
+    # the two consistency checks that follow from the structure hold in every run of the primary design
     for name, o, sign in (("doubling atmospheric H2", out("air-hydrogen", "h2-multiplier", 2), +1),
-                          ("cloud seeding at its central efficacy", out("cloud-seeding", "seeding-intensity", 2), +1),
                           ("a 1% CO-carrier inoculum", out("adding-microbes", "V53PRr2-proportional", 1, "co_uptake_change_pct"), +1)):
         claim((o["frac_pos"] if sign > 0 else o["frac_neg"]) == 1.0, f"{name}: the text states 'in every run'")
+    # cloud seeding is not a structural direction (v0.10): it decreases uptake in some runs and is not determined
+    cs = out("cloud-seeding", "seeding-intensity", 2)
+    claim(cs["frac_neg"] > 0 and max(cs["frac_neg"], cs["frac_pos"]) < det,
+          "cloud seeding decreases uptake in some runs and has no determined direction (independent settings)")
     claim(out("air-hydrogen", "h2-multiplier", 2)["q05"] == out("air-hydrogen", "h2-multiplier", 2)["q95"] == 100.0,
           "doubling atmospheric hydrogen doubles uptake in every draw")
     # D9: N* changes stated "in every run" (joint design; energy outputs of reviews/v09/uq/joint)
@@ -1932,9 +2274,7 @@ def derived_checks(d):
         doc = json.loads((ROOT / f"reviews/v09/uq/joint/{slug}.json").read_text())
         l = next(x for s_ in doc["series"] if s_["id"] == series for x in s_["levels"] if int(x["level"]) == lvl)
         return l["energy"]["joint"][key]
-    for name, loc, sign in (("irrigation every 10 days", ("drip-or-flood", "irrigation-interval", 2), +1),
-                            ("full mulch", ("mulch-shade", "mulch-only", 2), +1),
-                            ("cloud seeding", ("cloud-seeding", "seeding-intensity", 2), +1),
+    for name, loc, sign in (("full mulch", ("mulch-shade", "mulch-only", 2), +1),
                             ("air warming of 4 C", ("hotter", "warmer-climate", 3), -1),
                             ("soil warming of 10 C (admitted runs)", ("hotter", "warmer-soil-only", 4), -1),
                             ("full shade net", ("mulch-shade", "shade-only", 2), +1),
@@ -1979,6 +2319,116 @@ def derived_checks(d):
           "dry rates are quantified for two of ten sites, wet rates for ten")
     # exception of the inoculated alfalfa yield among the headline outputs
     claim(d.v8_q["alfalfa-bacterium"]["uncertainty"]["group_ST"]["verified_in_source"][0] > 0.85, "alfalfa variance comes from constants verified in the trial publication")
+    n2, bad2 = derived_checks_v10(d, det)
+    return n + n2, bad + bad2
+
+
+# display names of the inputs in the supplementary table of headline outputs (tab:uq) -> parameter or constant ids
+ST_NAMES = {"layer depth": "depth_m", "event depth": "event_mm", "$a_0$": "dry_activity_floor",
+            "seeding increase": "cloud_seeding_rain_increase_frac", "NaCl per dS~m$^{-1}$": "nacl_mol_l_per_dS_m",
+            "soil temperature": "temp_c", "$T_h$": "high_temp_h2_c", "mulch evaporation reduction": "mulch_evap_reduction_frac",
+            "$b$": "retention_b", "bulk-density increase": "offroad_bd_max_increase_g_cm3", "$k_{\\mathrm{CO}}$": "k_co_s",
+            "$k_{\\mathrm{H_2}}$": "k_h2_s", "trial yield ratio": "sa187_mock_ratio_fresh", "SA187 benefit": "sa187_benefit_b"}
+ST_PREFIX = {"QRainFour": "rain-pattern", "QDripTenDay": "drip-or-flood", "QCloudTen": "cloud-seeding", "QSaltyEight": "salty-water",
+             "QAlfalfaSa": "alfalfa-bacterium", "QHotterFour": "hotter", "QMulchFull": "mulch-shade", "QSolarFull": "solar-park",
+             "QCompactionFifty": "compaction", "QBiocharFive": "biochar", "QMissingCOOpen": "missing-co-genes",
+             "QAddingOnePct": "adding-microbes", "QAirHtwoDouble": "air-hydrogen", "QCarbonBound": "carbon-fixation"}
+
+
+def derived_checks_v10(d, det):
+    """Claims of the v0.10 text: rankings of total-order indices, directions in every run under site weather, the
+    abstention rule of the generated tables, convergence and conditional-index statements, coverage at culture maintenance."""
+    bad, n = [], 0
+
+    def claim(ok, text):
+        nonlocal n
+        n += 1
+        if not ok:
+            bad.append(f"DERIVED claim not supported by the outputs: {text}")
+
+    jl = lambda rel: json.loads((ROOT / rel).read_text())
+
+    def lvl(design, slug, sid, li):
+        doc = jl(f"reviews/v09/uq/{design}/{slug}.json")
+        return next(l for s_ in doc["series"] if s_["id"] == sid for l in s_["levels"] if int(l["level"]) == li)
+
+    def ranked(design, slug, sid, li, key="h2_uptake_change_pct"):
+        st = lvl(design, slug, sid, li)["outputs"][key]["ST"]
+        return [k for k, _ in sorted(st.items(), key=lambda kv: (-kv[1][0], kv[0]))]
+
+    # Supplementary Table tab:uq: the two inputs named beside each \Q...STOne / \Q...STTwo are the two largest S_T
+    sup = (PAPER / "supplementary.tex").read_text()
+    rows = re.findall(r"& (?:refusal: |contrast: )?([^&]+?) \\(Q[A-Za-z]+?)STOne; (.+?) \\(Q[A-Za-z]+?)STTwo\\\\", sup)
+    claim(len(rows) == len(ST_PREFIX), f"tab:uq names two inputs for each of the {len(ST_PREFIX)} headline outputs (found {len(rows)})")
+    for n1, p1, n2, p2 in rows:
+        u = d.v8_q[ST_PREFIX[p1]]["uncertainty"]
+        top = [k for k, _ in sorted(((k, float(v[0])) for k, v in u["ST"].items()), key=lambda kv: (-kv[1], kv[0]))][:2]
+        claim(p1 == p2 and [ST_NAMES.get(n1.strip()), ST_NAMES.get(n2.strip())] == top,
+              f"tab:uq row {p1}: the text names {n1.strip()!r} and {n2.strip()!r}, the two largest S_T are {top}")
+    # main text and supplement: which inputs lead (independent-settings design)
+    four = ranked("joint", "rain-pattern", "rain-schedule", 2)
+    claim(four[:2] == ["depth_m", "event_mm"], f"four showers: layer depth, then event depth, have the largest S_T ({four[:2]})")
+    claim(set(four[2:6]) == {"retention_b", "evaporable_water_stage2_mm", "psi_entry_mpa", "activation_shape"},
+          f"four showers: b, W_c, psi_e and a follow with smaller indices ({four[2:6]})")
+    claim(set(ranked("joint", "rain-pattern", "rain-schedule", 3)[:2]) == {"depth_m", "event_mm"}, "daily drizzle: layer and event depth lead")
+    comp = ranked("joint", "compaction", "offroad-passes", 3)
+    claim(comp[:3] == ["retention_b", "offroad_bd_max_increase_g_cm3", "event_mm"], f"compaction: b, then bulk-density increase, then event depth ({comp[:3]})")
+    claim(ranked("joint", "biochar", "biochar-dose", 3)[:2] == ["event_mm", "dry_activity_floor"], "biochar: event depth and a0 lead")
+    claim(ranked("joint", "hotter", "warmer-climate", 3)[:2] == ["temp_c", "high_temp_h2_c"], "air warming: soil temperature ahead of T_h")
+    claim(ranked("joint", "solar-park", "panel-cover", 2)[:2] == ["temp_c", "high_temp_h2_c"], "panel cover: soil temperature, then T_h")
+    claim(ranked("joint", "mulch-shade", "shade-only", 2)[:2] == ["shade_net_soil_temp_reduction_c", "high_temp_h2_c"],
+          "shade net: the cooling of the net, then T_h")
+    # main text: N* in the site-weather design in every run
+    for name, loc, sign in (("air warming of 4 C", ("hotter", "warmer-climate", 3), -1), ("soil warming of 10 C", ("hotter", "warmer-soil-only", 4), -1),
+                            ("full shade net", ("mulch-shade", "shade-only", 2), +1), ("full panel cover", ("solar-park", "panel-cover", 2), +1)):
+        o = lvl("weather", *loc)["joint"]["nstar_change_pct"]
+        claim((o["frac_pos"] if sign > 0 else o["frac_neg"]) == 1.0, f"site weather, {name}: N* changes in the stated direction in every run")
+    W = jl("reviews/v09/weather.json")
+    wa = {(r["slug"], r["series"], r["level"]): r for r in W["answers"]}
+    for key in (("drip-or-flood", "irrigation-interval", 2), ("mulch-shade", "mulch-only", 2)):
+        claim(wa[key]["determined_in_every_stratum"], f"site weather: {key[0]} {key[1]} is determined in every stratum")
+    claim(W["disagree_with_saltelli"] == ["Mulch or shade: Full shade net"],
+          f"the two designs differ in direction only for the shade net ({W['disagree_with_saltelli']})")
+    # abstention rule: a level with fewer than 1% evaluable runs carries the abstention mark, never a direction
+    sw = wa[("salty-water", "daily-irrigation", 3)]["weather"]
+    claim(sw["direction"] == "abstains" and sw["abstain_share"] > 0.99 and "abst.~" in (PAPER / "tables/v09_answers.tex").read_text(),
+          "daily brackish irrigation at 8 dS/m is reported as an abstention in the site-weather tables")
+    for r in W["answers"]:
+        for a in [r["weather"], *r["strata"].values(), *(r.get("energy") or {}).values()]:
+            if a and a.get("abstain_share", 0) > 0.99:
+                claim(not a["determined"], f"{r['question']}, {r['change']}: a level with fewer than 1% evaluable runs is labelled determined")
+    # main text: medians and outer quantiles that moved between half and full sample all lie at salinity and alfalfa levels
+    cw = W["convergence"]["weather"]
+    flagged = {tuple(x.split("|")[:3]) for x in cw["median_flagged"] + cw["outer_flagged"]}
+    claim(all(s_ in ("salty-water", "alfalfa-bacterium") and lvl("weather", s_, sid, int(li))["refusal_fraction"] > 0.5
+              for s_, sid, li in flagged), f"flagged convergence lies at abstaining salinity and alfalfa levels ({sorted(flagged)})")
+    claim({tuple(x.split("|")[:3]) for x in cw["median_flagged"]} <= {tuple(x.split("|")[:3]) for x in cw["outer_flagged"]},
+          "the levels with a flagged median are among the levels with flagged outer quantiles")
+    # Methods: the conditional indices concern levels of the salinity questions only
+    hits = set()
+    for design in ("process", "joint12", "joint", "joint_nasa"):
+        for f_ in sorted((ROOT / "reviews/v09/uq" / design).glob("*.json")):
+            doc = json.loads(f_.read_text())
+            for s_ in doc["series"]:
+                for l in s_["levels"]:
+                    if any(o.get("conditional_on_valid_runs") for o in l["outputs"].values()):
+                        hits.add(doc["slug"])
+    claim(hits == {"salty-water", "alfalfa-bacterium"}, f"indices conditional on a valid run occur only in the salinity and alfalfa questions ({sorted(hits)})")
+    # main text: at culture maintenance the median annual N* is below one percent of the hydrogenase copies in every compartment
+    bc = jl("data/external/biomass/biomass_results.json")["nstar_comparison"]
+    cul = [v["coverage_h2_carriers_median"] for k, v in bc.items() if k.startswith("annual/culture/")]
+    claim(len(cul) == 3 and max(cul) < 0.01, "annual coverage at culture maintenance below 1% in every compartment")
+    # main text: the median site spans a smaller range than the runs at any one site
+    ps = [x["nstar_basal_cells_g"] for x in W["annual"]["per_site"]]
+    claim(max(x["median"] for x in ps) / min(x["median"] for x in ps) < min(x["q95"] / x["q05"] for x in ps),
+          "the spread of site medians is smaller than the spread of runs at every site")
+    # boundary: values with a zero dry-state floor round to the same b* as with the reference floor; the shade net never changes sign
+    import csv
+    ref = list(csv.DictReader(open(ROOT / "reviews/v10/boundary/boundary_reference.tsv"), delimiter="\t"))
+    bstar = {(r["contrast"], r["a0"]): r["b_star"] for r in ref}
+    claim(all(round(float(bstar[(c, "zero")]), 1) == round(float(bstar[(c, "reference")]), 1) for c in ("four", "mulch", "panel")),
+          "the reference boundaries are the same with a dry-state floor of zero")
+    claim(all(r["status"] == "always_negative" for r in ref if r["contrast"] == "shade"), "the shade net lowers uptake at every exponent")
     return n, bad
 
 
@@ -2186,6 +2636,7 @@ def main():
         for f in args.check_files:
             for m in re.finditer(r"\\newcommand\{\\([A-Za-z]+)\}\{([^\n]*)\}\s*$", Path(f).read_text(), re.M):
                 name, lit = m.group(1), m.group(2).replace("\\%", "%").replace("{,}", ",")
+                lit = re.sub(r"^\\ensuremath\{(-?[\d.]+)\\times10\^\{(-?\d+)\}\}$", r"\1E\2", lit)   # scientific macros
                 if name not in expect:
                     bad.append(f"{f}: \\{name} has no registered source")
                     continue
@@ -2220,6 +2671,7 @@ def main():
     build_registry_v09_energy()
     build_registry_v09_short()
     build_allow_supplement()
+    build_registry_v10()
     errors, verified, allowed = [], [], []
     covered = {f: [] for f in FILES}
     REGISTRY[:] = [r for r in REGISTRY if r[2] != 0]
