@@ -1,0 +1,222 @@
+{
+ "status_counts": {
+  "pass": 4319,
+  "flagged": 837,
+  "unscored": 282
+ },
+ "candidates": {
+  "cbb": {
+   "all": 232,
+   "pass": 199,
+   "unscored": 17,
+   "flagged": 16,
+   "probable_contaminant": 0
+  },
+  "h2": {
+   "all": 1094,
+   "pass": 913,
+   "flagged": 107,
+   "unscored": 74,
+   "probable_contaminant": 0
+  },
+  "h2cbb": {
+   "all": 136,
+   "pass": 119,
+   "unscored": 15,
+   "flagged": 2,
+   "probable_contaminant": 0
+  },
+  "h2cbb_hq": {
+   "all": 100,
+   "pass": 88,
+   "unscored": 11,
+   "flagged": 1,
+   "probable_contaminant": 0
+  },
+  "co": {
+   "all": 198,
+   "pass": 170,
+   "unscored": 16,
+   "flagged": 12,
+   "probable_contaminant": 0
+  },
+  "dual": {
+   "all": 34,
+   "pass": 30,
+   "unscored": 4,
+   "probable_contaminant": 0
+  }
+ },
+ "shares": {
+  "all": {
+   "genomes": 5438,
+   "mapped_median": 48.5252287686,
+   "cbb_median": 6.3398755051932625,
+   "h2_median": 23.962665271336956,
+   "h2cbb_median": 2.642145912209159,
+   "co_median": 2.459625362119467
+  },
+  "pass_only": {
+   "genomes": 4319,
+   "mapped_median": 39.2148451585,
+   "cbb_median": 6.073950024113923,
+   "h2_median": 25.340541399634155,
+   "h2cbb_median": 3.1112684384305456,
+   "co_median": 2.493921590960978
+  },
+  "pass_or_unscored": {
+   "genomes": 4601,
+   "mapped_median": 40.7651945624,
+   "cbb_median": 6.1860546279929185,
+   "h2_median": 25.89992291785383,
+   "h2cbb_median": 3.1573328350461205,
+   "co_median": 2.7374604695311042
+  },
+  "no_probable_contaminant": {
+   "genomes": 5437,
+   "mapped_median": 48.400058097,
+   "cbb_median": 6.342308958226547,
+   "h2_median": 23.97511326807954,
+   "h2cbb_median": 2.6437888804016665,
+   "co_median": 2.460351729937046
+  }
+ },
+ "contrast": {
+  "all": {
+   "deep_minus_root_cbb": {
+    "n": 107,
+    "estimate": 4.378198220683832,
+    "lo": 2.878268931743903,
+    "hi": 5.953886025040191
+   },
+   "deep_minus_root_h2": {
+    "n": 107,
+    "estimate": 19.06395153862253,
+    "lo": 14.834068131452767,
+    "hi": 23.012871719699984
+   },
+   "deep_minus_root_h2cbb": {
+    "n": 107,
+    "estimate": 5.504266218480242,
+    "lo": 3.964798435229338,
+    "hi": 7.065632510210164
+   },
+   "deep_minus_surface_cbb": {
+    "n": 69,
+    "estimate": 3.2040430575096566,
+    "lo": 1.4847918622477159,
+    "hi": 4.802775749567882
+   }
+  },
+  "pass_only": {
+   "deep_minus_root_cbb": {
+    "n": 107,
+    "estimate": 5.115851976343299,
+    "lo": 3.4908844353875046,
+    "hi": 6.847533761321065
+   },
+   "deep_minus_root_h2": {
+    "n": 107,
+    "estimate": 20.21338355023998,
+    "lo": 15.858158096961136,
+    "hi": 24.253784052413558
+   },
+   "deep_minus_root_h2cbb": {
+    "n": 107,
+    "estimate": 6.144921325713891,
+    "lo": 4.46820375992874,
+    "hi": 7.891662106941826
+   },
+   "deep_minus_surface_cbb": {
+    "n": 69,
+    "estimate": 3.6034356637191465,
+    "lo": 1.6832217165711827,
+    "hi": 5.3645263124571025
+   }
+  },
+  "pass_or_unscored": {
+   "deep_minus_root_cbb": {
+    "n": 107,
+    "estimate": 5.133947490722184,
+    "lo": 3.550473261035576,
+    "hi": 6.783694774163228
+   },
+   "deep_minus_root_h2": {
+    "n": 107,
+    "estimate": 20.147918255807546,
+    "lo": 15.72009914948337,
+    "hi": 24.233538743011675
+   },
+   "deep_minus_root_h2cbb": {
+    "n": 107,
+    "estimate": 6.170600872745415,
+    "lo": 4.528252468264113,
+    "hi": 7.83936751312061
+   },
+   "deep_minus_surface_cbb": {
+    "n": 69,
+    "estimate": 3.690072916051752,
+    "lo": 1.752583131307064,
+    "hi": 5.462687488565737
+   }
+  },
+  "no_probable_contaminant": {
+   "deep_minus_root_cbb": {
+    "n": 107,
+    "estimate": 4.3887975124243,
+    "lo": 2.887516573305899,
+    "hi": 5.966354840372257
+   },
+   "deep_minus_root_h2": {
+    "n": 107,
+    "estimate": 19.10030844621689,
+    "lo": 14.866851024538233,
+    "hi": 23.054463111714295
+   },
+   "deep_minus_root_h2cbb": {
+    "n": 107,
+    "estimate": 5.513381232512329,
+    "lo": 3.971769935496317,
+    "hi": 7.076713866946084
+   },
+   "deep_minus_surface_cbb": {
+    "n": 69,
+    "estimate": 3.2034151353020217,
+    "lo": 1.4797998777164911,
+    "hi": 4.809259379205781
+   }
+  }
+ },
+ "gates": {
+  "all": {
+   "samples": 551,
+   "co_closed": 8,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  },
+  "pass_only": {
+   "samples": 551,
+   "co_closed": 9,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  },
+  "pass_or_unscored": {
+   "samples": 551,
+   "co_closed": 8,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  },
+  "no_probable_contaminant": {
+   "samples": 551,
+   "co_closed": 8,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  }
+ },
+ "agreement_all_vs_pass": {
+  "cbb": 0.9669266458929239,
+  "h2": 0.9938079434672811,
+  "h2cbb": 0.9964706563349393,
+  "co": 0.9728864823087996
+ }
+}

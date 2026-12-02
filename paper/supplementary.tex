@@ -10,10 +10,13 @@
 \input{tables/v03_numbers}
 \input{tables/v06_numbers}
 \input{tables/v08_numbers}
+\input{tables/r24_numbers}
 \makeatletter
 \newcommand{\BacktestRows}{\@@input tables/v03_backtest.tex }
 \newcommand{\ContrastRows}{\@@input tables/v04_contrasts.tex }
 \newcommand{\PairedRows}{\@@input tables/v04_paired.tex }
+\newcommand{\HoldoutRows}{\@@input tables/r24_holdout.tex }
+\newcommand{\KRows}{\@@input tables/r24_kdependence.tex }
 \newcommand{\CampaignRows}{\@@input tables/v05_campaigns.tex }
 \newcommand{\MarkerRows}{\@@input tables/v05_markers.tex }
 \newcommand{\AdmissibilityRows}{\@@input tables/v06_admissibility.tex }
@@ -132,8 +135,34 @@ Node & Zone & Manipulable & Verdict & Reason\\\midrule\endfirsthead
 \end{longtable}}
 
 \section{Temporal prediction and external-transfer detail}\label{sec:transfer}
-\subsection{Temporal prediction of molecular observations}
-Repeated sampling supports prediction of subsequent molecular observations. Across \TestVisits{} future-campaign visits at 58 sites, geographic and seasonal ridge regression reduced RMSE relative to persistence by 0.055 on the $\log(1+\mathrm{GE})$ scale, with a site-bootstrap interval of 0.019--0.091. Its difference from a compartment mean was small and unresolved, and nominal 90\% residual intervals covered \ConformalCoverage{} of future observations. Compartment structure therefore explains much of the predictable variation in this observation layer, and predictions of physical flux require the separate evaluation of the process mechanisms reported in the main text. Forecasts and compartment contrasts are associational.
+\subsection{Campaign hold-out with catalogue update}
+Table~\ref{tab:holdout} gives the predictions of the two hold-out steps of the main text, each scored against the observations under the catalogue of the predicting twin. The state estimate that combines site history with the compartment mean was no more accurate than the compartment mean for any carrier share, and its predictions were lower than the observations in both later campaigns. The between-campaign shift is larger than the between-site differences that the state resolves. Campaigns 4 and 5 used the automated extraction protocol, and campaign 4 was in large part sequenced on a flow cell of its own, so the shift cannot be assigned to time. With the species removed whose representative derives from a later campaign than their first bin (\RhLaterThree{} and \RhLaterFour{} species), the carrier shares of the libraries were rank-correlated with those of the main analysis at $\rho\geq\RhStrictRhoLow$. The hold-out uses a shallower mapping product than the main analysis: on the first 10 million read pairs of each library and the final catalogue, subsurface sand exceeds root-adjacent soil in CBB carrier share by \RhContrastAll{} points (\RhContrastAllLow{}--\RhContrastAllHigh{}; \RhContrastAllN{} matched visits), against 4.38 points (2.91--6.00; 107 groups) on the full-depth product of Table~\ref{tab:contrasts}. The compartment contrast is therefore not an artefact of either mapping depth.
+
+\begin{table}[ht]\centering\small
+\caption{Campaign hold-out. Root-mean-square error in percentage points of carrier share (of mapped reads for the last row of each block) over site--compartment visits of the held-out campaign. State: site history shrunk to the compartment mean. Bias: prediction minus observation for the state estimate.}\label{tab:holdout}
+\begin{tabular}{lrrrrrr}\toprule
+Endpoint & Visits & Observed mean & State & Comp. mean & Persistence & Bias\\\midrule
+\HoldoutRows
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Rate-constant dependence and sign boundaries of the contrasts}
+The paired percentage change of an intervention depends on the rate constant, because the rate constant enters the uptake equation inside the diffusion--reaction term: in the reaction-limited regime uptake is proportional to $k$, in the diffusion-limited regime to $\sqrt{Dk}$, and an intervention that changes diffusivity or activation moves the soil between the regimes. Table~\ref{tab:kdependence} gives each contrast at the two ends of the sampled range of the rate constant. Figure~\ref{fig:boundary} gives the three water-retention contrasts as a function of the residual dry activity.
+
+\begin{table}[ht]\centering\small
+\caption{Percentage change in 14-day hydrogen uptake at the lowest ($10^{-4}$~s$^{-1}$) and highest ($10^{-2}$~s$^{-1}$) sampled rate constant, at otherwise reference parameters, and whether the sign is the same at all nine sampled values.}\label{tab:kdependence}
+\begin{tabular}{lrrl}\toprule
+Intervention & Low $k$ & High $k$ & Same sign\\\midrule
+\KRows
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[ht]\centering\includegraphics[width=\textwidth]{figures/r24_regime_boundary.pdf}
+\caption{Sign boundaries of three contrasts. Percentage change in 14-day hydrogen uptake against the residual dry activity $f$ (activation $f+(1-f)A(\psi)$) for five retention exponents, at otherwise reference parameters. A floor of zero is plotted at $10^{-4}$.}\label{fig:boundary}\end{figure}
+
+\subsection{Genome quality and the capacity candidates}
+Of the \ReferenceMAGs{} species representatives, \RqPass{} pass the chimerism screen of the data descriptor, \RqFlagged{} are flagged and \RqUnscored{} could not be scored. Among the CBB candidates these numbers are \RqCbbPass{}, \RqCbbFlagged{} and \RqCbbUnscored{}; among the hydrogenase-plus-CBB candidates \RqHtwoCbbPass{}, \RqHtwoCbbFlagged{} and \RqHtwoCbbUnscored{}; among the CO carriers \RqCoPass{}, \RqCoFlagged{} and \RqCoUnscored{}; and among the candidates with all three capacities \RqDualPass{}, \RqDualFlagged{} and \RqDualUnscored{}. Counting only genomes that pass, \RqCoClosedPass{} libraries have no mapped CO carrier, against \RqCoClosedAll{} with all genomes.
+
+\subsection{Earlier forecast of marker-gene abundance with a fixed catalogue}
+An earlier analysis predicted a catalogue-independent endpoint, the genome equivalents of hydrogenase marker genes in the reads. Across \TestVisits{} future-campaign visits at 58 sites, geographic and seasonal ridge regression reduced RMSE relative to persistence by 0.055 on the $\log(1+\mathrm{GE})$ scale, with a site-bootstrap interval of 0.019--0.091. Its difference from a compartment mean was small and unresolved, and nominal 90\% residual intervals covered \ConformalCoverage{} of future observations. Compartment structure therefore explains the predictable variation in this observation layer, in agreement with the campaign hold-out above; seasonal terms are confounded with campaign and laboratory batch, and predictions of physical flux require the separate evaluation of the process mechanisms reported in the main text. Forecasts and compartment contrasts are associational.
 
 Biological replicates are averaged within site--compartment--campaign visits. Ridge regression with penalty 10 predicts $\log(1+\mathrm{GE})$ from training-standardized latitude and longitude, annual sine and cosine of collection day and one-hot compartment. Baselines are the global mean, the compartment mean and the latest site--compartment observation, with a compartment or global fallback at unseen locations. Each test campaign uses training observations collected before its first sample. The reference annotation catalogue is fixed retrospectively across all campaigns, and the forecast therefore holds out later campaigns of a fixed source catalogue. Table~\ref{tab:backtest} reports RMSE on $\log(1+\mathrm{GE})$, with nominal 90\% interval coverage for ridge regression.
 
