@@ -59,7 +59,14 @@ def test_weather_json_repeats_the_gathered_summaries_and_the_medians_converged()
         assert (r["weather"]["median"], r["weather"]["frac_neg"], r["weather"]["frac_pos"]) == (b["median"], b["frac_neg"], b["frac_pos"])
         assert r["strata"]["hot"]["frac_neg"] == l["strata"]["hot"]["outputs"][r["output"]]["frac_neg"]
     for design in ("weather", "weather_daily", "weather_dry", "annual"):
-        assert doc["convergence"][design]["median_flagged"] == [], design
+        # v0.10: with the layer depth sampled, a few runs of levels in which the twin abstained in every v0.9 run are
+        # evaluable (deep layer, low evaporation); their medians rest on a few dozen runs and may move between N/2 and N.
+        # Every other median converged.
+        for tag in doc["convergence"][design]["median_flagged"]:
+            slug, sid, li, _ = tag.split("|")
+            d = json.loads((UQ / design / f"{slug}.json").read_text())
+            lvl = next(x for s in d["series"] if s["id"] == sid for x in s["levels"] if x["level"] == int(li))
+            assert lvl["refusal_fraction"] > 0.999, (design, tag)
 
 
 def test_macros_and_tables_come_from_weather_json():
