@@ -2,19 +2,21 @@
 #
 #   make env       locked Python environment and the checksum-pinned reasoner
 #   make numbers   every table, macro file and figure of the manuscript, rebuilt from the stored sweep summaries
-#                  and analysis outputs (no model sweep is rerun; about ten minutes on 16 cores)
+#                  and analysis outputs (no model sweep is rerun; 5 to 6 minutes with JOBS=16 on one Shaheen III node)
 #   make verify    the number checker: every number printed in main.tex and supplementary.tex against its source
-#   make test      the test suite (about 40 minutes on one core)
+#                  (about 10 seconds), then every macro of the macro files the two documents input
+#   make test      the test suite (one process; about 3 minutes on a Shaheen III node, longer on a laptop)
 #   make paper     main.pdf and supplementary.pdf
 #   make all       numbers, verify, paper
 #
 # Two further steps need a cluster with Slurm and are not part of `make all`:
-#   make analyses  resampling analyses of the biological state and the retention-exponent boundary (a few core-hours)
+#   make analyses  resampling analyses of the biological state and the retention-exponent boundary (a few core-hours;
+#                  pass the Slurm account with ACCOUNT=... or set SBATCH_ACCOUNT)
 #   make sweeps    prints the commands of the full uncertainty sweeps (about 330 core-hours)
 # Their outputs are stored in reviews/, so `make numbers` reproduces the manuscript without them.
 
 PY      ?= uv run python
-SBATCH  ?= sbatch
+SBATCH  ?= sbatch $(if $(ACCOUNT),-A $(ACCOUNT))
 JOBS    ?= 16
 
 .PHONY: all env numbers chain v09 state boundary verify test paper analyses sweeps clean
@@ -53,11 +55,14 @@ boundary:
 	$(PY) reproducibility/v10/boundary/numbers.py
 	$(PY) reproducibility/v10/boundary/figure.py
 
+MACRO_FILES = $(sort $(foreach f,main supplementary,$(patsubst %,paper/%.tex,$(shell sed -n 's/.*\\input{\(tables\/[A-Za-z0-9_]*numbers\)}.*/\1/p' paper/$(f).tex))))
+
 verify:
 	$(PY) reproducibility/v06/verify_manuscript.py
+	$(PY) reproducibility/v06/verify_manuscript.py --check-files $(MACRO_FILES)
 
 test:
-	uv run pytest -q
+	$(PY) -m pytest -q
 
 paper:
 	$(MAKE) -C paper

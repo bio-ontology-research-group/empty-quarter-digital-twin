@@ -1,5 +1,4 @@
 #!/bin/bash
-#SBATCH --account=k10018
 #SBATCH --partition=shared
 #SBATCH --job-name=eq-state
 #SBATCH --ntasks=1
@@ -8,7 +7,8 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/state_%j.log
 # The analyses of the biological-state module, in order, from a checkout of the repository on the cluster.
-# Usage (from the repository root, after `uv sync --locked`): sbatch reproducibility/v10/state/run.sbatch [analyses|all]
+# Usage (from the repository root, after `uv sync --locked`): sbatch -A <account> reproducibility/v10/state/run.sbatch [analyses|all]
+# (or set SBATCH_ACCOUNT; the log goes to logs/ under the submit directory).
 # All resampling uses the fixed seeds in reproducibility/v10/state/common.py (SEEDS).
 set -euo pipefail
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MPLBACKEND=Agg MPLCONFIGDIR=$PWD/.mpl-cache

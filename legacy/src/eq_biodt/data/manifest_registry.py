@@ -933,7 +933,14 @@ class CanonicalDataRegistry:
         }
         manifest_fallback = self.paths.repro_data_dir / "canonical_sources_manifest.json"
         if not all(p.exists() for p in critical_files.values()) and manifest_fallback.exists():
-            return json.loads(manifest_fallback.read_text(encoding="utf-8"))
+            # Provenance record of the source files (size and SHA-256). Its paths start with ${EQ_SOURCES_ROOT} (the
+            # folder that holds the companion source repositories) or ${EQ_PAPERS_ROOT} (the folder of the companion
+            # paper repositories); they are expanded when these variables are set and otherwise kept as placeholders.
+            import os
+            report = json.loads(manifest_fallback.read_text(encoding="utf-8"))
+            for entry in report.values():
+                entry["path"] = os.path.expandvars(entry["path"])
+            return report
         report: Dict[str, Any] = {}
         for name, path in critical_files.items():
             if not path.exists():

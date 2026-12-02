@@ -1,15 +1,16 @@
 #!/bin/bash
-#SBATCH --account=k10018
 #SBATCH --partition=workq
 #SBATCH --job-name=r5t-index
 #SBATCH --nodes=1
 #SBATCH --time=03:00:00
 #SBATCH --array=3-5
-#SBATCH --output=/scratch/project/k10018/work/eq-round5-20261124/twin/logs/index_%a_%j.log
 # One minimap2 index per catalogue: C3 (species with a bin from campaigns 1-3), C4 (1-4), C5 (all 5,438).
+# Usage: sbatch -A <account> -o <logdir>/index_%a_%j.log --export=ALL,WORK=<work dir>,MAPPING_BIN=<dir with minimap2>,MAGS=<dir of the
+#        dereplicated genome FASTA files> build_index.sbatch   (WORK/code/catalogue_C{3,4,5}.txt: the lists in this folder)
 set -euo pipefail
-W=/scratch/project/k10018/work/eq-round5-20261124/twin; K=$SLURM_ARRAY_TASK_ID
-B=/project/k10018/sw/envs/mapping/bin; M=/project/k10018/empty-quarter/data/catalog/mags/dereplicated
+: "${WORK:?set WORK}" "${MAPPING_BIN:?set MAPPING_BIN}" "${MAGS:?set MAGS}"
+W=$WORK; K=$SLURM_ARRAY_TASK_ID
+B=$MAPPING_BIN; M=$MAGS
 mkdir -p $W/ref; cd $W/ref
 : > C$K.fa; : > C$K.genomes.tsv
 while read g; do
