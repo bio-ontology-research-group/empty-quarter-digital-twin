@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "0.10.0",
   "method": "ontological-causal reasoning with separate observation and prediction layers",
   "clauses": [
     {
@@ -75,7 +75,7 @@
     {
       "id": "C5",
       "kind": "causal assumption",
-      "statement": "Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation, Q10^((T-Tref)/10) and the high-temperature inactivation factor 1/(1+exp((dH_d/R)(1/T_h-1/T))) per gas (none when T_h is unset, the v0.9 monotone form). They are not derived from marker GE. Temperature is restricted to 0-50 C; diffusion constants are held fixed."
+      "statement": "Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation, Q10^((T-Tref)/10) and the high-temperature inactivation factor 1/(1+exp((dH_d/R)(1/T_h-1/T))) per gas (none when T_h is unset, the v0.9 monotone form). They are not derived from marker GE. Temperature is restricted to 0-50 C (0-70 C when the inactivation of both gases is set); a day may carry sub-daily temperatures (temp_profile_c), used by the kinetics and the osmotic term of each substep; diffusion constants are held fixed."
     },
     {
       "id": "C6",
