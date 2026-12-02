@@ -1,0 +1,48 @@
+{
+ "definition": "Genome-evidence ablation and quality-screen summary with libraries without a composition reported separately\n(worklist item 12).\n\n1. Runs reproducibility/revision_20261124/genomic_ablation.py (fixed: the library without mapped reads is excluded\n   explicitly, no longer enters as NaN and is no longer counted as a sign change) with output in reviews/v10/state/.\n2. Writes the cohort of the quality-screen summary (reviews/revision-20261124/quality_sensitivity.json, whose\n   'samples' count of 551 includes that library with an undefined composition) as libraries with a composition plus\n   the excluded list, after checking that the excluded library cannot change any gate count (its shares are NaN).",
+ "libraries_with_composition": 550,
+ "libraries_without_composition": [
+  "F5Dr1"
+ ],
+ "co_closed_recomputed": 8,
+ "h2_closed_recomputed": 0,
+ "h2cbb_zero_recomputed": 21,
+ "quality_gates": {
+  "all": {
+   "libraries_with_composition": 550,
+   "rows_in_source": 551,
+   "co_closed": 8,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  },
+  "pass_only": {
+   "libraries_with_composition": null,
+   "rows_in_source": 551,
+   "co_closed": 9,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  },
+  "pass_or_unscored": {
+   "libraries_with_composition": null,
+   "rows_in_source": 551,
+   "co_closed": 8,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  },
+  "no_probable_contaminant": {
+   "libraries_with_composition": null,
+   "rows_in_source": 551,
+   "co_closed": 8,
+   "h2_closed": 0,
+   "h2cbb_zero": 21
+  }
+ },
+ "ablation_samples": 550,
+ "ablation_without_composition": [
+  "F5Dr1"
+ ],
+ "ablation_sign_changes": {
+  "rain_four_pct": 0,
+  "mulch_full_pct": 0
+ }
+}

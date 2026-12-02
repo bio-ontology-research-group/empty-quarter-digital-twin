@@ -1,0 +1,195 @@
+{
+ "definition": "Read-level check of the campaign shift (worklist item 10).\n\nCatalogue-independent read markers of data/v03/sample_evidence.tsv (genome equivalents per genome from the 60 %\nidentity read screen: total hydrogenase markers of groups 1l, 1h and 2a, group 1l alone, form-I coxL) and the mapped\nread share of the primary mapping product, compared between campaigns 1-3 and campaigns 4-5 within the same\nsite x compartment pairs (each pair: mean of its libraries in each period). Carrier shares of the primary mapping\n(one fixed catalogue) are added: a shift that is present there is not produced by a catalogue update.\nReported: medians over pairs in each period, the median of the paired ratios (late / early) and of the paired\ndifferences, with site-bootstrap and spatial block-bootstrap 95 % intervals.",
+ "seed": 20261203,
+ "excluded_libraries": [
+  "F5Dr1"
+ ],
+ "bootstrap": {
+  "site": 5000,
+  "block": 5000
+ },
+ "markers": {
+  "h2_markers_per_genome": {
+   "pairs": 106,
+   "sites": 56,
+   "median_early": 0.565715,
+   "median_late": 0.953272,
+   "pairs_with_zero_early": 0,
+   "median_ratio": 1.37822,
+   "median_difference": 0.15082,
+   "pairs_higher_late": 69,
+   "ratio_site": [
+    1.17155,
+    1.61192
+   ],
+   "difference_site": [
+    0.0616664,
+    0.34426
+   ],
+   "ratio_block": [
+    1.1276,
+    1.72711
+   ],
+   "difference_block": [
+    0.02156,
+    0.391085
+   ]
+  },
+  "group_1l_per_genome": {
+   "pairs": 106,
+   "sites": 56,
+   "median_early": 0.402635,
+   "median_late": 0.78781,
+   "pairs_with_zero_early": 0,
+   "median_ratio": 1.29994,
+   "median_difference": 0.0663788,
+   "pairs_higher_late": 61,
+   "ratio_site": [
+    0.963163,
+    1.64082
+   ],
+   "difference_site": [
+    -0.0124287,
+    0.28433
+   ],
+   "ratio_block": [
+    0.796322,
+    1.82283
+   ],
+   "difference_block": [
+    -0.0268137,
+    0.389343
+   ]
+  },
+  "coxL_form1_per_genome": {
+   "pairs": 106,
+   "sites": 56,
+   "median_early": 0.0678783,
+   "median_late": 0.101587,
+   "pairs_with_zero_early": 0,
+   "median_ratio": 1.29978,
+   "median_difference": 0.0229358,
+   "pairs_higher_late": 71,
+   "ratio_site": [
+    1.14458,
+    1.58672
+   ],
+   "difference_site": [
+    0.010306,
+    0.0361642
+   ],
+   "ratio_block": [
+    1.14287,
+    1.96287
+   ],
+   "difference_block": [
+    0.00922,
+    0.0438342
+   ]
+  },
+  "mapped_percent": {
+   "pairs": 106,
+   "sites": 56,
+   "median_early": 50.5334,
+   "median_late": 49.4814,
+   "pairs_with_zero_early": 0,
+   "median_ratio": 0.932113,
+   "median_difference": -2.81398,
+   "pairs_higher_late": 41,
+   "ratio_site": [
+    0.896023,
+    0.984727
+   ],
+   "difference_site": [
+    -5.29105,
+    -0.928596
+   ],
+   "ratio_block": [
+    0.897261,
+    1.01442
+   ],
+   "difference_block": [
+    -5.46568,
+    0.585159
+   ]
+  },
+  "h2_carrier_share_primary": {
+   "pairs": 106,
+   "sites": 56,
+   "median_early": 20.0213,
+   "median_late": 31.079,
+   "pairs_with_zero_early": 0,
+   "median_ratio": 1.18868,
+   "median_difference": 3.22884,
+   "pairs_higher_late": 65,
+   "ratio_site": [
+    1.02238,
+    1.51768
+   ],
+   "difference_site": [
+    0.493766,
+    9.53281
+   ],
+   "ratio_block": [
+    0.941738,
+    1.69354
+   ],
+   "difference_block": [
+    -0.300306,
+    10.1674
+   ]
+  },
+  "co_carrier_share_primary": {
+   "pairs": 106,
+   "sites": 56,
+   "median_early": 2.11797,
+   "median_late": 2.90655,
+   "pairs_with_zero_early": 1,
+   "median_ratio": 1.4183,
+   "median_difference": 0.822751,
+   "pairs_higher_late": 69,
+   "ratio_site": [
+    1.11905,
+    2.03869
+   ],
+   "difference_site": [
+    0.105267,
+    1.49047
+   ],
+   "ratio_block": [
+    1.09779,
+    2.50453
+   ],
+   "difference_block": [
+    0.117155,
+    1.73437
+   ]
+  },
+  "cbb_carrier_share_primary": {
+   "pairs": 106,
+   "sites": 56,
+   "median_early": 6.02878,
+   "median_late": 9.14242,
+   "pairs_with_zero_early": 0,
+   "median_ratio": 1.28646,
+   "median_difference": 1.63928,
+   "pairs_higher_late": 66,
+   "ratio_site": [
+    1.08202,
+    1.50952
+   ],
+   "difference_site": [
+    0.774222,
+    3.41941
+   ],
+   "ratio_block": [
+    0.901731,
+    1.64986
+   ],
+   "difference_block": [
+    -0.265276,
+    4.67988
+   ]
+  }
+ }
+}

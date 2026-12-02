@@ -1,0 +1,513 @@
+{
+ "definition": "Capacity gates under two mapping products (worklist item 11).\n\nThree-valued gate of the v0.9 model (src/eq_biodt/v03/community.py, state_of): open when a carrier genome is mapped\n(share > 0); closed when no carrier genome is mapped AND the read-level marker is measured and zero; unresolved when no\ncarrier genome is mapped but marker reads are present. Read markers: form-I coxL for the CO gate, the total\nhydrogenase marker (groups 1l, 1h, 2a) for the hydrogenase gate and for the gate of the carbon-fixation candidates\n(hydrogenase carrier with a complete CBB cycle).\nMappings: (1) the primary mapping product (all reads, full catalogue); (2) the hold-out mapping (first 10 million read\npairs, full catalogue C5, 10 % covered-fraction rule). Per campaign update: libraries of campaign 4 mapped to the\ncatalogue of campaigns 1-3 and then 1-4; libraries of campaign 5 mapped to 1-4 and then 1-5.",
+ "primary_excluded": [
+  "F5Dr1"
+ ],
+ "holdout_absent": [
+  "F45PRr3",
+  "F5Dr1"
+ ],
+ "gates": {
+  "co": {
+   "read_marker": "coxL_formI",
+   "primary": {
+    "libraries": 550,
+    "open": 542,
+    "unresolved": 8,
+    "closed": 0,
+    "without_carrier_genome": 8,
+    "without_carrier_with_marker_reads": 8,
+    "marker_median_without_carrier": 0.02646,
+    "marker_range_without_carrier": [
+     0.00135,
+     0.12492
+    ],
+    "marker_median_all_libraries": 0.07839,
+    "libraries_without_carrier": [
+     "51PRr3",
+     "55PRr1",
+     "55PRr3",
+     "55Sr1",
+     "58PRr3",
+     "F13Sr1",
+     "F57PRr2",
+     "S55PRr1"
+    ]
+   },
+   "holdout": {
+    "libraries": 549,
+    "open": 488,
+    "unresolved": 61,
+    "closed": 0,
+    "without_carrier_genome": 61,
+    "without_carrier_with_marker_reads": 61,
+    "marker_median_without_carrier": 0.03655,
+    "marker_range_without_carrier": [
+     0.00135,
+     0.12492
+    ],
+    "marker_median_all_libraries": 0.07831,
+    "libraries_without_carrier": [
+     "13Dr3",
+     "14PRr2",
+     "18PRr2",
+     "1Sr1",
+     "1Sr3",
+     "22PRr1",
+     "22PRr3",
+     "22Sr2",
+     "28Sr2",
+     "2Sr1",
+     "2Sr3",
+     "37PRr1",
+     "39PRr3",
+     "41Sr3",
+     "42PRr1",
+     "45PRr2",
+     "47PRr3",
+     "48PRr1",
+     "48PRr2",
+     "4PRr2",
+     "51PRr2",
+     "51PRr3",
+     "55Dr2",
+     "55Dr3",
+     "55PRr1",
+     "55PRr3",
+     "55Sr1",
+     "55Sr3",
+     "58PRr3",
+     "5Dr2",
+     "F13Sr1",
+     "F13Sr2",
+     "F13Sr3",
+     "F1Sr1",
+     "F1Sr3",
+     "F37PRr2",
+     "F45Dr3",
+     "F47Dr3",
+     "F4Sr3",
+     "F57PRr2",
+     "F58PRr1",
+     "F5Dr2",
+     "F5PRr3",
+     "F5Sr2",
+     "F7Sr1",
+     "S1Sr1",
+     "S27PRr1",
+     "S39PRr1",
+     "S46PRr1",
+     "S49Dr1",
+     "S50PRr1",
+     "S52PRr1",
+     "S55PRr1",
+     "T2Dr3",
+     "T2Sr1",
+     "V18PRr2",
+     "V19PRr2",
+     "V2Sr2",
+     "V58PRr1",
+     "V6Sr1",
+     "V9PRr1"
+    ]
+   },
+   "overlap": {
+    "both_without_carrier": 8,
+    "primary_only": [],
+    "holdout_only_count": 53,
+    "primary_only_absent_from_holdout": [],
+    "libraries_in_both_mappings": 549
+   },
+   "by_compartment": {
+    "primary": {
+     "Surface": {
+      "open": 115,
+      "unresolved": 2,
+      "closed": 0
+     },
+     "Deep": {
+      "open": 165,
+      "unresolved": 0,
+      "closed": 0
+     },
+     "PlantRoot": {
+      "open": 262,
+      "unresolved": 6,
+      "closed": 0
+     }
+    },
+    "holdout": {
+     "Surface": {
+      "open": 96,
+      "unresolved": 21,
+      "closed": 0
+     },
+     "Deep": {
+      "open": 156,
+      "unresolved": 9,
+      "closed": 0
+     },
+     "PlantRoot": {
+      "open": 236,
+      "unresolved": 31,
+      "closed": 0
+     }
+    }
+   },
+   "v09_package_agrees": {
+    "counts": {
+     "open": true,
+     "unresolved": true,
+     "closed": true
+    },
+    "unresolved_list": true
+   },
+   "campaign_updates": {
+    "campaign_4": {
+     "libraries": 85,
+     "without_carrier_before": 8,
+     "without_carrier_after": 8,
+     "opened": [
+      "S1PRr1"
+     ],
+     "closed": [
+      "S46PRr1"
+     ],
+     "closed_state_before": 0,
+     "closed_state_after": 0
+    },
+    "campaign_5": {
+     "libraries": 91,
+     "without_carrier_before": 9,
+     "without_carrier_after": 6,
+     "opened": [
+      "V45Dr1",
+      "V48Dr1",
+      "V5Dr1"
+     ],
+     "closed": [],
+     "closed_state_before": 0,
+     "closed_state_after": 0
+    }
+   }
+  },
+  "h2": {
+   "read_marker": "total_h2_marker_ge",
+   "primary": {
+    "libraries": 550,
+    "open": 550,
+    "unresolved": 0,
+    "closed": 0,
+    "without_carrier_genome": 0,
+    "without_carrier_with_marker_reads": 0,
+    "marker_median_without_carrier": null,
+    "marker_range_without_carrier": null,
+    "marker_median_all_libraries": 0.60943,
+    "libraries_without_carrier": []
+   },
+   "holdout": {
+    "libraries": 549,
+    "open": 547,
+    "unresolved": 2,
+    "closed": 0,
+    "without_carrier_genome": 2,
+    "without_carrier_with_marker_reads": 2,
+    "marker_median_without_carrier": 0.122645,
+    "marker_range_without_carrier": [
+     0.00064,
+     0.24465
+    ],
+    "marker_median_all_libraries": 0.60965,
+    "libraries_without_carrier": [
+     "55Sr1",
+     "F13Sr1"
+    ]
+   },
+   "overlap": {
+    "both_without_carrier": 0,
+    "primary_only": [],
+    "holdout_only_count": 2,
+    "primary_only_absent_from_holdout": [],
+    "libraries_in_both_mappings": 549
+   },
+   "by_compartment": {
+    "primary": {
+     "Surface": {
+      "open": 117,
+      "unresolved": 0,
+      "closed": 0
+     },
+     "Deep": {
+      "open": 165,
+      "unresolved": 0,
+      "closed": 0
+     },
+     "PlantRoot": {
+      "open": 268,
+      "unresolved": 0,
+      "closed": 0
+     }
+    },
+    "holdout": {
+     "Surface": {
+      "open": 115,
+      "unresolved": 2,
+      "closed": 0
+     },
+     "Deep": {
+      "open": 165,
+      "unresolved": 0,
+      "closed": 0
+     },
+     "PlantRoot": {
+      "open": 267,
+      "unresolved": 0,
+      "closed": 0
+     }
+    }
+   },
+   "v09_package_agrees": {
+    "counts": {
+     "open": true,
+     "unresolved": true,
+     "closed": true
+    },
+    "unresolved_list": true
+   },
+   "campaign_updates": {
+    "campaign_4": {
+     "libraries": 85,
+     "without_carrier_before": 1,
+     "without_carrier_after": 0,
+     "opened": [
+      "S49PRr1"
+     ],
+     "closed": [],
+     "closed_state_before": 0,
+     "closed_state_after": 0
+    },
+    "campaign_5": {
+     "libraries": 91,
+     "without_carrier_before": 2,
+     "without_carrier_after": 0,
+     "opened": [
+      "V48Dr1",
+      "V55Sr2"
+     ],
+     "closed": [],
+     "closed_state_before": 0,
+     "closed_state_after": 0
+    }
+   }
+  },
+  "candidate": {
+   "read_marker": "total_h2_marker_ge",
+   "primary": {
+    "libraries": 550,
+    "open": 529,
+    "unresolved": 21,
+    "closed": 0,
+    "without_carrier_genome": 21,
+    "without_carrier_with_marker_reads": 21,
+    "marker_median_without_carrier": 0.02179,
+    "marker_range_without_carrier": [
+     0.00064,
+     0.60237
+    ],
+    "marker_median_all_libraries": 0.60943,
+    "libraries_without_carrier": [
+     "14PRr2",
+     "1Sr3",
+     "48PRr1",
+     "48PRr2",
+     "49Dr2",
+     "51PRr2",
+     "51PRr3",
+     "55PRr1",
+     "55Sr1",
+     "57PRr2",
+     "58PRr3",
+     "58Sr1",
+     "F13Sr1",
+     "F45PRr3",
+     "F46Dr2",
+     "F57PRr2",
+     "F58PRr1",
+     "S55Sr1",
+     "V51PRr2",
+     "V55Dr1",
+     "V55Sr2"
+    ]
+   },
+   "holdout": {
+    "libraries": 549,
+    "open": 476,
+    "unresolved": 73,
+    "closed": 0,
+    "without_carrier_genome": 73,
+    "without_carrier_with_marker_reads": 73,
+    "marker_median_without_carrier": 0.12512,
+    "marker_range_without_carrier": [
+     0.00064,
+     0.99526
+    ],
+    "marker_median_all_libraries": 0.60965,
+    "libraries_without_carrier": [
+     "12Sr2",
+     "13Sr1",
+     "14PRr2",
+     "17PRr2",
+     "18PRr2",
+     "1Sr1",
+     "1Sr3",
+     "22PRr1",
+     "22PRr3",
+     "2Dr2",
+     "2Sr1",
+     "2Sr3",
+     "37PRr1",
+     "41Sr3",
+     "42PRr1",
+     "45PRr2",
+     "48PRr1",
+     "48PRr2",
+     "48Sr1",
+     "48Sr2",
+     "49Dr2",
+     "4Sr3",
+     "51Dr3",
+     "51PRr2",
+     "51PRr3",
+     "51Sr1",
+     "54PRr2",
+     "55PRr1",
+     "55Sr1",
+     "57PRr2",
+     "58PRr3",
+     "58Sr1",
+     "5Sr2",
+     "60PRr1",
+     "64PRr2",
+     "6PRr2",
+     "F13Sr1",
+     "F15Sr2",
+     "F27PRr2",
+     "F37PRr2",
+     "F46Dr2",
+     "F47Dr3",
+     "F4Sr1",
+     "F4Sr3",
+     "F54PRr2",
+     "F57PRr2",
+     "F58PRr1",
+     "S2PRr1",
+     "S39PRr1",
+     "S43PRr1",
+     "S46PRr1",
+     "S49Dr1",
+     "S49Sr1",
+     "S54PRr1",
+     "S55PRr1",
+     "S55Sr1",
+     "S57PRr1",
+     "S5Sr1",
+     "S9PRr1",
+     "T6Dr3",
+     "T6PRr1",
+     "T6PRr2",
+     "T6PRr3",
+     "V20PRr1",
+     "V2Sr2",
+     "V45PRr1",
+     "V51PRr2",
+     "V55Dr1",
+     "V55Sr2",
+     "V57PRr2",
+     "V58PRr1",
+     "V5Sr3",
+     "V6Sr1"
+    ]
+   },
+   "overlap": {
+    "both_without_carrier": 20,
+    "primary_only": [
+     "F45PRr3"
+    ],
+    "holdout_only_count": 53,
+    "primary_only_absent_from_holdout": [
+     "F45PRr3"
+    ],
+    "libraries_in_both_mappings": 549
+   },
+   "by_compartment": {
+    "primary": {
+     "Surface": {
+      "open": 111,
+      "unresolved": 6,
+      "closed": 0
+     },
+     "Deep": {
+      "open": 162,
+      "unresolved": 3,
+      "closed": 0
+     },
+     "PlantRoot": {
+      "open": 256,
+      "unresolved": 12,
+      "closed": 0
+     }
+    },
+    "holdout": {
+     "Surface": {
+      "open": 92,
+      "unresolved": 25,
+      "closed": 0
+     },
+     "Deep": {
+      "open": 157,
+      "unresolved": 8,
+      "closed": 0
+     },
+     "PlantRoot": {
+      "open": 227,
+      "unresolved": 40,
+      "closed": 0
+     }
+    }
+   },
+   "v09_package_agrees": {
+    "counts": {
+     "open": true,
+     "unresolved": true,
+     "closed": true
+    },
+    "unresolved_list": true
+   },
+   "campaign_updates": {
+    "campaign_4": {
+     "libraries": 85,
+     "without_carrier_before": 14,
+     "without_carrier_after": 14,
+     "opened": [],
+     "closed": [],
+     "closed_state_before": 0,
+     "closed_state_after": 0
+    },
+    "campaign_5": {
+     "libraries": 91,
+     "without_carrier_before": 11,
+     "without_carrier_after": 10,
+     "opened": [
+      "V48Dr1",
+      "V54PRr1"
+     ],
+     "closed": [
+      "V20PRr1"
+     ],
+     "closed_state_before": 0,
+     "closed_state_after": 0
+    }
+   }
+  }
+ }
+}

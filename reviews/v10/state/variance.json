@@ -1,0 +1,582 @@
+{
+ "definition": "Variance partition of carrier shares and read-level markers (worklist items 41, 45).\n\nUnit: library (all five campaigns; primary mapping product for carrier shares, read screen for markers). Factors:\ncompartment (3 levels), site (61), campaign (5), as fixed effects in ordinary least squares. Reported per response:\n  alone    R^2 of the factor entered first (one-way model), and the same adjusted for its degrees of freedom;\n  unique   increase in R^2 when the factor enters last (full additive model minus the model without it);\n  full     R^2 of the additive model of all three; residual = 1 - full.\nSensitivity: the same on ranks. The companion ecology study reports for taxonomic composition (PERMANOVA R^2):\nsite 26.4 %, campaign 4.1 %, compartment 3.2 %.",
+ "excluded_libraries": [
+  "F5Dr1"
+ ],
+ "responses": {
+  "h2": {
+   "label": "hydrogenase carrier share",
+   "libraries": 550,
+   "raw": {
+    "full": 0.505849,
+    "residual": 0.494151,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.189877,
+     "alone_adjusted": 0.186915,
+     "unique": 0.196805,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.279335,
+     "alone_adjusted": 0.19091,
+     "unique": 0.276264,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0320931,
+     "alone_adjusted": 0.0249892,
+     "unique": 0.0360747,
+     "df": 4
+    },
+    "shared": -0.00329428,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   },
+   "ranks": {
+    "full": 0.519186,
+    "residual": 0.480814,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.193365,
+     "alone_adjusted": 0.190416,
+     "unique": 0.196992,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.296839,
+     "alone_adjusted": 0.210561,
+     "unique": 0.291891,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0253396,
+     "alone_adjusted": 0.0181861,
+     "unique": 0.0315055,
+     "df": 4
+    },
+    "shared": -0.0012032,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   }
+  },
+  "cbb": {
+   "label": "CBB carrier share",
+   "libraries": 550,
+   "raw": {
+    "full": 0.424057,
+    "residual": 0.575943,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.0612669,
+     "alone_adjusted": 0.0578346,
+     "unique": 0.076027,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.305405,
+     "alone_adjusted": 0.220179,
+     "unique": 0.294402,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0616285,
+     "alone_adjusted": 0.0547414,
+     "unique": 0.0508713,
+     "df": 4
+    },
+    "shared": 0.00275649,
+    "order_alone": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   },
+   "ranks": {
+    "full": 0.486339,
+    "residual": 0.513661,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.0561913,
+     "alone_adjusted": 0.0527404,
+     "unique": 0.0670991,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.384886,
+     "alone_adjusted": 0.309412,
+     "unique": 0.365146,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0596924,
+     "alone_adjusted": 0.052791,
+     "unique": 0.0403775,
+     "df": 4
+    },
+    "shared": 0.0137164,
+    "order_alone": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   }
+  },
+  "h2cbb": {
+   "label": "hydrogenase and CBB carrier share",
+   "libraries": 550,
+   "raw": {
+    "full": 0.424375,
+    "residual": 0.575625,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.103462,
+     "alone_adjusted": 0.100184,
+     "unique": 0.116521,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.270451,
+     "alone_adjusted": 0.180936,
+     "unique": 0.268595,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.044979,
+     "alone_adjusted": 0.0379696,
+     "unique": 0.0458295,
+     "df": 4
+    },
+    "shared": -0.00657108,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   },
+   "ranks": {
+    "full": 0.515482,
+    "residual": 0.484518,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.124956,
+     "alone_adjusted": 0.121757,
+     "unique": 0.127303,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.356852,
+     "alone_adjusted": 0.277938,
+     "unique": 0.347838,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.03505,
+     "alone_adjusted": 0.0279678,
+     "unique": 0.0381727,
+     "df": 4
+    },
+    "shared": 0.00216801,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   }
+  },
+  "co": {
+   "label": "CO carrier share",
+   "libraries": 550,
+   "raw": {
+    "full": 0.312142,
+    "residual": 0.687858,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.0161159,
+     "alone_adjusted": 0.0125185,
+     "unique": 0.00614817,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.261309,
+     "alone_adjusted": 0.170672,
+     "unique": 0.241965,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0590485,
+     "alone_adjusted": 0.0521424,
+     "unique": 0.0413089,
+     "df": 4
+    },
+    "shared": 0.0227194,
+    "order_alone": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_unique": [
+     "site",
+     "campaign",
+     "compartment"
+    ]
+   },
+   "ranks": {
+    "full": 0.354202,
+    "residual": 0.645798,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.0277337,
+     "alone_adjusted": 0.0241788,
+     "unique": 0.0203785,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.294754,
+     "alone_adjusted": 0.208221,
+     "unique": 0.274265,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0537206,
+     "alone_adjusted": 0.0467754,
+     "unique": 0.0381704,
+     "df": 4
+    },
+    "shared": 0.0213889,
+    "order_alone": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_unique": [
+     "site",
+     "campaign",
+     "compartment"
+    ]
+   }
+  },
+  "total_h2_marker_ge": {
+   "label": "hydrogenase markers per genome (reads)",
+   "libraries": 550,
+   "raw": {
+    "full": 0.463004,
+    "residual": 0.536996,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.190705,
+     "alone_adjusted": 0.187746,
+     "unique": 0.185812,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.237713,
+     "alone_adjusted": 0.144181,
+     "unique": 0.220518,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0444809,
+     "alone_adjusted": 0.0374679,
+     "unique": 0.045141,
+     "df": 4
+    },
+    "shared": 0.0115334,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "compartment",
+     "site",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   },
+   "ranks": {
+    "full": 0.502982,
+    "residual": 0.497018,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.193442,
+     "alone_adjusted": 0.190493,
+     "unique": 0.19333,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.280306,
+     "alone_adjusted": 0.192,
+     "unique": 0.270649,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0314785,
+     "alone_adjusted": 0.0243701,
+     "unique": 0.0345835,
+     "df": 4
+    },
+    "shared": 0.0044203,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   }
+  },
+  "hydB_1l": {
+   "label": "group 1l markers per genome (reads)",
+   "libraries": 550,
+   "raw": {
+    "full": 0.450836,
+    "residual": 0.549164,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.196509,
+     "alone_adjusted": 0.193571,
+     "unique": 0.185391,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.233404,
+     "alone_adjusted": 0.139343,
+     "unique": 0.211515,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0359675,
+     "alone_adjusted": 0.0288921,
+     "unique": 0.0369188,
+     "df": 4
+    },
+    "shared": 0.0170122,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "compartment",
+     "site",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   },
+   "ranks": {
+    "full": 0.497168,
+    "residual": 0.502832,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.219271,
+     "alone_adjusted": 0.216416,
+     "unique": 0.212344,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.262355,
+     "alone_adjusted": 0.171846,
+     "unique": 0.251186,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.021267,
+     "alone_adjusted": 0.0140836,
+     "unique": 0.024863,
+     "df": 4
+    },
+    "shared": 0.00877452,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "compartment",
+     "site",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   }
+  },
+  "coxL_formI": {
+   "label": "form-I coxL per genome (reads)",
+   "libraries": 550,
+   "raw": {
+    "full": 0.3323,
+    "residual": 0.6677,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.0216381,
+     "alone_adjusted": 0.0180609,
+     "unique": 0.0344116,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.247167,
+     "alone_adjusted": 0.154795,
+     "unique": 0.254845,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0537729,
+     "alone_adjusted": 0.0468282,
+     "unique": 0.0538818,
+     "df": 4
+    },
+    "shared": -0.0108379,
+    "order_alone": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "campaign",
+     "compartment"
+    ],
+    "order_unique": [
+     "site",
+     "campaign",
+     "compartment"
+    ]
+   },
+   "ranks": {
+    "full": 0.328351,
+    "residual": 0.671649,
+    "full_df": 66,
+    "compartment": {
+     "alone": 0.058625,
+     "alone_adjusted": 0.055183,
+     "unique": 0.067997,
+     "df": 2
+    },
+    "site": {
+     "alone": 0.208602,
+     "alone_adjusted": 0.111498,
+     "unique": 0.209702,
+     "df": 60
+    },
+    "campaign": {
+     "alone": 0.0541617,
+     "alone_adjusted": 0.0472198,
+     "unique": 0.0574165,
+     "df": 4
+    },
+    "shared": -0.0067643,
+    "order_alone": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_alone_adjusted": [
+     "site",
+     "compartment",
+     "campaign"
+    ],
+    "order_unique": [
+     "site",
+     "compartment",
+     "campaign"
+    ]
+   }
+  }
+ }
+}

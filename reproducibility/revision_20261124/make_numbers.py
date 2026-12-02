@@ -5,7 +5,7 @@ import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[2]; R = ROOT/'reviews/revision-20261124'; H = Path(sys.argv[1]); T = ROOT/'paper/tables'
-reg = json.loads((R/'regime_summary.json').read_text()); ga = json.loads((R/'genomic_ablation.json').read_text()); qs = json.loads((R/'quality_sensitivity.json').read_text()); ho = json.loads((H/'holdout_summary.json').read_text())
+reg = json.loads((R/'regime_summary.json').read_text()); ga = json.loads((ROOT/'reviews/v10/state/genomic_ablation.json').read_text()); qs = json.loads((R/'quality_sensitivity.json').read_text()); ho = json.loads((H/'holdout_summary.json').read_text())
 M = {}
 def f(x, d=1): return f'{x:.{d}f}'
 def sg(x, d=0): return ('$-$' if x < 0 else '') + f'{abs(x):.{d}f}'
@@ -14,7 +14,7 @@ M['RkRainFourLow'], M['RkRainFourHigh'] = sg(kd['rain-pattern|rain-schedule|four
 M['RkMulchLow'], M['RkMulchHigh'] = sg(kd['mulch-shade|mulch-only|1.0']['min']), sg(kd['mulch-shade|mulch-only|1.0']['max'])
 def floors(key): v = [bf[f'{key}|b={b}']['floor_at_sign_change'] for b in (3, 4, 5, 6)]; return f(min(v), 2), f(max(v), 2)
 M['RbRainLow'], M['RbRainHigh'] = floors('rain-pattern|rain-schedule|four'); M['RbMulchLow'], M['RbMulchHigh'] = floors('mulch-shade|mulch-only|1.0'); M['RbSolarLow'], M['RbSolarHigh'] = floors('solar-park|panel-cover|1.0')
-p = ga['proportional']; M['RgSamples'] = str(ga['samples'] - 1); M['RgBaseLow'], M['RgBaseHigh'] = f(p['base_h2']['p5'], 0), f'{p["base_h2"]["p95"]:,.0f}'
+p = ga['proportional']; M['RgSamples'] = str(ga['samples']); M['RgBaseLow'], M['RgBaseHigh'] = f(p['base_h2']['p5'], 0), f'{p["base_h2"]["p95"]:,.0f}'
 M['RgRainLow'], M['RgRainHigh'] = sg(p['rain_four_pct']['min']), sg(p['rain_four_pct']['max']); M['RgMulchLow'], M['RgMulchHigh'] = sg(p['mulch_full_pct']['min']), sg(p['mulch_full_pct']['max'])
 c = qs['candidates']; M['RqPass'], M['RqFlagged'], M['RqUnscored'] = (f'{qs["status_counts"][k]:,}' for k in ('pass', 'flagged', 'unscored'))
 for k, n in (('cbb', 'Cbb'), ('h2cbb', 'HtwoCbb'), ('co', 'Co'), ('dual', 'Dual'), ('h2cbb_hq', 'HtwoCbbHq')):

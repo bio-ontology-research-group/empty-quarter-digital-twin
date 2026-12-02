@@ -1,0 +1,389 @@
+{
+ "definition": "Compositionality check (worklist item 13): Spearman correlation between carrier share and mapped read share,\nper campaign and pooled, under the hold-out mapping (catalogue C5) and the primary mapping product, with a\nsite-bootstrap 95 % interval per campaign.",
+ "seed": 20261205,
+ "bootstrap": {
+  "site": 1000
+ },
+ "mappings": {
+  "holdout": {
+   "h2": {
+    "pooled": -0.192688,
+    "campaign_1": {
+     "rho": -0.217773,
+     "libraries": 210,
+     "site_interval": [
+      -0.418833,
+      0.02009
+     ]
+    },
+    "campaign_2": {
+     "rho": -0.237553,
+     "libraries": 37,
+     "site_interval": [
+      -0.564404,
+      0.33197
+     ]
+    },
+    "campaign_3": {
+     "rho": -0.216816,
+     "libraries": 126,
+     "site_interval": [
+      -0.399189,
+      -0.0251158
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.305355,
+     "libraries": 85,
+     "site_interval": [
+      -0.504775,
+      -0.1145
+     ]
+    },
+    "campaign_5": {
+     "rho": -0.188549,
+     "libraries": 91,
+     "site_interval": [
+      -0.407203,
+      0.0658911
+     ]
+    },
+    "range": [
+     -0.305355,
+     -0.188549
+    ]
+   },
+   "cbb": {
+    "pooled": -0.073406,
+    "campaign_1": {
+     "rho": -0.139309,
+     "libraries": 210,
+     "site_interval": [
+      -0.350518,
+      0.075123
+     ]
+    },
+    "campaign_2": {
+     "rho": -0.362968,
+     "libraries": 37,
+     "site_interval": [
+      -0.685567,
+      0.138639
+     ]
+    },
+    "campaign_3": {
+     "rho": -0.0223502,
+     "libraries": 126,
+     "site_interval": [
+      -0.250027,
+      0.187285
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.120999,
+     "libraries": 85,
+     "site_interval": [
+      -0.318017,
+      0.0681237
+     ]
+    },
+    "campaign_5": {
+     "rho": -0.121564,
+     "libraries": 91,
+     "site_interval": [
+      -0.405817,
+      0.187914
+     ]
+    },
+    "range": [
+     -0.362968,
+     -0.0223502
+    ]
+   },
+   "h2cbb": {
+    "pooled": -0.175986,
+    "campaign_1": {
+     "rho": -0.203324,
+     "libraries": 210,
+     "site_interval": [
+      -0.398172,
+      -0.000586142
+     ]
+    },
+    "campaign_2": {
+     "rho": -0.323331,
+     "libraries": 37,
+     "site_interval": [
+      -0.606719,
+      0.121781
+     ]
+    },
+    "campaign_3": {
+     "rho": -0.137905,
+     "libraries": 126,
+     "site_interval": [
+      -0.3632,
+      0.109504
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.251319,
+     "libraries": 85,
+     "site_interval": [
+      -0.487863,
+      -0.0398111
+     ]
+    },
+    "campaign_5": {
+     "rho": -0.256659,
+     "libraries": 91,
+     "site_interval": [
+      -0.50144,
+      0.0124818
+     ]
+    },
+    "range": [
+     -0.323331,
+     -0.137905
+    ]
+   },
+   "co": {
+    "pooled": 0.00722024,
+    "campaign_1": {
+     "rho": -0.0685978,
+     "libraries": 210,
+     "site_interval": [
+      -0.267275,
+      0.130461
+     ]
+    },
+    "campaign_2": {
+     "rho": 0.246814,
+     "libraries": 37,
+     "site_interval": [
+      -0.244423,
+      0.660751
+     ]
+    },
+    "campaign_3": {
+     "rho": 0.196788,
+     "libraries": 126,
+     "site_interval": [
+      -0.0531956,
+      0.429017
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.197365,
+     "libraries": 85,
+     "site_interval": [
+      -0.441932,
+      0.053857
+     ]
+    },
+    "campaign_5": {
+     "rho": 0.0816645,
+     "libraries": 91,
+     "site_interval": [
+      -0.161582,
+      0.317589
+     ]
+    },
+    "range": [
+     -0.197365,
+     0.246814
+    ]
+   }
+  },
+  "primary": {
+   "h2": {
+    "pooled": -0.300577,
+    "campaign_1": {
+     "rho": -0.363641,
+     "libraries": 210,
+     "site_interval": [
+      -0.52006,
+      -0.165159
+     ]
+    },
+    "campaign_2": {
+     "rho": -0.382172,
+     "libraries": 37,
+     "site_interval": [
+      -0.634499,
+      0.0712944
+     ]
+    },
+    "campaign_3": {
+     "rho": -0.274618,
+     "libraries": 127,
+     "site_interval": [
+      -0.447152,
+      -0.0718225
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.315439,
+     "libraries": 85,
+     "site_interval": [
+      -0.496622,
+      -0.144631
+     ]
+    },
+    "campaign_5": {
+     "rho": -0.307565,
+     "libraries": 91,
+     "site_interval": [
+      -0.501796,
+      -0.0828673
+     ]
+    },
+    "range": [
+     -0.382172,
+     -0.274618
+    ]
+   },
+   "cbb": {
+    "pooled": -0.0871257,
+    "campaign_1": {
+     "rho": -0.160158,
+     "libraries": 210,
+     "site_interval": [
+      -0.341562,
+      0.0426728
+     ]
+    },
+    "campaign_2": {
+     "rho": -0.414889,
+     "libraries": 37,
+     "site_interval": [
+      -0.634203,
+      -0.0173808
+     ]
+    },
+    "campaign_3": {
+     "rho": -0.0240322,
+     "libraries": 127,
+     "site_interval": [
+      -0.211531,
+      0.172409
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.0898964,
+     "libraries": 85,
+     "site_interval": [
+      -0.291535,
+      0.111982
+     ]
+    },
+    "campaign_5": {
+     "rho": -0.140468,
+     "libraries": 91,
+     "site_interval": [
+      -0.402229,
+      0.134132
+     ]
+    },
+    "range": [
+     -0.414889,
+     -0.0240322
+    ]
+   },
+   "h2cbb": {
+    "pooled": -0.248656,
+    "campaign_1": {
+     "rho": -0.295129,
+     "libraries": 210,
+     "site_interval": [
+      -0.445821,
+      -0.130305
+     ]
+    },
+    "campaign_2": {
+     "rho": -0.353248,
+     "libraries": 37,
+     "site_interval": [
+      -0.594097,
+      0.0863098
+     ]
+    },
+    "campaign_3": {
+     "rho": -0.194366,
+     "libraries": 127,
+     "site_interval": [
+      -0.36453,
+      0.0202729
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.248505,
+     "libraries": 85,
+     "site_interval": [
+      -0.452742,
+      -0.0508405
+     ]
+    },
+    "campaign_5": {
+     "rho": -0.32837,
+     "libraries": 91,
+     "site_interval": [
+      -0.54358,
+      -0.0873369
+     ]
+    },
+    "range": [
+     -0.353248,
+     -0.194366
+    ]
+   },
+   "co": {
+    "pooled": -0.16099,
+    "campaign_1": {
+     "rho": -0.200496,
+     "libraries": 210,
+     "site_interval": [
+      -0.372203,
+      -0.0110059
+     ]
+    },
+    "campaign_2": {
+     "rho": -0.238028,
+     "libraries": 37,
+     "site_interval": [
+      -0.613675,
+      0.272069
+     ]
+    },
+    "campaign_3": {
+     "rho": -0.0656901,
+     "libraries": 127,
+     "site_interval": [
+      -0.331583,
+      0.236763
+     ]
+    },
+    "campaign_4": {
+     "rho": -0.27135,
+     "libraries": 85,
+     "site_interval": [
+      -0.505744,
+      -0.0529623
+     ]
+    },
+    "campaign_5": {
+     "rho": -0.0364389,
+     "libraries": 91,
+     "site_interval": [
+      -0.271208,
+      0.203907
+     ]
+    },
+    "range": [
+     -0.27135,
+     -0.0364389
+    ]
+   }
+  }
+ }
+}

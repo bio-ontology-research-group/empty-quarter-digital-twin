@@ -1,0 +1,125 @@
+{
+ "definition": "Compartment contrast with equal-site weighting and spatial blocks (worklist item 14).\n\nShallow subsurface minus root-adjacent share of mapped reads (percentage points) within site visits that have both\ncompartments (primary mapping product; each compartment of a visit is the mean of its libraries), for CBB carriers,\nhydrogenase carriers, hydrogenase-plus-CBB carriers and CO carriers.\nEstimands: visit-weighted mean of the paired differences (the published estimand) and equal-site mean (mean over\nsites of each site's mean difference). Intervals: site bootstrap and spatial block bootstrap (six blocks of\nneighbouring sites), 95 % percentile. The published interval is recomputed with its own resampling (5,000 draws,\nseed 3) as a check.",
+ "seed": 20261204,
+ "excluded_libraries": [
+  "F5Dr1"
+ ],
+ "bootstrap": {
+  "site": 5000,
+  "block": 5000
+ },
+ "contrasts": {
+  "cbb": {
+   "visits": 107,
+   "sites": 48,
+   "visit_weighted": 4.3782,
+   "equal_site": 4.49361,
+   "sites_positive": 36,
+   "blocks": 6,
+   "visit_weighted_site": [
+    2.86326,
+    5.98694
+   ],
+   "equal_site_site": [
+    2.36457,
+    6.98496
+   ],
+   "visit_weighted_block": [
+    2.93176,
+    6.4025
+   ],
+   "equal_site_block": [
+    2.6335,
+    6.49744
+   ],
+   "published_resampling": [
+    2.87827,
+    5.95389
+   ]
+  },
+  "h2": {
+   "visits": 107,
+   "sites": 48,
+   "visit_weighted": 19.064,
+   "equal_site": 16.6863,
+   "sites_positive": 40,
+   "blocks": 6,
+   "visit_weighted_site": [
+    14.8236,
+    22.9819
+   ],
+   "equal_site_site": [
+    11.7582,
+    21.4873
+   ],
+   "visit_weighted_block": [
+    13.4203,
+    24.9359
+   ],
+   "equal_site_block": [
+    10.9911,
+    22.2403
+   ],
+   "published_resampling": [
+    14.8341,
+    23.0129
+   ]
+  },
+  "h2cbb": {
+   "visits": 107,
+   "sites": 48,
+   "visit_weighted": 5.50427,
+   "equal_site": 5.41458,
+   "sites_positive": 42,
+   "blocks": 6,
+   "visit_weighted_site": [
+    4.03186,
+    7.04497
+   ],
+   "equal_site_site": [
+    3.45178,
+    7.73987
+   ],
+   "visit_weighted_block": [
+    3.63651,
+    7.70961
+   ],
+   "equal_site_block": [
+    3.17031,
+    7.59809
+   ],
+   "published_resampling": [
+    3.9648,
+    7.06563
+   ]
+  },
+  "co": {
+   "visits": 107,
+   "sites": 48,
+   "visit_weighted": -0.50424,
+   "equal_site": -0.667029,
+   "sites_positive": 27,
+   "blocks": 6,
+   "visit_weighted_site": [
+    -1.45754,
+    0.412375
+   ],
+   "equal_site_site": [
+    -1.58578,
+    0.229712
+   ],
+   "visit_weighted_block": [
+    -1.66075,
+    0.447965
+   ],
+   "equal_site_block": [
+    -1.72811,
+    0.328872
+   ],
+   "published_resampling": [
+    -1.4638,
+    0.423142
+   ]
+  }
+ }
+}
