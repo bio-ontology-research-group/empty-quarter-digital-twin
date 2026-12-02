@@ -1,0 +1,245 @@
+{
+ "checks": [
+  {
+   "claim": "Fable A2: four showers change sign at b about 2.15 (floor 0)",
+   "computed": 2.1601151447448275,
+   "confirmed": true,
+   "note": "",
+   "reported": 2.15,
+   "tolerance": 0.05
+  },
+  {
+   "claim": "Fable A2: panel cover changes sign at b about 2.65 (floor 0)",
+   "computed": 2.668614606039193,
+   "confirmed": true,
+   "note": "",
+   "reported": 2.65,
+   "tolerance": 0.05
+  },
+  {
+   "claim": "Fable A2: prior mass of b below 2.65 is 5.3 %",
+   "computed": 5.588068642611813,
+   "confirmed": true,
+   "note": "triangular(2, 4, 6) at the computed boundary 2.67; the reviewer evaluates it at the rounded 2.65",
+   "reported": 5.3,
+   "tolerance": 0.35
+  },
+  {
+   "claim": "Astra: b = 2, reference kinetics, floor 0: four showers +3.58 %",
+   "computed": 3.576034162834767,
+   "confirmed": true,
+   "note": "",
+   "reported": 3.58,
+   "tolerance": 0.01
+  },
+  {
+   "claim": "Astra: b = 2, reference kinetics, floor 0: panel cover -9.48 %",
+   "computed": -9.483751080590649,
+   "confirmed": true,
+   "note": "",
+   "reported": -9.48,
+   "tolerance": 0.01
+  },
+  {
+   "claim": "Fable A1 (L = 2 cm, 1 mm/day): four showers, b = 3: +131 %",
+   "computed": 130.82556819152146,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives 130.83 %",
+   "reported": 131,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 2 cm, 1 mm/day): four showers, b = 4: +111 %",
+   "computed": 110.62186307720822,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives 110.62 %",
+   "reported": 111,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 2 cm, 1 mm/day): full mulch, b = 4: +84 % (his sketch: evaporation halved)",
+   "computed": 83.80503208677402,
+   "confirmed": true,
+   "note": "released v0.8 mulch chain gives 83.81 %",
+   "reported": 84,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 5 cm, 1 mm/day): four showers, b = 3: -2 %",
+   "computed": -2.3649491881468863,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -2.36 %",
+   "reported": -2,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 5 cm, 1 mm/day): four showers, b = 4: -37 %",
+   "computed": -36.90714205818899,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -36.91 %",
+   "reported": -37,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 5 cm, 1 mm/day): full mulch, b = 4: +56 % (his sketch: evaporation halved)",
+   "computed": 55.83070984336293,
+   "confirmed": true,
+   "note": "released v0.8 mulch chain gives 55.83 %",
+   "reported": 56,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 10 cm, 1 mm/day): four showers, b = 3: -24 %",
+   "computed": -23.776530956447477,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -23.78 %",
+   "reported": -24,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 10 cm, 1 mm/day): four showers, b = 4: -63 %",
+   "computed": -63.23771542044619,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -63.24 %",
+   "reported": -63,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 10 cm, 1 mm/day): full mulch, b = 4: +50 % (his sketch: evaporation halved)",
+   "computed": 50.07638496039457,
+   "confirmed": true,
+   "note": "released v0.8 mulch chain gives 50.08 %",
+   "reported": 50,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 20 cm, 1 mm/day): four showers, b = 3: -21 %",
+   "computed": -20.67845695804584,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -20.68 %",
+   "reported": -21,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 20 cm, 1 mm/day): four showers, b = 4: -77 %",
+   "computed": -76.60668131637355,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -76.61 %",
+   "reported": -77,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 20 cm, 1 mm/day): full mulch, b = 4: +59 % (his sketch: evaporation halved)",
+   "computed": 59.19479469123491,
+   "confirmed": true,
+   "note": "released v0.8 mulch chain gives 59.19 %",
+   "reported": 59,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 10 cm, 3 mm/day): four showers, b = 3: -57 %",
+   "computed": -56.488577770587426,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -56.49 %",
+   "reported": -57,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 10 cm, 3 mm/day): four showers, b = 4: -88 %",
+   "computed": -88.34145204117027,
+   "confirmed": true,
+   "note": "released v0.8 four-shower chain gives -88.34 %",
+   "reported": -88,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Fable A1 (L = 10 cm, 3 mm/day): full mulch, b = 4: +100 % (his sketch: evaporation halved)",
+   "computed": 100.00020952289931,
+   "confirmed": true,
+   "note": "released v0.8 mulch chain gives 100.00 %",
+   "reported": 100,
+   "tolerance": 0.6
+  },
+  {
+   "claim": "Astra: four, b = 3, k = 0.0001 /s: floor threshold 0.9566",
+   "computed": 0.9566045811061641,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.9566,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: four, b = 3, k = 0.001 /s: floor threshold 0.674",
+   "computed": 0.6739657170821874,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.674,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: four, b = 3, k = 0.01 /s: floor threshold 0.0689",
+   "computed": 0.0688949371915267,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.0689,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: four, b = 4, k = 0.0001 /s: floor threshold 0.9714",
+   "computed": 0.9714156879178605,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.9714,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: four, b = 4, k = 0.001 /s: floor threshold 0.7916",
+   "computed": 0.7915972638025476,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.7916,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: four, b = 4, k = 0.01 /s: floor threshold 0.4274",
+   "computed": 0.42742315371220263,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.4274,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: mulch, b = 3, k = 0.0001 /s: floor threshold 0.9591",
+   "computed": 0.9591009302169132,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.9591,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: mulch, b = 3, k = 0.001 /s: floor threshold 0.7004",
+   "computed": 0.7003769233630438,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.7004,
+   "tolerance": 0.0005
+  },
+  {
+   "claim": "Astra: mulch, b = 3, k = 0.01 /s: floor threshold 0.2209",
+   "computed": 0.22093509538640244,
+   "confirmed": true,
+   "note": "",
+   "reported": 0.2209,
+   "tolerance": 0.0005
+  }
+ ],
+ "extra_boundaries_floor0_b": {
+  "four": 2.1601151447448275,
+  "mulch": null,
+  "panel": 2.668614606039193,
+  "shade": null
+ },
+ "model": "release 0.8 settings (QUESTIONS_V08, floor 0, W_c 0)",
+ "n_checks": 29,
+ "n_confirmed": 29
+}
