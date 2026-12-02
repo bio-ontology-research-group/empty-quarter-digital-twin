@@ -24,7 +24,7 @@ Old joint = Saltelli joint design before this change (uniform T_h 35 to 60 C; `r
 | Rain pattern | Daily drizzle vs one event | 86.6/13.4 (-50.5 %) | 72.2/27.8 (-38.1 %) | 65.0/35.0 (-13 %) | 0.0 |
 | Drip or flood | Irrigation every 10 d vs reference | increase 0.0/100.0 (416 %) | increase 0.0/100.0 (230 %) | increase 1.5/98.5 (96.9 %) | 0.0 |
 | Cloud seeding | +5 % rain | increase 0.0/100.0 (4.3 %) | 0.8/91.2 (3.39 %) | 13.0/83.8 (2.49 %) | 0.0 |
-| Salty water | Daily irrigation, 8 dS/m | abstains | abstains | decrease 100.0/0.0 (-38 %) | 99.9 |
+| Salty water | Daily irrigation, 8 dS/m | abstains | abstains | abstains in 99.9 % of runs | 99.9 |
 | Hotter | +4 C air with faster drying | 29.0/71.0 (7.33 %) | 38.2/61.8 (5.02 %) | 35.0/65.0 (3.76 %) | 0.0 |
 | Hotter | +10 C soil, fixed evaporation | 25.9/74.1 (47.1 %) | 43.0/57.0 (24.4 %) | 24.9/75.1 (28.7 %) | 0.0 |
 | Mulch or shade | Full mulch | increase 0.0/100.0 (62.9 %) | increase 0.0/100.0 (67.7 %) | increase 0.4/99.6 (56.9 %) | 0.0 |
@@ -38,7 +38,7 @@ Old joint = Saltelli joint design before this change (uniform T_h 35 to 60 C; `r
 | Missing CO genes | CO uptake, open sample V53PRr2 | increase 0.0/100.0 (20.6) | increase 0.0/100.0 (18.4) | increase 0.0/100.0 (31.8) | 0.0 |
 | Carbon fixation | Bound, F14Dr1 (g C m-2 yr-1) | increase 0.0/100.0 (0.00702) | increase 0.0/100.0 (0.0055) | increase 0.0/100.0 (0.0106) | 0.0 |
 
-Determined in real weather: 9 of 17 items; in every stratum: 7. Direction differs between real weather and the new Saltelli joint design: Mulch or shade: Full shade net.
+Determined in real weather: 8 of 17 items; in every stratum: 7. Direction differs between real weather and the new Saltelli joint design: Mulch or shade: Full shade net.
 
 ### Strata of the real-weather design (uptake output of each item)
 
@@ -48,7 +48,7 @@ Determined in real weather: 9 of 17 items; in every stratum: 7. Direction differ
 | Rain pattern: Daily drizzle vs one event | 57.7/42.3 | 72.3/27.7 | 81.3/18.7 | 49.3/50.7 | 52.0/48.0 | 69.9/30.1 | 70.2/29.8 | 76.5/23.5 | 39.3/60.7 | 82.4/17.6 |
 | Drip or flood: Irrigation every 10 d vs reference | increase 1.9/98.1 | increase 1.0/99.0 | increase 1.3/98.7 | increase 1.7/98.3 | increase 1.8/98.2 | increase 1.4/98.6 | increase 0.2/99.8 | increase 0.6/99.4 | increase 3.9/96.1 | increase 0.0/100.0 |
 | Cloud seeding: +5 % rain | 20.9/73.8 | 5.0/93.8 | 5.5/94.5 | 20.2/73.6 | 25.0/67.1 | 8.5/90.1 | 5.0/92.3 | increase 3.8/95.3 | 34.7/57.6 | increase 3.4/95.6 |
-| Salty water: Daily irrigation, 8 dS/m | decrease 100.0/0.0 | decrease 100.0/0.0 | decrease 100.0/0.0 | decrease 100.0/0.0 | abstains | decrease 100.0/0.0 | abstains | abstains | decrease 100.0/0.0 | abstains |
+| Salty water: Daily irrigation, 8 dS/m | abstains in 100.0 % of runs | abstains in 99.9 % of runs | abstains in 100.0 % of runs | abstains in 99.9 % of runs | abstains | abstains in 99.9 % of runs | abstains | abstains | abstains in 99.7 % of runs | abstains |
 | Hotter: +4 C air with faster drying | 49.4/50.6 | 20.7/79.3 | 35.6/64.4 | 34.5/65.5 | 50.1/49.9 | 29.4/70.6 | 16.6/83.4 | 36.3/63.7 | 43.2/56.8 | 36.8/63.2 |
 | Hotter: +10 C soil, fixed evaporation | 41.2/58.8 | 8.6/91.4 | 25.0/75.0 | 24.8/75.2 | 44.4/55.6 | 17.6/82.4 | increase 1.1/98.9 | 22.8/77.2 | 41.3/58.7 | 27.8/72.2 |
 | Mulch or shade: Full mulch | increase 0.5/99.5 | increase 0.2/99.8 | increase 0.1/99.9 | increase 0.6/99.4 | increase 0.2/99.8 | increase 0.4/99.6 | increase 0.0/100.0 | increase 0.0/100.0 | increase 1.2/98.8 | increase 0.0/100.0 |
@@ -70,7 +70,7 @@ Determined in real weather: 9 of 17 items; in every stratum: 7. Direction differ
 | Rain pattern: Daily drizzle vs one event | 85.0/15.0 (-46.7 %) | 70.1/29.9 (-33.2 %) | 63.3/36.7 (-11.4 %) | 63.3/36.7 (-11.4 %) | 0.0/0.0 (0 %) |
 | Drip or flood: Irrigation every 10 d vs reference | increase 0.0/100.0 (357 %) | increase 0.0/100.0 (205 %) | increase 1.6/98.4 (88.1 %) | increase 1.6/98.4 (88.1 %) | 0.0/0.0 (0 %) |
 | Cloud seeding: +5 % rain | increase 0.0/100.0 (3.86 %) | 1.0/90.9 (3.07 %) | 14.1/82.8 (2.21 %) | 14.1/82.8 (2.21 %) | 0.0/0.0 (0 %) |
-| Salty water: Daily irrigation, 8 dS/m | abstains | abstains | decrease 100.0/0.0 (-38.1 %) | decrease 100.0/0.0 (-38.1 %) | 0.0/0.0 (0 %) |
+| Salty water: Daily irrigation, 8 dS/m | abstains | abstains | abstains in 99.9 % of runs | abstains in 99.9 % of runs | abstains in 99.9 % of runs |
 | Hotter: +4 C air with faster drying | decrease 100.0/0.0 (-33.9 %) | decrease 100.0/0.0 (-35.5 %) | decrease 100.0/0.0 (-34 %) | 38.0/62.0 (2.81 %) | increase 0.0/100.0 (55.8 %) |
 | Hotter: +10 C soil, fixed evaporation | decrease 100.0/0.0 (-56.3 %) | decrease 100.0/0.0 (-63.1 %) | decrease 100.0/0.0 (-58.8 %) | 25.0/75.0 (25 %) | increase 0.0/100.0 (199 %) |
 | Mulch or shade: Full mulch | increase 0.0/100.0 (60.6 %) | increase 0.0/100.0 (66.4 %) | increase 0.4/99.6 (55.3 %) | increase 0.4/99.6 (55.3 %) | 0.0/0.0 (0 %) |
