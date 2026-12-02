@@ -38,4 +38,11 @@ $PY reproducibility/v06/verify_manuscript.py > "${LOGDIR}/verify_${SLURM_JOB_ID}
 echo "verifier exit $?"
 set -e
 t $PY reproducibility/v09/number_changes.py --verifier-log "${LOGDIR}/verify_${SLURM_JOB_ID}.txt"
+t $PY reproducibility/v09/number_changes_v010.py
+set +e
+$PY reproducibility/v06/verify_manuscript.py --check-files paper/tables/v09_inputs_numbers.tex \
+  paper/tables/v09_refusal_conditional_numbers.tex paper/tables/v09_sign_stability_numbers.tex \
+  > "${LOGDIR}/verify_v010_macros_${SLURM_JOB_ID}.txt" 2>&1
+echo "v0.10 macro check exit $?"
+set -e
 echo "end $(date -Is)"

@@ -2177,8 +2177,26 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true")
     ap.add_argument("--paper", default=str(PAPER), help="directory with main.tex, supplementary.tex and tables/ (default: paper/)")
     ap.add_argument("--list-literals", action="store_true", help="print every numeric literal with its context and exit")
+    ap.add_argument("--check-files", nargs="+", default=None,
+                    help="check every macro of these macro files against its registered source, used in the text or not")
     args = ap.parse_args()
     PAPER = Path(args.paper)
+    if args.check_files:
+        expect, bad, ok, dd = macro_expectations(), [], 0, D()
+        for f in args.check_files:
+            for m in re.finditer(r"\\newcommand\{\\([A-Za-z]+)\}\{([^\n]*)\}\s*$", Path(f).read_text(), re.M):
+                name, lit = m.group(1), m.group(2).replace("\\%", "%").replace("{,}", ",")
+                if name not in expect:
+                    bad.append(f"{f}: \\{name} has no registered source")
+                    continue
+                val = expect[name](dd)
+                if literal_matches(lit, val):
+                    ok += 1
+                else:
+                    bad.append(f"{f}: \\{name} = {lit}, source gives {val!r}")
+        print(f"macros checked against their sources: {ok} ok, {len(bad)} problems")
+        print("\n".join(" - " + b for b in bad))
+        return 1 if bad else 0
 
     texts, masks = {}, {}
     for f in FILES:

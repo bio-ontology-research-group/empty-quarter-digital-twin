@@ -190,3 +190,11 @@ def test_replicate_seeds_differ():
     assert UW.common_seed("weather", 0) == task_seed("v09|weather|common")
     assert [d["window_index"] for d in a] != [d["window_index"] for d in b] or a[0]["params"] != b[0]["params"]
     assert np.isfinite(a[0]["params"]["depth_m"]) and 0.02 <= a[0]["params"]["depth_m"] <= 0.2
+
+
+def test_vanishing_water_content_does_not_overflow():
+    from eq_biodt.v03.process import PSI_OVERFLOW_MPA, activation, water_potential
+    p = Parameters(k_h2_s=.001, k_co_s=.001, retention_b=6.0, dry_activity_floor=0.01)
+    psi = water_potential(1e-300, p)
+    assert psi == PSI_OVERFLOW_MPA
+    assert activation(psi, p) == pytest.approx(0.01)

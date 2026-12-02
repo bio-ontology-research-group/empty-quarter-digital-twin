@@ -89,7 +89,17 @@ class Parameters:
 def water_potential(theta: float, p: Parameters) -> float | None:
     if not isfinite(theta) or not 0 <= theta <= p.porosity:
         raise ValueError("Water content outside physical pore volume")
-    return p.psi_entry_mpa * (theta/p.porosity)**(-p.retention_b) if theta else None
+    if not theta:
+        return None
+    try:
+        return p.psi_entry_mpa * (theta/p.porosity)**(-p.retention_b)
+    except OverflowError:
+        # v0.10: a vanishing water content (falling-rate drying without an air-dry floor, thin layer) can overflow the
+        # power; the potential is then far below any dry threshold, so activation is the dry floor either way
+        return PSI_OVERFLOW_MPA
+
+
+PSI_OVERFLOW_MPA = -1e300
 
 
 def moisture_ramp(psi_mpa: float | None, p: Parameters) -> float:
