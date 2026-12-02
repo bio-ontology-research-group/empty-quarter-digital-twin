@@ -1,0 +1,142 @@
+{
+ "rule": "variance-mode outputs (refusal share below 5 %) from which Saltelli columns with a refused run in any block were dropped; their Sobol indices are conditional on runs without refusal",
+ "outputs_checked": 7444,
+ "affected_outputs": 14,
+ "affected_levels": 4,
+ "dropped_column_fraction_max": 0.207031,
+ "refusal_fraction_max": 0.046875,
+ "levels": [
+  {
+   "design": "joint12",
+   "slug": "alfalfa-bacterium",
+   "series": "B_twin_physics",
+   "level": 0,
+   "label": "B_twin_physics; EC_w=0.5",
+   "n": 512,
+   "outputs": [
+    {
+     "output": "ece_dS_m",
+     "refusal_fraction": 0.0302734,
+     "dropped_column_fraction": 0.152344,
+     "headline": false
+    },
+    {
+     "output": "relative_yield_alfalfa",
+     "refusal_fraction": 0.0302734,
+     "dropped_column_fraction": 0.152344,
+     "headline": true
+    },
+    {
+     "output": "relative_yield_alfalfa_sa187",
+     "refusal_fraction": 0.0302734,
+     "dropped_column_fraction": 0.152344,
+     "headline": true
+    }
+   ],
+   "refusal_fraction_max": 0.0302734,
+   "dropped_column_fraction_max": 0.152344
+  },
+  {
+   "design": "joint12",
+   "slug": "salty-water",
+   "series": "daily-irrigation",
+   "level": 0,
+   "label": "EC_w=0.5 dS/m",
+   "n": 512,
+   "outputs": [
+    {
+     "output": "ece_dS_m",
+     "refusal_fraction": 0.046875,
+     "dropped_column_fraction": 0.207031,
+     "headline": false
+    },
+    {
+     "output": "relative_yield_alfalfa",
+     "refusal_fraction": 0.046875,
+     "dropped_column_fraction": 0.207031,
+     "headline": true
+    },
+    {
+     "output": "relative_yield_barley",
+     "refusal_fraction": 0.046875,
+     "dropped_column_fraction": 0.207031,
+     "headline": true
+    },
+    {
+     "output": "relative_yield_date_palm",
+     "refusal_fraction": 0.046875,
+     "dropped_column_fraction": 0.207031,
+     "headline": true
+    },
+    {
+     "output": "relative_yield_tomato",
+     "refusal_fraction": 0.046875,
+     "dropped_column_fraction": 0.207031,
+     "headline": true
+    }
+   ],
+   "refusal_fraction_max": 0.046875,
+   "dropped_column_fraction_max": 0.207031
+  },
+  {
+   "design": "joint",
+   "slug": "alfalfa-bacterium",
+   "series": "B_twin_physics",
+   "level": 0,
+   "label": "B_twin_physics; EC_w=0.5",
+   "n": 1024,
+   "outputs": [
+    {
+     "output": "ece_dS_m",
+     "refusal_fraction": 0.0366211,
+     "dropped_column_fraction": 0.15918,
+     "headline": false
+    },
+    {
+     "output": "relative_yield_alfalfa",
+     "refusal_fraction": 0.0366211,
+     "dropped_column_fraction": 0.15918,
+     "headline": true
+    },
+    {
+     "output": "relative_yield_alfalfa_sa187",
+     "refusal_fraction": 0.0366211,
+     "dropped_column_fraction": 0.15918,
+     "headline": true
+    }
+   ],
+   "refusal_fraction_max": 0.0366211,
+   "dropped_column_fraction_max": 0.15918
+  },
+  {
+   "design": "joint_nasa",
+   "slug": "alfalfa-bacterium",
+   "series": "B_twin_physics",
+   "level": 0,
+   "label": "B_twin_physics; EC_w=0.5",
+   "n": 256,
+   "outputs": [
+    {
+     "output": "ece_dS_m",
+     "refusal_fraction": 0.0351562,
+     "dropped_column_fraction": 0.152344,
+     "headline": false
+    },
+    {
+     "output": "relative_yield_alfalfa",
+     "refusal_fraction": 0.0351562,
+     "dropped_column_fraction": 0.152344,
+     "headline": true
+    },
+    {
+     "output": "relative_yield_alfalfa_sa187",
+     "refusal_fraction": 0.0351562,
+     "dropped_column_fraction": 0.152344,
+     "headline": true
+    }
+   ],
+   "refusal_fraction_max": 0.0351562,
+   "dropped_column_fraction_max": 0.152344
+  }
+ ]
+}

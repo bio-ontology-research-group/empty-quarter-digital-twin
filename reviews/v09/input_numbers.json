@@ -1,0 +1,132 @@
+{
+ "depth_m": {
+  "low": 0.02,
+  "value": 0.1,
+  "high": 0.2,
+  "dist": "loguniform",
+  "status": "modeller_assumption"
+ },
+ "evaporation_demand_factor": {
+  "low": 0.6,
+  "value": 1.0,
+  "high": 1.3,
+  "dist": "triangular",
+  "status": "modeller_assumption"
+ },
+ "porosity_baseline": {
+  "compaction": {
+   "Low": {
+    "baseline_porosity": 0.35,
+    "change_pct": -12.342070579623066,
+    "change_pct_release_09": -1.4936408105442553
+   },
+   "Ref": {
+    "baseline_porosity": 0.4,
+    "change_pct": -1.4936408105442553,
+    "change_pct_release_09": -1.4936408105442553
+   },
+   "High": {
+    "baseline_porosity": 0.5,
+    "change_pct": 10.637294099304288,
+    "change_pct_release_09": -1.4936408105442553
+   }
+  },
+  "biochar": {
+   "Low": {
+    "baseline_porosity": 0.35,
+    "change_pct": -0.24762029581913206,
+    "change_pct_release_09": -2.2580348670690435
+   },
+   "Ref": {
+    "baseline_porosity": 0.4,
+    "change_pct": -2.2580348670690435,
+    "change_pct_release_09": -2.2580348670690435
+   },
+   "High": {
+    "baseline_porosity": 0.5,
+    "change_pct": -4.09226257843988,
+    "change_pct_release_09": -2.2580348670690435
+   }
+  }
+ },
+ "overflow": {
+  "weather": {
+   "Single": {
+    "level": 2,
+    "output": "baseline_overflow_mm",
+    "share_of_runs": 0.199341,
+    "median_mm": 0.0,
+    "q95_mm": 43.5305,
+    "runs": 16384
+   },
+   "Four": {
+    "level": 2,
+    "output": "overflow_mm",
+    "share_of_runs": 0.13208,
+    "median_mm": 0.0,
+    "q95_mm": 31.6589,
+    "runs": 16384
+   },
+   "Drizzle": {
+    "level": 3,
+    "output": "overflow_mm",
+    "share_of_runs": 0.119446,
+    "median_mm": 0.0,
+    "q95_mm": 29.4801,
+    "runs": 16384
+   }
+  },
+  "joint": {
+   "Single": {
+    "level": 2,
+    "output": "baseline_overflow_mm",
+    "share_of_runs": 0.0791016,
+    "median_mm": 0.0,
+    "q95_mm": 3.51947,
+    "runs": 2048
+   },
+   "Four": {
+    "level": 2,
+    "output": "overflow_mm",
+    "share_of_runs": 0.0,
+    "median_mm": 0.0,
+    "q95_mm": 0.0,
+    "runs": 2048
+   },
+   "Drizzle": {
+    "level": 3,
+    "output": "overflow_mm",
+    "share_of_runs": 0.0,
+    "median_mm": 0.0,
+    "q95_mm": 0.0,
+    "runs": 2048
+   }
+  },
+  "process": {
+   "Single": {
+    "level": 2,
+    "output": "baseline_overflow_mm",
+    "share_of_runs": 0.177734,
+    "median_mm": 0.0,
+    "q95_mm": 3.05608,
+    "runs": 1024
+   },
+   "Four": {
+    "level": 2,
+    "output": "overflow_mm",
+    "share_of_runs": 0.0,
+    "median_mm": 0.0,
+    "q95_mm": 0.0,
+    "runs": 1024
+   },
+   "Drizzle": {
+    "level": 3,
+    "output": "overflow_mm",
+    "share_of_runs": 0.0,
+    "median_mm": 0.0,
+    "q95_mm": 0.0,
+    "runs": 1024
+   }
+  }
+ }
+}

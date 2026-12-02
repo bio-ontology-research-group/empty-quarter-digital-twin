@@ -20,42 +20,42 @@ Old joint = Saltelli joint design before this change (uniform T_h 35 to 60 C; `r
 
 | Question | Change | Old joint | New joint | Real weather | Abstains in real weather (%) |
 |---|---|---|---|---|---|
-| Rain pattern | Four 3 mm showers vs one event | 80.4/19.6 (-26.3 %) | 80.5/19.5 (-26.6 %) | 72.9/27.1 (-15.2 %) | 0.0 |
-| Rain pattern | Daily drizzle vs one event | 86.6/13.4 (-50.5 %) | 86.7/13.3 (-50.9 %) | 78.0/22.0 (-24.3 %) | 0.0 |
-| Drip or flood | Irrigation every 10 d vs reference | increase 0.0/100.0 (416 %) | increase 0.0/100.0 (421 %) | increase 1.2/98.8 (171 %) | 0.0 |
-| Cloud seeding | +5 % rain | increase 0.0/100.0 (4.3 %) | increase 0.0/100.0 (4.34 %) | 11.5/87.1 (3.7 %) | 0.0 |
-| Salty water | Daily irrigation, 8 dS/m | abstains | abstains | abstains | 100.0 |
-| Hotter | +4 C air with faster drying | 29.0/71.0 (7.33 %) | 37.5/62.5 (4.97 %) | 38.2/61.8 (2.92 %) | 0.0 |
-| Hotter | +10 C soil, fixed evaporation | 25.9/74.1 (47.1 %) | 43.0/57.0 (24.2 %) | 25.6/74.4 (26.9 %) | 0.0 |
-| Mulch or shade | Full mulch | increase 0.0/100.0 (62.9 %) | increase 0.0/100.0 (63.2 %) | increase 0.1/99.9 (59 %) | 0.0 |
-| Mulch or shade | Full shade net | 92.5/7.5 (-20.8 %) | 89.2/10.8 (-19.9 %) | decrease 96.3/3.7 (-18.2 %) | 0.0 |
-| Solar park | Full panel cover | 19.4/80.6 (16.1 %) | 17.9/82.1 (17.2 %) | 10.6/89.4 (17.9 %) | 0.0 |
-| Compaction | 50 vehicle passes | 8.0/92.0 (53.4 %) | 7.9/92.1 (53.7 %) | 21.2/78.8 (31.2 %) | 0.0 |
-| Biochar | 5 % w/w | 88.2/11.8 (-6.4 %) | 88.4/11.6 (-6.47 %) | 72.7/27.3 (-4.86 %) | 0.0 |
-| Adding microbes | 1 % CO carrier (proportional) | increase 0.0/100.0 (0.7 %) | increase 0.0/100.0 (0.699 %) | increase 0.0/100.0 (0.629 %) | 0.0 |
+| Rain pattern | Four 3 mm showers vs one event | 80.4/19.6 (-26.3 %) | 62.5/37.5 (-13.5 %) | 58.1/41.9 (-5.47 %) | 0.0 |
+| Rain pattern | Daily drizzle vs one event | 86.6/13.4 (-50.5 %) | 72.2/27.8 (-38.1 %) | 65.0/35.0 (-13 %) | 0.0 |
+| Drip or flood | Irrigation every 10 d vs reference | increase 0.0/100.0 (416 %) | increase 0.0/100.0 (230 %) | increase 1.5/98.5 (96.9 %) | 0.0 |
+| Cloud seeding | +5 % rain | increase 0.0/100.0 (4.3 %) | 0.8/91.2 (3.39 %) | 13.0/83.8 (2.49 %) | 0.0 |
+| Salty water | Daily irrigation, 8 dS/m | abstains | abstains | decrease 100.0/0.0 (-38 %) | 99.9 |
+| Hotter | +4 C air with faster drying | 29.0/71.0 (7.33 %) | 38.2/61.8 (5.02 %) | 35.0/65.0 (3.76 %) | 0.0 |
+| Hotter | +10 C soil, fixed evaporation | 25.9/74.1 (47.1 %) | 43.0/57.0 (24.4 %) | 24.9/75.1 (28.7 %) | 0.0 |
+| Mulch or shade | Full mulch | increase 0.0/100.0 (62.9 %) | increase 0.0/100.0 (67.7 %) | increase 0.4/99.6 (56.9 %) | 0.0 |
+| Mulch or shade | Full shade net | 92.5/7.5 (-20.8 %) | 89.8/10.2 (-20.4 %) | decrease 96.4/3.6 (-18.9 %) | 0.0 |
+| Solar park | Full panel cover | 19.4/80.6 (16.1 %) | 14.8/85.2 (20.8 %) | 12.1/87.9 (17.4 %) | 0.0 |
+| Compaction | 50 vehicle passes | 8.0/92.0 (53.4 %) | 7.6/92.4 (37.3 %) | 19.2/80.8 (22.6 %) | 0.0 |
+| Biochar | 5 % w/w | 88.2/11.8 (-6.4 %) | 85.9/14.1 (-5.06 %) | 72.7/27.3 (-3.44 %) | 0.0 |
+| Adding microbes | 1 % CO carrier (proportional) | increase 0.0/100.0 (0.7 %) | increase 0.0/100.0 (0.725 %) | increase 0.0/100.0 (0.662 %) | 0.0 |
 | Air hydrogen | Twice background H2 | increase 0.0/100.0 (100 %) | increase 0.0/100.0 (100 %) | increase 0.0/100.0 (100 %) | 0.0 |
-| Alfalfa bacterium | SA187 relative yield (fitted) | increase 0.0/100.0 (0.91) | increase 0.0/100.0 (0.91) | increase 0.0/100.0 (0.911) | 0.0 |
-| Missing CO genes | CO uptake, open sample V53PRr2 | increase 0.0/100.0 (20.6) | increase 0.0/100.0 (20.9) | increase 0.0/100.0 (37.5) | 0.0 |
-| Carbon fixation | Bound, F14Dr1 (g C m-2 yr-1) | increase 0.0/100.0 (0.00702) | increase 0.0/100.0 (0.0066) | increase 0.0/100.0 (0.0132) | 0.0 |
+| Alfalfa bacterium | SA187 relative yield (fitted) | increase 0.0/100.0 (0.91) | increase 0.0/100.0 (0.911) | increase 0.0/100.0 (0.911) | 0.0 |
+| Missing CO genes | CO uptake, open sample V53PRr2 | increase 0.0/100.0 (20.6) | increase 0.0/100.0 (18.4) | increase 0.0/100.0 (31.8) | 0.0 |
+| Carbon fixation | Bound, F14Dr1 (g C m-2 yr-1) | increase 0.0/100.0 (0.00702) | increase 0.0/100.0 (0.0055) | increase 0.0/100.0 (0.0106) | 0.0 |
 
-Determined in real weather: 8 of 17 items; in every stratum: 7. Direction differs between real weather and the new Saltelli joint design: Cloud seeding: +5 % rain; Mulch or shade: Full shade net.
+Determined in real weather: 9 of 17 items; in every stratum: 7. Direction differs between real weather and the new Saltelli joint design: Mulch or shade: Full shade net.
 
 ### Strata of the real-weather design (uptake output of each item)
 
 | Change | Hot | Mild | Small event | Large event | Soil above 50 °C | Soil at most 50 °C | Dec-Feb | Mar-May | Jun-Aug | Sep-Nov |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Rain pattern: Four 3 mm showers vs one event | 63.0/37.0 | 82.8/17.2 | 87.6/12.4 | 58.7/41.3 | 57.9/42.1 | 78.5/21.5 | 82.5/17.5 | 86.0/14.0 | 41.8/58.2 | 90.6/9.4 |
-| Rain pattern: Daily drizzle vs one event | 68.5/31.5 | 87.6/12.4 | 91.8/8.2 | 64.8/35.2 | 65.0/35.0 | 82.9/17.1 | 87.5/12.5 | 90.5/9.5 | 48.7/51.3 | 93.9/6.1 |
-| Drip or flood: Irrigation every 10 d vs reference | increase 1.7/98.3 | increase 0.6/99.4 | increase 0.9/99.1 | increase 1.4/98.6 | increase 2.2/97.8 | increase 0.8/99.2 | increase 0.0/100.0 | increase 0.3/99.7 | increase 3.5/96.5 | increase 0.0/100.0 |
-| Cloud seeding: +5 % rain | 21.3/75.8 | increase 1.7/98.3 | increase 4.1/95.9 | 18.6/78.6 | 23.7/71.9 | 7.0/92.7 | increase 0.5/99.5 | increase 0.4/99.6 | 38.6/56.5 | increase 0.0/100.0 |
-| Salty water: Daily irrigation, 8 dS/m | abstains | abstains | abstains | abstains | abstains | abstains | abstains | abstains | abstains | abstains |
-| Hotter: +4 C air with faster drying | 53.2/46.8 | 23.1/76.9 | 36.8/63.2 | 39.4/60.6 | 54.6/45.4 | 32.0/68.0 | 17.9/82.1 | 38.1/61.9 | 49.8/50.2 | 38.4/61.6 |
-| Hotter: +10 C soil, fixed evaporation | 42.4/57.6 | 8.8/91.2 | 25.6/74.4 | 25.6/74.4 | 45.9/54.1 | 18.0/82.0 | increase 1.2/98.8 | 22.8/77.2 | 43.2/56.8 | 29.7/70.3 |
-| Mulch or shade: Full mulch | increase 0.1/99.9 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.1/99.9 | increase 0.1/99.9 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.2/99.8 | increase 0.0/100.0 |
-| Mulch or shade: Full shade net | 93.0/7.0 | decrease 99.6/0.4 | decrease 95.4/4.6 | decrease 97.2/2.8 | 92.2/7.8 | decrease 97.9/2.1 | decrease 100.0/0.0 | decrease 96.8/3.2 | 93.8/6.2 | 94.8/5.2 |
-| Solar park: Full panel cover | 7.5/92.5 | 13.8/86.2 | 14.4/85.6 | 7.1/92.9 | increase 4.8/95.2 | 12.8/87.2 | 16.6/83.4 | 10.8/89.2 | 5.8/94.2 | 15.4/84.6 |
-| Compaction: 50 vehicle passes | 35.7/64.3 | 6.6/93.4 | 9.5/90.5 | 32.4/67.6 | 43.7/56.3 | 12.8/87.2 | 5.8/94.2 | 6.1/93.9 | 59.0/41.0 | increase 1.7/98.3 |
-| Biochar: 5 % w/w | 52.8/47.2 | 92.6/7.4 | 87.6/12.4 | 58.4/41.6 | 39.7/60.3 | 85.0/15.0 | 94.1/5.9 | 92.6/7.4 | 22.1/77.9 | decrease 97.8/2.2 |
+| Rain pattern: Four 3 mm showers vs one event | 50.7/49.3 | 65.4/34.6 | 74.7/25.3 | 42.0/58.0 | 44.7/55.3 | 63.1/36.9 | 64.2/35.8 | 69.0/31.0 | 32.6/67.4 | 75.7/24.3 |
+| Rain pattern: Daily drizzle vs one event | 57.7/42.3 | 72.3/27.7 | 81.3/18.7 | 49.3/50.7 | 52.0/48.0 | 69.9/30.1 | 70.2/29.8 | 76.5/23.5 | 39.3/60.7 | 82.4/17.6 |
+| Drip or flood: Irrigation every 10 d vs reference | increase 1.9/98.1 | increase 1.0/99.0 | increase 1.3/98.7 | increase 1.7/98.3 | increase 1.8/98.2 | increase 1.4/98.6 | increase 0.2/99.8 | increase 0.6/99.4 | increase 3.9/96.1 | increase 0.0/100.0 |
+| Cloud seeding: +5 % rain | 20.9/73.8 | 5.0/93.8 | 5.5/94.5 | 20.2/73.6 | 25.0/67.1 | 8.5/90.1 | 5.0/92.3 | increase 3.8/95.3 | 34.7/57.6 | increase 3.4/95.6 |
+| Salty water: Daily irrigation, 8 dS/m | decrease 100.0/0.0 | decrease 100.0/0.0 | decrease 100.0/0.0 | decrease 100.0/0.0 | abstains | decrease 100.0/0.0 | abstains | abstains | decrease 100.0/0.0 | abstains |
+| Hotter: +4 C air with faster drying | 49.4/50.6 | 20.7/79.3 | 35.6/64.4 | 34.5/65.5 | 50.1/49.9 | 29.4/70.6 | 16.6/83.4 | 36.3/63.7 | 43.2/56.8 | 36.8/63.2 |
+| Hotter: +10 C soil, fixed evaporation | 41.2/58.8 | 8.6/91.4 | 25.0/75.0 | 24.8/75.2 | 44.4/55.6 | 17.6/82.4 | increase 1.1/98.9 | 22.8/77.2 | 41.3/58.7 | 27.8/72.2 |
+| Mulch or shade: Full mulch | increase 0.5/99.5 | increase 0.2/99.8 | increase 0.1/99.9 | increase 0.6/99.4 | increase 0.2/99.8 | increase 0.4/99.6 | increase 0.0/100.0 | increase 0.0/100.0 | increase 1.2/98.8 | increase 0.0/100.0 |
+| Mulch or shade: Full shade net | 93.3/6.7 | decrease 99.6/0.4 | decrease 95.5/4.5 | decrease 97.3/2.7 | 93.0/7.0 | decrease 97.7/2.3 | decrease 100.0/0.0 | decrease 96.6/3.4 | 94.5/5.5 | 95.0/5.0 |
+| Solar park: Full panel cover | 10.1/89.9 | 14.0/86.0 | 13.5/86.5 | 10.8/89.2 | 8.4/91.6 | 13.5/86.5 | 15.0/85.0 | 10.6/89.4 | 12.1/87.9 | 15.0/85.0 |
+| Compaction: 50 vehicle passes | 30.6/69.4 | 7.9/92.1 | 8.6/91.4 | 29.5/70.5 | 37.8/62.2 | 12.3/87.7 | 8.8/91.2 | 6.8/93.2 | 48.9/51.1 | increase 3.7/96.3 |
+| Biochar: 5 % w/w | 56.5/43.5 | 88.9/11.1 | 88.6/11.4 | 57.3/42.7 | 44.1/55.9 | 83.3/16.7 | 88.7/11.3 | 89.7/10.3 | 30.8/69.2 | 94.3/5.7 |
 | Adding microbes: 1 % CO carrier (proportional) | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
 | Air hydrogen: Twice background H2 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
 | Alfalfa bacterium: SA187 relative yield (fitted) | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
@@ -66,35 +66,35 @@ Determined in real weather: 8 of 17 items; in every stratum: 7. Direction differ
 
 | Change | N*, old joint | N*, new joint | N*, real weather | Chemical power, real weather | Maintenance power, real weather |
 |---|---|---|---|---|---|
-| Rain pattern: Four 3 mm showers vs one event | 77.1/22.9 (-22.2 %) | 77.0/23.0 (-22 %) | 70.8/29.2 (-12.7 %) | 70.8/29.2 (-12.7 %) | 0.0/0.0 (0 %) |
-| Rain pattern: Daily drizzle vs one event | 85.0/15.0 (-46.7 %) | 84.9/15.1 (-46.7 %) | 76.4/23.6 (-21.6 %) | 76.4/23.6 (-21.6 %) | 0.0/0.0 (0 %) |
-| Drip or flood: Irrigation every 10 d vs reference | increase 0.0/100.0 (357 %) | increase 0.0/100.0 (354 %) | increase 1.0/99.0 (148 %) | increase 1.0/99.0 (148 %) | 0.0/0.0 (0 %) |
-| Cloud seeding: +5 % rain | increase 0.0/100.0 (3.86 %) | increase 0.0/100.0 (3.88 %) | 12.0/86.6 (3.36 %) | 12.0/86.6 (3.36 %) | 0.0/0.0 (0 %) |
-| Salty water: Daily irrigation, 8 dS/m | abstains | abstains | abstains | abstains | abstains |
-| Hotter: +4 C air with faster drying | decrease 100.0/0.0 (-33.9 %) | decrease 100.0/0.0 (-35.2 %) | decrease 100.0/0.0 (-34.6 %) | 41.4/58.6 (1.99 %) | increase 0.0/100.0 (55.7 %) |
-| Hotter: +10 C soil, fixed evaporation | decrease 100.0/0.0 (-56.3 %) | decrease 100.0/0.0 (-63.5 %) | decrease 100.0/0.0 (-59.4 %) | 25.7/74.3 (23.1 %) | increase 0.0/100.0 (199 %) |
-| Mulch or shade: Full mulch | increase 0.0/100.0 (60.6 %) | increase 0.0/100.0 (60.6 %) | increase 0.1/99.9 (57 %) | increase 0.1/99.9 (57 %) | 0.0/0.0 (0 %) |
-| Mulch or shade: Full shade net | increase 0.0/100.0 (43.5 %) | increase 0.0/100.0 (45.1 %) | increase 0.0/100.0 (44.1 %) | decrease 96.8/3.2 (-16.8 %) | decrease 100.0/0.0 (-43.1 %) |
-| Solar park: Full panel cover | increase 0.0/100.0 (72.6 %) | increase 0.0/100.0 (74.1 %) | increase 0.0/100.0 (70.3 %) | 9.6/90.4 (18.1 %) | decrease 100.0/0.0 (-29.3 %) |
-| Compaction: 50 vehicle passes | 22.9/77.1 (29.5 %) | 22.7/77.3 (29.5 %) | 37.9/62.1 (10.7 %) | 21.7/78.3 (27.8 %) | 0.0/0.0 (0 %) |
-| Biochar: 5 % w/w | 54.6/45.4 (-0.654 %) | 54.6/45.4 (-0.617 %) | 46.4/53.6 (0.604 %) | 70.8/29.2 (-3.95 %) | 0.0/0.0 (0 %) |
-| Adding microbes: 1 % CO carrier (proportional) | 12.5/87.5 (0.503 %) | 12.0/88.0 (0.516 %) | 16.1/83.9 (0.429 %) | 16.1/83.9 (0.429 %) | 0.0/0.0 (0 %) |
-| Air hydrogen: Twice background H2 | increase 0.0/100.0 (86 %) | increase 0.0/100.0 (85.2 %) | increase 0.0/100.0 (86.8 %) | increase 0.0/100.0 (86.8 %) | 0.0/0.0 (0 %) |
+| Rain pattern: Four 3 mm showers vs one event | 77.1/22.9 (-22.2 %) | 59.5/40.5 (-9.79 %) | 55.7/44.3 (-3.84 %) | 55.7/44.3 (-3.84 %) | 0.0/0.0 (0 %) |
+| Rain pattern: Daily drizzle vs one event | 85.0/15.0 (-46.7 %) | 70.1/29.9 (-33.2 %) | 63.3/36.7 (-11.4 %) | 63.3/36.7 (-11.4 %) | 0.0/0.0 (0 %) |
+| Drip or flood: Irrigation every 10 d vs reference | increase 0.0/100.0 (357 %) | increase 0.0/100.0 (205 %) | increase 1.6/98.4 (88.1 %) | increase 1.6/98.4 (88.1 %) | 0.0/0.0 (0 %) |
+| Cloud seeding: +5 % rain | increase 0.0/100.0 (3.86 %) | 1.0/90.9 (3.07 %) | 14.1/82.8 (2.21 %) | 14.1/82.8 (2.21 %) | 0.0/0.0 (0 %) |
+| Salty water: Daily irrigation, 8 dS/m | abstains | abstains | decrease 100.0/0.0 (-38.1 %) | decrease 100.0/0.0 (-38.1 %) | 0.0/0.0 (0 %) |
+| Hotter: +4 C air with faster drying | decrease 100.0/0.0 (-33.9 %) | decrease 100.0/0.0 (-35.5 %) | decrease 100.0/0.0 (-34 %) | 38.0/62.0 (2.81 %) | increase 0.0/100.0 (55.8 %) |
+| Hotter: +10 C soil, fixed evaporation | decrease 100.0/0.0 (-56.3 %) | decrease 100.0/0.0 (-63.1 %) | decrease 100.0/0.0 (-58.8 %) | 25.0/75.0 (25 %) | increase 0.0/100.0 (199 %) |
+| Mulch or shade: Full mulch | increase 0.0/100.0 (60.6 %) | increase 0.0/100.0 (66.4 %) | increase 0.4/99.6 (55.3 %) | increase 0.4/99.6 (55.3 %) | 0.0/0.0 (0 %) |
+| Mulch or shade: Full shade net | increase 0.0/100.0 (43.5 %) | increase 0.0/100.0 (44 %) | increase 0.0/100.0 (42.5 %) | decrease 97.0/3.0 (-17.7 %) | decrease 100.0/0.0 (-43.2 %) |
+| Solar park: Full panel cover | increase 0.0/100.0 (72.6 %) | increase 0.0/100.0 (79.9 %) | increase 0.0/100.0 (69.7 %) | 10.9/89.1 (17.7 %) | decrease 100.0/0.0 (-29.5 %) |
+| Compaction: 50 vehicle passes | 22.9/77.1 (29.5 %) | 30.2/69.8 (16.4 %) | 44.3/55.7 (3.94 %) | 20.3/79.7 (20.6 %) | 0.0/0.0 (0 %) |
+| Biochar: 5 % w/w | 54.6/45.4 (-0.654 %) | 44.2/55.8 (0.638 %) | 37.2/62.8 (2 %) | 70.1/29.9 (-2.76 %) | 0.0/0.0 (0 %) |
+| Adding microbes: 1 % CO carrier (proportional) | 12.5/87.5 (0.503 %) | 10.4/89.6 (0.546 %) | 13.7/86.3 (0.478 %) | 13.7/86.3 (0.478 %) | 0.0/0.0 (0 %) |
+| Air hydrogen: Twice background H2 | increase 0.0/100.0 (86 %) | increase 0.0/100.0 (84.9 %) | increase 0.0/100.0 (86.2 %) | increase 0.0/100.0 (86.2 %) | 0.0/0.0 (0 %) |
 
 ## 3. Energy budget: median [5 %, 95 %]
 
 | Quantity | Old joint, one event | New joint, one event | Real event windows | Old joint, no rain | New joint, no rain | Real dry windows |
 |---|---|---|---|---|---|---|
-| Chemical power from H2 (W m-2) | 2.18e-05 [1.57e-06, 0.000187] | 2.09e-05 [1.39e-06, 0.000182] | 4.15e-05 [2.75e-06, 0.0003] | 3.75e-06 [1.81e-07, 7.45e-05] | 3.58e-06 [1.55e-07, 7.29e-05] | 3.23e-06 [1.64e-07, 6.27e-05] |
-| Chemical power from CO (W m-2) | 4.05e-06 [2.67e-07, 2.9e-05] | 4.13e-06 [3e-07, 2.98e-05] | 7.25e-06 [6.12e-07, 4.19e-05] | 7.95e-07 [3.75e-08, 1.46e-05] | 8.06e-07 [3.96e-08, 1.49e-05] | 7.73e-07 [3.87e-08, 1.41e-05] |
-| N*, culture maintenance (cells g-1) | 4.21e+03 [295, 3.88e+04] | 4e+03 [283, 3.88e+04] | 5.99e+03 [511, 4.93e+04] | 845 [43.7, 1.28e+04] | 816 [41.3, 1.26e+04] | 545 [24.9, 1.02e+04] |
-| N*, basal power (cells g-1) | 7.39e+05 [5.18e+04, 6.81e+06] | 7.03e+05 [4.96e+04, 6.8e+06] | 1.05e+06 [8.96e+04, 8.66e+06] | 1.48e+05 [7.67e+03, 2.24e+06] | 1.43e+05 [7.25e+03, 2.21e+06] | 9.56e+04 [4.37e+03, 1.79e+06] |
-| Coverage of carriers, culture | 0.0175 [0.000537, 0.366] | 0.00403 [6.74e-05, 0.213] | 0.00607 [0.000116, 0.301] | 0.00348 [9.6e-05, 0.116] | 0.000912 [1.18e-05, 0.0592] | 0.000559 [6.56e-06, 0.0442] |
-| Coverage of carriers, basal | 3.06 [0.0942, 64.3] | 0.708 [0.0118, 37.4] | 1.06 [0.0203, 52.8] | 0.611 [0.0168, 20.3] | 0.16 [0.00207, 10.4] | 0.098 [0.00115, 7.76] |
+| Chemical power from H2 (W m-2) | 2.18e-05 [1.57e-06, 0.000187] | 1.69e-05 [1.15e-06, 0.000161] | 3.3e-05 [2.49e-06, 0.000269] | 3.75e-06 [1.81e-07, 7.45e-05] | 2.12e-06 [9.16e-08, 5.46e-05] | 2.04e-06 [8.39e-08, 4.85e-05] |
+| Chemical power from CO (W m-2) | 4.05e-06 [2.67e-07, 2.9e-05] | 3.49e-06 [2.7e-07, 2.63e-05] | 6.16e-06 [5.44e-07, 3.9e-05] | 7.95e-07 [3.75e-08, 1.46e-05] | 5.32e-07 [2.26e-08, 1.15e-05] | 4.91e-07 [2.08e-08, 1.07e-05] |
+| N*, culture maintenance (cells g-1) | 4.21e+03 [295, 3.88e+04] | 5.64e+03 [346, 5.37e+04] | 7.98e+03 [656, 7.49e+04] | 845 [43.7, 1.28e+04] | 805 [41.3, 1.29e+04] | 535 [24.4, 1.03e+04] |
+| N*, basal power (cells g-1) | 7.39e+05 [5.18e+04, 6.81e+06] | 9.89e+05 [6.08e+04, 9.42e+06] | 1.4e+06 [1.15e+05, 1.31e+07] | 1.48e+05 [7.67e+03, 2.24e+06] | 1.41e+05 [7.25e+03, 2.26e+06] | 9.38e+04 [4.27e+03, 1.82e+06] |
+| Coverage of carriers, culture | 0.0175 [0.000537, 0.366] | 0.0056 [8.82e-05, 0.316] | 0.00834 [0.000147, 0.418] | 0.00348 [9.6e-05, 0.116] | 0.000803 [1.06e-05, 0.0639] | 0.000562 [6.71e-06, 0.0466] |
+| Coverage of carriers, basal | 3.06 [0.0942, 64.3] | 0.983 [0.0155, 55.4] | 1.46 [0.0257, 73.3] | 0.611 [0.0168, 20.3] | 0.141 [0.00187, 11.2] | 0.0985 [0.00118, 8.17] |
 
-N* at basal power in real event windows by stratum (median): Hot 7.79e+05; Mild 1.46e+06; Small event 7.57e+05; Large event 1.38e+06; Soil above 50 °C 8.13e+05; Soil at most 50 °C 1.18e+06; Dec-Feb 2.02e+06; Mar-May 8.03e+05; Jun-Aug 1.15e+06; Sep-Nov 8.27e+05.
+N* at basal power in real event windows by stratum (median): Hot 9.83e+05; Mild 2e+06; Small event 1.08e+06; Large event 1.76e+06; Soil above 50 °C 9.56e+05; Soil at most 50 °C 1.63e+06; Dec-Feb 2.76e+06; Mar-May 1.11e+06; Jun-Aug 1.41e+06; Sep-Nov 1.15e+06.
 
-Carbon ceiling of sample F14Dr1 (real event windows; old joint in brackets): gross bound 0.0132 [0.000907, 0.0977] g C m-2 yr-1 (0.00702 [0.000474, 0.0658]); runs with maintenance above power, culture: 97.4 % (96.2 %); runs with maintenance above power, basal: 41.7 % (23.2 %); net ceiling, culture: 0 [0, 0] g C m-2 yr-1; net ceiling, basal: 0.00121 [0, 0.0396] g C m-2 yr-1.
+Carbon ceiling of sample F14Dr1 (real event windows; old joint in brackets): gross bound 0.0106 [0.000812, 0.0878] g C m-2 yr-1 (0.00702 [0.000474, 0.0658]); runs with maintenance above power, culture: 96.1 % (96.2 %); runs with maintenance above power, basal: 38.2 % (23.2 %); net ceiling, culture: 0 [0, 0] g C m-2 yr-1; net ceiling, basal: 0.00131 [0, 0.0355] g C m-2 yr-1.
 
 ## 4. Annual budget (2048 draws over 264 site-years)
 
@@ -102,48 +102,50 @@ The model abstains in 0.0 % of the annual runs.
 
 | Quantity | Median [5 %, 95 %] |
 |---|---|
-| Annual H2 uptake (mmol m-2 yr-1) | 1.02 [0.0726, 12.4] |
-| Annual CO uptake (mmol m-2 yr-1) | 0.178 [0.0149, 2.05] |
-| Annual mean chemical power (W m-2) | 9.78e-06 [9.19e-07, 8.38e-05] |
-| N*, culture maintenance (cells g-1) | 745 [60, 7.25e+03] |
-| N*, basal power (cells g-1) | 1.31e+05 [1.05e+04, 1.27e+06] |
-| Share of annual H2 uptake within 14 days after an event (%) | 36.6 [0, 84.3] |
-| Days per year with soil maximum above T_h of H2 | 183 [24.4, 279] |
+| Annual H2 uptake (mmol m-2 yr-1) | 0.815 [0.0565, 9.24] |
+| Annual CO uptake (mmol m-2 yr-1) | 0.141 [0.0111, 1.69] |
+| Annual mean chemical power (W m-2) | 7.64e-06 [7.14e-07, 6.44e-05] |
+| N*, culture maintenance (cells g-1) | 892 [85.6, 8.55e+03] |
+| N*, basal power (cells g-1) | 1.56e+05 [1.5e+04, 1.5e+06] |
+| Share of annual H2 uptake within 14 days after an event (%) | 40.5 [0, 85.5] |
+| Days per year with soil maximum above T_h of H2 | 184 [26.4, 278] |
 
 | Intervention | Annual H2 uptake, change | N*, change | Abstains (%) |
 |---|---|---|---|
 | Cloud seeding, low efficacy | 0.0/0.0 (0 %) | 0.0/0.0 (0 %) | 0.0 |
-| Cloud seeding, central efficacy | 7.7/92.3 (1.26 %) | 7.8/92.2 (1.09 %) | 0.0 |
-| Cloud seeding, high efficacy | 7.3/92.7 (3.71 %) | 7.1/92.9 (3.21 %) | 0.0 |
-| Irrigation every 10 d | increase 0.0/100.0 (1.02e+03 %) | increase 0.0/100.0 (882 %) | 0.0 |
-| Full mulch | increase 3.0/97.0 (23.5 %) | increase 3.0/97.0 (21.1 %) | 0.0 |
-| Full shade net | 94.2/5.8 (-12.6 %) | increase 0.0/100.0 (48.9 %) | 0.0 |
-| Full panel cover | 15.7/84.3 (20 %) | increase 0.0/100.0 (74 %) | 0.0 |
-| Air +4 °C with faster drying | 36.0/64.0 (2.48 %) | decrease 100.0/0.0 (-33.6 %) | 0.0 |
+| Cloud seeding, central efficacy | 6.4/93.6 (1.21 %) | 6.6/93.4 (1.06 %) | 0.0 |
+| Cloud seeding, high efficacy | 6.3/93.7 (3.48 %) | 6.7/93.3 (3.05 %) | 0.0 |
+| Irrigation every 10 d | increase 0.0/100.0 (813 %) | increase 0.0/100.0 (728 %) | 0.0 |
+| Full mulch | increase 2.2/97.8 (27.1 %) | increase 2.2/97.8 (24.9 %) | 0.0 |
+| Full shade net | 94.8/5.2 (-13.5 %) | increase 0.0/100.0 (47.2 %) | 0.0 |
+| Full panel cover | 10.6/89.4 (39.1 %) | increase 0.0/100.0 (101 %) | 0.0 |
+| Air +4 °C with faster drying | 36.1/63.9 (2.84 %) | decrease 100.0/0.0 (-33.4 %) | 0.0 |
 
-Per site (66 sites, west to east in the transect figure): median N* at basal power from 7.59e+04 (site 29) to 2.68e+05 (site 12) cells g-1; median annual H2 uptake from 0.692 (site 13) to 1.78 (site 53) mmol m-2 yr-1.
+Per site (66 sites, west to east in the transect figure): median N* at basal power from 5.65e+04 (site 51) to 2.87e+05 (site oill spill) cells g-1; median annual H2 uptake from 0.358 (site 28) to 1.43 (site 53) mmol m-2 yr-1.
 
 ## 5. Hourly profile against daily mean temperature (air +4 C with faster drying, same windows and draws)
 
 | Version | H2 uptake change | N* change | Baseline H2 uptake (umol m-2, 14 d) | Baseline N*, basal (cells g-1) |
 |---|---|---|---|---|
-| Hourly soil temperature | 38.2/61.8 (2.92 %) | decrease 100.0/0.0 (-34.6 %) | 253 [16.8, 1.83e+03] | 1.05e+06 [8.96e+04, 8.66e+06] |
-| Daily mean temperature | 27.1/72.9 (6.26 %) | decrease 100.0/0.0 (-33.6 %) | 258 [17.7, 1.89e+03] | 1.36e+06 [1.29e+05, 1.05e+07] |
+| Hourly soil temperature | 35.0/65.0 (3.76 %) | decrease 100.0/0.0 (-34 %) | 201 [15.2, 1.64e+03] | 1.4e+06 [1.15e+05, 1.31e+07] |
+| Daily mean temperature | 24.2/75.8 (7.43 %) | decrease 100.0/0.0 (-32.8 %) | 207 [15.9, 1.69e+03] | 1.8e+06 [1.63e+05, 1.6e+07] |
 
-By window mean soil temperature (median change of H2 uptake, hourly | daily mean): 17.5-20 C: 8.93 % | 8.93 %; 20-22.5 C: 8.65 % | 9.5 %; 22.5-25 C: 8.51 % | 10.3 %; 25-27.5 C: 7.08 % | 9.72 %; 27.5-30 C: 6.05 % | 9.43 %; 30-32.5 C: 1.46 % | 6.38 %; 32.5-35 C: -0.0803 % | 3.33 %; 35-37.5 C: -1.08 % | 1.68 %; 37.5-40 C: -4.6 % | -2.94 %; 40-42.5 C: -6.26 % | -12.8 %.
-- Soil +10 C at fixed evaporation, hourly: uptake 25.6/74.4 (26.9 %); N* decrease 100.0/0.0 (-59.4 %); abstains in 0.0 % of runs.
-- Soil +10 C at fixed evaporation, daily mean: uptake 24.5/75.5 (38.3 %); N* decrease 100.0/0.0 (-57.6 %); abstains in 0.0 % of runs.
+By window mean soil temperature (median change of H2 uptake, hourly | daily mean): 17.5-20 C: 13.5 % | 13.4 %; 20-22.5 C: 9.4 % | 10.5 %; 22.5-25 C: 9.08 % | 10.9 %; 25-27.5 C: 7.53 % | 10.8 %; 27.5-30 C: 6.83 % | 10.5 %; 30-32.5 C: 2.36 % | 7.48 %; 32.5-35 C: 1.1 % | 5.07 %; 35-37.5 C: -0.474 % | 2.86 %; 37.5-40 C: -4.11 % | -1.9 %; 40-42.5 C: -6.4 % | -12.4 %.
+- Soil +10 C at fixed evaporation, hourly: uptake 24.9/75.1 (28.7 %); N* decrease 100.0/0.0 (-58.8 %); abstains in 0.0 % of runs.
+- Soil +10 C at fixed evaporation, daily mean: uptake 23.4/76.6 (40.9 %); N* decrease 100.0/0.0 (-56.6 %); abstains in 0.0 % of runs.
 
 ## 6. Convergence (half-sample check)
 
 median, 5 % and 95 % quantile of the first N/2 draws against all N draws; flagged when the shift exceeds 5 % of the 5-95 % width of all draws (integer-valued outputs excluded).
 
-- `weather`, N = 16384, 32768: 1311 outputs checked in 111 levels; medians flagged: 0; 5 or 95 % quantiles flagged: 17 (in 4 levels).
-  Outer quantiles flagged: alfalfa-bacterium|B_twin_physics|2|co_uptake_change_pct, alfalfa-bacterium|B_twin_physics|2|h2_uptake_change_pct, alfalfa-bacterium|B_twin_physics|2|nstar_change_pct, alfalfa-bacterium|B_twin_physics|2|power_change_pct, alfalfa-bacterium|B_twin_physics|2|power_co_change_pct, alfalfa-bacterium|B_twin_physics|2|power_h2_change_pct, alfalfa-bacterium|B_twin_physics|3|co_uptake_change_pct, alfalfa-bacterium|B_twin_physics|3|h2_uptake_change_pct, alfalfa-bacterium|B_twin_physics|3|nstar_change_pct, alfalfa-bacterium|B_twin_physics|3|power_change_pct, alfalfa-bacterium|B_twin_physics|3|power_co_change_pct, alfalfa-bacterium|B_twin_physics|3|power_h2_change_pct, salty-water|salty-rain-once|4|h2_uptake_contrast_umol_m2, salty-water|salty-rain-once|4|nstar_culture_cells_g, salty-water|salty-rain-once|4|nstar_basal_cells_g, salty-water|daily-irrigation|2|h2_uptake_change_pct, salty-water|daily-irrigation|2|power_h2_change_pct.
+- `weather`, N = 16384, 32768: 1342 outputs checked in 111 levels; medians flagged: 11; 5 or 95 % quantiles flagged: 17 (in 5 levels).
+  Medians flagged: alfalfa-bacterium|B_twin_physics|4|co_uptake_change_pct, alfalfa-bacterium|B_twin_physics|4|power_co_change_pct, alfalfa-bacterium|B_twin_physics|4|power_w_m2, alfalfa-bacterium|B_twin_physics|5|co_uptake_change_pct, alfalfa-bacterium|B_twin_physics|5|h2_uptake_change_pct, alfalfa-bacterium|B_twin_physics|5|nstar_change_pct, alfalfa-bacterium|B_twin_physics|5|power_change_pct, alfalfa-bacterium|B_twin_physics|5|power_co_change_pct, alfalfa-bacterium|B_twin_physics|5|power_h2_change_pct, salty-water|daily-irrigation|3|h2_uptake_change_pct, salty-water|daily-irrigation|3|power_h2_change_pct.
+  Outer quantiles flagged: alfalfa-bacterium|B_twin_physics|4|co_uptake_change_pct, alfalfa-bacterium|B_twin_physics|4|power_co_change_pct, alfalfa-bacterium|B_twin_physics|4|power_w_m2, alfalfa-bacterium|B_twin_physics|4|nstar_culture_cells_g, alfalfa-bacterium|B_twin_physics|4|nstar_basal_cells_g, alfalfa-bacterium|B_twin_physics|5|co_uptake_change_pct, alfalfa-bacterium|B_twin_physics|5|power_co_change_pct, alfalfa-bacterium|B_twin_physics|5|power_w_m2, alfalfa-bacterium|B_twin_physics|5|nstar_culture_cells_g, alfalfa-bacterium|B_twin_physics|5|nstar_basal_cells_g, salty-water|salty-rain-once|2|h2_uptake_contrast_umol_m2, salty-water|salty-rain-once|4|h2_uptake_contrast_umol_m2, salty-water|daily-irrigation|3|nstar_change_pct, salty-water|daily-irrigation|3|power_change_pct, salty-water|daily-irrigation|3|power_w_m2, salty-water|daily-irrigation|3|nstar_culture_cells_g, salty-water|daily-irrigation|3|nstar_basal_cells_g.
 - `weather_daily`, N = 16384: 108 outputs checked in 9 levels; medians flagged: 0; 5 or 95 % quantiles flagged: 0 (in 0 levels).
 - `weather_dry`, N = 16384: 10 outputs checked in 1 levels; medians flagged: 0; 5 or 95 % quantiles flagged: 0 (in 0 levels).
-- `annual`, N = 2048: 76 outputs checked; medians flagged: 0; 5 or 95 % quantiles flagged: 0.
-- Saltelli `joint` design (N = 1024): headline outputs flagged in 24 of 111 levels (31 outputs); energy outputs flagged in 64 of 111 levels (123 outputs).
+- `annual`, N = 2048: 76 outputs checked; medians flagged: 0; 5 or 95 % quantiles flagged: 10.
+  Outer quantiles flagged: baseline|power_w_m2, air_plus_4|h2_umol_m2, cloud_seeding_high|h2_umol_m2, irrigation_10d|h2_change_pct, irrigation_10d|nstar_basal_cells_g, irrigation_10d|nstar_change_pct, irrigation_10d|nstar_culture_cells_g, irrigation_10d|power_change_pct, panel_full|h2_change_pct, panel_full|power_change_pct.
+- Saltelli `joint` design (N = 1024): headline outputs flagged in 24 of 111 levels (33 outputs); energy outputs flagged in 60 of 111 levels (126 outputs).
 
 ## 7. Checks
 

@@ -99,7 +99,8 @@ def answers() -> list[dict]:
             rec["energy_saltelli"] = {k: _direction(j["energy"]["joint"].get(k)) for k in ENERGY_KEYS}
         a, s = rec["weather"], rec["saltelli"]
         rec["agrees_with_saltelli"] = bool(a and s and a["direction"] == s["direction"])
-        dets = [x["determined"] for x in rec["strata"].values() if x]
+        # v0.10: a stratum without any evaluable run (the twin abstains in all of its runs) does not count as determined
+        dets = [bool(x and x["determined"]) for x in rec["strata"].values()]
         rec["determined"] = bool(a and a["determined"])
         rec["determined_in_every_stratum"] = bool(dets) and all(dets) and rec["determined"]
         rec["strata_reversing"] = [st for st, x in rec["strata"].items() if x and a and x["determined"] and a["determined"]

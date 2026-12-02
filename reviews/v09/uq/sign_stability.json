@@ -1,0 +1,524 @@
+{
+ "rule": "levels of the primary real-weather design whose majority-sign share of h2_uptake_change_pct lies in [0.9, 0.99); each rerun in independent replicates with other scramble seeds of every Sobol' stream, at the draw count of the primary run",
+ "threshold_determined": 0.95,
+ "replicates": 5,
+ "levels": [
+  {
+   "slug": "alfalfa-bacterium",
+   "series": "B_twin_physics",
+   "level": 0,
+   "label": "alfalfa bacterium: B_twin_physics; EC_w=0.5",
+   "n": 16384,
+   "sign": "increase",
+   "share": 0.915831,
+   "prefix": "QAlfalfaBacteriumBTwinPhysicsZero",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 12941,
+     "share": 0.9331581794297195
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 13039,
+     "share": 0.9313597668532863
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 13044,
+     "share": 0.9365992026985587
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 12824,
+     "share": 0.9118839675608235
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 13091,
+     "share": 0.9330074096707662
+    }
+   ],
+   "share_min": 0.9118839675608235,
+   "share_max": 0.9365992026985587,
+   "replicate_min": 0.9118839675608235,
+   "replicate_max": 0.9365992026985587,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "drip-or-flood",
+   "series": "irrigation-interval",
+   "level": 0,
+   "label": "drip or flood: every 1 d",
+   "n": 16384,
+   "sign": "increase",
+   "share": 0.966187,
+   "prefix": "QDripOrFloodIrrigationIntervalZero",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.97491455078125
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9656982421875
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.97491455078125
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.96551513671875
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.97296142578125
+    }
+   ],
+   "share_min": 0.96551513671875,
+   "share_max": 0.97491455078125,
+   "replicate_min": 0.96551513671875,
+   "replicate_max": 0.97491455078125,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "drip-or-flood",
+   "series": "irrigation-interval",
+   "level": 1,
+   "label": "drip or flood: every 3 d",
+   "n": 16384,
+   "sign": "increase",
+   "share": 0.985107,
+   "prefix": "QDripOrFloodIrrigationIntervalOne",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98529052734375
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98492431640625
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9840087890625
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98406982421875
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98223876953125
+    }
+   ],
+   "share_min": 0.98223876953125,
+   "share_max": 0.98529052734375,
+   "replicate_min": 0.98223876953125,
+   "replicate_max": 0.98529052734375,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "drip-or-flood",
+   "series": "irrigation-interval",
+   "level": 2,
+   "label": "drip or flood: every 10 d",
+   "n": 16384,
+   "sign": "increase",
+   "share": 0.985168,
+   "prefix": "QDripTenDay",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98492431640625
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98541259765625
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98583984375
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98565673828125
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.98455810546875
+    }
+   ],
+   "share_min": 0.98455810546875,
+   "share_max": 0.98583984375,
+   "replicate_min": 0.98455810546875,
+   "replicate_max": 0.98583984375,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "hotter",
+   "series": "warmer-soil-only",
+   "level": 1,
+   "label": "hotter: +1.5 C soil (26.5 C)",
+   "n": 16384,
+   "sign": "increase",
+   "share": 0.910767,
+   "prefix": "QHotterWarmerSoilOnlyOne",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.909423828125
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.91204833984375
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9105224609375
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.91021728515625
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9112548828125
+    }
+   ],
+   "share_min": 0.909423828125,
+   "share_max": 0.91204833984375,
+   "replicate_min": 0.909423828125,
+   "replicate_max": 0.91204833984375,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "hotter",
+   "series": "warmer-soil-only",
+   "level": 2,
+   "label": "hotter: +2 C soil (27 C)",
+   "n": 16384,
+   "sign": "increase",
+   "share": 0.905579,
+   "prefix": "QHotterWarmerSoilOnlyTwo",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.90362548828125
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.90557861328125
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.90496826171875
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9053955078125
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.90576171875
+    }
+   ],
+   "share_min": 0.90362548828125,
+   "share_max": 0.90576171875,
+   "replicate_min": 0.90362548828125,
+   "replicate_max": 0.90576171875,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "mulch-shade",
+   "series": "shade-only",
+   "level": 1,
+   "label": "mulch shade: mulch 0, shade 0.5",
+   "n": 16384,
+   "sign": "decrease",
+   "share": 0.948669,
+   "prefix": "QMulchShadeShadeOnlyOne",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9456787109375
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.94927978515625
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9462890625
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.947021484375
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.949951171875
+    }
+   ],
+   "share_min": 0.9456787109375,
+   "share_max": 0.949951171875,
+   "replicate_min": 0.9456787109375,
+   "replicate_max": 0.949951171875,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "mulch-shade",
+   "series": "shade-only",
+   "level": 2,
+   "label": "mulch shade: mulch 0, shade 1",
+   "n": 16384,
+   "sign": "decrease",
+   "share": 0.964417,
+   "prefix": "QShadeFull",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9635009765625
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9642333984375
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9632568359375
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.962646484375
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.96600341796875
+    }
+   ],
+   "share_min": 0.962646484375,
+   "share_max": 0.96600341796875,
+   "replicate_min": 0.962646484375,
+   "replicate_max": 0.96600341796875,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "mulch-shade",
+   "series": "mulch-and-shade",
+   "level": 2,
+   "label": "mulch shade: mulch 1, shade 1",
+   "n": 16384,
+   "sign": "increase",
+   "share": 0.90802,
+   "prefix": "QMulchShadeMulchAndShadeTwo",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.90972900390625
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9090576171875
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.906494140625
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.91094970703125
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.90875244140625
+    }
+   ],
+   "share_min": 0.906494140625,
+   "share_max": 0.91094970703125,
+   "replicate_min": 0.906494140625,
+   "replicate_max": 0.91094970703125,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "rain-pattern",
+   "series": "rain-schedule",
+   "level": 0,
+   "label": "rain pattern: No rain (0 mm)",
+   "n": 16384,
+   "sign": "decrease",
+   "share": 0.914307,
+   "prefix": "QRainPatternRainScheduleZero",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.91290283203125
+    },
+    {
+     "rep": 2,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.91510009765625
+    },
+    {
+     "rep": 3,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.9134521484375
+    },
+    {
+     "rep": 4,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.91461181640625
+    },
+    {
+     "rep": 5,
+     "draws": 16384,
+     "evaluated": 16384,
+     "share": 0.914306640625
+    }
+   ],
+   "share_min": 0.91290283203125,
+   "share_max": 0.91510009765625,
+   "replicate_min": 0.91290283203125,
+   "replicate_max": 0.91510009765625,
+   "crosses_threshold": false
+  },
+  {
+   "slug": "salty-water",
+   "series": "daily-irrigation",
+   "level": 0,
+   "label": "salty water: EC_w=0.5 dS/m",
+   "n": 32768,
+   "sign": "increase",
+   "share": 0.960085,
+   "prefix": "QSaltyWaterDailyIrrigationZero",
+   "replicates": [
+    {
+     "rep": 1,
+     "draws": 32768,
+     "evaluated": 20265,
+     "share": 0.9627929928448064
+    },
+    {
+     "rep": 2,
+     "draws": 32768,
+     "evaluated": 20403,
+     "share": 0.9598588442876048
+    },
+    {
+     "rep": 3,
+     "draws": 32768,
+     "evaluated": 20388,
+     "share": 0.9603688444182853
+    },
+    {
+     "rep": 4,
+     "draws": 32768,
+     "evaluated": 20128,
+     "share": 0.9449026232114467
+    },
+    {
+     "rep": 5,
+     "draws": 32768,
+     "evaluated": 20279,
+     "share": 0.9429459046304058
+    }
+   ],
+   "share_min": 0.9429459046304058,
+   "share_max": 0.9627929928448064,
+   "replicate_min": 0.9429459046304058,
+   "replicate_max": 0.9627929928448064,
+   "crosses_threshold": true
+  }
+ ]
+}

@@ -35,7 +35,10 @@ def _directions(doc, path=()):
             out.update(_directions(v, path + (str(k),)))
     elif isinstance(doc, list):
         for i, v in enumerate(doc):
-            key = v.get("key") or v.get("slug") or v.get("id") or str(i) if isinstance(v, dict) else str(i)
+            if isinstance(v, dict):
+                key = "|".join(str(v[k]) for k in ("slug", "series", "level") if k in v) or v.get("key") or v.get("id") or str(i)
+            else:
+                key = str(i)
             out.update(_directions(v, path + (str(key),)))
     return out
 

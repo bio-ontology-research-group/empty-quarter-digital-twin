@@ -143,9 +143,10 @@ SCIENCE_TEMPLATES: dict[str, dict[str, str]] = {
         "title_science": "Additional rain from cloud seeding",
         "answer_science": (
             "With the seeding efficacy sampled between no effect and 15 % additional rain on rain days (central "
-            "5 %, bounded by the randomized Israel-4 experiment), 14-day H₂ uptake rose in every model run at the central intensity, by a median of "
-            "{seeding-intensity/2:h2_uptake_change_pct:median|abspos} "
-            "(90 % interval {seeding-intensity/2:h2_uptake_change_pct:ci90|abspos}; reference parameterisation "
+            "5 %, bounded by the randomized Israel-4 experiment), 14-day H₂ uptake rose in "
+            "{seeding-intensity/2:h2_uptake_change_pct:frac_pos|ppos} of model runs at the central intensity, by a median of "
+            "{seeding-intensity/2:h2_uptake_change_pct:median|ppos} "
+            "(90 % interval {seeding-intensity/2:h2_uptake_change_pct:ci90|ppos}; reference parameterisation "
             "{seeding-intensity/2:h2_uptake_change_pct:central}). Doubling the seeding intensity raised uptake in "
             "{seeding-intensity/3:h2_uptake_change_pct:frac_pos|ppos} of model runs under the sampled assumptions, by "
             "{seeding-intensity/3:h2_uptake_change_pct:median|ppos} "
@@ -598,7 +599,25 @@ def _format_ci90(q05: float, q95: float, output_key: str, mod: str | None) -> st
     raise ValueError(f"Unsupported modifier {mod!r} for ci90")
 
 
+SIGN_GUARD_ERRORS: list[str] = []   # filled instead of raising when EQ_SIGN_GUARD_COLLECT is set (diagnosis)
+
+
 def _check_sign_guard(
+    mod: str | None,
+    level_doc: dict[str, Any],
+    out_doc: dict[str, Any],
+    output_key: str,
+    expr: str,
+) -> None:
+    try:
+        _check_sign_guard_strict(mod, level_doc, out_doc, output_key, expr)
+    except ValueError as exc:
+        if not __import__("os").environ.get("EQ_SIGN_GUARD_COLLECT"):
+            raise
+        SIGN_GUARD_ERRORS.append(str(exc))
+
+
+def _check_sign_guard_strict(
     mod: str | None,
     level_doc: dict[str, Any],
     out_doc: dict[str, Any],

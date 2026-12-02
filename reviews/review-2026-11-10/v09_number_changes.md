@@ -6,199 +6,203 @@ regeneration. The v0.9 macros keep the v0.8 names and live in `paper/tables/v09_
 Direction values are shares of model runs under the sampled assumptions; the primary v0.9 answer is the
 joint analysis (process parameters and scenario settings, observed event depths).
 
-## Macros of v08_numbers.tex (246 changed, 2 without a v0.9 value)
+## Macros of v08_numbers.tex (250 changed, 2 without a v0.9 value)
 
 | Macro | v0.8.3 | v0.9 | Meaning |
 |---|---|---|---|
-| `\QAddingFivePctHigh` | 3.1 | 4.6 |  |
+| `\QAddingFivePctHigh` | 3.1 | 4.7 |  |
 | `\QAddingFivePctLow` | 2.7 | 2.8 |  |
-| `\QAddingFivePctMedian` | 2.7 | 3.5 |  |
-| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.62 |  |
-| `\QAddingOnePctHigh` | 0.63 | 0.93 |  |
-| `\QAddingOnePctLow` | 0.55 | 0.56 |  |
-| `\QAddingOnePctMedian` | 0.55 | 0.70 |  |
+| `\QAddingFivePctMedian` | 2.7 | 3.6 |  |
+| `\QAddingOnePctGroupSTAssum` | 1.00 | 0.72 |  |
+| `\QAddingOnePctHigh` | 0.63 | 0.95 |  |
+| `\QAddingOnePctLow` | 0.55 | 0.57 |  |
+| `\QAddingOnePctMedian` | 0.55 | 0.72 |  |
 | `\QAddingOnePctRef` | 0.55 | 0.56 |  |
-| `\QAddingOnePctSTOne` | 0.91 | 0.50 |  |
-| `\QAddingOnePctSTTwo` | 0.08 | 0.24 |  |
-| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.68 |  |
-| `\QAirHtwoDoubleSTOne` | 0.88 | 0.62 |  |
-| `\QAirHtwoDoubleSTTwo` | 0.13 | 0.15 |  |
-| `\QAlfalfaModelAPctMedian` | 32 | 32.2 |  |
-| `\QAlfalfaModelBPctMedian` | 101 | 67.1 |  |
+| `\QAddingOnePctSTOne` | 0.91 | 0.43 |  |
+| `\QAddingOnePctSTTwo` | 0.08 | 0.26 |  |
+| `\QAirHtwoDoubleGroupSTAssum` | 1.01 | 0.78 |  |
+| `\QAirHtwoDoubleSTOne` | 0.88 | 0.71 |  |
+| `\QAlfalfaModelAPctMedian` | 32 | 31.7 |  |
+| `\QAlfalfaModelBPctMedian` | 101 | 68.2 |  |
 | `\QAlfalfaSaHigh` | 0.931 | 0.932 |  |
-| `\QAlfalfaSaMedian` | 0.911 | 0.910 |  |
 | `\QAlfalfaSaPctHigh` | 93.1 | 93.2 |  |
-| `\QAlfalfaSaPctMedian` | 91.1 | 91 |  |
+| `\QAlfalfaSaSTOne` | 0.51 | 0.53 |  |
+| `\QAlfalfaSaSTTwo` | 0.36 | 0.37 |  |
 | `\QAlfalfaVerifiedGroupST` | 0.96 | 1.00 |  |
-| `\QAlfalfaVerifiedGroupSTPct` | 96.1 | 100 |  |
-| `\QBaseHtwoHigh` | 4{,}670 | 1{,}110 |  |
-| `\QBaseHtwoLow` | 121 | 8.52 |  |
-| `\QBaseHtwoMedian` | 926 | 128 |  |
+| `\QAlfalfaVerifiedGroupSTPct` | 96.1 | 99.9 |  |
+| `\QBaseHtwoHigh` | 4{,}670 | 983 |  |
+| `\QBaseHtwoLow` | 121 | 6.93 |  |
+| `\QBaseHtwoMedian` | 926 | 104 |  |
 | `\QBaseHtwoRef` | 1{,}102 | 1{,}128 |  |
-| `\QBaseHtwoSTb` | 0.13 | 0.06 |  |
-| `\QBaseHtwoSTkHtwo` | 0.86 | 0.73 |  |
-| `\QBiocharFiveGroupSTAssum` | 0.96 | 0.30 |  |
-| `\QBiocharFiveHigh` | 4.1 | 2.5 |  |
-| `\QBiocharFiveLow` | -12.8 | -20.6 |  |
-| `\QBiocharFiveMedian` | -2.0 | -6.5 |  |
-| `\QBiocharFivePneg` | 70.2 | 88.4 |  |
-| `\QBiocharFivePpos` | 29.8 | 11.6 |  |
+| `\QBaseHtwoSTb` | 0.13 | 0.08 |  |
+| `\QBaseHtwoSTkHtwo` | 0.86 | 0.79 |  |
+| `\QBiocharFiveGroupSTAssum` | 0.96 | 0.41 |  |
+| `\QBiocharFiveHigh` | 4.1 | 2.8 |  |
+| `\QBiocharFiveLow` | -12.8 | -18.5 |  |
+| `\QBiocharFiveMedian` | -2.0 | -5.1 |  |
+| `\QBiocharFivePneg` | 70.2 | 85.9 |  |
+| `\QBiocharFivePpos` | 29.8 | 14.1 |  |
 | `\QBiocharFiveRef` | -2.3 | -2.6 |  |
-| `\QBiocharFiveSTOne` | 0.42 | 0.56 |  |
-| `\QBiocharOneHigh` | 0.87 | 0.59 |  |
-| `\QBiocharOneLow` | -2.5 | -4.9 |  |
-| `\QBiocharOneMedian` | -0.35 | -1.3 |  |
-| `\QBiocharOnePneg` | 67.1 | 88.2 |  |
-| `\QBiocharOnePpos` | 32.9 | 11.8 |  |
+| `\QBiocharFiveSTOne` | 0.42 | 0.47 |  |
+| `\QBiocharFiveSTTwo` | 0.27 | 0.24 |  |
+| `\QBiocharOneHigh` | 0.87 | 0.50 |  |
+| `\QBiocharOneLow` | -2.5 | -4.0 |  |
+| `\QBiocharOneMedian` | -0.35 | -1.0 |  |
+| `\QBiocharOnePneg` | 67.1 | 86.4 |  |
+| `\QBiocharOnePpos` | 32.9 | 13.6 |  |
 | `\QBiocharOneRef` | -0.37 | -0.45 |  |
-| `\QBiocharTwoHigh` | 1.8 | 1.0 |  |
-| `\QBiocharTwoLow` | -5.3 | -9.5 |  |
-| `\QBiocharTwoMedian` | -0.76 | -2.7 |  |
-| `\QBiocharTwoPneg` | 68.8 | 88.1 |  |
-| `\QBiocharTwoPpos` | 31.2 | 11.9 |  |
+| `\QBiocharTwoHigh` | 1.8 | 1.1 |  |
+| `\QBiocharTwoLow` | -5.3 | -7.7 |  |
+| `\QBiocharTwoMedian` | -0.76 | -2.1 |  |
+| `\QBiocharTwoPneg` | 68.8 | 86.3 |  |
+| `\QBiocharTwoPpos` | 31.2 | 13.7 |  |
 | `\QBiocharTwoRef` | -0.78 | -0.94 |  |
 | `\QCarbonBoundGroupSTAssum` | 0.96 | 0.86 |  |
-| `\QCarbonBoundHigh` | 0.27 | 0.064 |  |
-| `\QCarbonBoundLow` | 0.0062 | 0.00043 |  |
-| `\QCarbonBoundMedian` | 0.050 | 0.0066 |  |
-| `\QCarbonBoundPctTen` | 0.50 | 0.066 |  |
+| `\QCarbonBoundHigh` | 0.27 | 0.054 |  |
+| `\QCarbonBoundLow` | 0.0062 | 0.00033 |  |
+| `\QCarbonBoundMedian` | 0.050 | 0.0055 |  |
+| `\QCarbonBoundPctTen` | 0.50 | 0.055 |  |
 | `\QCarbonBoundRef` | 0.058 | 0.059 |  |
 | `\QCarbonBoundRefPctTen` | 0.58 | 0.59 |  |
-| `\QCarbonBoundSTOne` | 0.83 | 0.79 |  |
-| `\QCarbonBoundSTTwo` | 0.13 | 0.18 |  |
-| `\QCloudFiveHigh` | 15.7 | 6.3 |  |
-| `\QCloudFiveLow` | 2.0 | 0.43 |  |
-| `\QCloudFiveMedian` | 6.5 | 2.2 |  |
+| `\QCarbonBoundSTOne` | 0.83 | 0.69 |  |
+| `\QCarbonBoundSTTwo` | 0.13 | 0.15 |  |
+| `\QCloudFiveHigh` | 15.7 | 5.7 |  |
+| `\QCloudFiveLow` | 2.0 | 0 |  |
+| `\QCloudFiveMedian` | 6.5 | 1.7 |  |
+| `\QCloudFivePneg` | 0.0 | 0.7 |  |
+| `\QCloudFivePpos` | 100.0 | 91.6 |  |
 | `\QCloudFiveRef` | 6.4 | 3.1 |  |
-| `\QCloudTenGroupSTAssum` | 0.98 | 0.20 |  |
-| `\QCloudTenHigh` | 31.2 | 12.8 |  |
-| `\QCloudTenLow` | 3.6 | 0.85 |  |
-| `\QCloudTenMedian` | 12.8 | 4.3 |  |
+| `\QCloudTenGroupSTAssum` | 0.98 | 0.43 |  |
+| `\QCloudTenHigh` | 31.2 | 11.4 |  |
+| `\QCloudTenLow` | 3.6 | 0 |  |
+| `\QCloudTenMedian` | 12.8 | 3.4 |  |
+| `\QCloudTenPneg` | 0.0 | 0.8 |  |
+| `\QCloudTenPpos` | 100.0 | 91.2 |  |
 | `\QCloudTenRef` | 12.7 | 6.2 |  |
-| `\QCloudTenSTOne` | 0.43 | 0.51 |  |
-| `\QCloudTenSTTwo` | 0.29 | 0.32 |  |
-| `\QCloudTwentyHigh` | 64.7 | 25.5 |  |
-| `\QCloudTwentyLow` | 5.5 | 1.7 |  |
-| `\QCloudTwentyMedian` | 22.9 | 8.6 |  |
-| `\QCloudTwentyPneg` | 0.7 | 0.0 |  |
-| `\QCloudTwentyPpos` | 99.3 | 100.0 |  |
+| `\QCloudTenSTOne` | 0.43 | 0.46 |  |
+| `\QCloudTenSTTwo` | 0.29 | 0.34 |  |
+| `\QCloudTwentyHigh` | 64.7 | 23.8 |  |
+| `\QCloudTwentyLow` | 5.5 | 0 |  |
+| `\QCloudTwentyMedian` | 22.9 | 6.7 |  |
+| `\QCloudTwentyPneg` | 0.7 | 0.8 |  |
+| `\QCloudTwentyPpos` | 99.3 | 91.8 |  |
 | `\QCloudTwentyRef` | 24.7 | 12.3 |  |
-| `\QCompactionDirectHigh` | 39.7 | 518 |  |
-| `\QCompactionDirectLow` | -19.2 | -3.8 |  |
-| `\QCompactionDirectMedian` | -0.18 | 63.8 |  |
-| `\QCompactionDirectPneg` | 50.6 | 6.2 |  |
-| `\QCompactionDirectPpos` | 49.4 | 93.8 |  |
+| `\QCompactionDirectHigh` | 39.7 | 390 |  |
+| `\QCompactionDirectLow` | -19.2 | -3.1 |  |
+| `\QCompactionDirectMedian` | -0.18 | 52.8 |  |
+| `\QCompactionDirectPneg` | 50.6 | 6.7 |  |
+| `\QCompactionDirectPpos` | 49.4 | 93.3 |  |
 | `\QCompactionDirectRef` | -2.1 | 0.50 |  |
-| `\QCompactionFiftyGroupSTAssum` | 0.99 | 0.72 |  |
-| `\QCompactionFiftyHigh` | 40.3 | 446 |  |
-| `\QCompactionFiftyLow` | -19 | -4.8 |  |
-| `\QCompactionFiftyMedian` | 0.21 | 53.7 |  |
-| `\QCompactionFiftyPneg` | 49.3 | 7.9 |  |
-| `\QCompactionFiftyPpos` | 50.7 | 92.1 |  |
+| `\QCompactionFiftyGroupSTAssum` | 0.99 | 0.61 |  |
+| `\QCompactionFiftyHigh` | 40.3 | 356 |  |
+| `\QCompactionFiftyLow` | -19 | -3.9 |  |
+| `\QCompactionFiftyMedian` | 0.21 | 37.3 |  |
+| `\QCompactionFiftyPneg` | 49.3 | 7.6 |  |
+| `\QCompactionFiftyPpos` | 50.7 | 92.4 |  |
 | `\QCompactionFiftyRef` | -1.5 | 0.91 |  |
-| `\QCompactionFiftySTOne` | 0.36 | 0.59 |  |
-| `\QCompactionFiftySTTwo` | 0.34 | 0.41 |  |
-| `\QCompactionOneHigh` | 6.7 | 13.4 |  |
-| `\QCompactionOneLow` | -2.4 | -1.4 |  |
-| `\QCompactionOneMedian` | 0.69 | 3.6 |  |
-| `\QCompactionOnePneg` | 36.0 | 11.7 |  |
-| `\QCompactionOnePpos` | 64.0 | 88.3 |  |
+| `\QCompactionFiftySTOne` | 0.36 | 0.39 |  |
+| `\QCompactionFiftySTTwo` | 0.34 | 0.30 |  |
+| `\QCompactionOneHigh` | 6.7 | 11.6 |  |
+| `\QCompactionOneLow` | -2.4 | -1.3 |  |
+| `\QCompactionOneMedian` | 0.69 | 2.7 |  |
+| `\QCompactionOnePneg` | 36.0 | 13.3 |  |
+| `\QCompactionOnePpos` | 64.0 | 86.7 |  |
 | `\QCompactionOneRef` | 0.80 | 1.1 |  |
-| `\QCompactionTenHigh` | 31.3 | 272 |  |
-| `\QCompactionTenLow` | -15 | -6.2 |  |
-| `\QCompactionTenMedian` | 1.9 | 29.9 |  |
-| `\QCompactionTenPneg` | 44.1 | 9.6 |  |
-| `\QCompactionTenPpos` | 55.9 | 90.4 |  |
+| `\QCompactionTenHigh` | 31.3 | 192 |  |
+| `\QCompactionTenLow` | -15 | -5.2 |  |
+| `\QCompactionTenMedian` | 1.9 | 22.5 |  |
+| `\QCompactionTenPneg` | 44.1 | 9.4 |  |
+| `\QCompactionTenPpos` | 55.9 | 90.6 |  |
 | `\QCompactionTenRef` | -0.31 | 1.6 |  |
-| `\QDripDailyHigh` | 136 | 3{,}600 |  |
-| `\QDripDailyLow` | -72.6 | 198 |  |
-| `\QDripDailyMedian` | -28.9 | 882 |  |
-| `\QDripDailyPneg` | 71.2 | 0.1 |  |
-| `\QDripDailyPpos` | 28.8 | 99.9 |  |
+| `\QDripDailyHigh` | 136 | 2{,}820 |  |
+| `\QDripDailyLow` | -72.6 | 151 |  |
+| `\QDripDailyMedian` | -28.9 | 767 |  |
+| `\QDripDailyPneg` | 71.2 | 0.3 |  |
+| `\QDripDailyPpos` | 28.8 | 99.7 |  |
 | `\QDripDailyRef` | -38.4 | -39.8 |  |
-| `\QDripTenDayGroupSTAssum` | 0.98 | 0.58 |  |
-| `\QDripTenDayHigh` | 175 | 1{,}900 |  |
-| `\QDripTenDayLow` | -47.9 | 91.8 |  |
-| `\QDripTenDayMedian` | 2.5 | 421 |  |
-| `\QDripTenDayPneg` | 48.0 | 0.0 |  |
-| `\QDripTenDayPpos` | 52.0 | 100.0 |  |
+| `\QDripTenDayGroupSTAssum` | 0.98 | 0.72 |  |
+| `\QDripTenDayHigh` | 175 | 1{,}710 |  |
+| `\QDripTenDayLow` | -47.9 | 76.8 |  |
+| `\QDripTenDayMedian` | 2.5 | 230 |  |
+| `\QDripTenDayPneg` | 48.0 | 0.05 |  |
+| `\QDripTenDayPpos` | 52.0 | 99.95 |  |
 | `\QDripTenDayRef` | -5.5 | -7.7 |  |
-| `\QDripTenDaySTOne` | 0.61 | 0.73 |  |
-| `\QDripTenDaySTTwo` | 0.40 | 0.46 |  |
-| `\QDripThreeDayHigh` | 129 | 3{,}850 |  |
-| `\QDripThreeDayLow` | -68.3 | 193 |  |
-| `\QDripThreeDayMedian` | -26.6 | 840 |  |
-| `\QDripThreeDayPneg` | 69.8 | 0.05 |  |
-| `\QDripThreeDayPpos` | 30.2 | 99.95 |  |
+| `\QDripTenDaySTOne` | 0.61 | 0.56 |  |
+| `\QDripTenDaySTTwo` | 0.40 | 0.36 |  |
+| `\QDripThreeDayHigh` | 129 | 2{,}990 |  |
+| `\QDripThreeDayLow` | -68.3 | 209 |  |
+| `\QDripThreeDayMedian` | -26.6 | 553 |  |
+| `\QDripThreeDayPneg` | 69.8 | 0.1 |  |
+| `\QDripThreeDayPpos` | 30.2 | 99.9 |  |
 | `\QDripThreeDayRef` | -37.3 | -38.7 |  |
 | `\QHotterFourGroupSTAssum` | 0.85 | 0.01 |  |
-| `\QHotterFourHigh` | 9.97 | 26.8 |  |
-| `\QHotterFourLow` | -13.2 | -91.9 |  |
+| `\QHotterFourHigh` | 9.97 | 25 |  |
+| `\QHotterFourLow` | -13.2 | -92.2 |  |
 | `\QHotterFourMedian` | -2.6 | 5.0 |  |
-| `\QHotterFourPneg` | 63.3 | 37.5 |  |
-| `\QHotterFourPpos` | 36.7 | 62.5 |  |
+| `\QHotterFourPneg` | 63.3 | 38.2 |  |
+| `\QHotterFourPpos` | 36.7 | 61.8 |  |
 | `\QHotterFourRef` | 7.2 | 7.6 |  |
-| `\QHotterFourSTOne` | 0.75 | 0.65 |  |
+| `\QHotterFourSTOne` | 0.75 | 0.68 |  |
 | `\QHotterFourSTTwo` | 0.15 | 0.59 |  |
-| `\QHotterSoilFourHigh` | 26.3 | 35.8 |  |
-| `\QHotterSoilFourLow` | 1.5 | -89 |  |
-| `\QHotterSoilFourMedian` | 13.2 | 17 |  |
-| `\QHotterSoilFourPneg` | 0.0 | 24.8 |  |
-| `\QHotterSoilFourPpos` | 100.0 | 75.2 |  |
+| `\QHotterSoilFourHigh` | 26.3 | 36.2 |  |
+| `\QHotterSoilFourLow` | 1.5 | -92.5 |  |
+| `\QHotterSoilFourMedian` | 13.2 | 17.8 |  |
+| `\QHotterSoilFourPneg` | 0.0 | 24.5 |  |
+| `\QHotterSoilFourPpos` | 100.0 | 75.5 |  |
 | `\QHotterSoilFourRef` | 24.3 | 24.4 |  |
-| `\QHotterSoilTenHigh` | 77.8 | 106 |  |
+| `\QHotterSoilTenHigh` | 77.8 | 110 |  |
 | `\QHotterSoilTenLow` | 3.8 | -100 |  |
-| `\QHotterSoilTenMedian` | 35.5 | 24.2 |  |
+| `\QHotterSoilTenMedian` | 35.5 | 24.4 |  |
 | `\QHotterSoilTenPneg` | 0.0 | 43.0 |  |
 | `\QHotterSoilTenPpos` | 100.0 | 57.0 |  |
 | `\QHotterSoilTenRef` | 69.1 | 69 |  |
-| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.68 |  |
-| `\QMissingCOOpenHigh` | 501 | 164 |  |
-| `\QMissingCOOpenLow` | 21.1 | 1.71 |  |
-| `\QMissingCOOpenMedian` | 126 | 20.9 |  |
+| `\QMissingCOOpenGroupSTAssum` | 1.00 | 0.81 |  |
+| `\QMissingCOOpenHigh` | 501 | 148 |  |
+| `\QMissingCOOpenLow` | 21.1 | 1.43 |  |
+| `\QMissingCOOpenMedian` | 126 | 18.4 |  |
 | `\QMissingCOOpenRef` | 144 | 149 |  |
-| `\QMissingCOOpenSTOne` | 0.84 | 0.65 |  |
-| `\QMissingCOOpenSTTwo` | 0.14 | 0.15 |  |
-| `\QMulchFullGroupSTAssum` | 0.98 | 0.48 |  |
-| `\QMulchFullHigh` | 91.8 | 109 |  |
-| `\QMulchFullLow` | 11.2 | 16.6 |  |
-| `\QMulchFullMedian` | 50.1 | 63.2 |  |
+| `\QMissingCOOpenSTOne` | 0.84 | 0.66 |  |
+| `\QMissingCOOpenSTTwo` | 0.14 | 0.13 |  |
+| `\QMulchFullGroupSTAssum` | 0.98 | 0.64 |  |
+| `\QMulchFullHigh` | 91.8 | 110 |  |
+| `\QMulchFullLow` | 11.2 | 18.3 |  |
+| `\QMulchFullMedian` | 50.1 | 67.7 |  |
 | `\QMulchFullPneg` | 0.9 | 0.0 |  |
 | `\QMulchFullPpos` | 99.1 | 100.0 |  |
 | `\QMulchFullRef` | 50.1 | 46.8 |  |
-| `\QMulchFullSTOne` | 0.59 | 0.39 |  |
-| `\QMulchFullSTTwo` | 0.25 | 0.34 |  |
-| `\QMulchHalfHigh` | 37 | 34.2 |  |
-| `\QMulchHalfLow` | 13.6 | 5.7 |  |
-| `\QMulchHalfMedian` | 27.1 | 22.3 |  |
+| `\QMulchFullSTOne` | 0.59 | 0.38 |  |
+| `\QMulchFullSTTwo` | 0.25 | 0.31 |  |
+| `\QMulchHalfHigh` | 37 | 35 |  |
+| `\QMulchHalfLow` | 13.6 | 6.2 |  |
+| `\QMulchHalfMedian` | 27.1 | 24.1 |  |
 | `\QMulchHalfPneg` | 0.05 | 0.0 |  |
 | `\QMulchHalfPpos` | 99.95 | 100.0 |  |
 | `\QMulchHalfRef` | 31.1 | 28.6 |  |
-| `\QMulchShadeFullHigh` | 70.2 | 201 |  |
-| `\QMulchShadeFullLow` | -6.2 | -14.7 |  |
-| `\QMulchShadeFullMedian` | 28.2 | 31.2 |  |
-| `\QMulchShadeFullPneg` | 9.9 | 14.4 |  |
-| `\QMulchShadeFullPpos` | 90.1 | 85.6 |  |
+| `\QMulchShadeFullHigh` | 70.2 | 202 |  |
+| `\QMulchShadeFullLow` | -6.2 | -10.9 |  |
+| `\QMulchShadeFullMedian` | 28.2 | 33.7 |  |
+| `\QMulchShadeFullPneg` | 9.9 | 11.4 |  |
+| `\QMulchShadeFullPpos` | 90.1 | 88.6 |  |
 | `\QMulchShadeFullRef` | 14.1 | 11.6 |  |
-| `\QRainDrizzleHigh` | -50.9 | 65.4 |  |
-| `\QRainDrizzleLow` | -100 | -91.5 |  |
-| `\QRainDrizzleMedian` | -99.9 | -50.9 |  |
-| `\QRainDrizzlePneg` | 99.98 | 86.7 |  |
-| `\QRainDrizzlePpos` | 0.02 | 13.3 |  |
+| `\QRainDrizzleHigh` | -50.9 | 190 |  |
+| `\QRainDrizzleLow` | -100 | -90.1 |  |
+| `\QRainDrizzleMedian` | -99.9 | -38.1 |  |
+| `\QRainDrizzlePneg` | 99.98 | 72.2 |  |
+| `\QRainDrizzlePpos` | 0.02 | 27.8 |  |
 | `\QRainDrizzleRef` | -99.7 | -53.7 |  |
-| `\QRainFourGroupSTAssum` | 1.00 | 0.63 |  |
-| `\QRainFourHigh` | -2.8 | 42.1 |  |
-| `\QRainFourLow` | -100 | -75.9 |  |
-| `\QRainFourMedian` | -68.7 | -26.6 |  |
-| `\QRainFourPneg` | 96.3 | 80.5 |  |
-| `\QRainFourPpos` | 3.7 | 19.5 |  |
+| `\QRainFourGroupSTAssum` | 1.00 | 0.69 |  |
+| `\QRainFourHigh` | -2.8 | 130 |  |
+| `\QRainFourLow` | -100 | -68.6 |  |
+| `\QRainFourMedian` | -68.7 | -13.5 |  |
+| `\QRainFourPneg` | 96.3 | 62.5 |  |
+| `\QRainFourPpos` | 3.7 | 37.5 |  |
 | `\QRainFourRef` | -63.2 | -42.3 |  |
-| `\QRainFourSTOne` | 0.69 | 0.32 |  |
-| `\QRainFourSTTwo` | 0.26 | 0.31 |  |
-| `\QSaltyEightAlfalfaHigh` | 0.933 | 0.700 |  |
-| `\QSaltyEightAlfalfaLow` | 0.826 | 0.319 |  |
-| `\QSaltyEightAlfalfaMedian` | 0.887 | 0.541 |  |
-| `\QSaltyEightGroupSTAssum` | 0.98 | 1.04 |  |
+| `\QRainFourSTOne` | 0.69 | 0.46 |  |
+| `\QRainFourSTTwo` | 0.26 | 0.46 |  |
+| `\QSaltyEightAlfalfaHigh` | 0.933 | 0.788 |  |
+| `\QSaltyEightAlfalfaLow` | 0.826 | 0.344 |  |
+| `\QSaltyEightAlfalfaMedian` | 0.887 | 0.556 |  |
+| `\QSaltyEightGroupSTAssum` | 0.98 | 0.94 |  |
 | `\QSaltyEightHigh` | 95.3 | abstains |  |
 | `\QSaltyEightLow` | -74.9 | abstains |  |
 | `\QSaltyEightMedian` | -37.1 | abstains |  |
@@ -206,60 +210,60 @@ joint analysis (process parameters and scenario settings, observed event depths)
 | `\QSaltyEightPpos` | 23.4 | abstains |  |
 | `\QSaltyEightRef` | -43.9 | -45.1 |  |
 | `\QSaltyEightRefusalPct` | 0.78 | 100 |  |
-| `\QSaltyEightSTOne` | 0.52 | 0.60 |  |
-| `\QSaltyEightSTTwo` | 0.41 | 0.27 |  |
-| `\QSaltyFourHigh` | 112 | 2{,}000 |  |
-| `\QSaltyFourLow` | -73.2 | -5.3 |  |
-| `\QSaltyFourMedian` | -32.9 | 207 |  |
-| `\QSaltyFourPneg` | 74.1 | 6.7 |  |
-| `\QSaltyFourPpos` | 25.9 | 93.3 |  |
+| `\QSaltyEightSTOne` | 0.52 | 0.85 |  |
+| `\QSaltyEightSTTwo` | 0.41 | 0.58 |  |
+| `\QSaltyFourHigh` | 112 | 3{,}600 |  |
+| `\QSaltyFourLow` | -73.2 | 2.5 |  |
+| `\QSaltyFourMedian` | -32.9 | 246 |  |
+| `\QSaltyFourPneg` | 74.1 | 4.3 |  |
+| `\QSaltyFourPpos` | 25.9 | 95.7 |  |
 | `\QSaltyFourRef` | -40.7 | -42.1 |  |
-| `\QSaltyFreshDailyHigh` | 133 | 3{,}440 |  |
-| `\QSaltyFreshDailyLow` | -71.8 | 134 |  |
-| `\QSaltyFreshDailyMedian` | -29.3 | 768 |  |
-| `\QSaltyFreshDailyPneg` | 70.4 | 0.3 |  |
-| `\QSaltyFreshDailyPpos` | 29.6 | 99.7 |  |
+| `\QSaltyFreshDailyHigh` | 133 | 2{,}880 |  |
+| `\QSaltyFreshDailyLow` | -71.8 | 113 |  |
+| `\QSaltyFreshDailyMedian` | -29.3 | 595 |  |
+| `\QSaltyFreshDailyPneg` | 70.4 | 0.6 |  |
+| `\QSaltyFreshDailyPpos` | 29.6 | 99.4 |  |
 | `\QSaltyFreshDailyRef` | -38.4 | -39.8 |  |
-| `\QSaltyTwoHigh` | 132 | 3{,}440 |  |
-| `\QSaltyTwoLow` | -72.4 | 60.4 |  |
-| `\QSaltyTwoMedian` | -30.7 | 529 |  |
-| `\QSaltyTwoPneg` | 71.5 | 1.2 |  |
-| `\QSaltyTwoPpos` | 28.5 | 98.8 |  |
+| `\QSaltyTwoHigh` | 132 | 2{,}640 |  |
+| `\QSaltyTwoLow` | -72.4 | 32.3 |  |
+| `\QSaltyTwoMedian` | -30.7 | 381 |  |
+| `\QSaltyTwoPneg` | 71.5 | 2.5 |  |
+| `\QSaltyTwoPpos` | 28.5 | 97.5 |  |
 | `\QSaltyTwoRef` | -38.6 | -40 |  |
-| `\QShadeFullHigh` | -1.7 | 89.2 |  |
-| `\QShadeFullLow` | -27.9 | -36.1 |  |
-| `\QShadeFullMedian` | -13.7 | -19.9 |  |
-| `\QShadeFullPneg` | 100.0 | 89.2 |  |
-| `\QShadeFullPpos` | 0.0 | 10.8 |  |
+| `\QShadeFullHigh` | -1.7 | 95.9 |  |
+| `\QShadeFullLow` | -27.9 | -36.8 |  |
+| `\QShadeFullMedian` | -13.7 | -20.4 |  |
+| `\QShadeFullPneg` | 100.0 | 89.8 |  |
+| `\QShadeFullPpos` | 0.0 | 10.2 |  |
 | `\QShadeFullRef` | -24.8 | -24.9 |  |
-| `\QShadeHalfHigh` | -0.90 | 71.6 |  |
-| `\QShadeHalfLow` | -15.4 | -19.9 |  |
-| `\QShadeHalfMedian` | -7.0 | -10.2 |  |
-| `\QShadeHalfPneg` | 100.0 | 87.5 |  |
-| `\QShadeHalfPpos` | 0.0 | 12.5 |  |
+| `\QShadeHalfHigh` | -0.90 | 64.1 |  |
+| `\QShadeHalfLow` | -15.4 | -20.5 |  |
+| `\QShadeHalfMedian` | -7.0 | -10.6 |  |
+| `\QShadeHalfPneg` | 100.0 | 87.4 |  |
+| `\QShadeHalfPpos` | 0.0 | 12.6 |  |
 | `\QShadeHalfRef` | -13.1 | -13.2 |  |
-| `\QSolarFullGroupSTAssum` | 1.05 | 0.52 |  |
-| `\QSolarFullHigh` | 51.8 | 129 |  |
-| `\QSolarFullLow` | 0.35 | -10.8 |  |
-| `\QSolarFullMedian` | 23.4 | 17.2 |  |
-| `\QSolarFullPneg` | 4.7 | 17.9 |  |
-| `\QSolarFullPpos` | 95.3 | 82.1 |  |
+| `\QSolarFullGroupSTAssum` | 1.05 | 0.49 |  |
+| `\QSolarFullHigh` | 51.8 | 164 |  |
+| `\QSolarFullLow` | 0.35 | -9.7 |  |
+| `\QSolarFullMedian` | 23.4 | 20.8 |  |
+| `\QSolarFullPneg` | 4.7 | 14.8 |  |
+| `\QSolarFullPpos` | 95.3 | 85.2 |  |
 | `\QSolarFullRef` | 16.6 | 14.2 |  |
-| `\QSolarFullSTOne` | 0.41 | 5.38 |  |
-| `\QSolarFullSTTwo` | 0.29 | 0.84 |  |
-| `\QSolarHalfHigh` | 23.6 | 70.2 |  |
-| `\QSolarHalfLow` | 2.1 | -7.0 |  |
-| `\QSolarHalfMedian` | 12.5 | 6.4 |  |
-| `\QSolarHalfPneg` | 2.1 | 24.2 |  |
-| `\QSolarHalfPpos` | 97.9 | 75.8 |  |
+| `\QSolarFullSTOne` | 0.41 | 1.52 |  |
+| `\QSolarFullSTTwo` | 0.29 | 1.46 |  |
+| `\QSolarHalfHigh` | 23.6 | 71.2 |  |
+| `\QSolarHalfLow` | 2.1 | -5.9 |  |
+| `\QSolarHalfMedian` | 12.5 | 7.4 |  |
+| `\QSolarHalfPneg` | 2.1 | 18.4 |  |
+| `\QSolarHalfPpos` | 97.9 | 81.6 |  |
 | `\QSolarHalfRef` | 9.4 | 9.0 |  |
-| `\UQEvaluations` | 2{,}285{,}568 | 8{,}078{,}592 |  |
+| `\UQEvaluations` | 2{,}285{,}568 | 8{,}334{,}336 |  |
 | `\UQHeadlinesAssumGeEightyFive` | 13 | 2 |  |
-| `\UQOutputs` | 1{,}383 | 1{,}639 |  |
+| `\UQOutputs` | 1{,}383 | 1{,}861 |  |
 
 Macros without a v0.9 value: `\QMissingCOClosedSamples`, `\QMissingCOOpenSamples`
 
-New v0.9 macros: 2722 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
+New v0.9 macros: 2779 (reference scenario, joint 12 mm, second rain product and per-stratum variants of every direction macro, in `v09_numbers.tex`).
 
 ## v03_numbers.tex (0 changed)
 
@@ -337,6 +341,7 @@ New v0.9 macros: 2722 (reference scenario, joint 12 mm, second rain product and 
 - `paper/tables/v09_answers_saltelli.tex`
 - `paper/tables/v09_biomass_numbers.tex`
 - `paper/tables/v09_candidate_gates.tex`
+- `paper/tables/v09_conditions_numbers.tex`
 - `paper/tables/v09_energy_answers.tex`
 - `paper/tables/v09_energy_answers_saltelli.tex`
 - `paper/tables/v09_energy_budget.tex`
@@ -344,9 +349,15 @@ New v0.9 macros: 2722 (reference scenario, joint 12 mm, second rain product and 
 - `paper/tables/v09_external.tex`
 - `paper/tables/v09_external_test_numbers.tex`
 - `paper/tables/v09_hydrogenase_groups.tex`
+- `paper/tables/v09_inputs_numbers.tex`
 - `paper/tables/v09_numbers.tex`
 - `paper/tables/v09_parameters.tex`
+- `paper/tables/v09_refusal_conditional_numbers.tex`
+- `paper/tables/v09_refusal_conditional_table.tex`
 - `paper/tables/v09_scenario_ranges.tex`
+- `paper/tables/v09_sentinel_numbers.tex`
+- `paper/tables/v09_sign_stability_numbers.tex`
+- `paper/tables/v09_sign_stability_table.tex`
 - `paper/tables/v09_sonoran_numbers.tex`
 - `paper/figures/v09_annual_transect.pdf`
 - `paper/figures/v09_biomass.pdf`
@@ -366,90 +377,172 @@ New v0.9 macros: 2722 (reference scenario, joint 12 mm, second rain product and 
 ## Manuscript verifier (reproducibility/v06/verify_manuscript.py) on the regenerated outputs
 
 ```
-prose/caption literals verified against outputs: 645
-literals allow-listed (design inputs, definitions, constants): 135
-value macros used in the text recomputed from outputs: 296 of 351
+prose/caption literals verified against outputs: 712
+literals allow-listed (design inputs, definitions, constants): 212
+value macros used in the text recomputed from outputs: 456 of 536
 generated table cells cross-checked: 581
 derived claims (directions, counts, orderings) checked: 29
 
-FAILED: 79 problem(s)
- - STALE registry entry (no match in the text): '$Q_{10}$ between [[a]] and [[b]]'
- - STALE registry entry (no match in the text): 'formed colonies at [[a]] $^\\circ$C'
- - STALE registry entry (no match in the text): 'the surface of the sampled sites exceeds [[a]] $^\\circ$C at midday'
- - UNREGISTERED literal '0.10' in main.tex: ...'noran Desert incubation, uptake increased between 0.10 and 0.20 g g$^{-1}$ gravimetr'
- - UNREGISTERED literal '0.20' in main.tex: ...'ert incubation, uptake increased between 0.10 and 0.20 g g$^{-1}$ gravimetric water '
- - UNREGISTERED literal '1.3' in main.tex: ...'COHigh kJ mol$^{-1}$ for CO) and $Q_{10}$ between 1.3 and 2.4. The fitted inactivat'
- - UNREGISTERED literal '2.4' in main.tex: ...'J mol$^{-1}$ for CO) and $Q_{10}$ between 1.3 and 2.4. The fitted inactivation temp'
- - UNREGISTERED literal '60' in main.tex: ...'w{} to \\ThPriorCOHigh). This range lies below the 60 $^\\circ$C at which \\ThermalCo'
- - UNREGISTERED literal '7' in main.tex: ...' whereas the daily maximum temperature of the top 7 cm exceeds 50 $^\\circ$C on \\S'
- - UNREGISTERED literal '50' in main.tex: ...'daily maximum temperature of the top 7 cm exceeds 50 $^\\circ$C on \\ScenSoilMaxAbov'
- - UNREGISTERED literal '551' in main.tex: ...'ntrations agree and the value is positive. Of the 551 libraries, \\BioNPositive{} ma'
- - UNREGISTERED literal '0.9' in main.tex: ...'d \\BioNAbsent{} have none. DNA was extracted from 0.9--1.2 g of soil and eluted in '
- - UNREGISTERED literal '1.2' in main.tex: ...'oNAbsent{} have none. DNA was extracted from 0.9--1.2 g of soil and eluted in 50 $\\'
- - UNREGISTERED literal '50' in main.tex: ...'s extracted from 0.9--1.2 g of soil and eluted in 50 $\\mu$L  . Genome copies per g'
- - UNREGISTERED literal '1.05' in main.tex: ...'n $c$, the elution volume $V$, a soil mass $m$ of 1.05 g, the mapped-read-weighted m'
- - UNREGISTERED literal '650' in main.tex: ...'edian \\BioMeanGenomeMb Mb across samples), and $w=650$ g mol$^{-1}$ per base pair. '
- - UNREGISTERED literal '0.88' in main.tex: ...' mass range changes the value by a factor between 0.88 and 1.17. The value counts ev'
- - UNREGISTERED literal '1.17' in main.tex: ...'ge changes the value by a factor between 0.88 and 1.17. The value counts every recov'
- - UNREGISTERED literal '0.01' in main.tex: ...'edians of two compartments, with a pseudocount of 0.01 for genome equivalents as in '
- - UNREGISTERED literal '95%' in main.tex: ...'averaged within sites and then across sites, with 95% intervals from 4,000 bootstra'
- - UNREGISTERED literal '4,000' in main.tex: ...'es and then across sites, with 95% intervals from 4,000 bootstrap resamples of sites.'
- - UNREGISTERED literal '1.3' in main.tex: ...'of the per-soil fits. $Q_{10}$ is sampled between 1.3 and 2.4, a range that contain'
- - UNREGISTERED literal '2.4' in main.tex: ...'er-soil fits. $Q_{10}$ is sampled between 1.3 and 2.4, a range that contains the fi'
- - UNREGISTERED literal '42' in main.tex: ...'bf{1}[m^\\star\\in D_K(E)(C)]$. The registry of the 42 external constants with their'
- - macro \BioExpN is used in the text but has no independent source computation in MACROS
- - macro \BioExpOneH is used in the text but has no independent source computation in MACROS
- - macro \BioExpOneL is used in the text but has no independent source computation in MACROS
- - macro \BioExpOneLHigh is used in the text but has no independent source computation in MACROS
- - macro \BioExpOneLLow is used in the text but has no independent source computation in MACROS
- - macro \BioExpTwoA is used in the text but has no independent source computation in MACROS
- - macro \BioGenomesAll is used in the text but has no independent source computation in MACROS
- - macro \BioGenomesAllHigh is used in the text but has no independent source computation in MACROS
- - macro \BioGenomesAllLow is used in the text but has no independent source computation in MACROS
- - macro \BioMeanGenomeMb is used in the text but has no independent source computation in MACROS
- - macro \BioNAbsent is used in the text but has no independent source computation in MACROS
- - macro \BioNPositive is used in the text but has no independent source computation in MACROS
- - macro \BioNZero is used in the text but has no independent source computation in MACROS
- - macro \BioRootAbsCoxLFold is used in the text but has no independent source computation in MACROS
- - macro \BioRootAbsOneHFold is used in the text but has no independent source computation in MACROS
- - macro \BioRootAbsOneLFold is used in the text but has no independent source computation in MACROS
- - macro \BioRootAbsOneLHigh is used in the text but has no independent source computation in MACROS
- - macro \BioRootAbsOneLLow is used in the text but has no independent source computation in MACROS
- - macro \BioRootAbsTwoAFold is used in the text but has no independent source computation in MACROS
- - macro \BioRootDnaFold is used in the text but has no independent source computation in MACROS
- - macro \BioRootDnaHigh is used in the text but has no independent source computation in MACROS
- - macro \BioRootDnaLow is used in the text but has no independent source computation in MACROS
- - macro \BioRootGeOneLInverse is used in the text but has no independent source computation in MACROS
- - macro \BioRootSameKitAbsOneLFold is used in the text but has no independent source computation in MACROS
- - macro \BioRootSameKitAbsOneLHigh is used in the text but has no independent source computation in MACROS
- - macro \BioRootSameKitAbsOneLLow is used in the text but has no independent source computation in MACROS
- - macro \BioRootSameKitDnaFold is used in the text but has no independent source computation in MACROS
- - macro \BioRootSameKitDnaHigh is used in the text but has no independent source computation in MACROS
- - macro \BioRootSameKitDnaLow is used in the text but has no independent source computation in MACROS
- - macro \BioRootSameKitVisits is used in the text but has no independent source computation in MACROS
- - macro \BioRootSites is used in the text but has no independent source computation in MACROS
- - macro \BioRootVisits is used in the text but has no independent source computation in MACROS
- - macro \BioSurfAbsOneLFold is used in the text but has no independent source computation in MACROS
- - macro \BioSurfAbsOneLHigh is used in the text but has no independent source computation in MACROS
- - macro \BioSurfAbsOneLLow is used in the text but has no independent source computation in MACROS
- - macro \BioSurfDnaFold is used in the text but has no independent source computation in MACROS
- - macro \BioSurfDnaHigh is used in the text but has no independent source computation in MACROS
- - macro \BioSurfDnaLow is used in the text but has no independent source computation in MACROS
- - macro \OgtCarrierCOMedian is used in the text but has no independent source computation in MACROS
- - macro \OgtCarrierHtwoHigh is used in the text but has no independent source computation in MACROS
- - macro \OgtCarrierHtwoLow is used in the text but has no independent source computation in MACROS
- - macro \OgtCarrierHtwoMedian is used in the text but has no independent source computation in MACROS
- - macro \OgtCatalogueMedian is used in the text but has no independent source computation in MACROS
- - macro \OgtPolarMedian is used in the text but has no independent source computation in MACROS
- - macro \OgtPolarN is used in the text but has no independent source computation in MACROS
- - macro \OgtRmse is used in the text but has no independent source computation in MACROS
- - macro \ThPolarHtwoHigh is used in the text but has no independent source computation in MACROS
- - macro \ThPolarHtwoLow is used in the text but has no independent source computation in MACROS
- - macro \ThPriorCOHigh is used in the text but has no independent source computation in MACROS
- - macro \ThPriorCOLow is used in the text but has no independent source computation in MACROS
- - macro \ThPriorCOMedian is used in the text but has no independent source computation in MACROS
- - macro \ThPriorHtwoHigh is used in the text but has no independent source computation in MACROS
- - macro \ThPriorHtwoLow is used in the text but has no independent source computation in MACROS
- - macro \ThPriorHtwoMedian is used in the text but has no independent source computation in MACROS
- - macro \ThShiftHtwo is used in the text but has no independent source computation in MACROS
+FAILED: 161 problem(s)
+ - STALE registry entry (no match in the text): 'which resolves [[a]] phyla among the representatives'
+ - MISMATCH supplementary.tex: text says 5,000 (5,000), source gives 4000 rounded to 0 decimals  [context: intervals from [[a]] bootstrap resamples of sites]
+ - STALE allow-list entry (no match in the text): 'ecology study analyses [[a]] of the mapped samples'
+ - STALE allow-list entry (no match in the text): "where the descriptor's current GTDB release resolves [[a]]"
+ - STALE allow-list entry (no match in the text): 'after wetter [[a]]-day periods when antecedent rain'
+ - STALE allow-list entry (no match in the text): "Spearman's $\\rho=[[a]]$ across [[b]] site visits"
+ - UNREGISTERED literal '10%' in main.tex: ...'enome counts as present when reads cover at least 10% of its length  ; \\MappedSamples{} libraries from '
+ - UNREGISTERED literal '10' in main.tex: ...' on the depth of the mapping. When only the first 10 million read pairs of a library are mapped, the C'
+ - UNREGISTERED literal '1' in main.tex: ...'e to the species with a genome bin from campaigns 1 to $k$, mapped every library to that catalogue, a'
+ - UNREGISTERED literal '3' in main.tex: ...'ch site and compartment in campaign $k+1$, for $k=3$ and $k=4$ (Methods). Four predictors were compar'
+ - UNREGISTERED literal '4' in main.tex: ...'d compartment in campaign $k+1$, for $k=3$ and $k=4$ (Methods). Four predictors were compared: the st'
+ - UNREGISTERED literal '4' in main.tex: ...'an update that carries the shift between campaign 4 and the earlier campaigns forward to campaign 5; '
+ - UNREGISTERED literal '5' in main.tex: ...'n 4 and the earlier campaigns forward to campaign 5; the mean of the compartment over the training ca'
+ - UNREGISTERED literal '5' in main.tex: ...'e of the \\StHoHtwoFiveVisits{} visits of campaign 5, the root-mean-square error was \\StHoHtwoFiveSite'
+ - UNREGISTERED literal '1' in main.tex: ...'pMeanLate{} for the compartment mean of campaigns 1 to 4 (difference between the last two \\StHoHtwoFi'
+ - UNREGISTERED literal '4' in main.tex: ...'Late{} for the compartment mean of campaigns 1 to 4 (difference between the last two \\StHoHtwoFiveUpd'
+ - UNREGISTERED literal '4' in main.tex: ...'tment.  Every predictor was too low for campaigns 4 and 5 (bias of the updated state \\StHoHtwoFiveUpd'
+ - UNREGISTERED literal '5' in main.tex: ...'  Every predictor was too low for campaigns 4 and 5 (bias of the updated state \\StHoHtwoFiveUpdateBia'
+ - UNREGISTERED literal '4' in main.tex: ...'were \\StReadHtwoRatio{} times higher in campaigns 4 and 5 than in campaigns 1 to 3 (\\StReadHtwoRatioL'
+ - UNREGISTERED literal '5' in main.tex: ...'StReadHtwoRatio{} times higher in campaigns 4 and 5 than in campaigns 1 to 3 (\\StReadHtwoRatioLow{} t'
+ - UNREGISTERED literal '1' in main.tex: ...'mes higher in campaigns 4 and 5 than in campaigns 1 to 3 (\\StReadHtwoRatioLow{} to \\StReadHtwoRatioHi'
+ - UNREGISTERED literal '3' in main.tex: ...'igher in campaigns 4 and 5 than in campaigns 1 to 3 (\\StReadHtwoRatioLow{} to \\StReadHtwoRatioHigh), '
+ - UNREGISTERED literal '4' in main.tex: ...' \\StReadMappedDiff{} percentage points. Campaigns 4 and 5 differ from the earlier ones in DNA extract'
+ - UNREGISTERED literal '5' in main.tex: ...'adMappedDiff{} percentage points. Campaigns 4 and 5 differ from the earlier ones in DNA extraction, l'
+ - UNREGISTERED literal '95%' in main.tex: ...'.    Species are the \\ReferenceMAGs{} clusters at 95% average nucleotide identity of the genome bins of'
+ - UNREGISTERED literal '1' in main.tex: ...' the species with at least one bin from campaigns 1 to $k$ (\\RhSpeciesThree, \\RhSpeciesFour{} and \\Rh'
+ - UNREGISTERED literal '3' in main.tex: ...'SpeciesFour{} and \\RhSpeciesFive{} species for $k=3$, 4 and 5), each represented by its final represe'
+ - UNREGISTERED literal '4' in main.tex: ...'iesFour{} and \\RhSpeciesFive{} species for $k=3$, 4 and 5), each represented by its final representat'
+ - UNREGISTERED literal '5' in main.tex: ...'r{} and \\RhSpeciesFive{} species for $k=3$, 4 and 5), each represented by its final representative ge'
+ - UNREGISTERED literal '10' in main.tex: ...'es the final sequences and annotations. The first 10 million read pairs of every library were mapped t'
+ - UNREGISTERED literal '95%' in main.tex: ...'ogue with minimap2 v2.28 through CoverM v0.6.1 at 95% identity, and a genome was counted in a library w'
+ - UNREGISTERED literal '10%' in main.tex: ...'d a genome was counted in a library when at least 10% of its length was covered. The replay comprises \\'
+ - UNREGISTERED literal '4' in main.tex: ...'n logit difference between the visits of campaign 4 and the state of campaigns 1 to 3 and adds it to '
+ - UNREGISTERED literal '1' in main.tex: ...'e visits of campaign 4 and the state of campaigns 1 to 3 and adds it to the prediction for campaign 5'
+ - UNREGISTERED literal '3' in main.tex: ...'its of campaign 4 and the state of campaigns 1 to 3 and adds it to the prediction for campaign 5. Fiv'
+ - UNREGISTERED literal '5' in main.tex: ...'1 to 3 and adds it to the prediction for campaign 5. Five endpoints are scored and reported descripti'
+ - UNREGISTERED literal '5,000' in main.tex: ...'f reads. Intervals of error differences come from 5,000 bootstrap resamples of sites with all their visit'
+ - UNREGISTERED literal '5,000' in main.tex: ...'esamples of sites with all their visits, and from 5,000 resamples of six blocks of ten or eleven neighbou'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'he catalogue to the species known after campaigns 1 to 3 and 1 to 4 and predicts the carrier shares o'
+ - UNREGISTERED literal '3' in supplementary.tex: ...'talogue to the species known after campaigns 1 to 3 and 1 to 4 and predicts the carrier shares of the'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'e to the species known after campaigns 1 to 3 and 1 to 4 and predicts the carrier shares of the next '
+ - UNREGISTERED literal '4' in supplementary.tex: ...'the species known after campaigns 1 to 3 and 1 to 4 and predicts the carrier shares of the next campa'
+ - UNREGISTERED literal '4' in supplementary.tex: ...'ment; update, the same with the shift of campaign 4 carried forward; compartment means of campaigns 1'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'4 carried forward; compartment means of campaigns 1 to 3, of campaigns 1 to 4 and of the latest campa'
+ - UNREGISTERED literal '3' in supplementary.tex: ...'ried forward; compartment means of campaigns 1 to 3, of campaigns 1 to 4 and of the latest campaign b'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'mpartment means of campaigns 1 to 3, of campaigns 1 to 4 and of the latest campaign before the target'
+ - UNREGISTERED literal '4' in supplementary.tex: ...'ment means of campaigns 1 to 3, of campaigns 1 to 4 and of the latest campaign before the target; tar'
+ - UNREGISTERED literal '7' in supplementary.tex: ...'& & & & & &  {Compartment mean} & \\\\\\cmidrule(lr){7-9} Endpoint & Campaign & Visits & SD & Site state'
+ - UNREGISTERED literal '9' in supplementary.tex: ...'& & & & &  {Compartment mean} & \\\\\\cmidrule(lr){7-9} Endpoint & Campaign & Visits & SD & Site state &'
+ - UNREGISTERED literal '1' in supplementary.tex: ...' & Campaign & Visits & SD & Site state & Update & 1--3 & 1--4 & latest & Target\\\\\\midrule \\HoldoutRow'
+ - UNREGISTERED literal '3' in supplementary.tex: ...'Campaign & Visits & SD & Site state & Update & 1--3 & 1--4 & latest & Target\\\\\\midrule \\HoldoutRows \\'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'aign & Visits & SD & Site state & Update & 1--3 & 1--4 & latest & Target\\\\\\midrule \\HoldoutRows \\bott'
+ - UNREGISTERED literal '4' in supplementary.tex: ...'n & Visits & SD & Site state & Update & 1--3 & 1--4 & latest & Target\\\\\\midrule \\HoldoutRows \\bottomr'
+ - UNREGISTERED literal '1' in supplementary.tex: ...' site state and the compartment mean of campaigns 1 to 3, and between the updated state and the compa'
+ - UNREGISTERED literal '3' in supplementary.tex: ...' state and the compartment mean of campaigns 1 to 3, and between the updated state and the compartmen'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'dated state and the compartment mean of campaigns 1 to 4, with 95% intervals from 5,000 bootstrap res'
+ - UNREGISTERED literal '4' in supplementary.tex: ...' state and the compartment mean of campaigns 1 to 4, with 95% intervals from 5,000 bootstrap resample'
+ - UNREGISTERED literal '95%' in supplementary.tex: ...'nd the compartment mean of campaigns 1 to 4, with 95% intervals from 5,000 bootstrap resamples of sites'
+ - UNREGISTERED literal '3' in supplementary.tex: ...'&  {Update minus compartment mean}\\\\\\cmidrule(lr){3-5}\\cmidrule(lr){6-8} Endpoint & Campaign & Differ'
+ - UNREGISTERED literal '5' in supplementary.tex: ...' {Update minus compartment mean}\\\\\\cmidrule(lr){3-5}\\cmidrule(lr){6-8} Endpoint & Campaign & Differen'
+ - UNREGISTERED literal '6' in supplementary.tex: ...'ompartment mean}\\\\\\cmidrule(lr){3-5}\\cmidrule(lr){6-8} Endpoint & Campaign & Difference & Sites & Blo'
+ - UNREGISTERED literal '8' in supplementary.tex: ...'partment mean}\\\\\\cmidrule(lr){3-5}\\cmidrule(lr){6-8} Endpoint & Campaign & Difference & Sites & Block'
+ - UNREGISTERED literal '61' in supplementary.tex: ...'about as much variance as the site, a factor with 61 levels, once the number of levels is taken into a'
+ - UNREGISTERED literal '10' in supplementary.tex: ...'xation candidates. Under the mapping of the first 10 million read pairs, the counts for the \\StGateCoH'
+ - UNREGISTERED literal '4' in supplementary.tex: ...'der both mappings. Adding the genomes of campaign 4 to the catalogue opened the CO gate of \\StGateCoO'
+ - UNREGISTERED literal '5' in supplementary.tex: ...'y added relatives; adding the genomes of campaign 5 opened \\StGateCoOpenedFive{} CO gates and moved n'
+ - UNREGISTERED literal '551' in supplementary.tex: ...'\\\\\\midrule  {\\textit{Biological state}}\\\\ Cohort (551 libraries), catalogue of \\ReferenceMAGs{} species'
+ - UNREGISTERED literal '10%' in supplementary.tex: ...'atives and the mapping of all read pairs with the 10% covered-fraction rule (\\MappedSamples{} libraries'
+ - UNREGISTERED literal '10' in supplementary.tex: ...'s $q_s(C)$ of every sample\\\\ Mapping of the first 10 million read pairs to the catalogues of campaigns'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'million read pairs to the catalogues of campaigns 1--3, 1--4 and 1--5 (\\StGateCoHoldoutLibraries{} li'
+ - UNREGISTERED literal '3' in supplementary.tex: ...'lion read pairs to the catalogues of campaigns 1--3, 1--4 and 1--5 (\\StGateCoHoldoutLibraries{} libra'
+ - UNREGISTERED literal '1' in supplementary.tex: ...'n read pairs to the catalogues of campaigns 1--3, 1--4 and 1--5 (\\StGateCoHoldoutLibraries{} librarie'
+ - UNREGISTERED literal '4' in supplementary.tex: ...'ead pairs to the catalogues of campaigns 1--3, 1--4 and 1--5 (\\StGateCoHoldoutLibraries{} libraries) '
+ - UNREGISTERED literal '1' in supplementary.tex: ...'irs to the catalogues of campaigns 1--3, 1--4 and 1--5 (\\StGateCoHoldoutLibraries{} libraries) & This'
+ - UNREGISTERED literal '5' in supplementary.tex: ...' to the catalogues of campaigns 1--3, 1--4 and 1--5 (\\StGateCoHoldoutLibraries{} libraries) & This st'
+ - UNREGISTERED literal '546' in supplementary.tex: ...') has no carrier shares. Of the mapped libraries, 546 come from the core transect and four from the aux'
+ - UNREGISTERED literal '10%' in supplementary.tex: ...'overM v0.7.0 with minimap2, genomes with at least 10% of their length covered), read-screen genome equi'
+ - macro \RhLaterFour is used in the text but has no independent source computation in MACROS
+ - macro \RhLaterThree is used in the text but has no independent source computation in MACROS
+ - macro \RhSpeciesFive is used in the text but has no independent source computation in MACROS
+ - macro \RhSpeciesFour is used in the text but has no independent source computation in MACROS
+ - macro \RhSpeciesThree is used in the text but has no independent source computation in MACROS
+ - macro \StAblationLibraries is used in the text but has no independent source computation in MACROS
+ - macro \StCompoRhoPrimaryHigh is used in the text but has no independent source computation in MACROS
+ - macro \StCompoRhoPrimaryLow is used in the text but has no independent source computation in MACROS
+ - macro \StContrastCbbBlockHigh is used in the text but has no independent source computation in MACROS
+ - macro \StContrastCbbBlockLow is used in the text but has no independent source computation in MACROS
+ - macro \StContrastCbbEqualSite is used in the text but has no independent source computation in MACROS
+ - macro \StContrastCbbEqualSiteHigh is used in the text but has no independent source computation in MACROS
+ - macro \StContrastCbbEqualSiteLow is used in the text but has no independent source computation in MACROS
+ - macro \StContrastHtwo is used in the text but has no independent source computation in MACROS
+ - macro \StContrastHtwoBlockHigh is used in the text but has no independent source computation in MACROS
+ - macro \StContrastHtwoBlockLow is used in the text but has no independent source computation in MACROS
+ - macro \StContrastHtwoEqualSite is used in the text but has no independent source computation in MACROS
+ - macro \StGateCandHoldoutClosed is used in the text but has no independent source computation in MACROS
+ - macro \StGateCandHoldoutOpen is used in the text but has no independent source computation in MACROS
+ - macro \StGateCandHoldoutUnresolved is used in the text but has no independent source computation in MACROS
+ - macro \StGateCandPrimaryClosed is used in the text but has no independent source computation in MACROS
+ - macro \StGateCandPrimaryOpen is used in the text but has no independent source computation in MACROS
+ - macro \StGateCandPrimaryUnresolved is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoClosedFour is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoHoldoutClosed is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoHoldoutLibraries is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoHoldoutOpen is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoHoldoutReadMedian is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoHoldoutReadMedianAll is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoHoldoutUnresolved is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoOpenedFive is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoOpenedFour is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoOverlap is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoPrimaryClosed is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoPrimaryLibraries is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoPrimaryOpen is used in the text but has no independent source computation in MACROS
+ - macro \StGateCoPrimaryUnresolved is used in the text but has no independent source computation in MACROS
+ - macro \StGateHtwoHoldoutClosed is used in the text but has no independent source computation in MACROS
+ - macro \StGateHtwoHoldoutOpen is used in the text but has no independent source computation in MACROS
+ - macro \StGateHtwoHoldoutUnresolved is used in the text but has no independent source computation in MACROS
+ - macro \StGateHtwoPrimaryClosed is used in the text but has no independent source computation in MACROS
+ - macro \StGateHtwoPrimaryOpen is used in the text but has no independent source computation in MACROS
+ - macro \StGateHtwoPrimaryUnresolved is used in the text but has no independent source computation in MACROS
+ - macro \StHoCoFiveUpdDiff is used in the text but has no independent source computation in MACROS
+ - macro \StHoCoFiveUpdDiffHigh is used in the text but has no independent source computation in MACROS
+ - macro \StHoCoFiveUpdDiffLow is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveCompMeanLate is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveSiteState is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveUpdDiff is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveUpdDiffHigh is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveUpdDiffLow is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveUpdate is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveUpdateBias is used in the text but has no independent source computation in MACROS
+ - macro \StHoHtwoFiveVisits is used in the text but has no independent source computation in MACROS
+ - macro \StHoMaxExplained is used in the text but has no independent source computation in MACROS
+ - macro \StOrderEndpoints is used in the text but has no independent source computation in MACROS
+ - macro \StOrderHeldEndpoints is used in the text but has no independent source computation in MACROS
+ - macro \StReadCoxLEarly is used in the text but has no independent source computation in MACROS
+ - macro \StReadCoxLLate is used in the text but has no independent source computation in MACROS
+ - macro \StReadCoxLRatio is used in the text but has no independent source computation in MACROS
+ - macro \StReadCoxLRatioHigh is used in the text but has no independent source computation in MACROS
+ - macro \StReadCoxLRatioLow is used in the text but has no independent source computation in MACROS
+ - macro \StReadHtwoEarly is used in the text but has no independent source computation in MACROS
+ - macro \StReadHtwoLate is used in the text but has no independent source computation in MACROS
+ - macro \StReadHtwoRatio is used in the text but has no independent source computation in MACROS
+ - macro \StReadHtwoRatioBlockHigh is used in the text but has no independent source computation in MACROS
+ - macro \StReadHtwoRatioBlockLow is used in the text but has no independent source computation in MACROS
+ - macro \StReadHtwoRatioHigh is used in the text but has no independent source computation in MACROS
+ - macro \StReadHtwoRatioLow is used in the text but has no independent source computation in MACROS
+ - macro \StReadMappedDiff is used in the text but has no independent source computation in MACROS
+ - macro \StReadMappedEarly is used in the text but has no independent source computation in MACROS
+ - macro \StReadMappedLate is used in the text but has no independent source computation in MACROS
+ - macro \StReadPairs is used in the text but has no independent source computation in MACROS
+ - macro \StReadShareRatio is used in the text but has no independent source computation in MACROS
+ - macro \StReadShareRatioHigh is used in the text but has no independent source computation in MACROS
+ - macro \StReadShareRatioLow is used in the text but has no independent source computation in MACROS
+ - macro \StReadSites is used in the text but has no independent source computation in MACROS
+ - macro \StVarHtwoCampaign is used in the text but has no independent source computation in MACROS
+ - macro \StVarHtwoCompartment is used in the text but has no independent source computation in MACROS
+ - macro \StVarHtwoSite is used in the text but has no independent source computation in MACROS
+ - DERIVED claim not supported by the outputs: irrigation every 10 days increases uptake in every run of every site-condition design and stratum
+ - DERIVED claim not supported by the outputs: cloud seeding at its central efficacy: the text states 'in every run'
+ - DERIVED claim not supported by the outputs: irrigation every 10 days: N* changes in the stated direction in every run
+ - DERIVED claim not supported by the outputs: cloud seeding: N* changes in the stated direction in every run
 ```
