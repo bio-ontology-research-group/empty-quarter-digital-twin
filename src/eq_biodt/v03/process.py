@@ -332,6 +332,24 @@ def simulate(initial: State, forcing: list[dict], p: Parameters, state_overrides
                             "nitrogen_cycling", "sulfate_reduction", "mineral_precipitation", "net_carbon_removal"]}
 
 
+def overflow_mm(sim: dict) -> float:
+    """Water of a simulate() result that exceeded the pore capacity 1000 L porosity on arrival (mm), summed over days.
+
+    simulate() mixes the day's rain into the layer and removes the excess above capacity at once with its share of salt
+    (it leaves the layer downward as outflow, the same fate as drainage; it is not kept as ponding or run-off). This
+    recomputes that excess from the trajectory: day d takes the state entering it (after a state override) plus its rain."""
+    p = sim["parameters"]
+    cap = 1000 * p["depth_m"] * p["porosity"]
+    water = sim["initial"]["water_mm"]
+    total = 0.
+    for r in sim["trajectory"]:
+        if "state_override" in r:
+            water = r["state_override"]["water_mm"]
+        total += max(0., water + r["water_input_mm"] - cap)
+        water = r["water_mm"]
+    return total
+
+
 def compact(p: Parameters, porosity: float) -> Parameters:
     """Prescribe measured post-disturbance porosity; dose-to-porosity is external."""
     return replace(p, porosity=porosity)

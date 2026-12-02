@@ -5,19 +5,19 @@
 #SBATCH --mem=2G
 #SBATCH --array=0-1000%250
 #SBATCH --time=02:00:00
-#SBATCH --output=/home/hohndor/eq-biodt-uq/logs/%A_%a.out
+#SBATCH --output=logs/%A_%a.out
 
 set -euo pipefail
 # MaxArraySize on unimatrix is 1001: submit 0-1000 with UQ_OFFSET=0, then 0-218 with UQ_OFFSET=1000.
 
 export PATH="$HOME/.local/bin:$PATH"
 export TMPDIR="${SLURM_TMPDIR:-$HOME/tmp}"
-mkdir -p "$TMPDIR" /home/hohndor/eq-biodt-uq/logs /home/hohndor/eq-biodt-uq/raw
+mkdir -p "$TMPDIR" ${BASE:?set BASE}/logs ${BASE:?set BASE}/raw
 
-cd /home/hohndor/eq-biodt-uq/twin
+cd ${BASE:?set BASE}/twin
 
 TASKS_FILE="${UQ_TASKS_FILE:-reviews/v08/uq/tasks.json}"
-OUT_DIR="${UQ_RAW_DIR:-/home/hohndor/eq-biodt-uq/raw}"
+OUT_DIR="${UQ_RAW_DIR:-${BASE:?set BASE}/raw}"
 
 .venv/bin/python reproducibility/v08/uq_task.py \
   --task-index "$((SLURM_ARRAY_TASK_ID + ${UQ_OFFSET:-0}))" \

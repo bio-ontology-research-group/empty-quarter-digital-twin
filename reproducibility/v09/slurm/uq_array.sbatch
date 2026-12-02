@@ -5,11 +5,11 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=3G
 #SBATCH --time=04:00:00
-#SBATCH --output=/ibex/scratch/projects/c2014/eq-biodt-v09/logs/uq_%A_%a.out
+#SBATCH --output=logs/uq_%A_%a.out
 # One array element runs TASKS_PER_ELEMENT consecutive tasks of the v0.9 sweep (reproducibility/v09/uq.py).
 # Submit: sbatch --array=0-$((ceil(ntasks/TASKS_PER_ELEMENT)-1))%600 --export=ALL,UQ_TASKS=...,UQ_RAW=...,TASKS_PER_ELEMENT=k
 set -euo pipefail
-BASE=/ibex/scratch/projects/c2014/eq-biodt-v09
+BASE=${BASE:?set BASE to the work directory}
 export PATH="$HOME/.local/bin:$PATH"
 export TMPDIR="${BASE}/tmp"
 cd "${BASE}/${TREE:-twin}"

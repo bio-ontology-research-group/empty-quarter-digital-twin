@@ -6,7 +6,7 @@
 #SBATCH --partition=debug
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=8G
-#SBATCH --output=/home/hohndor/eq-biodt-v09/logs/wx_%A_%a.out
+#SBATCH --output=logs/wx_%A_%a.out
 set -euo pipefail
 cd "$HOME/eq-biodt-v09/${TREE:-twin-wx}"
 K=${TASKS_PER_ELEMENT:-8}; P=${SLURM_CPUS_PER_TASK:-4}; SCRIPT=${SWEEP_SCRIPT:-reproducibility/v09/weather_sweep.py}

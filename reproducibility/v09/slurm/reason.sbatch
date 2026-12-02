@@ -5,10 +5,10 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00
-#SBATCH --output=/ibex/scratch/projects/c2014/eq-biodt-v09/logs/reason_%j.out
+#SBATCH --output=logs/reason_%j.out
 # Reasoner stage only (km classify + observation table + 334 justifications), scratch on the WekaIO scratch filesystem.
 set -euo pipefail
-BASE=/ibex/scratch/projects/c2014/eq-biodt-v09
+BASE=${BASE:?set BASE to the work directory}
 export PATH="$HOME/.local/bin:$PATH"
 # km explain spawns one child check per candidate subsumption and writes its temporary files to TMPDIR; on shared
 # disks this dominates the wall time, so TMPDIR and the reasoner scratch go to node-local memory (removed on exit).

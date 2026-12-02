@@ -20,7 +20,7 @@ import numpy as np
 from scipy.stats import qmc
 
 from .external_models import MODELS
-from .questions import QUESTIONS, LevelSpec, evaluate
+from .questions import QUESTIONS, LevelSpec, evaluate, excluded_params
 from .uq_inputs import Input, inputs_for
 
 GROUP_STATUSES: tuple[str, ...] = ("verified_in_source", "modeller_assumption", "source_not_checked")
@@ -38,7 +38,7 @@ def inputs_for_spec(spec: LevelSpec, release: str | None = None, design: str = "
     """Sorted `Input` list for a `LevelSpec`: constants of its chain, non-intervened twin parameters (of `release`, None =
     current registry) and, for joint designs, the sampled scenario settings."""
     cids = [c for mid in (*spec.upstream, *spec.downstream) for c in MODELS[mid].constants]
-    items = inputs_for(cids, spec.intervened_params, release=release)
+    items = inputs_for(cids, excluded_params(spec, release), release=release)
     if DESIGNS[design]:
         from .scenario import scenario_inputs
         items = sorted(items + list(scenario_inputs(DESIGNS[design]).values()), key=lambda x: x.name)
@@ -212,7 +212,8 @@ def extended_energy_rows(rows: list[dict], n: int, d: int, groups: tuple[str, ..
 
 
 def evaluate_rows(spec: LevelSpec, inputs: list[Input], rows: np.ndarray, *, closure: str = "reads",
-                  fixed_params: dict | None = None, energy: list[list[dict]] | None = None) -> list[dict]:
+                  fixed_params: dict | None = None, energy: list[list[dict]] | None = None,
+                  release: str | None = None) -> list[dict]:
     """Evaluate `spec` on each row of `rows` (`shape = (m, len(inputs))`). `closure='mag_only'` is the v0.8 gate rule;
     `fixed_params` are held at the given values in every row (unless sampled)."""
     const_idx = [(j, inp.name) for j, inp in enumerate(inputs) if inp.kind == "constant"]
@@ -224,7 +225,7 @@ def evaluate_rows(spec: LevelSpec, inputs: list[Input], rows: np.ndarray, *, clo
         params = {**(fixed_params or {}), **{name: float(row[j]) for j, name in param_idx}}
         scen = {name: float(row[j]) for j, name in scen_idx} or None
         r = evaluate(spec, constants=consts, params=params, scenario=scen, closure=closure,
-                     keep_twin_result=False, energy=energy[k] if energy is not None else None)
+                     keep_twin_result=False, energy=energy[k] if energy is not None else None, release=release)
         if energy is not None:
             r["__energy__"] = [{key: o.get(key) for key in ENERGY_RAW_KEYS} for o in r["__energy__"]]
         results.append(r)
@@ -311,7 +312,9 @@ def analyse(
 ) -> dict:
     """Analyse the `n * (d + 5)` output rows produced on `design(inputs, n, ...)`.
 
-    Returns `{output_name: {median, q05, q25, q75, q95, refusal_fraction, mode, S1, ST, group_S1, group_ST, convergence}}`.
+    Returns `{output_name: {median, q05, q25, q75, q95, refusal_fraction, mode, S1, ST, group_S1, group_ST, convergence,
+    dropped_column_fraction, conditional_on_valid_runs}}`. In variance mode with refusals below 5 %, Saltelli columns with a
+    refused run in any block are dropped: the indices then describe the runs without refusal (conditional_on_valid_runs).
     """
     d = len(inputs)
     names = [inp.name for inp in inputs]
@@ -343,6 +346,8 @@ def analyse(
                 "group_S1": {g: [0.0, 0.0, 0.0] for g in groups},
                 "group_ST": {g: [0.0, 0.0, 0.0] for g in groups},
                 "convergence": {"half_n_shift_frac": 0.0, "flagged": False},
+                "dropped_column_fraction": 0.0,
+                "conditional_on_valid_runs": False,
             }
             continue
 
@@ -376,6 +381,7 @@ def analyse(
             median = q05 = q25 = q75 = q95 = None
             convergence = {"half_n_shift_frac": 0.0, "flagged": False}
 
+        dropped = 0.0
         if refusal_fraction >= 0.05:
             mode = "refusal_indicator"
             ind_mat = np.array(
@@ -396,6 +402,9 @@ def analyse(
             valid_cols = [
                 i for i in range(n) if all(raw_blocks[b][i] is not None for b in range(nb))
             ]
+            # v0.10: a Saltelli column (one row in each block) with a refused run in any block is dropped, so the indices
+            # are conditional on the parameter-dependent event 'no block refused'; the share of dropped columns is kept
+            dropped = float((n - len(valid_cols)) / n) if n else 0.0
             if len(valid_cols) >= 2:
                 val_mat = np.array(
                     [[float(raw_blocks[b][i]) for i in valid_cols] for b in range(nb)],
@@ -436,6 +445,8 @@ def analyse(
             "group_S1": gs1,
             "group_ST": gst,
             "convergence": convergence,
+            "dropped_column_fraction": dropped,
+            "conditional_on_valid_runs": bool(mode == "variance" and dropped > 0.0),
         }
     return result
 
@@ -509,7 +520,7 @@ def run_level(
     """Design, evaluate, and analyse a single `LevelSpec` at sample size `n` (release='0.8', closure='mag_only' is v0.8)."""
     inps = inputs_for_spec(spec, release=release, design=input_design)
     rows = design(inps, n, seed)
-    raw = evaluate_rows(spec, inps, rows, closure=closure)
+    raw = evaluate_rows(spec, inps, rows, closure=closure, release=release)
     hl = headline or [k for k in raw[0] if not k.startswith("__")]
     return {
         "n": n,

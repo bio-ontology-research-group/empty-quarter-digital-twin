@@ -5,12 +5,12 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=48G
 #SBATCH --time=06:00:00
-#SBATCH --output=/ibex/scratch/projects/c2014/eq-biodt-v09/logs/regen_%j.out
+#SBATCH --output=logs/regen_%j.out
 # Full v0.9 regeneration: v0.6 chain (runs v0.5 and v0.3: evidence, reasoner with justification cache, analyses,
 # figures, tables), v0.7, v0.9 (gather RAW, questions, macros, tables, figures), web bundle, manuscript verifier,
 # number-change report and results memo. Export RAW=<sweep raw dir>.
 set -euo pipefail
-BASE=/ibex/scratch/projects/c2014/eq-biodt-v09
+BASE=${BASE:?set BASE to the work directory}
 export PATH="$HOME/.local/bin:$PATH"
 export TMPDIR="${SLURM_TMPDIR:-/dev/shm}/eqbdt_regen_${SLURM_JOB_ID}"; mkdir -p "$TMPDIR"   # node-local (km temp files)
 export EQ_BIODT_REASONER_WORKDIR="$TMPDIR" EQ_BIODT_KM_CACHE="${BASE}/km-cache" EQ_BIODT_KM_WORKERS="${SLURM_CPUS_PER_TASK}"

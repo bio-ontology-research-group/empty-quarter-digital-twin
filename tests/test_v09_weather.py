@@ -242,7 +242,8 @@ def test_evaluate_draw_is_a_paired_comparison_in_one_real_window():
     o = UW.evaluate_draw(spec, d, win, keep_twin_result=True)
     res = o.pop("__result__")
     assert o["refused"] is None
-    assert res["baseline"]["forcing"] == win["forcing"]
+    k = d["params"]["evaporation_demand_factor"]                      # v0.10: the sampled factor scales ET0 in both arms
+    assert res["baseline"]["forcing"] == [{**f, "evaporation_mm": f["evaporation_mm"] * k} for f in win["forcing"]]
     assert o["baseline"]["h2_umol_m2"] == pytest.approx(o["h2_uptake_umol_m2"] - o["h2_uptake_contrast_umol_m2"])
     assert o["intervened"]["h2_umol_m2"] == pytest.approx(o["h2_uptake_umol_m2"])
     assert o["energy"]["nstar_change_pct"] == pytest.approx(

@@ -8,9 +8,13 @@ Designs
 
 A draw is one point of two scrambled Sobol' sequences (no Saltelli blocks):
   common stream (one per design, the same for every level): the window index, the air-dry water potential and the
-      pressure (sampled as in the scenario design), the two energy inputs and every process parameter. All levels of a
-      design therefore see the same windows and parameters in the same order (common random numbers); a parameter that a
-      level sets itself (porosity under compaction or biochar) is drawn but not used by that level.
+      pressure (sampled as in the scenario design), the two energy inputs and every process parameter (v0.10: also the
+      layer depth and the evaporation demand factor). All levels of a design therefore see the same windows and
+      parameters in the same order (common random numbers). A parameter that a level sets to an absolute value (porosity
+      0.30) is drawn but not used by that level; since v0.10 the porosity drawn is the baseline of the relative
+      treatments (vehicle passes, biochar), which compute the treated porosity from it (release '0.9' ignores it).
+  `release` ('0.9') rebuilds the v0.9 input space (no v0.10 inputs), so the v0.9 draws are reproduced; `rep` > 0 gives
+  an independent replicate of the design (other scramble seeds of both streams) for the sign-stability check.
   constant stream (one per level): the literature constants of the level's chain.
 Draw i is the i-th point of both sequences, so raising N keeps the first N draws.
 """
@@ -47,11 +51,11 @@ ANNUAL_LEVELS = {
 }
 
 
-def common_inputs() -> list[Input]:
+def common_inputs(release: str | None = None) -> list[Input]:
     """Inputs of the common stream, in a fixed order that does not depend on the level."""
     scen = [v for _, v in sorted(scenario_inputs(WX_SCENARIO).items())]
     return ([Input("window_u", "window", "uniform", 0.0, 0.5, 1.0, "weather_library")] + scen + energy_inputs()
-            + inputs_for(()))
+            + inputs_for((), release=release))
 
 
 def constant_inputs(spec: LevelSpec) -> list[Input]:
@@ -86,15 +90,22 @@ def sobol_rows(d: int, seed: int, start: int, stop: int) -> np.ndarray:
         return s.random(stop - start)
 
 
-def common_seed(design: str) -> int:
-    return task_seed(f"v09|{design}|common")
+def common_seed(design: str, rep: int = 0) -> int:
+    """Scramble seed of the common stream; rep 0 is the primary design, rep k > 0 an independent replicate."""
+    return task_seed(f"v09|{design}|common" if not rep else f"v010|{design}|common|rep{int(rep)}")
 
 
-def draws(design: str, start: int, stop: int, const_inputs: list[Input], const_seed: int) -> list[dict]:
+def replicate_seed(seed: int, rep: int = 0) -> int:
+    """Scramble seed of a constant stream in replicate `rep` (rep 0 returns `seed`)."""
+    return seed if not rep else task_seed(f"v010|rep{int(rep)}|{int(seed)}")
+
+
+def draws(design: str, start: int, stop: int, const_inputs: list[Input], const_seed: int, *,
+          release: str | None = None, rep: int = 0) -> list[dict]:
     """Draws start..stop-1 of `design`: {'window_index', 'scenario', 'energy', 'params', 'constants'} per draw."""
-    com = common_inputs()
-    u = sobol_rows(len(com), common_seed(design), start, stop)
-    v = sobol_rows(len(const_inputs), const_seed, start, stop)
+    com = common_inputs(release)
+    u = sobol_rows(len(com), common_seed(design, rep), start, stop)
+    v = sobol_rows(len(const_inputs), replicate_seed(const_seed, rep), start, stop)
     x = {inp.name: _icdf(u[:, j], inp) for j, inp in enumerate(com)}
     c = {inp.name: _icdf(v[:, j], inp) for j, inp in enumerate(const_inputs)}
     n_win = _wx.count(WINDOW_KIND[design])
@@ -128,13 +139,14 @@ def arm_summary(sim: dict | None, ea_kj_mol: float) -> dict:
 
 
 def evaluate_draw(spec: LevelSpec, draw: dict, win: dict, *, constants: dict | None = None,
-                  keep_twin_result: bool = False) -> dict:
+                  keep_twin_result: bool = False, release: str | None = None) -> dict:
     """One paired evaluation of `spec` in the real window `win` at the inputs of `draw`.
 
     Returns the flat outputs of questions.evaluate plus 'refused' (reason or None), 'energy' (energy.energy_outputs of
     the intervened arm and its change against the baseline arm) and 'baseline' / 'intervened' (arm_summary)."""
     r = evaluate(spec, constants={**draw["constants"], **(constants or {})}, params=draw["params"],
-                 scenario=draw["scenario"], closure="reads", keep_twin_result=True, energy=[draw["energy"]], window=win)
+                 scenario=draw["scenario"], closure="reads", keep_twin_result=True, energy=[draw["energy"]], window=win,
+                 release=release)
     out = {k: v for k, v in r.items() if not k.startswith("__")}
     out["refused"] = r.get("__refused__")
     out["deduced"] = list(r.get("__deduced__", ()))
@@ -149,14 +161,15 @@ def evaluate_draw(spec: LevelSpec, draw: dict, win: dict, *, constants: dict | N
     return out
 
 
-def run_rows(design: str, spec: LevelSpec, level_seed: int, start: int, stop: int) -> list[dict]:
+def run_rows(design: str, spec: LevelSpec, level_seed: int, start: int, stop: int, *, release: str | None = None,
+             rep: int = 0) -> list[dict]:
     """Draws start..stop-1 of a window design ('weather' or 'weather_dry') for one level."""
     cin = constant_inputs(spec)
     kind = WINDOW_KIND[design]
     out = []
-    for d in draws(design, start, stop, cin, level_seed):
+    for d in draws(design, start, stop, cin, level_seed, release=release, rep=rep):
         win = _wx.window(kind, d["window_index"])
-        o = evaluate_draw(spec, d, win)
+        o = evaluate_draw(spec, d, win, release=release)
         o["draw"], o["window_index"] = d["draw"], d["window_index"]
         out.append(o)
     return out
@@ -188,7 +201,7 @@ def event_share(sim: dict, forcing: list[dict], gas: str = "h2", days: int = _wx
     return inside / total
 
 
-def annual_draw(draw: dict, win: dict, levels: dict | None = None) -> dict:
+def annual_draw(draw: dict, win: dict, levels: dict | None = None, release: str | None = None) -> dict:
     """Annual budget of one draw in one site-year: baseline outputs and the change under each annual level."""
     reg = load_constants()
     out: dict = {"draw": draw["draw"], "window_index": draw["window_index"], "levels": {}}
@@ -200,7 +213,7 @@ def annual_draw(draw: dict, win: dict, levels: dict | None = None) -> dict:
         consts = {k: float(reg[k][end]) for k, end in (over or {}).items()}
         need = {c for mid in (*spec.upstream, *spec.downstream) for c in MODELS[mid].constants}
         dr = {**draw, "constants": {k: v for k, v in draw["constants"].items() if k in need}}
-        o = evaluate_draw(spec, dr, win, constants=consts, keep_twin_result=True)
+        o = evaluate_draw(spec, dr, win, constants=consts, keep_twin_result=True, release=release)
         res = o.pop("__result__", None)
         b, a = o["baseline"], o["intervened"]
         if not base_done and (o["refused"] is None or name == list(levels or ANNUAL_LEVELS)[-1]):
@@ -225,7 +238,8 @@ def annual_draw(draw: dict, win: dict, levels: dict | None = None) -> dict:
     return out
 
 
-def run_annual_rows(start: int, stop: int) -> list[dict]:
+def run_annual_rows(start: int, stop: int, release: str | None = None) -> list[dict]:
     cin = annual_constant_inputs()
     seed = task_seed("v09|annual|constants")
-    return [annual_draw(d, _wx.window("year", d["window_index"])) for d in draws("annual", start, stop, cin, seed)]
+    return [annual_draw(d, _wx.window("year", d["window_index"]), release=release)
+            for d in draws("annual", start, stop, cin, seed, release=release)]

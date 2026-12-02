@@ -1624,7 +1624,7 @@ def v9_macro_expectations(E):
     E["SonoranVNineLopoRmseCalibrated"] = lambda d: d.v9_son["lopo"]["models"]["calibrated_retention"]["rmse"]
     E["SonoranVNineLopoRmseSameCampaignMean"] = lambda d: d.v9_son["lopo"]["models"]["same_campaign_training_mean"]["rmse"]
     v9_companion_macro_expectations(E)
-    return v9_weather_macro_expectations(E)
+    return v10_macro_expectations(v9_weather_macro_expectations(E))
 
 
 def v9_companion_macro_expectations(E):
@@ -1814,6 +1814,86 @@ def v9_weather_macro_expectations(E):
     E["AnnualSiteNstarBasalMax"] = lambda d: sig(max(site("nstar_basal_cells_g")), 2)
     E["AnnualSiteHtwoMin"] = lambda d: sig(min(site("h2_mmol_m2_yr")), 2)
     E["AnnualSiteHtwoMax"] = lambda d: sig(max(site("h2_mmol_m2_yr")), 2)
+    return E
+
+
+def v10_macro_expectations(E):
+    """Sources of the v0.10 macros: v09_inputs_numbers.tex (registry ranges, overflow shares from the gathered rain-pattern
+    summaries, compaction and biochar at three baseline porosities recomputed with the model), v09_refusal_conditional_numbers.tex
+    (recounted from the gathered Saltelli summaries) and v09_sign_stability_numbers.tex (reviews/v09/uq/sign_stability.json,
+    whose primary shares are checked against the gathered weather design)."""
+    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(ROOT / "src"))
+    cache = {}
+
+    def J(rel):
+        if rel not in cache:
+            cache[rel] = json.loads((ROOT / rel).read_text())
+        return cache[rel]
+
+    reg = lambda pid: next(e for e in J("data/external/twin_parameter_ranges.json")["parameters"] if e["id"] == pid)
+    E["LayerDepthLowCm"] = lambda d: 100 * reg("depth_m")["low"]
+    E["LayerDepthRefCm"] = lambda d: 100 * reg("depth_m")["value"]
+    E["LayerDepthHighCm"] = lambda d: 100 * reg("depth_m")["high"]
+    E["EvapFactorLow"] = lambda d: reg("evaporation_demand_factor")["low"]
+    E["EvapFactorMode"] = lambda d: reg("evaporation_demand_factor")["value"]
+    E["EvapFactorHigh"] = lambda d: reg("evaporation_demand_factor")["high"]
+
+    def por(slug, sid, x, phi):
+        if (slug, phi) not in cache:
+            from eq_biodt.v03.questions import evaluate
+            from eq_biodt.v03.uq import level_of
+            r = evaluate(level_of(slug, series=sid, x=x), params={"porosity": phi})
+            cache[(slug, phi)] = 100 * r["h2_uptake_contrast_umol_m2"] / (r["h2_uptake_umol_m2"] - r["h2_uptake_contrast_umol_m2"])
+        return cache[(slug, phi)]
+    for slug, sid, x, tag in (("compaction", "offroad-passes", 50.0, "Compaction"), ("biochar", "biochar-dose", 5.0, "Biochar")):
+        for k, phi in (("Low", 0.35), ("Ref", 0.40), ("High", 0.50)):
+            E[f"PorosityBase{tag}{k}Pct"] = lambda d, a=(slug, sid, x, phi): por(*a)
+
+    def rain(design, li, key):
+        doc = J(f"reviews/v09/uq/{design}/rain-pattern.json")
+        lvl = next(l for l in doc["series"][0]["levels"] if int(l["level"]) == li)
+        return 100 * lvl["joint"][key]["frac_pos"]
+    for dtag, design in (("Wx", "weather"), ("Joint", "joint"), ("RefScen", "process")):
+        for name, li, key in (("Single", 2, "baseline_overflow_mm"), ("Four", 2, "overflow_mm"), ("Drizzle", 3, "overflow_mm")):
+            E[f"{dtag}RainOverflow{name}Pct"] = lambda d, a=(design, li, key): rain(*a)
+
+    def refusal():
+        if "refusal" not in cache:
+            n, levels, dmax, rmax = 0, 0, 0.0, 0.0
+            for design in ("process", "joint12", "joint", "joint_nasa"):
+                for f in sorted((ROOT / "reviews/v09/uq" / design).glob("*.json")):
+                    for s_ in json.loads(f.read_text())["series"]:
+                        for l in s_["levels"]:
+                            hit = [o for o in l["outputs"].values() if o.get("conditional_on_valid_runs")]
+                            n += len(hit)
+                            levels += bool(hit)
+                            for o in hit:
+                                dmax = max(dmax, o["dropped_column_fraction"])
+                                rmax = max(rmax, o["refusal_fraction"])
+            cache["refusal"] = (n, levels, 100 * dmax, 100 * rmax)
+        return cache["refusal"]
+    E["RefusalCondOutputs"] = lambda d: refusal()[0]
+    E["RefusalCondLevels"] = lambda d: refusal()[1]
+    E["RefusalCondDroppedMaxPct"] = lambda d: refusal()[2]
+    E["RefusalCondRefusedMaxPct"] = lambda d: refusal()[3]
+
+    ss = lambda: J("reviews/v09/uq/sign_stability.json")
+
+    def primary_share(x):
+        doc = J(f"reviews/v09/uq/weather/{x['slug']}.json")
+        lvl = next(l for s_ in doc["series"] if s_["id"] == x["series"] for l in s_["levels"] if int(l["level"]) == x["level"])
+        j = lvl["joint"]["h2_uptake_change_pct"]
+        return max(j["frac_neg"], j["frac_pos"])
+    E["SignStabLevels"] = lambda d: len(ss()["levels"])
+    E["SignStabReplicates"] = lambda d: ss()["replicates"]
+    E["SignStabCrossing"] = lambda d: sum(min([primary_share(x)] + [r["share"] for r in x["replicates"]]) < 0.95
+                                          <= max([primary_share(x)] + [r["share"] for r in x["replicates"]])
+                                          for x in ss()["levels"])
+    f = ROOT / "reviews/v09/uq/sign_stability.json"
+    for x in (json.loads(f.read_text())["levels"] if f.exists() else []):
+        E[f"{x['prefix']}SignShareMin"] = lambda d, x=x: 100 * min([primary_share(x)] + [r["share"] for r in x["replicates"]])
+        E[f"{x['prefix']}SignShareMax"] = lambda d, x=x: 100 * max([primary_share(x)] + [r["share"] for r in x["replicates"]])
     return E
 
 

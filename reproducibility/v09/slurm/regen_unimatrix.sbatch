@@ -3,7 +3,7 @@
 #SBATCH --partition=debug
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=48G
-#SBATCH --output=/home/hohndor/eq-biodt-v09/logs/regen_%j.out
+#SBATCH --output=logs/regen_%j.out
 # v0.9 regeneration on unimatrix from the raw sweep files: gather the Saltelli designs (RAW) and the real-weather designs
 # (RAW_WEATHER), per-run tables (RUNS), questions, macros, tables, figures, checks (convergence, cross-machine with
 # OTHER / OTHER_WEATHER recomputed on a second machine), manuscript verifier, number-change report and memos.

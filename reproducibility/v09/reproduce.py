@@ -83,6 +83,9 @@ def main(argv=None) -> int:
     step("weather_exhibits", weather_exhibits.main)
     step("numbers_energy", lambda: write_numbers_tex(ROOT / "reviews/v09/questions"))
     step("weather_memo", weather_exhibits.write_memo)
+    from reproducibility.v09 import input_numbers, refusal_sobol   # v0.10: new inputs, overflow, conditional Sobol indices
+    step("input_numbers", lambda: input_numbers.main([]))
+    step("refusal_conditional", lambda: refusal_sobol.main([]))
 
     inputs = sorted([ROOT / "data/external/twin_parameter_ranges.json", ROOT / "data/external/twin_scenario_ranges.json",
                      ROOT / "data/external/scenario_ranges.json", ROOT / "data/external/composition_constants.json",
@@ -94,7 +97,7 @@ def main(argv=None) -> int:
                      *(ROOT / "src/eq_biodt/v03").glob("*.py"), *(ROOT / "reproducibility/v09").glob("*.py")])
     outputs = sorted([*(ROOT / "reviews/v09").rglob("*.json"), *(ROOT / "paper/tables").glob("v09_*.tex"),
                       *(ROOT / "paper/figures").glob("v09_*.pdf")])
-    manifest = {"release": "0.9.0", "timings_s": timings, "wall_s": round(time.time() - t0, 1),
+    manifest = {"release": "0.10.0", "timings_s": timings, "wall_s": round(time.time() - t0, 1),
                 "inputs": {str(p.relative_to(ROOT)): digest(p) for p in inputs if p.exists()},
                 "outputs": {str(p.relative_to(ROOT)): digest(p) for p in outputs
                             if p.name != "reproducibility.json"}}

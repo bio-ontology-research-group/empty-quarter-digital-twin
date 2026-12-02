@@ -1,6 +1,6 @@
 {
  "schema": "eq-biodt twin parameter ranges v1",
- "note": "Parameter-uncertainty ranges for the EQ-BioDT process model (src/eq_biodt/v03/process.py). Bounds reuse the v0.6 sensitivity grid (src/eq_biodt/v03/planning.py:parameter_ensemble) and the v0.5 cross-desert transfer grid (reproducibility/v05/external_transfer.py:CANDIDATES) where defined; remaining parameters carry explicit modeller-assumption bounds. v0.9 adds dry_activity_floor (entry field since='0.9'); release-0.8 input spaces exclude entries added later, and reference_value is the value that reproduces v0.8 (the process default).",
+ "note": "Parameter-uncertainty ranges for the EQ-BioDT process model (src/eq_biodt/v03/process.py). Bounds reuse the v0.6 sensitivity grid (src/eq_biodt/v03/planning.py:parameter_ensemble) and the v0.5 cross-desert transfer grid (reproducibility/v05/external_transfer.py:CANDIDATES) where defined; remaining parameters carry explicit modeller-assumption bounds. v0.9 adds dry_activity_floor (entry field since='0.9'); release-0.8 input spaces exclude entries added later, and reference_value is the value that reproduces v0.8 (the process default). v0.10 adds depth_m (layer depth) and evaporation_demand_factor (a factor on the prescribed evaporative demand of the forcing, not a process parameter) with since='0.10'; release-0.9 input spaces exclude them.",
  "parameters": [
   {
    "id": "k_h2_s",
@@ -378,6 +378,47 @@
     "page_or_table": "supplement sheet 6 (oxidation-temperature rates, 9 soils); fit in reviews/v09/thermal_fit.json (reproducibility/v09/thermal_fit.py)"
    },
    "note": "Interquartile range over the 9 soils of per-soil Sharpe-Schoolfield fits (4-80 C); median 888.6 kJ/mol, rounded to 890 for the central value. Inactive when T_h is unset."
+  },
+  {
+   "id": "depth_m",
+   "dist": "loguniform",
+   "low": 0.02,
+   "value": 0.1,
+   "high": 0.2,
+   "unit": "m",
+   "meaning": "Depth of the single well-mixed soil layer that a rain event wets and from which H2 and CO are taken up",
+   "status": "modeller_assumption",
+   "since": "0.10",
+   "reference_value": 0.1,
+   "source": {
+    "authors": "EQ-BioDT v0.10 modeller assumption (reviews of 2 December 2026)",
+    "year": 2026,
+    "title": "Mixing depth of the one-layer bucket: a 3 mm shower wets one to two centimetres of sand, a large storm tens of centimetres",
+    "doi_or_url": "",
+    "page_or_table": "src/eq_biodt/v03/process.py:Parameters.depth_m"
+   },
+   "note": "Log-uniform over [0.02, 0.20] m around the 0.10 m layer of v0.8 and v0.9. The fixed 10 cm layer decided the sign of the rain-splitting answer (a 3 mm shower wets one to two centimetres of sand), so the depth is sampled. In a thin layer water above the pore capacity 1000 L porosity leaves the layer at once (outflow, as drainage; outputs baseline_overflow_mm and overflow_mm). Initial water of the reference scenario is held as volumetric content (1.8 mm in 10 cm); the air-dry equilibrium water scales with depth. The library of real rain-event windows is unchanged: its event threshold (2.34 mm) is defined with the 10 cm reference layer."
+  },
+  {
+   "id": "evaporation_demand_factor",
+   "dist": "triangular",
+   "low": 0.6,
+   "value": 1.0,
+   "high": 1.3,
+   "unit": "-",
+   "meaning": "Factor on the prescribed evaporative demand of every day (reanalysis ET0 in the real-weather designs, the scenario value otherwise), applied to the baseline forcing before any intervention",
+   "status": "modeller_assumption",
+   "since": "0.10",
+   "reference_value": 1.0,
+   "applies_to": "forcing",
+   "source": {
+    "authors": "Allen RG, Pereira LS, Raes D, Smith M; Pelosi A, Terribile F, D'Urso G, Chirico GB",
+    "year": 1998,
+    "title": "Crop evapotranspiration: guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper 56); Comparison of ERA5-Land and UERRA MESCAN-SURFEX reanalysis data with spatially interpolated weather observations for the regional assessment of reference evapotranspiration (Water 12:1669, 2020, doi:10.3390/w12061669)",
+    "doi_or_url": "https://www.fao.org/4/x0490e/x0490e00.htm",
+    "page_or_table": "FAO-56 chapter 7, equations 71-72 (Ke <= Kc_max - Kcb, Kc_max 1.05 to 1.30 x ET0 after wetting); Pelosi et al. 2020 abstract (ERA5-Land ET0: normalised bias below 5 %, normalised RMSE about 17 %)"
+   },
+   "note": "Triangular 0.6 / 1.0 / 1.3. The upper end is the FAO-56 ceiling of evaporation from a freshly wetted bare soil (Kc_max up to about 1.3 x ET0); the lower end allows for a soil-evaporation coefficient below 1 during stage-1 drying of a sand surface and for the error of reanalysis ET0 (about 17 % RMSE against stations, Pelosi et al. 2020). The same factor applies to both arms of a paired comparison and to the spin-up; interventions (mulch, panels, warming) then scale the multiplied demand. 1.0 gives the v0.9 forcing exactly."
   }
  ]
 }

@@ -5,10 +5,10 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=8G
 #SBATCH --time=01:00:00
-#SBATCH --output=/ibex/scratch/projects/c2014/eq-biodt-v09/logs/setup_%j.out
+#SBATCH --output=logs/setup_%j.out
 # Environment setup for the v0.9 regeneration on IBEX (uv environment + pinned km reasoner).
 set -euo pipefail
-BASE=/ibex/scratch/projects/c2014/eq-biodt-v09
+BASE=${BASE:?set BASE to the work directory}
 export PATH="$HOME/.local/bin:$PATH"
 export TMPDIR="${BASE}/tmp"; mkdir -p "$TMPDIR"
 export UV_CACHE_DIR="${BASE}/uv-cache"

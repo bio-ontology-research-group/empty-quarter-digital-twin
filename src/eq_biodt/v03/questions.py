@@ -14,7 +14,7 @@ from typing import Literal
 from .community import DATA, carrier_shares
 from .composition import load_constants, run_chain, twin_request
 from .external_models import MODELS
-from .process import Parameters, State
+from .process import Parameters, State, overflow_mm
 from . import community as _comm
 from . import scenario as _scen
 
@@ -47,6 +47,29 @@ class LevelSpec:
     downstream: list[str]
     intervened_params: frozenset[str] = field(default_factory=frozenset)
     sample: str | None = None
+    # v0.10: intervened parameters whose treated value an upstream model computes FROM the baseline value (porosity after
+    # vehicle passes or biochar). Their baseline is sampled and flows through both arms; releases up to 0.9 held it at
+    # the reference value (see relative_params_sampled). Absolute clamps (porosity 0.30) are not listed here.
+    relative_params: frozenset[str] = field(default_factory=frozenset)
+
+
+RELATIVE_PARAMS_SINCE = "0.10"
+
+
+def _release_key(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in str(v).split("."))
+
+
+def relative_params_sampled(release: str | None) -> bool:
+    """True when the baseline of a relative treatment is sampled (release None = current, or 0.10 and later)."""
+    return release is None or _release_key(release) >= _release_key(RELATIVE_PARAMS_SINCE)
+
+
+def excluded_params(spec: "LevelSpec", release: str | None = None) -> frozenset[str]:
+    """Parameters a level sets itself and that are therefore neither sampled nor taken from `params`."""
+    if relative_params_sampled(release):
+        return frozenset(spec.intervened_params - spec.relative_params)
+    return frozenset(spec.intervened_params)
 
 
 @dataclass(frozen=True)
@@ -488,6 +511,7 @@ def _build_questions(four_days: tuple[int, ...] = FOUR_SHOWER_DAYS) -> dict[str,
                             twin={},
                             downstream=[],
                             intervened_params=frozenset({"porosity"}),
+                            relative_params=frozenset({"porosity"}),
                         )
                         for n in (0, 1, 10, 50)
                     ],
@@ -535,6 +559,7 @@ def _build_questions(four_days: tuple[int, ...] = FOUR_SHOWER_DAYS) -> dict[str,
                             twin={},
                             downstream=[],
                             intervened_params=frozenset({"porosity"}),
+                            relative_params=frozenset({"porosity"}),
                         )
                         for d in (0, 1, 2, 5)
                     ],
@@ -778,8 +803,15 @@ def evaluate(
     keep_twin_result: bool = False,
     energy: list[dict] | None = None,
     window: dict | None = None,
+    release: str | None = None,
 ) -> dict:
     """Evaluate one LevelSpec at the given constants, twin parameters and scenario settings (with envelope=False).
+
+    `params` may also hold the v0.10 input evaporation_demand_factor (applied to the baseline forcing before any
+    intervention). `release` ('0.8', '0.9'; None = current) selects the treatment of relative interventions: up to 0.9 the
+    baseline porosity of vehicle passes and biochar was held at the reference value (a supplied value was ignored).
+    Outputs baseline_overflow_mm / overflow_mm (v0.10): water above the pore capacity of the layer on rain days, lost to
+    deeper soil, in the baseline and the intervened arm.
 
     `scenario` maps scenario inputs (scenario.REFERENCE keys) to values; None is the v0.8 reference scenario.
     `closure` is the gate rule: 'reads' (v0.9: closure needs a zero read-level marker) or 'mag_only' (v0.8).
@@ -790,10 +822,12 @@ def evaluate(
     `"__capacity__": {class: state}` with `<gas>_uptake_{low,high}_umol_m2` interval ends.
     """
     base_kw: dict[str, float] = {"k_h2_s": 0.001, "k_co_s": 0.001}
+    skip = excluded_params(spec, release)
     if params:
         for k, v in params.items():
-            if k not in spec.intervened_params:
+            if k not in skip:
                 base_kw[k] = float(v)
+    evap_factor = float(base_kw.pop(_scen.EVAPORATION_FACTOR, 1.0))
 
     downstream_ports = [o.name for d in spec.downstream for o in MODELS[d].outputs]
     extra_ports = (
@@ -811,6 +845,8 @@ def evaluate(
         "final_salt_mol_m2",
         "mean_nacl_mol_l",
         "porosity",
+        "baseline_overflow_mm",
+        "overflow_mm",
         *downstream_ports,
         *extra_ports,
     ]
@@ -824,9 +860,9 @@ def evaluate(
         p_obj = Parameters(**base_kw)
         if window is not None:
             from . import weather as _wx
-            built = _wx.build(window, scenario, p_obj)
+            built = _wx.build(window, scenario, p_obj, evaporation_factor=evap_factor)
         else:
-            built = _scen.build(scenario, p_obj)
+            built = _scen.build(scenario, p_obj, evaporation_factor=evap_factor)
     except ValueError as exc:
         out = {k: None for k in all_output_keys}
         out["__refused__"] = str(exc)
@@ -839,7 +875,7 @@ def evaluate(
     if "params" in spec.twin:
         iv.setdefault("parameters", {}).update(spec.twin["params"])
     if scenario is None and window is None:
-        forcing = deepcopy(spec.twin.get("forcing", DEFAULT_FORCING))
+        forcing = _scen.scale_evaporation(deepcopy(spec.twin.get("forcing", DEFAULT_FORCING)), evap_factor)
     else:
         forcing = _scenario_forcing(spec.twin["forcing"], built) if "forcing" in spec.twin else built["forcing"]
         iv = _rescale_intervention(iv, built)
@@ -863,7 +899,7 @@ def evaluate(
         scenario="central",
         constants=constants,
         envelope=False,
-        keep_twin_result=keep_twin_result or bool(energy),
+        keep_twin_result=True,                    # the arms are read for the overflow outputs; dropped below unless asked
         registry=_REG,
     )
 
@@ -906,6 +942,10 @@ def evaluate(
             capacity_states = dict(cap["states"])
         iv_por = r["twin"]["intervention"].get("parameters", {}).get("porosity")
         out["porosity"] = float(iv_por) if iv_por is not None else float(p_obj.porosity)
+        res_full = r["twin"].get("result")
+        if res_full is not None:
+            out["baseline_overflow_mm"] = overflow_mm(res_full["baseline"])
+            out["overflow_mm"] = overflow_mm(res_full["intervened"])
 
         for td in r["twin"].get("twin_deduced", []):
             gas = td["gas"]

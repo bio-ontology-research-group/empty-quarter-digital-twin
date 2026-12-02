@@ -1,3 +1,32 @@
+# v0.10.0 — layer depth and evaporation demand sampled; baseline porosity of relative treatments; conditional Sobol indices; sign stability — 2 December 2026
+
+- Layer depth (`depth_m`) is a sampled input of every design (real-weather `weather`, `weather_daily`, `weather_dry`,
+  `annual`; Saltelli `process`, `joint12`, `joint`, `joint_nasa`): log-uniform 0.02-0.20 m around the 0.10 m layer of
+  v0.8/v0.9, status modeller assumption. A 3 mm shower wets one to two centimetres of sand; the fixed 10 cm layer decided
+  the sign of the rain-splitting answer. Water above the pore capacity of a thin layer leaves it on arrival (outflow, as
+  drainage); new outputs `baseline_overflow_mm` and `overflow_mm` give it per arm, so the share of runs in which rain
+  exceeded the capacity is reported. The initial water of the reference scenario is held as volumetric content
+  (1.8 mm in 10 cm). The library of real rain-event windows is unchanged (its event threshold is defined with the 10 cm
+  reference layer).
+- Evaporation demand factor (`evaporation_demand_factor`): triangular 0.6 / 1.0 / 1.3 on the evaporative demand of every
+  day (ET0 of the reanalysis in the real-weather designs and their spin-up, the scenario value otherwise), applied to the
+  baseline forcing before any intervention, so both arms of a paired comparison carry it (FAO-56 chapter 7 ceiling of
+  wet bare-soil evaporation; reanalysis ET0 error, Pelosi et al. 2020). Not a process parameter (registry field
+  `applies_to: forcing`).
+- Baseline porosity of the relative treatments: vehicle passes (`offroad_compaction`) and biochar (`biochar_porosity`)
+  compute the treated porosity from the baseline porosity, which v0.8/v0.9 held at 0.40 (the sampled value was
+  discarded). The sampled baseline now flows through both arms (`LevelSpec.relative_params`); the absolute clamp to
+  porosity 0.30 stays an absolute clamp. At reference parameters 50 passes change 14-day uptake by -12.3 %, -1.5 % and
+  +10.6 % at baseline porosity 0.35, 0.40 and 0.50 (reviewer check confirmed; regression test).
+- Saltelli analysis records per output the share of dropped columns (`dropped_column_fraction`) and the flag
+  `conditional_on_valid_runs`; `reproducibility/v09/refusal_sobol.py` lists the affected outputs (JSON and supplement table).
+- Sign stability: answers of the primary real-weather design whose majority-sign share lies in [90 %, 99 %) are rerun in
+  five further independent replicates (`rep` in `uq_weather`, `reproducibility/v09/sign_stability.py`).
+- Backward compatibility: `release="0.8"` and `release="0.9"` rebuild the earlier input spaces and the earlier treatment
+  of relative interventions; depth 0.10 m and factor 1 reproduce the v0.9 values exactly (tests/test_v010_inputs.py).
+- Shaheen III job scripts without private paths (`reproducibility/v09/slurm/shaheen_*.sbatch`, node pool
+  `reproducibility/v09/run_tasks.py`); hard-coded home paths removed from the earlier job scripts.
+
 # v0.9.0 — scenario settings as sampled inputs; read-licensed capacity gates; dry-soil activity — 11 November 2026
 
 - Scenario layer. The 14-day question baseline takes its settings from site measurements and reanalysis at the sampled

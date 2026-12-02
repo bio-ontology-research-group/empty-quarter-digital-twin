@@ -62,7 +62,11 @@ def load_parameter_ranges(path: Path | None = None) -> dict[str, dict]:
             if e["dist"] == "loguniform" and (e["low"] == 0 or e["high"] == 0 or (e["low"] < 0) != (e["high"] < 0)):
                 raise CompositionError(f"parameter {pid!r}: loguniform bounds must have the same non-zero sign")
             reference = e.get("reference_value", e["value"])
-            if getattr(ref, pid) != reference:
+            if e.get("applies_to") == "forcing":
+                # v0.10: a factor on the forcing, not a process parameter (questions.evaluate takes it from `params`)
+                if reference != 1.0:
+                    raise CompositionError(f"parameter {pid!r}: a forcing factor needs reference value 1")
+            elif getattr(ref, pid) != reference:
                 raise CompositionError(f"parameter {pid!r}: reference value {reference} != process default {getattr(ref, pid)}")
             out[pid] = e
         _PARAM_CACHE[key] = out

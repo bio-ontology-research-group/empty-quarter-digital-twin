@@ -73,8 +73,11 @@ def levels_of(design: str) -> list[tuple[str, str, int]]:
     return [(slug, s.id, li) for slug in slugs for s in QUESTIONS[slug].series for li in range(len(s.levels))]
 
 
-def enumerate_tasks(n: dict, start: dict | None = None, chunk: dict | None = None) -> list[dict]:
-    """n, start, chunk: per design. A task is the draws [a, b) of one level; chunk index = a // chunk rows."""
+def enumerate_tasks(n: dict, start: dict | None = None, chunk: dict | None = None, rep: int = 0,
+                    levels: set | None = None) -> list[dict]:
+    """n, start, chunk: per design. A task is the draws [a, b) of one level; chunk index = a // chunk rows.
+    rep > 0: replicate rep of the design with independent scramble seeds (sign-stability check, v0.10); levels: only
+    these (slug, series, level) triples."""
     tasks = []
     for design, nd in n.items():
         if not nd:
@@ -84,9 +87,14 @@ def enumerate_tasks(n: dict, start: dict | None = None, chunk: dict | None = Non
         if s0 % ch:
             raise ValueError("start must be a multiple of the chunk length")
         for slug, sid, li in levels_of(design):
+            if levels is not None and (slug, sid, li) not in levels:
+                continue
             for a in range(s0, int(nd), ch):
-                tasks.append({"key": f"{design}|{slug}|{sid}|{li}|{a // ch}", "design": design, "slug": slug, "series": sid,
-                              "level": li, "rows": [a, min(a + ch, int(nd))]})
+                t = {"key": f"{design}|{slug}|{sid}|{li}|{a // ch}", "design": design, "slug": slug, "series": sid,
+                     "level": li, "rows": [a, min(a + ch, int(nd))]}
+                if rep:
+                    t["rep"] = int(rep)
+                tasks.append(t)
     return tasks
 
 
@@ -100,6 +108,9 @@ def run_task(tasks, idx: int, out_dir: Path) -> Path:
     t = (json.loads(Path(tasks).read_text()) if isinstance(tasks, (str, Path)) else tasks)[int(idx)]
     a, b = t["rows"]
     design = t["design"]
+    rep = int(t.get("rep", 0))
+    if rep and design != "weather":
+        raise ValueError("replicates are defined for the weather design only")
     if design == "annual":
         outputs = UW.run_annual_rows(a, b)
         seed = task_seed("v09|annual|constants")
@@ -114,8 +125,9 @@ def run_task(tasks, idx: int, out_dir: Path) -> Path:
                 o["draw"], o["window_index"] = d["draw"], d["window_index"]
                 outputs.append(o)
         else:
-            outputs = UW.run_rows(design, spec, seed, a, b)
-    payload = {**t, "level_seed": seed, "common_seed": UW.common_seed(base_design(design)),
+            outputs = UW.run_rows(design, spec, seed, a, b, rep=rep)
+            seed = UW.replicate_seed(seed, rep)
+    payload = {**t, "level_seed": seed, "common_seed": UW.common_seed(base_design(design), rep),
                "constants_sha256": constants_sha256(), "parameter_ranges_sha256": parameter_ranges_sha256(),
                "scenario_ranges_sha256": scenario_ranges_sha256(), "weather_library_sha256": WX.library_sha256(),
                "outputs": outputs}
@@ -495,6 +507,8 @@ def main(argv=None) -> int:
     a.add_argument("--slugs", default=None)
     a.add_argument("--chunk", type=int, default=1024)
     a.add_argument("--chunk-annual", type=int, default=16)
+    a.add_argument("--rep", type=int, default=0, help="replicate with independent scramble seeds (weather design)")
+    a.add_argument("--levels", type=Path, default=None, help="JSON list of [slug, series, level] to run")
     a.add_argument("--out", type=Path, required=True)
     r = sub.add_parser("run")
     r.add_argument("--tasks", type=Path, required=True)
@@ -514,7 +528,8 @@ def main(argv=None) -> int:
              "annual": args.n_annual}
         start = {"weather": args.start, "weather_daily": args.start, "weather_dry": args.start, "annual": args.start_annual}
         chunk = {"weather": args.chunk, "weather_daily": args.chunk, "weather_dry": args.chunk, "annual": args.chunk_annual}
-        t = enumerate_tasks({k: v for k, v in n.items() if k in want}, start, chunk)
+        lv = {tuple(x) for x in json.loads(args.levels.read_text())} if args.levels else None
+        t = enumerate_tasks({k: v for k, v in n.items() if k in want}, start, chunk, args.rep, lv)
         if args.slugs:
             keep = set(args.slugs.split(","))
             t = [x for x in t if x["slug"] in keep]

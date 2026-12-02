@@ -31,6 +31,10 @@ REFERENCE = {"temp_c": 25.0, "evaporation_mm": 1.0, "psi_air_dry_mpa": None, "su
              "event_mm": 12.0, "event_mm_nasapower": 12.0}
 DAYS = 14
 REFERENCE_INITIAL_WATER_MM = 1.8
+_DEFAULT_INITIAL_WATER_MM = 1.8
+REFERENCE_DEPTH_M = 0.1           # depth of the mixed layer in v0.8 and v0.9 (process.Parameters default)
+# v0.10 sampled input that is not a process parameter: a factor on the evaporative demand of the forcing
+EVAPORATION_FACTOR = "evaporation_demand_factor"
 R_GAS = 8.314462618
 T_REF_K = 298.15
 # The v0.8 constant 2.13e-5 mol m-3 H2 at 0.53 ppm implies 40.19 mol m-3 of air, i.e. 996.2 hPa at 25 C.
@@ -101,16 +105,39 @@ def event_of(scenario: dict | None) -> float:
     return float(s.get("event_mm", s.get("event_mm_nasapower", REFERENCE["event_mm"])) or REFERENCE["event_mm"])
 
 
-def build(scenario: dict | None, p: Parameters) -> dict:
-    """Forcing, initial state and parameters of the baseline for one scenario draw."""
+def reference_initial_water_mm(p: Parameters) -> float:
+    """Initial water of the reference scenario: 1.8 mm in the 10 cm reference layer, held as volumetric water content when
+    the layer depth is sampled (v0.10), so a thinner layer starts as dry as the reference layer. Exactly 1.8 at 0.10 m."""
+    if p.depth_m == REFERENCE_DEPTH_M or REFERENCE_INITIAL_WATER_MM != _DEFAULT_INITIAL_WATER_MM:
+        # a caller that sets REFERENCE_INITIAL_WATER_MM itself (e.g. a boundary scan) gets that value in mm
+        return REFERENCE_INITIAL_WATER_MM
+    return _DEFAULT_INITIAL_WATER_MM * p.depth_m / REFERENCE_DEPTH_M
+
+
+def scale_evaporation(forcing: list[dict], factor: float) -> list[dict]:
+    """The forcing with the evaporative demand of every day multiplied by `factor` (v0.10 input
+    evaporation_demand_factor). Applied to the baseline forcing before any intervention reads or scales it, so both arms
+    of a paired comparison carry it. factor 1 returns the forcing unchanged (the v0.9 values exactly)."""
+    if factor == 1.0:
+        return forcing
+    if not isfinite(factor) or factor <= 0:
+        raise ValueError("Evaporation demand factor must be positive and finite")
+    return [{**f, "evaporation_mm": float(f["evaporation_mm"]) * factor} if "evaporation_mm" in f else dict(f)
+            for f in forcing]
+
+
+def build(scenario: dict | None, p: Parameters, evaporation_factor: float = 1.0) -> dict:
+    """Forcing, initial state and parameters of the baseline for one scenario draw (evaporative demand times
+    `evaporation_factor`)."""
     s = dict(scenario or {})
     temp = float(s.get("temp_c", REFERENCE["temp_c"]))
     evap = float(s.get("evaporation_mm", REFERENCE["evaporation_mm"]))
     event = event_of(s)
     forcing = [{"water_mm": event if d == 0 else 0.0, "nacl_mol_l": 0.0, "evaporation_mm": evap, "temp_c": temp}
                for d in range(DAYS)]
+    forcing = scale_evaporation(forcing, evaporation_factor)
     psi = s.get("psi_air_dry_mpa")
-    water = REFERENCE_INITIAL_WATER_MM if psi is None else equilibrium_water_mm(float(psi), p)
+    water = reference_initial_water_mm(p) if psi is None else equilibrium_water_mm(float(psi), p)
     k = gas_scale(s.get("surface_pressure_hpa"), temp) if s.get("surface_pressure_hpa") is not None else 1.0
     params = p if k == 1.0 else replace(p, h2_mol_m3=p.h2_mol_m3 * k, co_mol_m3=p.co_mol_m3 * k)
     if psi is not None:          # the air-dry water of the run is held against evaporation (falling-rate model, D8)

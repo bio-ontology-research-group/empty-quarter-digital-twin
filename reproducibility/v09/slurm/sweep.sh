@@ -3,7 +3,7 @@
 #   reproducibility/v09/slurm/sweep.sh NAME N [N_NASA] [SLUGS] [TASKS_PER_ELEMENT]
 # Writes ${BASE}/sweeps/NAME/{tasks.json,raw/} and submits reproducibility/v09/slurm/uq_array.sbatch.
 set -euo pipefail
-BASE=/ibex/scratch/projects/c2014/eq-biodt-v09
+BASE=${BASE:?set BASE to the work directory}
 NAME=$1; N=$2; NN=${3:-$2}; SLUGS=${4:-}; K=${5:-4}
 D="${BASE}/sweeps/${NAME}"; mkdir -p "$D/raw"
 cd "${BASE}/${TREE:-twin}"

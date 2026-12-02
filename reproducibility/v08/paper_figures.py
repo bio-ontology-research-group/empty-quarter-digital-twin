@@ -83,6 +83,8 @@ READABLE_NAMES: dict[str, str] = {
     "psi_entry_mpa": r"air-entry potential $\psi_e$",
     "q10": r"temperature coefficient $Q_{10}$",
     "dry_activity_floor": r"dry-activity floor $a_0$",
+    "depth_m": r"layer depth $L$",
+    "evaporation_demand_factor": r"evaporation demand factor",
     "evaporable_water_stage2_mm": r"critical evaporable water $W_c$",
     "high_temp_h2_c": r"H$_2$ inactivation temperature $T_{h,\mathrm{H_2}}$",
     "high_temp_co_c": r"CO inactivation temperature $T_{h,\mathrm{CO}}$",

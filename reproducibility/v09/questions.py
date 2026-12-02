@@ -659,7 +659,7 @@ def build_questions(
 
             q_doc = {
                 "version": "question-1",
-                "twin_version": "0.9.0",
+                "twin_version": "0.10.0",
                 "slug": slug,
                 "theme": q.theme,
                 "title_plain": title_plain,
@@ -721,7 +721,7 @@ def build_questions(
 
         index_doc = {
             "version": "question-1",
-            "twin_version": "0.9.0",
+            "twin_version": "0.10.0",
             "summary_counts": {
                 "questions": len(index_entries),
                 "levels": total_levels,

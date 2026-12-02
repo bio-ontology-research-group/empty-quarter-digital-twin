@@ -11,6 +11,9 @@ def test_registry_has_required_parameters():
         assert e["status"] in {"verified_in_source","modeller_assumption","source_not_checked","derived_from_measurement",
                                "derived_from_companion_predictions"}
         assert e["low"] <= e["value"] <= e["high"]
+        if e.get("applies_to") == "forcing":         # v0.10: factor on the forcing, neutral at 1
+            assert e.get("reference_value", e["value"]) == 1.0
+            continue
         assert e.get("reference_value", e["value"]) == getattr(Parameters(k_h2_s=.001, k_co_s=.001), e["id"])
 
 

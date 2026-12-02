@@ -4,10 +4,10 @@
 #SBATCH --partition=debug
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=8G
-#SBATCH --output=/home/hohndor/eq-biodt-v09/logs/uqp_%A_%a.out
+#SBATCH --output=logs/uqp_%A_%a.out
 # Element i runs tasks i*K .. i*K+K-1 of the task list, P at a time; finished tasks are skipped (resumable).
 set -euo pipefail
-cd $HOME/eq-biodt-v09/twin
+cd "${TREE:?set TREE}"
 K=${TASKS_PER_ELEMENT:-8}; P=${SLURM_CPUS_PER_TASK:-4}
 .venv/bin/python -c "
 import json,sys,os

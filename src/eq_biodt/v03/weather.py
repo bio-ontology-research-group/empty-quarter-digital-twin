@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 from .process import Parameters, State, simulate
-from .scenario import REFERENCE_INITIAL_WATER_MM, equilibrium_water_mm, gas_scale
+from .scenario import equilibrium_water_mm, gas_scale, reference_initial_water_mm, scale_evaporation
 
 LIBRARY_PATH = Path(__file__).resolve().parents[3] / "data" / "external" / "weather_library" / "weather_library.npz"
 EVENT_THRESHOLD_MM = 2.34        # depth that lifts the reference layer above the activation threshold (scenario registry)
@@ -178,23 +178,24 @@ def strata(kind: str = "event", lib: dict | None = None) -> dict[str, np.ndarray
     return out
 
 
-def build(win: dict, scenario: dict | None, p: Parameters) -> dict:
+def build(win: dict, scenario: dict | None, p: Parameters, evaporation_factor: float = 1.0) -> dict:
     """Forcing, initial state and parameters of the baseline in a real window (the counterpart of scenario.build).
 
-    scenario may hold psi_air_dry_mpa and surface_pressure_hpa (sampled as in the scenario design). Raises ValueError
-    when the spin-up leaves the temperature domain of the parameters (the run is then refused)."""
+    scenario may hold psi_air_dry_mpa and surface_pressure_hpa (sampled as in the scenario design). `evaporation_factor`
+    (v0.10) multiplies the ET0 of every day of the spin-up and of the window. Raises ValueError when the spin-up leaves
+    the temperature domain of the parameters (the run is then refused)."""
     s = dict(scenario or {})
-    forcing = [dict(f) for f in win["forcing"]]
+    forcing = scale_evaporation([dict(f) for f in win["forcing"]], evaporation_factor)
     temp = sum(f["temp_c"] for f in forcing) / len(forcing)
     psi = s.get("psi_air_dry_mpa")
-    water = REFERENCE_INITIAL_WATER_MM if psi is None else equilibrium_water_mm(float(psi), p)
+    water = reference_initial_water_mm(p) if psi is None else equilibrium_water_mm(float(psi), p)
     k = gas_scale(s.get("surface_pressure_hpa"), temp) if s.get("surface_pressure_hpa") is not None else 1.0
     params = p if k == 1.0 else replace(p, h2_mol_m3=p.h2_mol_m3 * k, co_mol_m3=p.co_mol_m3 * k)
     if psi is not None:
         params = replace(params, air_dry_water_mm=water)
     initial = State(water, 0.0)
     if win.get("spinup"):
-        end = simulate(initial, win["spinup"], params)["summary"]
+        end = simulate(initial, scale_evaporation(win["spinup"], evaporation_factor), params)["summary"]
         initial = State(end["final_water_mm"], end["final_salt_mol_m2"])
     return {"forcing": forcing, "initial": initial, "params": params, "temp_c": temp,
             "event_mm": float(forcing[0].get("water_mm", 0.0)), "gas_scale": k, "window": win["id"],
