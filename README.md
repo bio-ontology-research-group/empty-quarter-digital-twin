@@ -298,11 +298,11 @@ marker counts and curated metadata. It does not rerun sequencing, assembly or
 primary annotation. On Linux x86_64, with `uv`, `make`, `pdflatex` and `bibtex`:
 
 ```bash
-make env       # locked Python environment and the checksum-pinned reasoner (Kobayashi-MaRust v1.5.3)
-make numbers   # every table, macro file and figure of the manuscript
-make verify    # number checker: every number printed in the manuscript against its source
-make test      # test suite
-make paper     # paper/main.pdf and paper/supplementary.pdf
+make env       # locked Python environment and the checksum-pinned reasoner (Kobayashi-MaRust v1.5.3); under a minute with a warm cache
+make numbers   # every table, macro file and figure of the manuscript; 5 to 7 minutes on one Shaheen III node (JOBS=16)
+make verify    # number checker: every number printed in the manuscript and every input macro against its source; under a minute
+make test      # test suite, one process; 2 to 4 minutes on a Shaheen III node, longer on a laptop
+make paper     # paper/main.pdf and paper/supplementary.pdf; about a minute
 ```
 
 `make all` runs `numbers`, `verify` and `paper`.

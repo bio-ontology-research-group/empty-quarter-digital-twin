@@ -2,10 +2,10 @@
 #
 #   make env       locked Python environment and the checksum-pinned reasoner
 #   make numbers   every table, macro file and figure of the manuscript, rebuilt from the stored sweep summaries
-#                  and analysis outputs (no model sweep is rerun; 5 to 6 minutes with JOBS=16 on one Shaheen III node)
+#                  and analysis outputs (no model sweep is rerun; 5 to 7 minutes with JOBS=16 on one Shaheen III node)
 #   make verify    the number checker: every number printed in main.tex and supplementary.tex against its source
-#                  (about 10 seconds), then every macro of the macro files the two documents input
-#   make test      the test suite (one process; about 3 minutes on a Shaheen III node, longer on a laptop)
+#                  and every macro of the macro files that the two documents input (under a minute)
+#   make test      the test suite (one process; 2 to 4 minutes on a Shaheen III node, longer on a laptop)
 #   make paper     main.pdf and supplementary.pdf
 #   make all       numbers, verify, paper
 #
