@@ -55,8 +55,8 @@ ITEMS = [
     ("Rain pattern", "Four 3 mm showers vs one event", "rain-pattern", "rain-schedule", 2, "h2_uptake_change_pct", None),
     ("Rain pattern", "Daily drizzle vs one event", "rain-pattern", "rain-schedule", 3, "h2_uptake_change_pct", None),
     ("Drip or flood", "Irrigation every 10 d vs reference", "drip-or-flood", "irrigation-interval", 2, "h2_uptake_change_pct", None),
-    ("Cloud seeding", "+5 % rain", "cloud-seeding", "seeding-intensity", 2, "h2_uptake_change_pct",
-     "assumed rain increase on a pulse to which uptake is monotone"),
+    ("Cloud seeding", "+5 % rain", "cloud-seeding", "seeding-intensity", 2, "h2_uptake_change_pct", None),   # v0.10: no longer
+    # a structural direction: with a sampled layer depth the added rain can exceed the pore space of a thin layer
     ("Salty water", "Daily irrigation, 8 dS/m", "salty-water", "daily-irrigation", 3, "h2_uptake_change_pct", None),
     ("Hotter", "+4 C air with faster drying", "hotter", "warmer-climate", 3, "h2_uptake_change_pct", None),
     ("Hotter", "+10 C soil, fixed evaporation", "hotter", "warmer-soil-only", 4, "h2_uptake_change_pct", None),
@@ -94,10 +94,30 @@ def _lvl(doc, sid, li):
     return next((l for l in s["levels"] if int(l["level"]) == li), None) if s else None
 
 
+ABSTAIN = 0.99   # v0.10: a level with fewer than 1 % evaluable runs is reported as an abstention, never as a direction
+
+
+def abstain_share(b: dict) -> float:
+    """Share of runs in which the model abstains: refused / (evaluable + refused), or the stored refusal fraction."""
+    n, r = b.get("n"), b.get("refused")
+    if n is not None and r is not None and n + r > 0:
+        return float(r) / float(n + r)
+    return float(b.get("refusal_fraction") or 0.0)
+
+
+def abstention_mark(a: dict) -> str:
+    """Table cell of a level in which the model abstains in more than 99 % of runs: the share of abstaining runs."""
+    return f"abst.~{100 * a['abstain_share']:.1f}"
+
+
 def _direction(b: dict | None) -> dict | None:
     if not b or b.get("frac_neg") is None:
         return None
     fn, fp = float(b["frac_neg"]), float(b["frac_pos"])
+    ab = abstain_share(b)
+    if ab > ABSTAIN:
+        return {"median": None, "q05": None, "q95": None, "frac_neg": fn, "frac_pos": fp, "frac_zero": b.get("frac_zero"),
+                "direction": "abstains", "determined": False, "abstain_share": ab}
     d = "decrease" if fn >= DET else "increase" if fp >= DET else "not determined"
     return {"median": b.get("median"), "q05": b.get("q05"), "q95": b.get("q95"), "frac_neg": fn, "frac_pos": fp,
             "frac_zero": b.get("frac_zero"), "direction": d, "determined": d != "not determined"}
@@ -151,6 +171,8 @@ def _tex(t: str) -> str:
 def _cell(a: dict | None) -> str:
     if not a:
         return "--"
+    if a["direction"] == "abstains":
+        return abstention_mark(a)
     if a["direction"] == "decrease":
         s = f"$\\downarrow${100 * a['frac_neg']:.0f}"
     elif a["direction"] == "increase":
@@ -192,13 +214,16 @@ def directions_figure(rows: list[dict]) -> None:
     fig, axes = plt.subplots(nrow, ncol, figsize=(180 * MM, 36 * MM * nrow), sharex=True, sharey=True)
     y = np.arange(len(cols))
     for k, (ax, r) in enumerate(zip(axes.ravel(), items)):
-        neg = [100 * (r["answers"].get(c) or {}).get("frac_neg", np.nan) for c in cols]
-        pos = [100 * (r["answers"].get(c) or {}).get("frac_pos", np.nan) for c in cols]
+        shown = {c: (r["answers"].get(c) if (r["answers"].get(c) or {}).get("direction") != "abstains" else None) for c in cols}
+        neg = [100 * (shown[c] or {}).get("frac_neg", np.nan) for c in cols]
+        pos = [100 * (shown[c] or {}).get("frac_pos", np.nan) for c in cols]
         ax.barh(y, [-v for v in neg], color="#196B75", height=.7)
         ax.barh(y, pos, color="#D27A36", height=.7)
         for c_i, c in enumerate(cols):
-            if r["answers"].get(c) is None:
-                ax.text(0, c_i, "twin abstains", ha="center", va="center", fontsize=4.8, color="#5A6872")
+            a = r["answers"].get(c)
+            if a is None or a.get("direction") == "abstains":
+                t = "twin abstains" if a is None else f"twin abstains in {100 * a['abstain_share']:.1f}% of runs"
+                ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872")
         for x in (-95, 95):
             ax.axvline(x, color=INK, lw=.5, ls=":")
         ax.axvline(0, color=INK, lw=.4)

@@ -139,6 +139,8 @@ def budget() -> dict:
 
 
 def _cell(a: dict | None, med: bool = True) -> str:
+    if a and a.get("direction") == "abstains":
+        return f"abst.~{100 * a['abstain_share']:.1f}"
     if not a or a.get("median") is None:
         return "--"
     if a["direction"] == "decrease":

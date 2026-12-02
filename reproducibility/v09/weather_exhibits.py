@@ -36,7 +36,7 @@ for p in (ROOT / "src", ROOT):
         sys.path.insert(0, str(p))
 
 from eq_biodt.v03 import energy as E  # noqa: E402
-from reproducibility.v09.uq_exhibits import ITEMS, _direction, _doc, _lvl, _tex  # noqa: E402
+from reproducibility.v09.uq_exhibits import ITEMS, _direction, _doc, _lvl, _tex, abstention_mark  # noqa: E402
 from reproducibility.v09.energy_exhibits import _g  # noqa: E402
 
 UQ = ROOT / "reviews/v09/uq"
@@ -194,6 +194,8 @@ def collect() -> dict:
 def _cell(a: dict | None, med: bool = False) -> str:
     if not a or a.get("frac_neg") is None:
         return "--"
+    if a["direction"] == "abstains":
+        return abstention_mark(a)
     if a["direction"] == "decrease":
         s = f"$\\downarrow${100 * a['frac_neg']:.0f}"
     elif a["direction"] == "increase":
@@ -314,15 +316,21 @@ def directions_figure(doc: dict) -> None:
 
     def get(r, c):
         return r["weather"] if c == "weather" else r["saltelli"] if c == "saltelli" else r["strata"].get(c)
+
+    def shown(r, c):          # a level with fewer than 1 % evaluable runs carries no bars, only the abstention mark
+        a = get(r, c)
+        return None if a and a.get("direction") == "abstains" else a
     for ax, r in zip(axes.ravel(), items):
-        neg = [100 * (get(r, c) or {}).get("frac_neg", np.nan) for c, _ in cols]
-        pos = [100 * (get(r, c) or {}).get("frac_pos", np.nan) for c, _ in cols]
+        neg = [100 * (shown(r, c) or {}).get("frac_neg", np.nan) for c, _ in cols]
+        pos = [100 * (shown(r, c) or {}).get("frac_pos", np.nan) for c, _ in cols]
         colours = ["#196B75"] * (len(cols) - 1) + ["#8FA9AE"]
         ax.barh(y, [-v for v in neg], color=colours, height=.7)
         ax.barh(y, pos, color=["#D27A36"] * (len(cols) - 1) + ["#E3B58F"], height=.7)
         for c_i, (c, _) in enumerate(cols):
-            if get(r, c) is None:
-                ax.text(0, c_i, "twin abstains", ha="center", va="center", fontsize=4.8, color="#5A6872")
+            a = get(r, c)
+            if a is None or a.get("direction") == "abstains":
+                t = "twin abstains" if a is None else f"twin abstains in {100 * a['abstain_share']:.1f}% of runs"
+                ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872")
         for x in (-95, 95):
             ax.axvline(x, color=INK, lw=.5, ls=":")
         ax.axvline(0, color=INK, lw=.4)
@@ -461,6 +469,8 @@ def _sh(a: dict | None, med: bool = True, pct: bool = True) -> str:
     """'dec/inc % (median)' with the direction word when at least 95 % of runs share the sign."""
     if not a or a.get("frac_neg") is None:
         return "abstains"
+    if a["direction"] == "abstains":
+        return f"abstains in {100 * a['abstain_share']:.1f} % of runs"
     d = {"decrease": "decrease ", "increase": "increase ", "not determined": ""}[a["direction"]]
     t = f"{d}{100 * a['frac_neg']:.1f}/{100 * a['frac_pos']:.1f}"
     if med and a.get("median") is not None:
