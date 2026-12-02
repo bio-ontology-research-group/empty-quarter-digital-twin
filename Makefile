@@ -1,0 +1,77 @@
+# EQ-BioDT: one entry point for the numbers, checks and PDFs of the manuscript.
+#
+#   make env       locked Python environment and the checksum-pinned reasoner
+#   make numbers   every table, macro file and figure of the manuscript, rebuilt from the stored sweep summaries
+#                  and analysis outputs (no model sweep is rerun; about ten minutes on 16 cores)
+#   make verify    the number checker: every number printed in main.tex and supplementary.tex against its source
+#   make test      the test suite (about 40 minutes on one core)
+#   make paper     main.pdf and supplementary.pdf
+#   make all       numbers, verify, paper
+#
+# Two further steps need a cluster with Slurm and are not part of `make all`:
+#   make analyses  resampling analyses of the biological state and the retention-exponent boundary (a few core-hours)
+#   make sweeps    prints the commands of the full uncertainty sweeps (about 330 core-hours)
+# Their outputs are stored in reviews/, so `make numbers` reproduces the manuscript without them.
+
+PY      ?= uv run python
+SBATCH  ?= sbatch
+JOBS    ?= 16
+
+.PHONY: all env numbers chain v09 state boundary verify test paper analyses sweeps clean
+
+all: numbers verify paper
+
+env:
+	uv sync --locked
+	$(PY) scripts/install_reasoner.py
+
+numbers: chain v09 state boundary
+
+# Evidence tables, ontology classification with the reasoner, external tests and composition chains.
+chain:
+	$(PY) reproducibility/v06/reproduce.py
+	$(PY) reproducibility/v07/reproduce.py
+
+# Questions, energy budget, real-weather answers, conditions, input ranges, refusal and sign-stability summaries,
+# from the gathered sweep summaries in reviews/v09/uq/ (pass RAW=... RAW_WEATHER=... RUNS=... after `make sweeps`).
+v09:
+	SLURM_CPUS_PER_TASK=$(JOBS) $(PY) reproducibility/v09/reproduce.py $(if $(RAW),--raw $(RAW)) \
+	    $(if $(RAW_WEATHER),--raw-weather $(RAW_WEATHER)) $(if $(RUNS),--runs $(RUNS)) --skip-analyses
+	$(PY) reproducibility/v09/run_checks.py
+	$(if $(RUNS),$(PY) reproducibility/v09/conditions.py --runs $(RUNS))
+	$(PY) reproducibility/v09/paper_numbers.py
+	$(PY) reproducibility/v09/weather_exhibits.py
+
+# Replay of the biological state, gates under two mappings, variance partition: macros, tables and figure.
+state:
+	$(PY) reproducibility/v10/state/state_numbers.py
+	$(PY) reproducibility/v10/state/figure.py
+	$(PY) reproducibility/revision_20261124/make_numbers.py reviews/revision-20261124/holdout_remap
+
+# Sign boundaries in the retention exponent: macros and figure.
+boundary:
+	$(PY) reproducibility/v10/boundary/numbers.py
+	$(PY) reproducibility/v10/boundary/figure.py
+
+verify:
+	$(PY) reproducibility/v06/verify_manuscript.py
+
+test:
+	uv run pytest -q
+
+paper:
+	$(MAKE) -C paper
+
+analyses:
+	$(SBATCH) --wait reproducibility/v10/state/run.sbatch analyses
+	bash reproducibility/v10/boundary/run.sh
+
+sweeps:
+	@echo "Full sweeps (Slurm; see reproducibility/v09/slurm/README.md):"
+	@echo "  sbatch reproducibility/v09/slurm/shaheen_tasks.sbatch   # task lists of the eight designs"
+	@echo "  sbatch reproducibility/v09/slurm/shaheen_sweep.sbatch   # real-weather and Saltelli designs"
+	@echo "  sbatch reproducibility/v09/slurm/shaheen_sign.sbatch    # sign-stability replicates"
+	@echo "  sbatch reproducibility/v09/slurm/shaheen_regen.sbatch   # gather and regenerate (RAW, RAW_WEATHER, RUNS)"
+
+clean:
+	$(MAKE) -C paper clean 2>/dev/null || rm -f paper/*.aux paper/*.log paper/*.out paper/*.bbl paper/*.blg

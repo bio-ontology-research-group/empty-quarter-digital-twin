@@ -1,31 +1,39 @@
-# EQ-BioDT v0.9.0
+# EQ-BioDT v0.10.0
 
-EQ-BioDT is a causal–ontological digital twin of microbial processes in the
-Rub’ al-Khali, the world’s largest continuous sand desert. It connects primary
-genome-resolved observations, deductive pathway definitions and causal
-intervention calculations.
-It provides an interactive console, HTTP API and command-line interface.
+EQ-BioDT is a causal model of the trace-gas energy and carbon economy of soil
+communities in the Rub’ al-Khali, the world’s largest continuous sand desert.
+It takes the capacities of 550 genome-resolved communities from the companion
+survey, applies stated mechanisms of soil water, gas diffusion and temperature
+response to the weather of the sampled sites, and converts atmospheric hydrogen
+and carbon monoxide uptake into the number of cells that its power can maintain.
+It provides an interactive console, an HTTP API and a command-line interface.
 
-The release contains 551 sample records and 5,438 reference MAGs. The complete
-KEGG M00165 annotation rule, including its transaldolase alternative, supports
-232 CBB candidates; 136 also carry screened hydrogenase markers. These are
-annotation-supported candidates, not measurements of activity or carbon removal.
+The manuscript is **A causal model of the trace-gas energy and carbon economy of
+Rub’ al-Khali soil communities** (`paper/main.tex`, `paper/supplementary.tex`).
 
+What the model is and is not:
 
-The manuscript is **A causal–ontological digital twin of the world’s largest
-continuous sand desert**. Its principal external tests use independent Namib
-and Sonoran observations and contrasting temperate soils. The frozen response
-parameters do not transfer uniformly: environmental calibration improves
-Sonoran held-campaign RMSE to 0.69 nmol H₂ m⁻² s⁻¹, compared with 1.65 for the
-reference model and 0.79 for a training mean. Dry Namib activity and the Sonoran
-high-moisture response expose failures of the reference assumptions.
+- The biological state (which genomes carry which capacity in which sample) is
+  deduced from the survey data and is updated with each sampling campaign.
+- The physical state (soil water, temperature) is simulated from reanalysis
+  weather and assumed soil properties; no field measurement of soil moisture
+  or gas flux from the Rub’ al-Khali enters it. EQ-BioDT is therefore a
+  scenario model with an updated biological state, not an operational digital
+  twin.
+- A capacity gate has three values. It is *open* when a carrier genome is mapped
+  in a sample, *unresolved* when marker reads are present without a mapped
+  carrier genome, and *closed* only when neither is present. A closed gate is an
+  additional admission rule on the evidence, not an entailment of absence by the
+  reasoner. No sample in the release has a closed gate.
 
-Primary shotgun reads are deposited under [PRJEB125153](https://www.ebi.ac.uk/ena/browser/view/PRJEB125153),
-with public release scheduled for late November 2026. The derived inputs needed
-for the analyses are bundled, independently of that raw-read release schedule.
-See [external data and measurement definitions](data/external/README.md),
-[the retrospective protocol](reviews/v05/external-evaluation-protocol.md),
-and [the independent numerical audit](reviews/v05/independent_audit.json).
+Inputs: 551 metagenome libraries (550 with mapped reads), 5,438 species
+representative genomes with their annotations, read-level marker counts, extract
+DNA concentrations and site metadata of the companion data descriptor and
+ecology study; daily weather of the sites for 2022 to 2025 (Open-Meteo archive);
+published external measurements used as tests. All are bundled under
+[data/sources](data/sources/README.md) and [data/external](data/external/README.md).
+Primary shotgun reads are deposited under
+[PRJEB125153](https://www.ebi.ac.uk/ena/browser/view/PRJEB125153).
 
 ## Use it online
 
@@ -58,7 +66,7 @@ endpoint such as crop relative yield or an upper bound on carbon fixed.
 - `src/eq_biodt/v03/composition.py` runs a chain. Ports are typed with the
   twin's ontology terms and units; inputs outside a model's validity domain are
   refused; a downstream model gated on an ontology class returns zero *by
-  deduction* when the reasoner entails no such organism in the community; chains
+  deduction* when the capacity gate of that class is closed in the community; chains
   must be acyclic; every value carries its provenance (`twin`,
   `external:<model>`, `deduced`) and a low–high range from moving one literature
   constant at a time.
@@ -285,45 +293,38 @@ campaign shift.
 
 ## Reproduce the paper
 
-The analysis starts from the released MAG annotations, mapping summaries,
-marker counts and curated metadata. All these inputs, plus the KEGG definition,
-published bottle observations and external desert supplements, are in
-[data/sources](data/sources/README.md) and [data/external](data/external/README.md).
-It does not rerun raw sequencing, assembly or primary annotation.
-
-On Linux x86_64:
+The analysis starts from the released genome annotations, mapping summaries,
+marker counts and curated metadata. It does not rerun sequencing, assembly or
+primary annotation. On Linux x86_64, with `uv`, `make`, `pdflatex` and `bibtex`:
 
 ```bash
-uv sync --locked
-uv run python scripts/install_reasoner.py
-uv run python reproducibility/v06/reproduce.py
-uv run python reproducibility/v07/reproduce.py
-uv run pytest -q
+make env       # locked Python environment and the checksum-pinned reasoner (Kobayashi-MaRust v1.5.3)
+make numbers   # every table, macro file and figure of the manuscript
+make verify    # number checker: every number printed in the manuscript against its source
+make test      # test suite
+make paper     # paper/main.pdf and paper/supplementary.pdf
 ```
 
-The installer downloads Kobayashi-MaRust v1.5.3 and verifies its pinned SHA-256.
-After dependencies and this binary are installed, the analysis runs offline.
-It rebuilds evidence from the source snapshot, classifies the ontology,
-exports verified memberships, runs the independent pathway audit, matched
-compartment comparisons, campaign backtests, bottle analysis, numerical
-convergence checks, scenario ensemble, primary-provenance trace, cross-desert
-transfer evaluations and independent numerical audit, and regenerates paper
-tables and figures. The v0.6 command runs the v0.5 reproduction first (`--skip-v05` reuses its outputs)
-and then the v0.6 admissibility, treatment-version and paired-regime analyses. Outputs are in
-[reviews/v06](reviews/v06/manifest.json),
-[reviews/v05](reviews/v05/reproduction_manifest.json) and
-[reviews/v03](reviews/v03/report.md).
+`make all` runs `numbers`, `verify` and `paper`.
 
-For other platforms, use the Linux GitHub Actions workflow or build the same
+`make numbers` rebuilds from **stored summaries**: the gathered results of the
+uncertainty sweeps (`reviews/v09/uq/`), the outputs of the resampling analyses
+(`reviews/v10/`) and the per-library tables of the replay mapping
+(`reviews/revision-20261124/holdout_remap/`). It does not rerun the sweeps.
+Three steps need a cluster and are documented with their job scripts:
+
+| Step | Where | Size |
+|---|---|---|
+| Uncertainty sweeps of the eight designs and their regeneration | `reproducibility/v09/slurm/shaheen_*.sbatch` (`make sweeps` prints the order) | about 330 core-hours |
+| Resampling analyses of the biological state; retention-exponent boundary | `make analyses` (`reproducibility/v10/state/run.sbatch`, `reproducibility/v10/boundary/run.sh`) | a few core-hours |
+| Mapping of the first 10 million read pairs to the three campaign catalogues | `reproducibility/v10/state/README.md` (needs the reads; per-library tables archived separately) | 1,647 mapping tables |
+
+The run record of the sweeps (cluster, job numbers, sample sizes, convergence
+and cross-machine checks) is `reviews/v09/uq/run_record.json`.
+
+For platforms other than Linux x86_64, build the same
 [km release](https://github.com/bio-ontology-research-group/kobayashi-marust/releases/tag/v1.5.3)
-and set `KM_BIN` to its executable. The report records the binary digest.
-
-With `pdflatex`, `bibtex` and `make` installed, the following builds the supplement first and then the main text,
-so that the main text resolves its references to supplementary items:
-
-```bash
-make -C paper
-```
+and set `KM_BIN` to its executable.
 
 For a separate output directory, `eq-biodt rebuild-evidence --output DIR`
 recreates the evidence tables from bundled inputs without overwriting the
