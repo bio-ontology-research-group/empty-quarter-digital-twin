@@ -56,6 +56,10 @@ def test_weather_json_repeats_the_gathered_summaries_and_the_medians_converged()
         if r["weather"] is None:                                  # the twin abstains in every run of this level
             assert b["n"] == 0 and r["refusal_fraction"] == 1.0
             continue
+        if b["refused"] > 0.99 * (b["n"] + b["refused"]):     # v0.10: fewer than 1 % evaluable runs is an abstention
+            assert r["weather"]["direction"] == "abstains" and not r["weather"]["determined"] and r["weather"]["median"] is None
+            assert (r["weather"]["frac_neg"], r["weather"]["frac_pos"]) == (b["frac_neg"], b["frac_pos"])
+            continue
         assert (r["weather"]["median"], r["weather"]["frac_neg"], r["weather"]["frac_pos"]) == (b["median"], b["frac_neg"], b["frac_pos"])
         assert r["strata"]["hot"]["frac_neg"] == l["strata"]["hot"]["outputs"][r["output"]]["frac_neg"]
     for design in ("weather", "weather_daily", "weather_dry", "annual"):

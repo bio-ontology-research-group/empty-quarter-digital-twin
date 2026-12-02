@@ -669,10 +669,13 @@ def v09_weather_macros() -> list[tuple[str, str, str]]:
     for r in doc["answers"]:
         pre = WX_PREFIXES.get((r["slug"], r["series"], int(r["level"])))
         a = r.get("weather")
-        if not pre or not a or a.get("median") is None:
+        if not pre or not a:
             continue
         w = "Wx" + pre[1:]
         key = r["output"]
+        if a.get("median") is None:          # fewer than 1 % evaluable runs: reported as an abstention with its share
+            m += [(f"{w}AbstainPct", f"{100 * r['refusal_fraction']:.1f}", f"{w}: share of runs in which the model abstains (%)")]
+            continue
         m += [(f"{w}Median", wx_value(key, a["median"]), f"{w}: {key}, real weather, median"),
               (f"{w}Low", wx_value(key, a["q05"]), f"{w}: {key}, 5th percentile"),
               (f"{w}High", wx_value(key, a["q95"]), f"{w}: {key}, 95th percentile"),

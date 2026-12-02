@@ -1830,6 +1830,8 @@ def v9_weather_macro_expectations(E):
     def direction(b):
         if b.get("frac_neg") is None:            # the twin abstains in every run of this level
             return "not determined"
+        if b.get("n") is not None and b.get("refused") is not None and b["refused"] > 0.99 * (b["n"] + b["refused"]):
+            return "not determined"              # fewer than 1 % evaluable runs: an abstention, never a direction
         return "decrease" if b["frac_neg"] >= .95 else "increase" if b["frac_pos"] >= .95 else "not determined"
     items = [(slug, sid, li, key) for _, _, slug, sid, li, key, _ in ITEMS]
     E["WxItems"] = lambda d: len(items)
