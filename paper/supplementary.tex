@@ -6,6 +6,8 @@
 \usepackage{xr}
 \externaldocument[M-]{main}
 \usepackage[hidelinks]{hyperref}
+\usepackage[textsize=small]{todonotes}
+\setlength{\marginparwidth}{2cm}
 \emergencystretch=3em
 \renewcommand{\thesection}{S\arabic{section}}
 \title{Supplementary information: a causal model of the trace-gas energy and carbon economy of Rub' al-Khali soil communities}
@@ -42,6 +44,7 @@
 \input{authors}
 \date{}
 \begin{document}
+\listoftodos
 \maketitle
 \input{assumptions}
 \setcounter{table}{0}
@@ -61,6 +64,9 @@ make test
 make paper
 \end{verbatim}
 The first command installs the locked Python dependencies and the checksum-pinned reasoner. The second rebuilds every generated table, macro file and figure from the bundled source snapshot and from stored summaries: the gathered results of the uncertainty sweeps (\path{reviews/v09/uq/}), the outputs of the resampling analyses of the biological state and of the retention boundary (\path{reviews/v10/}) and the per-library tables of the replay mapping. It does not rerun the sweeps, the resampling or the mapping. These three steps run on a cluster: the sweeps of the eight designs as Slurm jobs (\path{reproducibility/v09/slurm/}; \UQEvaluations{} model evaluations in the independent-settings designs, and the real-weather designs of the main Methods), the resampling analyses through \texttt{make analyses}, and the mapping of the first 10 million read pairs of each library to the three campaign catalogues with the commands and tool versions in \path{reproducibility/v10/state/}. The run record \path{reviews/v09/uq/run_record.json} gives the cluster, the jobs, the sample sizes and the convergence and cross-machine checks. The analysis boundary begins with released MAG annotations, read summaries and sample metadata. It excludes primary sequencing, assembly and gene annotation. LaTeX requires pdflatex and bibtex; the paper build compiles this supplement first and then the main text, so that references from the main text to supplementary items resolve. The repository includes a wheel for ordinary query, simulation and forecasting use without the reasoner binary; ontology rebuilding requires the pinned binary or an explicitly supplied compatible executable.
+
+\todo[inline]{\textbf{Robert:} The per-library mapping tables of the replay and the raw outputs of the sweeps are kept on the cluster only; deposit the mapping tables with the code release so that the steps described here can be repeated by others.}
+
 
 The third command runs the number checker \path{reproducibility/v06/verify_manuscript.py}. For every number printed in the main text and in this supplement it either recomputes the value from the stored outputs and compares it with the text, or, for a design input, a definition or a constant of a cited source, requires an entry in an allow-list that states the reason. A number without either is reported as an error. The checker also recomputes every macro of the macro files that the two documents read from the stored result files and requires the printed value; it does not rerun the sweeps or the resampling that produced those result files. The external constants are read from \path{data/external/composition_constants.json}, the process-parameter ranges from \path{data/external/twin_parameter_ranges.json} and the scenario ranges from \path{data/external/twin_scenario_ranges.json}.
 
@@ -678,6 +684,9 @@ An intervention $\mathrm{do}(X_I=x_I)$ replaces the mechanisms or input values o
 
 \subsection{Evidence inputs and module semantics}
 The sampling programme, the metagenomes and the genome catalogue are described in the companion data descriptor \cite{rubalkhali_datapaper}. Each site visit sampled bulk surface soil, bulk subsurface soil at a nominal depth of 5--10~cm (the shallow subsurface) and root-adjacent soil, collected near plant roots at the same nominal depth. Soil was frozen in the field and stored for molecular analysis. The March 2023 field ledger records site coordinates, collection dates, biome and local features; the 59 core-site reference coordinates in this cohort match that ledger. The wider survey, including amplicon data, covers all 60 core sites; no metagenome is available from site 56. Metagenomic assemblies were binned, refined and dereplicated into species representatives, and genes on contigs removed during refinement were excluded from the representative annotations. The model's cohort is the full release of the descriptor: 551 libraries, of which \MappedSamples{} have reads mapped to the catalogue of \ReferenceMAGs{} representative genomes; the library without mapped reads (F5Dr1) has no carrier shares. Of the mapped libraries, 546 come from the core transect and four from the auxiliary locations 62 and 64; the companion ecology study analyses the core-transect libraries that also have read-depth metadata \cite{ecology_companion}. The model's molecular analysis starts from corrected post-refinement KO annotations, MAG quality, GTDB taxonomy, trace-gas marker assignments, the relative abundances of the descriptor's mapping of all read pairs (CoverM v0.7.0 with minimap2, genomes with at least 10\% of their length covered), read-screen genome equivalents and curated collection dates. Taxonomy follows the GTDB assignment in the genome manifest bundled with the model, which precedes the assignment against GTDB release R232 in the descriptor and resolves \PhylaLegacy{} phyla among the representatives; the model uses taxonomy only for a coarse phylum partition of the ontology. The hydrogenase group and form-I CO-dehydrogenase assignments and the read-screen genome equivalents are those of the companion ecology study \cite{ecology_companion}. The versioned input snapshot includes each of these analysis inputs and checksums. Sequencing, assembly and primary annotation precede this analysis boundary. Genome equivalents use the screened marker-gene read counts and single-copy-gene normalizer, with a 60\% identity floor. They denote relative gene-copy capacity.
+
+\todo[inline]{\textbf{Robert, with the data authors:} State which GTDB release the taxonomy strings of the bundled genome manifest follow; the data descriptor now names only release R232, and the release of the earlier assignment is not recorded in the package.}
+
 
 For mapped-read weight $w_{ig}$ of MAG $g$ in sample $i$, the share of a carrier set $A$ within reference set $G$ is
 \begin{equation}
