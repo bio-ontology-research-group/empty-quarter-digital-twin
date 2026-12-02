@@ -1,0 +1,203 @@
+{
+ "boundary_floor": {
+  "rain-pattern|rain-schedule|four|b=2": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 3.576034162834767,
+   "change_at_full_floor": 7.811583652739216,
+   "floor_at_sign_change": null
+  },
+  "rain-pattern|rain-schedule|four|b=3": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -23.776530956447477,
+   "change_at_full_floor": 7.811583652739216,
+   "floor_at_sign_change": 0.6758003030634984
+  },
+  "rain-pattern|rain-schedule|four|b=4": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -63.23771542044618,
+   "change_at_full_floor": 7.811583652739216,
+   "floor_at_sign_change": 0.7918617278996783
+  },
+  "rain-pattern|rain-schedule|four|b=5": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -96.36501443941715,
+   "change_at_full_floor": 7.811583652739216,
+   "floor_at_sign_change": 0.7928330675069268
+  },
+  "rain-pattern|rain-schedule|four|b=6": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -100.0,
+   "change_at_full_floor": 7.811583652739216,
+   "floor_at_sign_change": 0.7305834175833225
+  },
+  "rain-pattern|rain-schedule|daily|b=2": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -23.887184582300534,
+   "change_at_full_floor": 10.181525681537092,
+   "floor_at_sign_change": 0.6649207441772146
+  },
+  "rain-pattern|rain-schedule|daily|b=3": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -74.3820028988368,
+   "change_at_full_floor": 10.181525681537092,
+   "floor_at_sign_change": 0.8267184403546749
+  },
+  "rain-pattern|rain-schedule|daily|b=4": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -99.7394354701173,
+   "change_at_full_floor": 10.181525681537092,
+   "floor_at_sign_change": 0.8229115965588703
+  },
+  "rain-pattern|rain-schedule|daily|b=5": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -100.0,
+   "change_at_full_floor": 10.181525681537092,
+   "floor_at_sign_change": 0.7642699120150603
+  },
+  "rain-pattern|rain-schedule|daily|b=6": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -100.0,
+   "change_at_full_floor": 10.181525681537092,
+   "floor_at_sign_change": 0.6879712480772493
+  },
+  "mulch-shade|mulch-only|1.0|b=2": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 3.219594135129659,
+   "change_at_full_floor": -7.116928655485075,
+   "floor_at_sign_change": 0.2730349998244137
+  },
+  "mulch-shade|mulch-only|1.0|b=3": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 25.09442289729811,
+   "change_at_full_floor": -7.116928655485075,
+   "floor_at_sign_change": 0.7028127981205625
+  },
+  "mulch-shade|mulch-only|1.0|b=4": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 50.07638496039457,
+   "change_at_full_floor": -7.116928655485075,
+   "floor_at_sign_change": 0.7714497755937376
+  },
+  "mulch-shade|mulch-only|1.0|b=5": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 75.63508885434328,
+   "change_at_full_floor": -7.116928655485075,
+   "floor_at_sign_change": 0.7726847879086529
+  },
+  "mulch-shade|mulch-only|1.0|b=6": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 96.9168259200821,
+   "change_at_full_floor": -7.116928655485075,
+   "floor_at_sign_change": 0.7397797402329134
+  },
+  "solar-park|panel-cover|1.0|b=2": {
+   "sign_at_zero_floor": -1.0,
+   "change_at_zero_floor": -9.483751080590649,
+   "change_at_full_floor": -18.54814701932649,
+   "floor_at_sign_change": null
+  },
+  "solar-park|panel-cover|1.0|b=3": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 4.438100223603603,
+   "change_at_full_floor": -18.54814701932649,
+   "floor_at_sign_change": 0.13533564141865823
+  },
+  "solar-park|panel-cover|1.0|b=4": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 16.644288400954007,
+   "change_at_full_floor": -18.54814701932649,
+   "floor_at_sign_change": 0.29595293849244586
+  },
+  "solar-park|panel-cover|1.0|b=5": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 23.13402187597603,
+   "change_at_full_floor": -18.54814701932649,
+   "floor_at_sign_change": 0.2806725924597304
+  },
+  "solar-park|panel-cover|1.0|b=6": {
+   "sign_at_zero_floor": 1.0,
+   "change_at_zero_floor": 19.86670470874457,
+   "change_at_full_floor": -18.54814701932649,
+   "floor_at_sign_change": 0.17555368607573274
+  }
+ },
+ "k_dependence": {
+  "rain-pattern|rain-schedule|four": {
+   "min": -68.81623330516358,
+   "max": -44.723031909003396,
+   "at_low_k": -68.81623330516358,
+   "at_high_k": -44.723031909003396,
+   "sign_constant": true
+  },
+  "rain-pattern|rain-schedule|daily": {
+   "min": -99.7890176146799,
+   "max": -99.47124267371012,
+   "at_low_k": -99.7890176146799,
+   "at_high_k": -99.47124267371012,
+   "sign_constant": true
+  },
+  "mulch-shade|mulch-only|1.0": {
+   "min": 35.02187558726944,
+   "max": 56.0937438004004,
+   "at_low_k": 56.0937438004004,
+   "at_high_k": 35.02187558726944,
+   "sign_constant": true
+  },
+  "solar-park|panel-cover|1.0": {
+   "min": 13.575034999122954,
+   "max": 19.369932806966116,
+   "at_low_k": 13.575034999122954,
+   "at_high_k": 19.23500556652142,
+   "sign_constant": true
+  },
+  "mulch-shade|shade-only|1.0": {
+   "min": -28.654408883418267,
+   "max": -17.724721968033602,
+   "at_low_k": -28.654408883418267,
+   "at_high_k": -17.724721968033602,
+   "sign_constant": true
+  },
+  "hotter|warmer-soil-only|4.0": {
+   "min": 16.283068417227245,
+   "max": 30.693389379836052,
+   "at_low_k": 30.693389379836052,
+   "at_high_k": 16.283068417227245,
+   "sign_constant": true
+  },
+  "hotter|warmer-climate|4.0": {
+   "min": 0.2440150664468005,
+   "max": 12.666706009175797,
+   "at_low_k": 12.666706009175797,
+   "at_high_k": 0.2440150664468005,
+   "sign_constant": true
+  },
+  "drip-or-flood|irrigation-interval|1.0": {
+   "min": -57.35099364209743,
+   "max": 25.752057675017063,
+   "at_low_k": 25.752057675017063,
+   "at_high_k": -57.35099364209743,
+   "sign_constant": false
+  },
+  "drip-or-flood|irrigation-interval|10.0": {
+   "min": -31.55035035778776,
+   "max": 43.0205049143246,
+   "at_low_k": 43.0205049143246,
+   "at_high_k": -31.55035035778776,
+   "sign_constant": false
+  },
+  "biochar|biochar-dose|5.0": {
+   "min": -5.415299157917252,
+   "max": 2.6665250684212163,
+   "at_low_k": -5.415299157917252,
+   "at_high_k": 2.6665250684212163,
+   "sign_constant": false
+  },
+  "compaction|offroad-passes|50.0": {
+   "min": -14.963172665967656,
+   "max": 14.661708274310778,
+   "at_low_k": 14.661708274310778,
+   "at_high_k": -14.963172665967656,
+   "sign_constant": false
+  }
+ }
+}

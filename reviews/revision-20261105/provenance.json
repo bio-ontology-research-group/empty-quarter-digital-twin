@@ -1,0 +1,45 @@
+{
+  "scope": "20 unweighted structural/parameter cases per intervention; scenario replay, not additional external validation",
+  "activation_floors": [
+    0,
+    0.01,
+    0.05,
+    1
+  ],
+  "parameter_sets": {
+    "reference": {},
+    "Sonoran_2018-06-08": {
+      "k_h2_s": 0.004260252144500067,
+      "porosity": 0.5,
+      "retention_b": 6.0,
+      "psi_entry_mpa": -0.001,
+      "q10": 1.0
+    },
+    "Sonoran_2018-08-02": {
+      "k_h2_s": 0.008325145885426162,
+      "porosity": 0.5,
+      "retention_b": 6.0,
+      "psi_entry_mpa": -0.01,
+      "q10": 1.0
+    },
+    "Sonoran_2018-09-12": {
+      "k_h2_s": 0.008325640820621654,
+      "porosity": 0.5,
+      "retention_b": 6.0,
+      "psi_entry_mpa": -0.01,
+      "q10": 1.0
+    },
+    "Sonoran_2018-11-14": {
+      "k_h2_s": 0.008786883113981528,
+      "porosity": 0.5,
+      "retention_b": 6.0,
+      "psi_entry_mpa": -0.01,
+      "q10": 1.0
+    }
+  },
+  "source_sha256": {
+    "reviews/v05/external_transfer.json": "680b61851547719b7ef1732749b230d7ba862a72827cff9660da1e533adb7a0e",
+    "src/eq_biodt/v03/process.py": "3b57486f7b52b21d3cf4b4f2b37d685252b8760dcfdbf618afcff65886b41c36",
+    "src/eq_biodt/v03/questions.py": "021a262e4e0f2c50e0e8b0b978d4881a962885c0f4cb0278188d2ea2330734fc"
+  }
+}

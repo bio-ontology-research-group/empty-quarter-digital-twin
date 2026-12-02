@@ -1,0 +1,134 @@
+[
+  {
+    "question": "rain-pattern",
+    "series": "rain-schedule",
+    "level": "four",
+    "cases": 20,
+    "minimum": -100.0,
+    "maximum": 13.115525571928277,
+    "positive": 5,
+    "negative": 15,
+    "zero": 0
+  },
+  {
+    "question": "rain-pattern",
+    "series": "rain-schedule",
+    "level": "daily",
+    "cases": 20,
+    "minimum": -100.0,
+    "maximum": 18.718207328981073,
+    "positive": 5,
+    "negative": 15,
+    "zero": 0
+  },
+  {
+    "question": "mulch-shade",
+    "series": "mulch-only",
+    "level": 1.0,
+    "cases": 20,
+    "minimum": -11.878359576771025,
+    "maximum": 99.99994783764032,
+    "positive": 15,
+    "negative": 5,
+    "zero": 0
+  },
+  {
+    "question": "mulch-shade",
+    "series": "shade-only",
+    "level": 1.0,
+    "cases": 20,
+    "minimum": -24.909117905875213,
+    "maximum": 0.0,
+    "positive": 0,
+    "negative": 4,
+    "zero": 16
+  },
+  {
+    "question": "mulch-shade",
+    "series": "mulch-and-shade",
+    "level": 1.0,
+    "cases": 20,
+    "minimum": -28.997936239047558,
+    "maximum": 99.99994783764032,
+    "positive": 15,
+    "negative": 5,
+    "zero": 0
+  },
+  {
+    "question": "hotter",
+    "series": "warmer-soil-only",
+    "level": 4.0,
+    "cases": 20,
+    "minimum": 0.0,
+    "maximum": 24.47405072752315,
+    "positive": 4,
+    "negative": 0,
+    "zero": 16
+  },
+  {
+    "question": "hotter",
+    "series": "warmer-climate",
+    "level": 4.0,
+    "cases": 20,
+    "minimum": -13.793090326464519,
+    "maximum": 26.67122113998797,
+    "positive": 8,
+    "negative": 12,
+    "zero": 0
+  },
+  {
+    "question": "drip-or-flood",
+    "series": "irrigation-interval",
+    "level": 1.0,
+    "cases": 20,
+    "minimum": -71.20293114193144,
+    "maximum": 689.5552770370065,
+    "positive": 12,
+    "negative": 8,
+    "zero": 0
+  },
+  {
+    "question": "drip-or-flood",
+    "series": "irrigation-interval",
+    "level": 10.0,
+    "cases": 20,
+    "minimum": -64.6219909579751,
+    "maximum": 790.5373451707538,
+    "positive": 12,
+    "negative": 8,
+    "zero": 0
+  },
+  {
+    "question": "biochar",
+    "series": "biochar-dose",
+    "level": 5.0,
+    "cases": 20,
+    "minimum": -18.80032222806166,
+    "maximum": 6.831157399061928,
+    "positive": 5,
+    "negative": 15,
+    "zero": 0
+  },
+  {
+    "question": "compaction",
+    "series": "offroad-passes",
+    "level": 50.0,
+    "cases": 20,
+    "minimum": -23.706942838119076,
+    "maximum": 44.07383967801336,
+    "positive": 12,
+    "negative": 8,
+    "zero": 0
+  },
+  {
+    "question": "solar-park",
+    "series": "panel-cover",
+    "level": 1.0,
+    "cases": 20,
+    "minimum": -18.54814701932649,
+    "maximum": 42.85714177590142,
+    "positive": 15,
+    "negative": 5,
+    "zero": 0
+  }
+]
