@@ -276,8 +276,8 @@ def main():
         body += [tex(k.replace("_", " ").capitalize()) + " & " + tex(", ".join(v)) + r" \\" for k, v in model["CBB_step_alternatives"].items()]
         body += [r"\bottomrule\end{longtable}"]
         body += [r"\section{Taxonomy snapshot}",
-                 "MAG taxonomy is the legacy analytical GTDB snapshot of the companion data descriptor "
-                 "(EQ-TAX-LEGACY-ANALYTICAL-v0), not the canonical GTDB R232 table; the two differ on 1,898 of the 5,438 "
+                 "MAG taxonomy is the earlier analytical GTDB assignment of the companion data descriptor, "
+                 "not the canonical GTDB R232 table; the two differ on 1,898 of the 5,438 "
                  "representatives. The legacy snapshot lists 52 phyla (44 bacterial, 8 archaeal) where R232 lists 51, "
                  "because it splits Desulfobacterota into Desulfobacterota\\_B and Desulfobacterota\\_I; the other "
                  "differences are renamed taxa. The phyla used by the twin (Actinomycetota, Thermoplasmatota, "

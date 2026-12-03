@@ -1256,6 +1256,9 @@ def build_registry_v10():
           "the replay applies the same rule (holdout_summary.json min_covered_fraction)", lambda d: mincov(d) == 10)
     chk(r"Mapping of the first [[a]] million read pairs to the catalogues", a=pairs_m)
     allow(r"to the catalogues of campaigns [[a]]--[[b]], [[c]]--[[e]] and [[f]]--[[g]] (", CAMP, camp)
+    allow(r"contribute [[a]] libraries in all, and the companion ecology study analyses the [[b]] mapped libraries among them",
+          "cohort crosswalk of the data descriptor (reconciliation table): 551 libraries minus four from the auxiliary locations; "
+          "the 546 mapped core-transect libraries minus F45PRr3, which has no read-depth metadata")
     chk(r"Of the mapped libraries, [[a]] come from the core transect",
         a=lambda d: int(d.ps.site.astype(int).isin(_ledger_core_sites()).sum()))
     allow(r"genomes with at least [[a]] of their length covered), read-screen",

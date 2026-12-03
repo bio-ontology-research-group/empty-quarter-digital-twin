@@ -1,0 +1,70 @@
+study	paper_sample	run_accession	sample_accession	sample_alias	sample_title	library_strategy	instrument_model	read_count	fastq_GB	confidence	basis
+Ortiz2021	Mount Seuss 5	SRR11719864	SAMN14845642	SD2898	Mount Seuss 5	WGS	NextSeq 500	22240942	3.432	high	paper Table S4 (bioRxiv) lists this run accession for Mount Seuss 5
+Ortiz2021	Mount Gran 2	SRR11719867	SAMN14845649	SD2905	Mount Gran 2	WGS	NextSeq 500	22451978	3.441	high	paper Table S4 (bioRxiv) lists this run accession for Mount Gran 2
+Ortiz2021	Benson Glacier	SRR11719877	SAMN14845653	SD2909	Benson Glacier	WGS	NextSeq 500	23912913	3.658	high	paper Table S4 (bioRxiv) lists this run accession for Benson Glacier
+Ortiz2021	Mackay Glacier 1	SRR12095369	SAMN15375007	SB9251	Mackay Glacier 1	AMPLICON	Illumina MiSeq	53678	0.015	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Pegtop Mountain	SRR12095372	SAMN15375018	SB9258	Pegtop Mountain	AMPLICON	Illumina MiSeq	63238	0.012	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Benson Glacier	SRR12095375	SAMN15375015	SB9260	Benson Glacier	AMPLICON	Illumina MiSeq	30661	0.008	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Towle Glacier 2	SRR12095377	SAMN15375013	SB9253	Towle Glacier 2	AMPLICON	Illumina MiSeq	160012	0.044	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 4	SRR12095379	SAMN15375003	SB9255	Mount Seuss 4	AMPLICON	Illumina MiSeq	120444	0.033	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35767027	SAMN15375004	SB9250	Mount Seuss 5	WGS	PromethION	4000000	22.892	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Towle Glacier 2	SRR11719863	SAMN14845651	SD2907	Towle Glacier 2	WGS	NextSeq 500	20861400	3.115	high	paper Table S4 (bioRxiv) lists this run accession for Towle Glacier 2
+Ortiz2021	Towle Glacier 1	SRR11719866	SAMN14845650	SD2906	Towle Glacier 1	WGS	NextSeq 500	19225850	2.901	high	paper Table S4 (bioRxiv) lists this run accession for Towle Glacier 1
+Ortiz2021	Mount Murray	SRR11719869	SAMN14845647	SD2903	Mount Murray	WGS	NextSeq 500	23338242	3.587	high	paper Table S4 (bioRxiv) lists this run accession for Mount Murray
+Ortiz2021	Mackay Glacier 1	SRR11719871	SAMN14845645	SD2901	Mackay Glacier 1	WGS	NextSeq 500	21501044	3.34	high	paper Table S4 (bioRxiv) lists this run accession for Mackay Glacier 1
+Ortiz2021	Flatiron	SRR11719875	SAMN14845655	SD2911	Flatiron	WGS	NextSeq 500	24360066	3.603	high	paper Table S4 (bioRxiv) lists this run accession for Flatiron
+Ortiz2021	Mount Gran 1	SRR12095366	SAMN15375010	SB9261	Mount Gran 1	AMPLICON	Illumina MiSeq	37388	0.01	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mackay Glacier 2	SRR12095368	SAMN15375008	SB9259	Mackay Glacier 2	AMPLICON	Illumina MiSeq	45605	0.008	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Spaulding Pond	SRR12095374	SAMN15375016	SB9252	Spalding Pond	AMPLICON	Illumina MiSeq	21977	0.006	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR12095378	SAMN15375004	SB9250	Mount Seuss 5	AMPLICON	Illumina MiSeq	66205	0.018	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35767028	SAMN15375004	SB9250	Mount Seuss 5	WGS	PromethION	4000000	23.016	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35767029	SAMN15375004	SB9250	Mount Seuss 5	WGS	PromethION	4000000	22.991	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35767030	SAMN15375004	SB9250	Mount Seuss 5	WGS	PromethION	4000000	22.926	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35767031	SAMN15375004	SB9250	Mount Seuss 5	WGS	PromethION	4000000	22.973	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Gran 1	SRR11719868	SAMN14845648	SD2904	Mount Gran 1	WGS	NextSeq 500	21760246	3.263	high	paper Table S4 (bioRxiv) lists this run accession for Mount Gran 1
+Ortiz2021	Mount Seuss 7	SRR11719872	SAMN14845644	SD2900	Mount Seuss 7	WGS	NextSeq 500	24604049	3.834	high	paper Table S4 (bioRxiv) lists this run accession for Mount Seuss 7
+Ortiz2021	Spaulding Pond	SRR11719876	SAMN14845654	SD2910	Spalding Pond	WGS	NextSeq 500	23442389	3.577	high	paper Table S4 (bioRxiv) lists this run accession for Spaulding Pond
+Ortiz2021	Mount Seuss 7	SRR12095370	SAMN15375006	SB9248	Mount Seuss 7	AMPLICON	Illumina MiSeq	30137	0.008	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Cliff Nunatak	SRR12095376	SAMN15375014	SB9246	Cliff Nunatak	AMPLICON	Illumina MiSeq	103083	0.029	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Cliff Nunatak	SRR11719862	SAMN14845652	SD2908	Cliff Nunatak	WGS	NextSeq 500	24245902	3.653	high	paper Table S4 (bioRxiv) lists this run accession for Cliff Nunatak
+Ortiz2021	Mount Seuss 4	SRR11719865	SAMN14845641	SD2897	Mount Seuss 4	WGS	NextSeq 500	22122758	3.412	high	paper Table S4 (bioRxiv) lists this run accession for Mount Seuss 4
+Ortiz2021	Mackay Glacier 2	SRR11719870	SAMN14845646	SD2902	Mackay Glacier 2	WGS	NextSeq 500	21695431	3.343	high	paper Table S4 (bioRxiv) lists this run accession for Mackay Glacier 2
+Ortiz2021	Pegtop Mountain	SRR11719874	SAMN14845656	SD2912	Pegtop Mountain	WGS	NextSeq 500	19829999	3.146	high	paper Table S4 (bioRxiv) lists this run accession for Pegtop Mountain
+Ortiz2021	Mount Murray	SRR12095367	SAMN15375009	SB9249	Mount Murray	AMPLICON	Illumina MiSeq	116750	0.032	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35767026	SAMN15375004	SB9250	Mount Seuss 5	WGS	PromethION	1632312	9.395	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35788915	SAMN15375004	SB9250	Mount Seuss 5	WGS	NextSeq 500	95484096	16.543	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 6	SRR11719873	SAMN14845643	SD2899	Mount Seuss 6	WGS	NextSeq 500	21347857	3.309	high	paper Table S4 (bioRxiv) lists this run accession for Mount Seuss 6
+Ortiz2021	(none: extraction blank)	SRR11724176	SAMN14846036	SD2959	Extraction blank	WGS	NextSeq 500	556	0.0	n/a	no paper sample
+Ortiz2021	Towle Glacier 1	SRR12095364	SAMN15375012	SB9257	Towle Glacier 1	AMPLICON	Illumina MiSeq	56019	0.014	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Gran 2	SRR12095365	SAMN15375011	SB9264	Mount Gran 2	AMPLICON	Illumina MiSeq	42465	0.011	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 6	SRR12095371	SAMN15375005	SB9256	Mount Seuss 6	AMPLICON	Illumina MiSeq	30940	0.008	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Flatiron	SRR12095373	SAMN15375017	SB9254	Flatiron	AMPLICON	Illumina MiSeq	52356	0.01	high (same BioSample as title); NOT the shotgun run	AMPLICON run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ortiz2021	Mount Seuss 5	SRR35767032	SAMN15375004	SB9250	Mount Seuss 5	WGS	PromethION	4000000	22.985	high (same BioSample as title); NOT the shotgun run	WGS run of same site; not part of NextSeq metagenome (16S MiSeq amplicon or PromethION)
+Ray2022	TR3	SRR24198233	SAMN15897756	TR3	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	29686639	4.603	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	TR2	SRR24198242	SAMN15897755	TR2	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	30572850	4.842	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	MP3	SRR24198227	SAMN15897762	MP3	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	29017588	4.771	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	MP2	SRR24198228	SAMN15897761	MP2	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	27235586	4.304	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	NH2	SRR24198231	SAMN15897758	NH2	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	31079928	5.104	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	AFH3	SRR24198234	SAMN15897771	AFH3	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	38666534	6.208	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	AFH1	SRR24198236	SAMN15897769	AFH1	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	28867447	4.885	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	TP2	SRR24198241	SAMN15897764	TP2	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	28760293	4.69	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	TP1	SRR24198226	SAMN15897763	TP1	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	29419824	4.802	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	NH1	SRR24198232	SAMN15897757	NH1	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	31439854	5.274	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	AFH2	SRR24198235	SAMN15897770	AFH2	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	34501313	5.886	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	SS3	SRR24198237	SAMN15897768	SS3	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	30899730	5.064	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	SS2	SRR24198238	SAMN15897767	SS2	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	28585726	4.692	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	TR1	SRR24198243	SAMN15897754	TR1	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	33719722	5.268	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	MP1	SRR24198229	SAMN15897760	MP1	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	30826333	5.073	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	NH3	SRR24198230	SAMN15897759	NH3	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	30830017	5.078	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	SS1	SRR24198239	SAMN15897766	SS1	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	29914551	4.711	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Ray2022	TP3	SRR24198240	SAMN15897765	TP3	Metagenome or environmental sample from soil metagenome	WGS	NextSeq 500	32958454	5.436	high	sample_alias equals paper ID (TR1..AFH3); 1 run per sample
+Hutchinson2026	(none: blank control)	SRR33880235	SAMN48921719	Blank	control	WGS	Illumina NovaSeq X Plus	316	0.0	n/a	negative control
+Hutchinson2026	RR1	SRR33880238	SAMN48921716	RB1	RB_sample_1	WGS	Illumina NovaSeq X Plus	40974726	6.066	medium	ordinal: ENA RB_sample_N = RRN (RB vs RR prefix; BioSample lat/lon are placeholders)
+Hutchinson2026	DML1	SRR33880241	SAMN48921713	DML-03	DML_sample_1	WGS	Illumina NovaSeq X Plus	47608110	7.006	high	"paper Sample Metadata: DML-03-C = ""DML1"""
+Hutchinson2026	DML3	SRR33880239	SAMN48921715	DML-31	DML_sample_3	WGS	Illumina NovaSeq X Plus	0	0	high (code) but run EMPTY	"paper: DML-31-C = ""DML3""; ENA run has 0 reads / no FASTQ"
+Hutchinson2026	BH1	SRR33880244	SAMN48921710	BH-19	BH_sample_1	WGS	Illumina NovaSeq X Plus	55101328	8.074	medium-low	ordinal: BH_sample_1 -> BH1; paper does not use numeric codes BH-19/21/44
+Hutchinson2026	RR2	SRR33880237	SAMN48921717	RB2	RB_sample_2	WGS	Illumina NovaSeq X Plus	50779316	7.541	medium	ordinal
+Hutchinson2026	DML2	SRR33880240	SAMN48921714	DML-27	DML_sample_2	WGS	Illumina NovaSeq X Plus	46279996	6.831	high	"paper: DML-27-A = ""DML2"""
+Hutchinson2026	BH3	SRR33880242	SAMN48921712	BH-44	BH_sample_3	WGS	Illumina NovaSeq X Plus	63902121	9.367	medium-low	ordinal
+Hutchinson2026	BH2	SRR33880243	SAMN48921711	BH-21	BH_sample_2	WGS	Illumina NovaSeq X Plus	57403817	8.433	medium-low	ordinal
+Hutchinson2026	RR3	SRR33880236	SAMN48921718	RB3	RB_sample_3	WGS	Illumina NovaSeq X Plus	39404210	5.873	medium	ordinal

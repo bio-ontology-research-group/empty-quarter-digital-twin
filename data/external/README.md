@@ -27,3 +27,15 @@ Measurement boundaries matter: historical Namib field water potentials are not
 bottle measurements; gravimetric water content requires density for conversion
 to volumetric water content; gene-copy measures and biomass-normalized bottle
 rates are not interchangeable with areal ecosystem flux.
+
+## Inputs of the external test of the capacity-to-rate link
+
+`trace_gas_external/` holds what `reproducibility/v09/external_test/` reads: the tidy
+tables of measured uptake of Ortiz et al. 2021, Ray et al. 2022 and Hutchinson et al.
+2026 (`*_tidy.tsv`), the ENA run metadata of their sequencing projects
+(`ena_run_metadata/`), the crosswalk from published sample names to runs
+(`sample_run_crosswalk.tsv`), one supplementary workbook of the Ortiz et al. preprint
+(`ortiz2021/biorxiv_preprint/media-9.xlsx`) and the rate tables of the public analysis
+repository of Hutchinson et al. (github.com/micro-ry/Antarctic-soils-thermal-sensitivity,
+commit faade18, with its licence). The other publisher supplements of the three studies
+are not bundled.
