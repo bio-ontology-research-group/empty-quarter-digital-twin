@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "0.10.0",
   "sources": {
     "corrected_full_MAG_KOs": {
       "file": "rep_ko_v2.tsv.gz",
@@ -93,11 +93,11 @@
   "activity_absolute_biomass": "unobserved",
   "artifacts": {
     "mag_evidence.tsv": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
-    "sample_evidence.tsv": "8524f9fcca268e74e143f31c34f98f02213468907bfaf5b9bbc279afc4cca38c",
+    "sample_evidence.tsv": "4c3abd21a564d215973ea1e332f3656ef2a32622f48307073d82e7e39efdb319",
     "entailed_memberships.json": "71287987647183628f860bfa7e3c63208832aa8142fe5ec2897324da8809ba95",
-    "ontology_report.json": "f5bc8a9492903c22f6e9ef88650e734fe2ed1c5a3cd39bfe59acae8f56cdcc90",
+    "ontology_report.json": "5e06c938f4ef033ba8b2208689a41741d28effb58bdcc151048fde3c765123e2",
     "observation_maps.json": "b69087f54af64aad467d9d9293818baf9b79225f68c5a5970db6be498425662d",
-    "justifications.json": "4246db95d5833304b2cd1f6c5227ce88306d0024bf66918ff875d72e420892bc",
+    "justifications.json": "3eb4a58ace94dd86c58ea257186fb2e0c6c00e9b2315c8ea18b48aee84544cb1",
     "ontology_mappings.tsv": "f706efcf3aa20819c40ad26192330c3ab7d6fe4c869ba27014188bae2e142c32"
   }
 }

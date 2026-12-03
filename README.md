@@ -317,6 +317,7 @@ Three steps need a cluster and are documented with their job scripts:
 |---|---|---|
 | Uncertainty sweeps of the eight designs and their regeneration | `reproducibility/v09/slurm/shaheen_*.sbatch` (`make sweeps` prints the order) | about 330 core-hours |
 | Resampling analyses of the biological state; retention-exponent boundary | `make analyses` (`reproducibility/v10/state/run.sbatch`, `reproducibility/v10/boundary/run.sh`) | a few core-hours |
+| Layered soil column against the one-layer bucket (32,768 paired runs, five variants); marker, optimum, direction, benchmark and gate analyses | `reproducibility/v10/layered/sweep.py` as a Slurm job, then `make extensions-run RAW_LAYERED=<folder>` | about 40 core-hours |
 | Mapping of the first 10 million read pairs to the three campaign catalogues | `reproducibility/v10/state/README.md` (needs the reads; per-library tables archived separately) | 1,647 mapping tables |
 
 The run record of the sweeps (cluster, job numbers, sample sizes, convergence

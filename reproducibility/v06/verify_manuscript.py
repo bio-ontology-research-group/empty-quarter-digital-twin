@@ -980,7 +980,8 @@ def build_registry_v09_energy():
     sr = lambda d: json.loads((ROOT / "data/external/scenario_ranges.json").read_text())
     ed = lambda d: json.loads((ROOT / "reviews/v09/energy.json").read_text())["d10"]
     st = lambda d, s_: sum(1 for c in d.v7_reg.values() if c["status"] == s_)
-    chk(r"Irrigation every [[a]] days and organic mulch increase", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"column with a wetting front, and irrigation every [[a]] days in", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
+    chk(r"Irrigation every [[a]] days raised uptake in \LyIrrigLayeredUp", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
     chk(r"Irrigation every [[a]] days increased uptake in", a=lambda d: X(d, "drip-or-flood", "irrigation-interval", 2))
     chk(r"The [[a]] constants of the external models are recorded with their sources; we verified [[b]] against the cited source, [[c]] are modeller assumptions, [[e]] is an assumption bounded by the literature and [[f]] could not be checked",
         a=lambda d: len(d.v7_reg), b=lambda d: st(d, "verified_in_source"), c=lambda d: st(d, "modeller_assumption"),
@@ -1229,8 +1230,46 @@ def build_registry_v10():
     chk(r"come from [[a]] bootstrap resamples of sites with all their visits, and from [[b]] resamples of six blocks",
         a=lambda d: boot(d, "B_SITE"), b=lambda d: boot(d, "B_BLOCK"))
     # ---- main text: revision additions
-    allow(r"Drying experiments on topsoils from [[a]] sites place the peak of hydrogen uptake at intermediate moisture, between [[b]] and [[c]] of water-filled pore space",
-          "constants of the cited source (Drewer et al. 2026, abstract: 11 sites, peak between 10 and 40% water-filled pore space)")
+    allow(r"Drying experiments on topsoils from [[a]] sites place the peak of hydrogen uptake at intermediate moisture, with lower uptake",
+          "constant of the cited source (Drewer et al. 2026, abstract: 11 sites)")
+    allow(r"of draws place it between [[a]] and [[b]]. The optima",
+          "interval of the cited source (Drewer et al. 2026, abstract: peak between 10 and 40% water-filled pore space)")
+    # ---- analyses of 3 December 2026: layered column, moisture optimum, direction test, benchmark, gate stability
+    jl = lambda rel: json.loads(R(rel))
+    lyc = lambda d, k: float(re.search(rf"^{k}\s*=\s*([\d.]+)", R("src/eq_biodt/v03/layered.py"), re.M).group(1))
+    var = lambda d, k, key: float(re.search(rf'"{k}":\s*\{{"{key}":\s*([\d.]+)', R("reproducibility/v10/layered/sweep.py")).group(1))
+    dw = lambda d, k: jl("reviews/v10/moisture_optimum/drewer.json")[k]
+    rd = lambda d: jl("reviews/v10/regime_test/regime_test.json")
+    chk(r"that are open at [[a]] million read pairs are open when all reads", a=pairs_m)
+    chk(r"gates detected in reads alone at [[a]] million read pairs", a=pairs_m)
+    chk(r"under the mapping of the first [[a]] million read pairs, and all \GsOpenBoth", a=pairs_m)
+    allow(r"gates of the libraries of campaigns [[a]] and [[b]] kept their value", CAMP, camp)
+    chk(r"with a column of [[a]] m in which rain enters", a=lambda d: lyc(d, "COLUMN_M"))
+    chk(r"one mixed layer and a layered column of [[a]] m. Share of runs", a=lambda d: lyc(d, "COLUMN_M"))
+    chk(r"divides the top [[a]] m of soil into layers of [[b]] cm down to [[c]] cm and of [[e]] cm below",
+        a=lambda d: lyc(d, "COLUMN_M"), b=lambda d: 100 * lyc(d, "FINE_M"), c=lambda d: 100 * lyc(d, "FINE_TO_M"), e=lambda d: 100 * lyc(d, "COARSE_M"))
+    for t in (r"with a depth of [[a]] or [[b]] m, upper layers of [[c]] mm, or evaporation drawn from the top [[e]] or [[f]] cm",
+              r"Five variants change the column depth to [[a]] and [[b]] m, the thickness of the upper layers to [[c]] mm, and the evaporation depth to [[e]] and [[f]] cm",
+              r"variants (column depth [[a]] and [[b]] m, upper layers of [[c]] mm, evaporation depth [[e]] and [[f]] cm)"):
+        chk(t, a=lambda d: var(d, "column05", "column_m"), b=lambda d: var(d, "column2", "column_m"), c=lambda d: 1000 * var(d, "fine5mm", "fine_m"),
+            e=lambda d: 100 * var(d, "evap10cm", "evap"), f=lambda d: 100 * var(d, "evap15cm", "evap"))
+    for t in (r"Uptake in the [[a]] days from the event was", r"the column was spun up over the [[a]] days before the event",
+              r"site-weather design its [[a]]-day uptake of both gases", r"with an increase in [[a]]-day hydrogen uptake for each action under the mixed layer"):
+        allow(t, "length of the event window and of its spin-up (14 days; design input of the site-weather design)")
+    allow(r"the temperature of the top [[a]] cm at every depth", "depth of the Open-Meteo soil temperature layer (0 to 7 cm)")
+    chk(r"in a soil core [[a]] cm high at [[b]] $^\circ$C is largest", a=lambda d: 100 * dw(d, "core_m"), b=lambda d: dw(d, "temp_c"))
+    chk(r"maximum uptake in a core [[a]] cm high at [[b]] $^\circ$C. The model optimum", a=lambda d: 100 * dw(d, "core_m"), b=lambda d: dw(d, "temp_c"))
+    allow(r"located on a grid of [[a]] for \DwDraws", "grid step of the optimum search (0.5 percent of water-filled pore space; grid_step_pct of the stored output)",
+          lambda d: dw(d, "grid_step_pct") == 0.5)
+    chk(r"compared with the optima printed for [[a]] soils", a=lambda d: dw(d, "n_soils"))
+    chk(r"dried repacked cores of [[a]] topsoils", a=lambda d: dw(d, "n_soils"))
+    chk(r"at [[a]] g cm$^{-3}$ in place of [[b]], the more frequent", a=lambda d: min(float(k) for k in rd(d)["by_bulk_density"]),
+        b=lambda d: rd(d)["primary_bulk_density_g_cm3"])
+    chk(r"with a bulk density of [[a]] g cm$^{-3}$ ([[b]] and [[c]] as alternatives) and a particle density of [[e]] g cm$^{-3}$",
+        a=lambda d: rd(d)["primary_bulk_density_g_cm3"], b=lambda d: min(float(k) for k in rd(d)["by_bulk_density"]),
+        c=lambda d: max(float(k) for k in rd(d)["by_bulk_density"]), e=lambda d: rd(d)["particle_density_g_cm3"])
+    chk(r"At an assumed bulk density of [[a]] g cm$^{-3}$ the reference model predicted", a=lambda d: min(float(k) for k in rd(d)["by_bulk_density"]))
+    chk(r"\RdMajorityLight; at [[a]] g cm$^{-3}$ they predicted", a=lambda d: max(float(k) for k in rd(d)["by_bulk_density"]))
     chk(r"whose more frequent sign held in [[a]] to [[b]] of runs", n=2, a=lambda d: band(d, 0), b=lambda d: band(d, 1))
     chk(r"moved the share by at most [[a]] percentage points", a=sign_shift)
     chk(r"In a reference scenario with one [[a]] mm event, four showers", a=_tw)
@@ -2155,10 +2194,13 @@ def v10_module_expectations(E):
     """Sources of the macros of the two v0.10 modules and of the replay catalogue:
     \\St... (v10_state_numbers.tex): reproducibility/v10/state/state_numbers.expectations(), recomputed from reviews/v10/state/*.json;
     \\Bd... (v10_boundary_numbers.tex): reproducibility/v10/boundary/numbers.expectations(), recomputed from reviews/v10/boundary/;
+    \\Mk, \\Dw, \\Ly, \\Rd, \\Fb, \\Gs (v10_extension_numbers.tex): reproducibility/v10/extensions/numbers.expectations(), recomputed from
+    reviews/v10/{markers,moisture_optimum,layered,regime_test,flat_benchmark,gate_stability}/;
     \\Rh, \\Rk, \\Rb, \\Rg, \\Rq (r24_numbers.tex): recomputed here from reviews/revision-20261124/holdout_remap/holdout_summary.json,
     reviews/revision-20261124/{regime_summary,quality_sensitivity}.json and reviews/v10/state/genomic_ablation.json."""
     import importlib.util
-    for rel in ("reproducibility/v10/state/state_numbers.py", "reproducibility/v10/boundary/numbers.py"):
+    for rel in ("reproducibility/v10/state/state_numbers.py", "reproducibility/v10/boundary/numbers.py",
+                "reproducibility/v10/extensions/numbers.py"):
         path = ROOT / rel
         sys.path.insert(0, str(path.parent))            # the modules import their own `common`
         sys.modules.pop("common", None)

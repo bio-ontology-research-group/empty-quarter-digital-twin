@@ -1,0 +1,46 @@
+{
+ "all_within_model_range": 10,
+ "core_m": 0.1,
+ "grid_step_pct": 0.5,
+ "mineral_peak_within_model_range": 2,
+ "mineral_within_model_envelope": 10,
+ "mineral_within_model_range": 10,
+ "model_optimum_wfps_pct": {
+  "max": 63.0,
+  "median": 28.0,
+  "min": 4.0,
+  "q05": 12.5,
+  "q95": 47.5
+ },
+ "model_peak_uptake_nmol_kg_s": {
+  "median": 0.007200924777227507,
+  "q05": 0.0011909772702069325,
+  "q95": 0.03030676085533212
+ },
+ "model_share_interior_optimum": 1.0,
+ "model_share_optimum_10_to_40": 0.831298828125,
+ "model_spearman_retention_b_optimum": {
+  "p": 0.0,
+  "rho": 0.5523848575348302
+ },
+ "n_draws": 4096,
+ "n_mineral": 10,
+ "n_soils": 11,
+ "observed_optimum_wfps_pct": {
+  "mineral_max": 40.4,
+  "mineral_median": 23.0,
+  "mineral_min": 13.0,
+  "peat": 6.4
+ },
+ "observed_peak_uptake_nmol_kg_s": {
+  "mineral_max": 0.263,
+  "mineral_median": 0.1265,
+  "mineral_min": 0.023
+ },
+ "observed_spearman_clay_optimum": {
+  "n": 10,
+  "p": 0.9724690271473698,
+  "rho": 0.01258758186748935
+ },
+ "temp_c": 20.0
+}

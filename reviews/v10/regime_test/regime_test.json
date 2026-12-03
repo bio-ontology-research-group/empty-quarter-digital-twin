@@ -1,0 +1,880 @@
+{
+ "bootstrap": 4000,
+ "by_bulk_density": {
+  "1.2": {
+   "held_study_threshold": {
+    "accuracy": 0.5263157894736842,
+    "correct": 30
+   },
+   "model_majority": {
+    "accuracy": 0.8070175438596491,
+    "correct": 46
+   },
+   "model_reference": {
+    "accuracy": 0.49122807017543857,
+    "correct": 28
+   },
+   "pairs": 57,
+   "wetter_higher": {
+    "accuracy": 0.7368421052631579,
+    "correct": 42
+   },
+   "wetter_lower": {
+    "accuracy": 0.24561403508771928,
+    "correct": 14
+   }
+  },
+  "1.5": {
+   "held_study_threshold": {
+    "accuracy": 0.5087719298245614,
+    "correct": 29
+   },
+   "model_majority": {
+    "accuracy": 0.5263157894736842,
+    "correct": 30
+   },
+   "model_reference": {
+    "accuracy": 0.49122807017543857,
+    "correct": 28
+   },
+   "pairs": 57,
+   "wetter_higher": {
+    "accuracy": 0.7368421052631579,
+    "correct": 42
+   },
+   "wetter_lower": {
+    "accuracy": 0.24561403508771928,
+    "correct": 14
+   }
+  },
+  "1.8": {
+   "held_study_threshold": {
+    "accuracy": 0.3508771929824561,
+    "correct": 20
+   },
+   "model_majority": {
+    "accuracy": 0.49122807017543857,
+    "correct": 28
+   },
+   "model_reference": {
+    "accuracy": 0.3157894736842105,
+    "correct": 18
+   },
+   "pairs": 57,
+   "wetter_higher": {
+    "accuracy": 0.7368421052631579,
+    "correct": 42
+   },
+   "wetter_lower": {
+    "accuracy": 0.24561403508771928,
+    "correct": 14
+   }
+  }
+ },
+ "by_study": {
+  "namib": {
+   "observed_increase": 2,
+   "pairs": 2,
+   "soils": 2,
+   "wfps_range_pct": [
+    35.339337482552104,
+    40.36472864398206
+   ]
+  },
+  "sonoran": {
+   "observed_increase": 28,
+   "pairs": 32,
+   "soils": 4,
+   "wfps_range_pct": [
+    20.739130434782613,
+    51.84782608695653
+   ]
+  },
+  "temperate": {
+   "observed_increase": 12,
+   "pairs": 23,
+   "soils": 3,
+   "wfps_range_pct": [
+    1.1876484560570075,
+    100.0
+   ]
+  }
+ },
+ "draw_accuracy": {
+  "median": 0.49122807017543857,
+  "q05": 0.3508771929824561,
+  "q95": 0.7017543859649122
+ },
+ "draw_accuracy_by_retention_b_tercile": [
+  0.47401813464848064,
+  0.5104800801417892,
+  0.5126120572294572
+ ],
+ "draw_accuracy_spearman": {
+  "depth_m": -0.1721265927448233,
+  "dry_activity_floor": -0.013735323845590718,
+  "dry_threshold_mpa": 0.0012691418074330075,
+  "k_h2_s": -0.1594398125897216,
+  "psi_entry_mpa": -0.11595333106580316,
+  "retention_b": 0.10041783001739127,
+  "wet_activation_mpa": 0.13180805445643318
+ },
+ "draws_all_pairs_correct_share": 0.0,
+ "draws_correct_median_share": 0.5146484375,
+ "held_study_threshold_is_constant": {
+  "namib": false,
+  "sonoran": false,
+  "temperate": false
+ },
+ "held_study_thresholds_wfps_pct": {
+  "namib": 51.84782608695653,
+  "sonoran": 35.339337482552104,
+  "temperate": 51.84782608695653
+ },
+ "n_draws": 4096,
+ "observed_decrease": 15,
+ "observed_increase": 42,
+ "pairs": 57,
+ "pairs_table": [
+  {
+   "model_reference": 1,
+   "observed": -1,
+   "porosity": 0.634,
+   "share_of_draws_correct": 0.435546875,
+   "soil": "temperate:Forest",
+   "study": "temperate",
+   "theta_dry": 0.041666666666666664,
+   "theta_wet": 0.042,
+   "wfps": 6.598317560462672
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.634,
+   "share_of_draws_correct": 0.8388671875,
+   "soil": "temperate:Forest",
+   "study": "temperate",
+   "theta_dry": 0.042,
+   "theta_wet": 0.06733333333333334,
+   "wfps": 8.622502628811777
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.634,
+   "share_of_draws_correct": 0.94677734375,
+   "soil": "temperate:Forest",
+   "study": "temperate",
+   "theta_dry": 0.06733333333333334,
+   "theta_wet": 0.138,
+   "wfps": 16.193480546792852
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.634,
+   "share_of_draws_correct": 0.670166015625,
+   "soil": "temperate:Forest",
+   "study": "temperate",
+   "theta_dry": 0.138,
+   "theta_wet": 0.20199999999999999,
+   "wfps": 26.813880126182966
+  },
+  {
+   "model_reference": -1,
+   "observed": -1,
+   "porosity": 0.634,
+   "share_of_draws_correct": 0.678955078125,
+   "soil": "temperate:Forest",
+   "study": "temperate",
+   "theta_dry": 0.20199999999999999,
+   "theta_wet": 0.2783333333333334,
+   "wfps": 37.88117770767614
+  },
+  {
+   "model_reference": -1,
+   "observed": -1,
+   "porosity": 0.634,
+   "share_of_draws_correct": 0.91845703125,
+   "soil": "temperate:Forest",
+   "study": "temperate",
+   "theta_dry": 0.2783333333333334,
+   "theta_wet": 0.35266666666666663,
+   "wfps": 49.76340694006309
+  },
+  {
+   "model_reference": 0,
+   "observed": -1,
+   "porosity": 0.609,
+   "share_of_draws_correct": 0.63330078125,
+   "soil": "temperate:Meadow",
+   "study": "temperate",
+   "theta_dry": 0.02366666666666667,
+   "theta_wet": 0.02766666666666667,
+   "wfps": 4.214559386973181
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.609,
+   "share_of_draws_correct": 0.5146484375,
+   "soil": "temperate:Meadow",
+   "study": "temperate",
+   "theta_dry": 0.02766666666666667,
+   "theta_wet": 0.036666666666666674,
+   "wfps": 5.281882868089765
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.609,
+   "share_of_draws_correct": 0.886474609375,
+   "soil": "temperate:Meadow",
+   "study": "temperate",
+   "theta_dry": 0.036666666666666674,
+   "theta_wet": 0.07166666666666667,
+   "wfps": 8.894362342638205
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.609,
+   "share_of_draws_correct": 0.9306640625,
+   "soil": "temperate:Meadow",
+   "study": "temperate",
+   "theta_dry": 0.07166666666666667,
+   "theta_wet": 0.09833333333333334,
+   "wfps": 13.957307060755337
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.609,
+   "share_of_draws_correct": 0.86328125,
+   "soil": "temperate:Meadow",
+   "study": "temperate",
+   "theta_dry": 0.09833333333333334,
+   "theta_wet": 0.14300000000000002,
+   "wfps": 19.81390257252326
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.609,
+   "share_of_draws_correct": 0.697998046875,
+   "soil": "temperate:Meadow",
+   "study": "temperate",
+   "theta_dry": 0.14300000000000002,
+   "theta_wet": 0.14666666666666664,
+   "wfps": 23.782156540777226
+  },
+  {
+   "model_reference": -1,
+   "observed": -1,
+   "porosity": 0.609,
+   "share_of_draws_correct": 0.478271484375,
+   "soil": "temperate:Meadow",
+   "study": "temperate",
+   "theta_dry": 0.14666666666666664,
+   "theta_wet": 0.246,
+   "wfps": 32.23864258347017
+  },
+  {
+   "model_reference": 0,
+   "observed": -1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.93798828125,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.004333333333333334,
+   "theta_wet": 0.005666666666666667,
+   "wfps": 1.1876484560570075
+  },
+  {
+   "model_reference": 0,
+   "observed": 1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.1142578125,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.005666666666666667,
+   "theta_wet": 0.008333333333333333,
+   "wfps": 1.6627078384798102
+  },
+  {
+   "model_reference": 0,
+   "observed": 1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.20263671875,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.008333333333333333,
+   "theta_wet": 0.012333333333333335,
+   "wfps": 2.454473475851148
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.74658203125,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.012333333333333335,
+   "theta_wet": 0.037333333333333336,
+   "wfps": 5.898653998416469
+  },
+  {
+   "model_reference": 1,
+   "observed": -1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.03466796875,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.037333333333333336,
+   "theta_wet": 0.07633333333333332,
+   "wfps": 13.499604117181315
+  },
+  {
+   "model_reference": 1,
+   "observed": -1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.266845703125,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.07633333333333332,
+   "theta_wet": 0.13133333333333333,
+   "wfps": 24.66349960411718
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.339599609375,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.13133333333333333,
+   "theta_wet": 0.164,
+   "wfps": 35.07521773555028
+  },
+  {
+   "model_reference": -1,
+   "observed": -1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.98828125,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.164,
+   "theta_wet": 0.32666666666666666,
+   "wfps": 58.27395091053049
+  },
+  {
+   "model_reference": -1,
+   "observed": -1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 1.0,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.32666666666666666,
+   "theta_wet": 0.421,
+   "wfps": 88.79651623119557
+  },
+  {
+   "model_reference": 0,
+   "observed": -1,
+   "porosity": 0.421,
+   "share_of_draws_correct": 0.0,
+   "soil": "temperate:PB_sand",
+   "study": "temperate",
+   "theta_dry": 0.421,
+   "theta_wet": 0.421,
+   "wfps": 100.0
+  },
+  {
+   "model_reference": 1,
+   "observed": -1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05224609375,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": -1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05224609375,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Active",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": -1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05224609375,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Control",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Greywater",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": -1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05224609375,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.94775390625,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.03,
+   "theta_wet": 0.15000000000000002,
+   "wfps": 20.739130434782613
+  },
+  {
+   "model_reference": -1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.05908203125,
+   "soil": "sonoran:Passive",
+   "study": "sonoran",
+   "theta_dry": 0.15000000000000002,
+   "theta_wet": 0.30000000000000004,
+   "wfps": 51.84782608695653
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.796875,
+   "soil": "namib:C14-2",
+   "study": "namib",
+   "theta_dry": 0.02287971849255356,
+   "theta_wet": 0.32745566219106437,
+   "wfps": 40.36472864398206
+  },
+  {
+   "model_reference": 1,
+   "observed": 1,
+   "porosity": 0.4339622641509434,
+   "share_of_draws_correct": 0.99658203125,
+   "soil": "namib:C14-4",
+   "study": "namib",
+   "theta_dry": 0.003053990068387355,
+   "theta_wet": 0.3036647880820649,
+   "wfps": 35.339337482552104
+  }
+ ],
+ "particle_density_g_cm3": 2.65,
+ "predictors": {
+  "held_study_threshold": {
+   "accuracy": 0.5087719298245614,
+   "by_study": {
+    "namib": 1.0,
+    "sonoran": 0.375,
+    "temperate": 0.6521739130434783
+   },
+   "correct": 29,
+   "decreases_correct": 3,
+   "increases_correct": 26,
+   "soil_bootstrap_95": [
+    0.39215686274509803,
+    0.6363636363636364
+   ],
+   "study_balanced_accuracy": 0.6757246376811595
+  },
+  "model_majority": {
+   "accuracy": 0.5263157894736842,
+   "by_study": {
+    "namib": 1.0,
+    "sonoran": 0.375,
+    "temperate": 0.6956521739130435
+   },
+   "correct": 30,
+   "decreases_correct": 7,
+   "increases_correct": 23,
+   "soil_bootstrap_95": [
+    0.4,
+    0.6923076923076923
+   ],
+   "study_balanced_accuracy": 0.6902173913043478
+  },
+  "model_reference": {
+   "accuracy": 0.49122807017543857,
+   "by_study": {
+    "namib": 1.0,
+    "sonoran": 0.375,
+    "temperate": 0.6086956521739131
+   },
+   "correct": 28,
+   "decreases_correct": 5,
+   "increases_correct": 23,
+   "minus_held_study_threshold": {
+    "difference": -0.01754385964912286,
+    "soil_bootstrap_95": [
+     -0.16901408450704225,
+     0.1282051282051282
+    ]
+   },
+   "minus_wetter_higher": {
+    "difference": -0.24561403508771928,
+    "soil_bootstrap_95": [
+     -0.4368528740007612,
+     -0.016393442622950838
+    ]
+   },
+   "minus_wetter_lower": {
+    "difference": 0.24561403508771928,
+    "soil_bootstrap_95": [
+     0.05555555555555558,
+     0.46
+    ]
+   },
+   "soil_bootstrap_95": [
+    0.3611111111111111,
+    0.6730769230769231
+   ],
+   "study_balanced_accuracy": 0.6612318840579711
+  },
+  "wetter_higher": {
+   "accuracy": 0.7368421052631579,
+   "by_study": {
+    "namib": 1.0,
+    "sonoran": 0.875,
+    "temperate": 0.5217391304347826
+   },
+   "correct": 42,
+   "decreases_correct": 0,
+   "increases_correct": 42,
+   "soil_bootstrap_95": [
+    0.5817888563049853,
+    0.8837209302325582
+   ],
+   "study_balanced_accuracy": 0.7989130434782609
+  },
+  "wetter_lower": {
+   "accuracy": 0.24561403508771928,
+   "by_study": {
+    "namib": 0.0,
+    "sonoran": 0.125,
+    "temperate": 0.43478260869565216
+   },
+   "correct": 14,
+   "decreases_correct": 14,
+   "increases_correct": 0,
+   "soil_bootstrap_95": [
+    0.11627906976744186,
+    0.3793275862068966
+   ],
+   "study_balanced_accuracy": 0.1865942028985507
+  }
+ },
+ "primary_bulk_density_g_cm3": 1.5,
+ "retention_b_terciles": [
+  2.0193647920728255,
+  3.632992134525415,
+  4.367088857007364,
+  5.974091600633797
+ ],
+ "soils": 9,
+ "temperature_c": 25.0
+}

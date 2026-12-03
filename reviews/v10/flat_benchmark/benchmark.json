@@ -1,0 +1,477 @@
+{
+ "cases": [
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 2.3
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Incompatible observation measures",
+    "outcome": "rejected"
+   },
+   "group": "observation",
+   "mistake": "areal flux of a field collar added to a bottle rate per gram"
+  },
+  {
+   "correct_value": 1.2,
+   "flat": {
+    "outcome": "computed",
+    "value": 2.4
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Disjoint parts require distinct explicit category identifiers",
+    "outcome": "rejected"
+   },
+   "group": "observation",
+   "mistake": "the same marker observation counted twice in a total"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 1.4
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Incompatible observation measures",
+    "outcome": "rejected"
+   },
+   "group": "observation",
+   "mistake": "gene copies per genome added to a carrier fraction of mapped reads"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 1.2
+   },
+   "formal": {
+    "message": "total reported as unmeasured",
+    "outcome": "qualified",
+    "value": null
+   },
+   "group": "observation",
+   "mistake": "total over markers of which one is unmeasured"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00010131072846673541
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "J_h2 is a causal outcome mechanism without physical handle; intervene on its inputs",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "hydrogen uptake set directly"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 2.1250073339406964e-05
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "q_h2 is in the deduced zone: carrier share is deduced from evidence and ontology; change evidence by an observation update, not an intervention",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "carrier share of a community set directly"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00010131072846673541
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "D_K is in the deduced zone: carrier share is deduced from evidence and ontology; change evidence by an observation update, not an intervention",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "class membership of a genome set directly"
+  },
+  {
+   "correct_value": 0.00037126866919899213,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00010131072846673541
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "theta is constitutive (theta = W/(1000 L)); intervene on water storage W instead, or use a theta state target which is translated",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "water content set as a forcing while the water inventory defines it"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00027665399832800546
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "psi is an ambiguous manipulation; specify version 'matric' (solve W) or 'osmotic' (solve N)",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "water potential set without stating whether it is matric or total"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.0001899857916633903
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "psi_mpa is set through W or N; do not combine it with another state target",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "water potential and a conflicting water inventory set together"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00012995868234315564
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Infeasible theta=0.5: require 0 <= theta <= porosity=0.4 (theta > phi violates W <= W_max)",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "water content above the porosity"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00012995868234315564
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "State intervention exceeds pore storage",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "water inventory far above the pore space"
+  },
+  {
+   "correct_value": 0.0002580584640575014,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.0002854967129878971
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "temp_c is an exogenous input, not a state; set it under forcing or parameters",
+    "outcome": "rejected"
+   },
+   "group": "intervention",
+   "mistake": "temperature set as a soil state"
+  },
+  {
+   "correct_value": 0.00018372222079488142,
+   "flat": {
+    "outcome": "computed",
+    "value": 1.8372222079488143e-07
+   },
+   "formal": {
+    "by": "composition contract",
+    "message": "fixation_mmol: port 'h2_uptake_mol_m2' expects (CHEBI:18276, mmol/m2) but twin provides (CHEBI:18276, mol/m2)",
+    "outcome": "rejected"
+   },
+   "group": "composition",
+   "mistake": "hydrogen uptake in moles passed to a consumer that expects millimoles"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "message": "ValueError: flat: invalid forcing",
+    "outcome": "error"
+   },
+   "formal": {
+    "by": "composition contract",
+    "message": "twin input 'temp_c' expects (rak:SoilTemperature, degC) but temp_k provides (rak:SoilTemperature, K)",
+    "outcome": "rejected"
+   },
+   "group": "composition",
+   "mistake": "temperature source in kelvin connected to an input in degrees Celsius"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.0
+   },
+   "formal": {
+    "by": "composition contract",
+    "message": "the composed graph has a cycle (feedback from a downstream output to an upstream input is out of scope): ec_to_nacl, feedback, irrigation_schedule, twin",
+    "outcome": "rejected"
+   },
+   "group": "composition",
+   "mistake": "output of the model fed back into its own input (cycle)"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 1.5
+   },
+   "formal": {
+    "by": "composition contract",
+    "message": "port 'ece_dS_m' has more than one producer (fao29_leaching and fao29_again)",
+    "outcome": "rejected"
+   },
+   "group": "composition",
+   "mistake": "two models that both produce the same quantity"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "message": "KeyError: 'ec_w_dS_m'",
+    "outcome": "error"
+   },
+   "formal": {
+    "by": "composition contract",
+    "message": "ec_to_nacl: input port 'ec_w_dS_m' is not produced by the action, the twin baseline, an upstream model or the twin",
+    "outcome": "rejected"
+   },
+   "group": "composition",
+   "mistake": "input of a model that no step produces"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 30.0
+   },
+   "formal": {
+    "message": "{\"model\": \"ec_to_nacl\", \"port\": \"ec_w_dS_m\", \"value\": 20.0, \"interval\": [0.0, 16.0], \"reason\": \"ec_w_dS_m=20.0 lies outside the validity domain [0.0, 16.0] of ec_to_nacl\"}",
+    "outcome": "refused"
+   },
+   "group": "composition",
+   "mistake": "irrigation-water conductivity outside the range of the conversion"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00018372222079488142
+   },
+   "formal": {
+    "by": "composition contract",
+    "message": "knallgas_carbon_fixation has gate H2AutotrophicCandidateMAG but the twin request has no community to evaluate it in",
+    "outcome": "rejected"
+   },
+   "group": "capacity",
+   "mistake": "carbon fixation requested for a soil without a stated community"
+  },
+  {
+   "correct_value": 0.0,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00018372222079488142
+   },
+   "formal": {
+    "message": "deduced value: q_s(H2AutotrophicCandidateMAG) = 0 under the reasoner memberships of the chosen community, so the gate of knallgas_carbon_fixation is closed and its output is 0 in every admissible regime; absence of entailment is not read as",
+    "outcome": "qualified",
+    "value": 0.0
+   },
+   "group": "capacity",
+   "mistake": "carbon fixation requested for a community without a mapped genome that holds the complete pathway"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 0.01
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Unknown reference MAG 'no_such_mag'",
+    "outcome": "rejected"
+   },
+   "group": "capacity",
+   "mistake": "inoculation with a genome that is absent from the catalogue"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "outcome": "computed",
+    "value": 1.5
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Inoculum share must be a number in [0, 1]",
+    "outcome": "rejected"
+   },
+   "group": "capacity",
+   "mistake": "inoculum share above one"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "message": "ValueError: flat: invalid forcing",
+    "outcome": "error"
+   },
+   "formal": {
+    "message": "{\"model\": \"twin\", \"port\": null, \"value\": null, \"interval\": null, \"reason\": \"Invalid forcing\"}",
+    "outcome": "refused"
+   },
+   "group": "numeric domain",
+   "mistake": "soil temperature of 80 degrees Celsius, above the domain of the rate law"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "message": "ValueError: flat: invalid forcing",
+    "outcome": "error"
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Invalid forcing",
+    "outcome": "rejected"
+   },
+   "group": "numeric domain",
+   "mistake": "negative hydrogen concentration"
+  },
+  {
+   "correct_value": null,
+   "flat": {
+    "message": "ValueError: flat: invalid forcing",
+    "outcome": "error"
+   },
+   "formal": {
+    "by": "admissibility or semantics",
+    "message": "Invalid forcing",
+    "outcome": "rejected"
+   },
+   "group": "numeric domain",
+   "mistake": "negative rain"
+  }
+ ],
+ "equality": {
+  "max_relative_difference": 7.924232624060295e-15,
+  "runs": 512
+ },
+ "summary": {
+  "by_group": {
+   "capacity": {
+    "flat_computed": 4,
+    "formal_stopped": 4,
+    "requests": 4
+   },
+   "composition": {
+    "flat_computed": 4,
+    "formal_stopped": 6,
+    "requests": 6
+   },
+   "intervention": {
+    "flat_computed": 9,
+    "formal_stopped": 9,
+    "requests": 9
+   },
+   "numeric domain": {
+    "flat_computed": 0,
+    "formal_stopped": 3,
+    "requests": 3
+   },
+   "observation": {
+    "flat_computed": 4,
+    "formal_stopped": 4,
+    "requests": 4
+   }
+  },
+  "erroneous_requests": 26,
+  "flat_computed_differs_from_correct": 5,
+  "flat_computed_with_known_correct_value": 5,
+  "formal_computed": 0,
+  "formal_qualified": 2,
+  "formal_refused": 2,
+  "formal_rejected": 22,
+  "formal_stopped": 26,
+  "numeric": 3,
+  "numeric_flat_error": 3,
+  "numeric_formal_stopped": 3,
+  "semantic": 23,
+  "semantic_flat_computed": 21,
+  "semantic_flat_error": 2,
+  "semantic_formal_stopped": 23
+ },
+ "valid_agree": 5,
+ "valid_requests": [
+  {
+   "flat": {
+    "outcome": "computed",
+    "value": 2.4
+   },
+   "formal": {
+    "outcome": "computed",
+    "value": 2.4
+   },
+   "relative_difference": 0.0,
+   "request": "sum of two distinct marker observations"
+  },
+  {
+   "flat": {
+    "outcome": "computed",
+    "value": 0.0002782691126966507
+   },
+   "formal": {
+    "outcome": "computed",
+    "value": 0.00027826911269665066
+   },
+   "relative_difference": 1.9481180681152796e-16,
+   "request": "rain of day 0 doubled"
+  },
+  {
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00033865106920577634
+   },
+   "formal": {
+    "outcome": "computed",
+    "value": 0.00033865106920577624
+   },
+   "relative_difference": 3.2015318157070544e-16,
+   "request": "water content set on day 1"
+  },
+  {
+   "flat": {
+    "outcome": "computed",
+    "value": 0.00018372222079488142
+   },
+   "formal": {
+    "outcome": "computed",
+    "value": 0.0001837222207948816
+   },
+   "relative_difference": 1.0327296249961801e-15,
+   "request": "carbon fixation bound for a community with a candidate genome"
+  },
+  {
+   "flat": {
+    "outcome": "computed",
+    "value": 4.5
+   },
+   "formal": {
+    "outcome": "computed",
+    "value": 4.5
+   },
+   "relative_difference": 0.0,
+   "request": "root-zone salinity from irrigation water of 3 dS/m"
+  }
+ ]
+}

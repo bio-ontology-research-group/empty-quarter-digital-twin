@@ -1,0 +1,31 @@
+\begin{tabular}{@{}lp{0.52\textwidth}ll@{}}
+\toprule
+Group & Request & Model & Flat implementation\\\midrule
+Observation & Areal flux of a field collar added to a bottle rate per gram & rejected & number\\
+ & The same marker observation counted twice in a total & rejected & number\\
+ & Gene copies per genome added to a carrier fraction of mapped reads & rejected & number\\
+ & Total over markers of which one is unmeasured & deduced value & number\\
+Intervention & Hydrogen uptake set directly & rejected & number\\
+ & Carrier share of a community set directly & rejected & number\\
+ & Class membership of a genome set directly & rejected & number\\
+ & Water content set as a forcing while the water inventory defines it & rejected & number\\
+ & Water potential set without stating whether it is matric or total & rejected & number\\
+ & Water potential and a conflicting water inventory set together & rejected & number\\
+ & Water content above the porosity & rejected & number\\
+ & Water inventory far above the pore space & rejected & number\\
+ & Temperature set as a soil state & rejected & number\\
+Composition & Hydrogen uptake in moles passed to a consumer that expects millimoles & rejected & number\\
+ & Temperature source in kelvin connected to an input in degrees Celsius & rejected & error\\
+ & Output of the model fed back into its own input (cycle) & rejected & number\\
+ & Two models that both produce the same quantity & rejected & number\\
+ & Input of a model that no step produces & rejected & error\\
+ & Irrigation-water conductivity outside the range of the conversion & refused with reason & number\\
+Capacity & Carbon fixation requested for a soil without a stated community & rejected & number\\
+ & Carbon fixation requested for a community without a mapped genome that holds the complete pathway & deduced value & number\\
+ & Inoculation with a genome that is absent from the catalogue & rejected & number\\
+ & Inoculum share above one & rejected & number\\
+Numeric domain & Soil temperature of 80 degrees Celsius, above the domain of the rate law & refused with reason & error\\
+ & Negative hydrogen concentration & rejected & error\\
+ & Negative rain & rejected & error\\
+\bottomrule
+\end{tabular}

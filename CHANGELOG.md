@@ -1,3 +1,23 @@
+# v0.10.1 — layered soil column, external direction and optimum tests, benchmark of the formal layer, gate stability — 3 December 2026
+
+- Layered soil column (`src/eq_biodt/v03/layered.py`, `tests/test_layered.py`): a stack of layers with the mechanisms and
+  parameters of the one-layer bucket (saturation cascade, drainage above field capacity with the bucket's flux law,
+  drying front, per-layer diffusivity and activation, admittance recursion for the gas flux). One layer reproduces
+  `process.simulate`. Paired sweep bucket against column over 32,768 runs of the site-weather design and five column
+  variants (`reproducibility/v10/layered/`); summary in `reviews/v10/layered/layered.json`. The paper's energy budget
+  and supportable population stay on the bucket.
+- Carbon fixation under the marker definition of the ecology study, rbcL and prk (`reproducibility/v10/markers/`).
+- Moisture optimum against the 11 optima printed by Drewer et al. 2026 (`data/external/drewer2026/`,
+  `reproducibility/v10/moisture_optimum/`).
+- Direction of the moisture response in published soils against three baselines (`reproducibility/v10/regime_test/`).
+- Benchmark of the formal layer against a flat implementation with 26 erroneous requests
+  (`reproducibility/v10/flat_benchmark/`).
+- Stability of the capacity gates across mapping depth and catalogue, with a leave-one-site-out logistic score
+  (`reproducibility/v10/gate_stability/`).
+- Macros and tables of these analyses: `reproducibility/v10/extensions/numbers.py` (`make extensions`), registered in
+  the number checker; the analyses run with `make extensions-run` and the layered sweep as a Slurm job.
+- Model contract clause C5 and two figure labels reworded without version labels.
+
 # v0.10.0 — layer depth and evaporation demand sampled; baseline porosity of relative treatments; conditional Sobol indices; sign stability — 2 December 2026
 
 - Layer depth (`depth_m`) is a sampled input of every design (real-weather `weather`, `weather_daily`, `weather_dry`,

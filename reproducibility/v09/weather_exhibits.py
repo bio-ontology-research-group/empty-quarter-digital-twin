@@ -329,7 +329,7 @@ def directions_figure(doc: dict) -> None:
         for c_i, (c, _) in enumerate(cols):
             a = get(r, c)
             if a is None or a.get("direction") == "abstains":
-                t = "twin abstains" if a is None else f"twin abstains in {100 * a['abstain_share']:.1f}% of runs"
+                t = "model abstains" if a is None else f"model abstains in {100 * a['abstain_share']:.1f}% of runs"
                 ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872")
         for x in (-95, 95):
             ax.axvline(x, color=INK, lw=.5, ls=":")

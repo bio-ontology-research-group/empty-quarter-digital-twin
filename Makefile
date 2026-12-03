@@ -19,7 +19,7 @@ PY      ?= uv run python
 SBATCH  ?= sbatch $(if $(ACCOUNT),-A $(ACCOUNT))
 JOBS    ?= 16
 
-.PHONY: all env numbers chain v09 state boundary verify test paper analyses sweeps clean
+.PHONY: all env numbers chain v09 state boundary extensions extensions-run verify test paper analyses sweeps clean
 
 all: numbers verify paper
 
@@ -27,7 +27,7 @@ env:
 	uv sync --locked
 	$(PY) scripts/install_reasoner.py
 
-numbers: chain v09 state boundary
+numbers: chain v09 state boundary extensions
 
 # Evidence tables, ontology classification with the reasoner, external tests and composition chains.
 chain:
@@ -54,6 +54,20 @@ state:
 boundary:
 	$(PY) reproducibility/v10/boundary/numbers.py
 	$(PY) reproducibility/v10/boundary/figure.py
+
+# Carbon fixation under the marker definition, moisture optimum, layered column, direction test, flat benchmark and
+# gate stability: macros and tables from the stored summaries in reviews/v10/ (the analyses themselves: `make extensions-run`).
+extensions:
+	$(PY) reproducibility/v10/extensions/numbers.py
+
+# RAW_LAYERED is the folder with the per-run output of reproducibility/v10/layered/sweep.py (a cluster job).
+extensions-run:
+	$(PY) reproducibility/v10/markers/cbb_markers.py
+	$(PY) reproducibility/v10/moisture_optimum/drewer.py
+	$(PY) reproducibility/v10/regime_test/regime_test.py
+	$(PY) reproducibility/v10/flat_benchmark/benchmark.py
+	$(PY) reproducibility/v10/gate_stability/gate_stability.py
+	$(if $(RAW_LAYERED),$(PY) reproducibility/v10/layered/analyse.py --raw $(RAW_LAYERED))
 
 MACRO_FILES = $(sort $(foreach f,main supplementary,$(patsubst %,paper/%.tex,$(shell sed -n 's/.*\\input{\(tables\/[A-Za-z0-9_]*numbers\)}.*/\1/p' paper/$(f).tex))))
 

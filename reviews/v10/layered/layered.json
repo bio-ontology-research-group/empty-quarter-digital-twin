@@ -1,0 +1,778 @@
+{
+ "agreement": {
+  "both_determined_same": [
+   "mulch"
+  ],
+  "both_vary": [
+   "air4",
+   "biochar5",
+   "compaction50",
+   "drizzle",
+   "four",
+   "panel",
+   "seeding",
+   "soil10"
+  ],
+  "bucket_determined_layered_varies": [
+   "irrigation10",
+   "shade"
+  ],
+  "layered_determined_bucket_varies": []
+ },
+ "baseline": {
+  "bucket_uptake_umol_m2": {
+   "median": 202.34352632829666,
+   "q05": 15.200798051771894,
+   "q95": 1640.9542922129876
+  },
+  "layered_uptake_umol_m2": {
+   "median": 417.9501971882535,
+   "q05": 27.172446119538368,
+   "q95": 2293.090837613969
+  },
+  "ratio_layered_to_bucket": {
+   "median": 1.814024784551012,
+   "q05": 0.49803346170203766,
+   "q95": 7.837962454699186
+  },
+  "runs": 32768,
+  "share_bucket_overflow": 0.200103759765625,
+  "share_layered_higher": 0.749359130859375,
+  "share_wetted_deeper_than_bucket_layer": 0.29931640625,
+  "share_with_outflow_from_column": 0.0107421875,
+  "share_with_outflow_from_column_four": 0.0072021484375,
+  "wetted_depth_event_day_m": {
+   "median": 0.03,
+   "q05": 0.02,
+   "q95": 0.19000000000000003
+  },
+  "wetted_depth_max_m": 0.04
+ },
+ "determined_share": 0.95,
+ "draws": 32768,
+ "levels": {
+  "air4": {
+   "bucket_decrease": 0.34844970703125,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.65155029296875,
+   "bucket_median_change_pct": 3.7948535101789185,
+   "layered_decrease": 0.39532470703125,
+   "layered_direction": "varies",
+   "layered_increase": 0.60467529296875,
+   "layered_increase_by_event_tercile": [
+    0.6333803810868031,
+    0.6301160384995952,
+    0.5508597285067873
+   ],
+   "layered_median_change_pct": 3.030596423359583,
+   "layered_rule": {
+    "held_out_accuracy": 0.7181535459479237,
+    "held_out_frequent_sign": 0.5994877736447345,
+    "increase_above": false,
+    "increase_share_above": 0.30312900996940084,
+    "increase_share_at_or_below": 0.739629809603746,
+    "quantity": "mean_temp_c",
+    "runs_above": 10131,
+    "threshold": 33.34910714285714
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.82366943359375
+  },
+  "biochar5": {
+   "bucket_decrease": 0.726654052734375,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.273345947265625,
+   "bucket_median_change_pct": -3.4080506170329774,
+   "layered_decrease": 0.35662841796875,
+   "layered_direction": "varies",
+   "layered_increase": 0.64337158203125,
+   "layered_increase_by_event_tercile": [
+    0.6172371206774877,
+    0.6211208059728344,
+    0.6911312217194571
+   ],
+   "layered_median_change_pct": 1.0867677162980685,
+   "layered_rule": {
+    "held_out_accuracy": 0.6986401609854259,
+    "held_out_frequent_sign": 0.6419903652661748,
+    "increase_above": true,
+    "increase_share_above": 0.7684531756627885,
+    "increase_share_at_or_below": 0.42099016615801965,
+    "quantity": "dry_activity_floor",
+    "runs_above": 20972,
+    "threshold": 0.004055533862573621
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.513702392578125
+  },
+  "compaction50": {
+   "bucket_decrease": 0.19340068984463235,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.8065993101553677,
+   "bucket_median_change_pct": 22.512374629696133,
+   "layered_decrease": 0.4136015384145783,
+   "layered_direction": "varies",
+   "layered_increase": 0.5863984615854216,
+   "layered_increase_by_event_tercile": [
+    0.6563740626378474,
+    0.6491543720762865,
+    0.4519692168401992
+   ],
+   "layered_median_change_pct": 5.836436774424941,
+   "layered_rule": {
+    "held_out_accuracy": 0.7094590473867171,
+    "held_out_frequent_sign": 0.5898639995121059,
+    "increase_above": false,
+    "increase_share_above": 0.17575100650356149,
+    "increase_share_at_or_below": 0.6872219898870852,
+    "quantity": "rain_mm",
+    "runs_above": 6458,
+    "threshold": 25.5
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 7,
+   "runs": 32761,
+   "same_sign": 0.684747107841641
+  },
+  "drizzle": {
+   "bucket_decrease": 0.648834228515625,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.351165771484375,
+   "bucket_median_change_pct": -12.9793754671838,
+   "layered_decrease": 0.79876708984375,
+   "layered_direction": "varies",
+   "layered_increase": 0.20123291015625,
+   "layered_increase_by_event_tercile": [
+    0.17854622441778406,
+    0.1753170819465683,
+    0.2539366515837104
+   ],
+   "layered_median_change_pct": -4.703138899788195,
+   "layered_rule": {
+    "held_out_accuracy": 0.8210866516250991,
+    "held_out_frequent_sign": 0.8023659979267028,
+    "increase_above": true,
+    "increase_share_above": 0.5974827831868915,
+    "increase_share_at_or_below": 0.1428021150681094,
+    "quantity": "wetted_depth_m",
+    "runs_above": 4211,
+    "threshold": 0.09999999999999999
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.775360107421875
+  },
+  "four": {
+   "bucket_decrease": 0.579010009765625,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.420989990234375,
+   "bucket_median_change_pct": -5.357831431938839,
+   "layered_decrease": 0.803070068359375,
+   "layered_direction": "varies",
+   "layered_increase": 0.196929931640625,
+   "layered_increase_by_event_tercile": [
+    0.22300635144671843,
+    0.14518305298191958,
+    0.2235294117647059
+   ],
+   "layered_median_change_pct": -4.196705503787572,
+   "layered_rule": {
+    "held_out_accuracy": 0.8277333983779499,
+    "held_out_frequent_sign": 0.8040734191109213,
+    "increase_above": true,
+    "increase_share_above": 0.6000572573718866,
+    "increase_share_at_or_below": 0.14883005977796754,
+    "quantity": "wetted_depth_m",
+    "runs_above": 3493,
+    "threshold": 0.11999999999999998
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.690185546875
+  },
+  "irrigation10": {
+   "bucket_decrease": 0.01446533203125,
+   "bucket_direction": "increase",
+   "bucket_increase": 0.98553466796875,
+   "bucket_median_change_pct": 96.7224007551531,
+   "layered_decrease": 0.14862060546875,
+   "layered_direction": "varies",
+   "layered_increase": 0.85137939453125,
+   "layered_increase_by_event_tercile": [
+    0.9299576570218772,
+    0.9147251956463075,
+    0.7098642533936652
+   ],
+   "layered_median_change_pct": 126.14977656153462,
+   "layered_rule": {
+    "held_out_accuracy": 0.8826147935849747,
+    "held_out_frequent_sign": 0.8531007988291969,
+    "increase_above": false,
+    "increase_share_above": 0.3925233644859813,
+    "increase_share_at_or_below": 0.9223071773369508,
+    "quantity": "rain_mm",
+    "runs_above": 4387,
+    "threshold": 36.9
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.8392333984375
+  },
+  "mulch": {
+   "bucket_decrease": 0.003509521484375,
+   "bucket_direction": "increase",
+   "bucket_increase": 0.996490478515625,
+   "bucket_median_change_pct": 56.75713430640815,
+   "layered_decrease": 0.015472412109375,
+   "layered_direction": "increase",
+   "layered_increase": 0.984527587890625,
+   "layered_increase_by_event_tercile": [
+    0.9895024700070572,
+    0.9935234325807322,
+    0.9699547511312218
+   ],
+   "layered_median_change_pct": 12.776891168502182,
+   "layered_rule": {
+    "held_out_accuracy": 0.9660954936276602,
+    "held_out_frequent_sign": 0.9845722300140253,
+    "increase_above": false,
+    "increase_share_above": 0.9933884297520661,
+    "increase_share_at_or_below": 0.9843609116065044,
+    "quantity": "mean_temp_c",
+    "runs_above": 605,
+    "threshold": 39.01309523809524
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.9814453125
+  },
+  "panel": {
+   "bucket_decrease": 0.119659423828125,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.880340576171875,
+   "bucket_median_change_pct": 17.410503497623452,
+   "layered_decrease": 0.4566650390625,
+   "layered_direction": "varies",
+   "layered_increase": 0.5433349609375,
+   "layered_increase_by_event_tercile": [
+    0.4799752999294284,
+    0.5705675991724386,
+    0.5845248868778281
+   ],
+   "layered_median_change_pct": 1.2160823643235648,
+   "layered_rule": {
+    "held_out_accuracy": 0.6141837916946156,
+    "held_out_frequent_sign": 0.5422281846454052,
+    "increase_above": false,
+    "increase_share_above": 0.4078625954198473,
+    "increase_share_at_or_below": 0.6335672157819808,
+    "quantity": "dry_activity_floor",
+    "runs_above": 13100,
+    "threshold": 0.01053673689328203
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.641265869140625
+  },
+  "seeding": {
+   "bucket_decrease": 0.129058837890625,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.839385986328125,
+   "bucket_median_change_pct": 2.493096140459677,
+   "layered_decrease": 0.11334228515625,
+   "layered_direction": "varies",
+   "layered_increase": 0.885101318359375,
+   "layered_increase_by_event_tercile": [
+    0.9368383909668313,
+    0.9036610596383916,
+    0.8134841628959276
+   ],
+   "layered_median_change_pct": 0.941971772330685,
+   "layered_rule": {
+    "held_out_accuracy": 0.876577840112202,
+    "held_out_frequent_sign": 0.8872492225135679,
+    "increase_above": false,
+    "increase_share_above": 0.7399103139013453,
+    "increase_share_at_or_below": 0.8881273559923986,
+    "quantity": "dry_activity_floor",
+    "runs_above": 669,
+    "threshold": 0.047579632089201726
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.847015380859375
+  },
+  "shade": {
+   "bucket_decrease": 0.964111328125,
+   "bucket_direction": "decrease",
+   "bucket_increase": 0.035888671875,
+   "bucket_median_change_pct": -18.89931915941167,
+   "layered_decrease": 0.866943359375,
+   "layered_direction": "varies",
+   "layered_increase": 0.133056640625,
+   "layered_increase_by_event_tercile": [
+    0.131439661256175,
+    0.11684807052262301,
+    0.14950226244343892
+   ],
+   "layered_median_change_pct": -12.960154788749175,
+   "layered_rule": {
+    "held_out_accuracy": 0.8647478504786877,
+    "held_out_frequent_sign": 0.8652356851027502,
+    "increase_above": true,
+    "increase_share_above": 0.524390243902439,
+    "increase_share_at_or_below": 0.12301239514210592,
+    "quantity": "mean_temp_c",
+    "runs_above": 820,
+    "threshold": 38.6735119047619
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.90087890625
+  },
+  "soil10": {
+   "bucket_decrease": 0.248443603515625,
+   "bucket_direction": "varies",
+   "bucket_increase": 0.751556396484375,
+   "bucket_median_change_pct": 28.710841029943076,
+   "layered_decrease": 0.43017578125,
+   "layered_direction": "varies",
+   "layered_increase": 0.56982421875,
+   "layered_increase_by_event_tercile": [
+    0.5815102328863797,
+    0.6073581002068903,
+    0.5226244343891403
+   ],
+   "layered_median_change_pct": 6.150057159509948,
+   "layered_rule": {
+    "held_out_accuracy": 0.7341911092139765,
+    "held_out_frequent_sign": 0.5661320812244649,
+    "increase_above": false,
+    "increase_share_above": 0.31466023216381894,
+    "increase_share_at_or_below": 0.7942526098428359,
+    "quantity": "mean_temp_c",
+    "runs_above": 15334,
+    "threshold": 31.55595238095238
+   },
+   "one_layer_check_max_relative_error": 7.829833035780143e-15,
+   "refused": 0,
+   "runs": 32768,
+   "same_sign": 0.815032958984375
+  }
+ },
+ "variant_range": {
+  "air4": {
+   "max": 0.613525390625,
+   "min": 0.591552734375
+  },
+  "biochar5": {
+   "max": 0.77294921875,
+   "min": 0.521728515625
+  },
+  "compaction50": {
+   "max": 0.6588522588522588,
+   "min": 0.5145299145299145
+  },
+  "drizzle": {
+   "max": 0.218017578125,
+   "min": 0.177978515625
+  },
+  "four": {
+   "max": 0.223388671875,
+   "min": 0.129638671875
+  },
+  "irrigation10": {
+   "max": 0.917724609375,
+   "min": 0.826416015625
+  },
+  "mulch": {
+   "max": 0.99853515625,
+   "min": 0.9794921875
+  },
+  "panel": {
+   "max": 0.6005859375,
+   "min": 0.52001953125
+  },
+  "seeding": {
+   "max": 0.900634765625,
+   "min": 0.8662109375
+  },
+  "shade": {
+   "max": 0.149169921875,
+   "min": 0.11376953125
+  },
+  "soil10": {
+   "max": 0.60205078125,
+   "min": 0.546142578125
+  }
+ },
+ "variants": {
+  "column05": {
+   "draws": 4096,
+   "levels": {
+    "air4": {
+     "default_increase_same_draws": 0.601806640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.607421875,
+     "runs": 4096
+    },
+    "biochar5": {
+     "default_increase_same_draws": 0.644775390625,
+     "layered_direction": "varies",
+     "layered_increase": 0.521728515625,
+     "runs": 4096
+    },
+    "compaction50": {
+     "default_increase_same_draws": 0.5875457875457876,
+     "layered_direction": "varies",
+     "layered_increase": 0.6588522588522588,
+     "runs": 4095
+    },
+    "drizzle": {
+     "default_increase_same_draws": 0.19970703125,
+     "layered_direction": "varies",
+     "layered_increase": 0.18798828125,
+     "runs": 4096
+    },
+    "four": {
+     "default_increase_same_draws": 0.199951171875,
+     "layered_direction": "varies",
+     "layered_increase": 0.179931640625,
+     "runs": 4096
+    },
+    "irrigation10": {
+     "default_increase_same_draws": 0.849365234375,
+     "layered_direction": "varies",
+     "layered_increase": 0.854736328125,
+     "runs": 4096
+    },
+    "mulch": {
+     "default_increase_same_draws": 0.981689453125,
+     "layered_direction": "increase",
+     "layered_increase": 0.98291015625,
+     "runs": 4096
+    },
+    "panel": {
+     "default_increase_same_draws": 0.546875,
+     "layered_direction": "varies",
+     "layered_increase": 0.598876953125,
+     "runs": 4096
+    },
+    "seeding": {
+     "default_increase_same_draws": 0.884033203125,
+     "layered_direction": "varies",
+     "layered_increase": 0.898681640625,
+     "runs": 4096
+    },
+    "shade": {
+     "default_increase_same_draws": 0.136962890625,
+     "layered_direction": "varies",
+     "layered_increase": 0.1201171875,
+     "runs": 4096
+    },
+    "soil10": {
+     "default_increase_same_draws": 0.570556640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.60205078125,
+     "runs": 4096
+    }
+   }
+  },
+  "column2": {
+   "draws": 4096,
+   "levels": {
+    "air4": {
+     "default_increase_same_draws": 0.601806640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.593994140625,
+     "runs": 4096
+    },
+    "biochar5": {
+     "default_increase_same_draws": 0.644775390625,
+     "layered_direction": "varies",
+     "layered_increase": 0.77294921875,
+     "runs": 4096
+    },
+    "compaction50": {
+     "default_increase_same_draws": 0.5875457875457876,
+     "layered_direction": "varies",
+     "layered_increase": 0.5145299145299145,
+     "runs": 4095
+    },
+    "drizzle": {
+     "default_increase_same_draws": 0.19970703125,
+     "layered_direction": "varies",
+     "layered_increase": 0.208251953125,
+     "runs": 4096
+    },
+    "four": {
+     "default_increase_same_draws": 0.199951171875,
+     "layered_direction": "varies",
+     "layered_increase": 0.213623046875,
+     "runs": 4096
+    },
+    "irrigation10": {
+     "default_increase_same_draws": 0.849365234375,
+     "layered_direction": "varies",
+     "layered_increase": 0.8388671875,
+     "runs": 4096
+    },
+    "mulch": {
+     "default_increase_same_draws": 0.981689453125,
+     "layered_direction": "increase",
+     "layered_increase": 0.98046875,
+     "runs": 4096
+    },
+    "panel": {
+     "default_increase_same_draws": 0.546875,
+     "layered_direction": "varies",
+     "layered_increase": 0.521240234375,
+     "runs": 4096
+    },
+    "seeding": {
+     "default_increase_same_draws": 0.884033203125,
+     "layered_direction": "varies",
+     "layered_increase": 0.8662109375,
+     "runs": 4096
+    },
+    "shade": {
+     "default_increase_same_draws": 0.136962890625,
+     "layered_direction": "varies",
+     "layered_increase": 0.149169921875,
+     "runs": 4096
+    },
+    "soil10": {
+     "default_increase_same_draws": 0.570556640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.546142578125,
+     "runs": 4096
+    }
+   }
+  },
+  "evap10cm": {
+   "draws": 4096,
+   "levels": {
+    "air4": {
+     "default_increase_same_draws": 0.601806640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.613525390625,
+     "runs": 4096
+    },
+    "biochar5": {
+     "default_increase_same_draws": 0.644775390625,
+     "layered_direction": "varies",
+     "layered_increase": 0.656982421875,
+     "runs": 4096
+    },
+    "compaction50": {
+     "default_increase_same_draws": 0.5875457875457876,
+     "layered_direction": "varies",
+     "layered_increase": 0.6048840048840048,
+     "runs": 4095
+    },
+    "drizzle": {
+     "default_increase_same_draws": 0.19970703125,
+     "layered_direction": "varies",
+     "layered_increase": 0.2119140625,
+     "runs": 4096
+    },
+    "four": {
+     "default_increase_same_draws": 0.199951171875,
+     "layered_direction": "varies",
+     "layered_increase": 0.214599609375,
+     "runs": 4096
+    },
+    "irrigation10": {
+     "default_increase_same_draws": 0.849365234375,
+     "layered_direction": "varies",
+     "layered_increase": 0.89013671875,
+     "runs": 4096
+    },
+    "mulch": {
+     "default_increase_same_draws": 0.981689453125,
+     "layered_direction": "increase",
+     "layered_increase": 0.994384765625,
+     "runs": 4096
+    },
+    "panel": {
+     "default_increase_same_draws": 0.546875,
+     "layered_direction": "varies",
+     "layered_increase": 0.572265625,
+     "runs": 4096
+    },
+    "seeding": {
+     "default_increase_same_draws": 0.884033203125,
+     "layered_direction": "varies",
+     "layered_increase": 0.8916015625,
+     "runs": 4096
+    },
+    "shade": {
+     "default_increase_same_draws": 0.136962890625,
+     "layered_direction": "varies",
+     "layered_increase": 0.122802734375,
+     "runs": 4096
+    },
+    "soil10": {
+     "default_increase_same_draws": 0.570556640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.590576171875,
+     "runs": 4096
+    }
+   }
+  },
+  "evap15cm": {
+   "draws": 4096,
+   "levels": {
+    "air4": {
+     "default_increase_same_draws": 0.601806640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.61083984375,
+     "runs": 4096
+    },
+    "biochar5": {
+     "default_increase_same_draws": 0.644775390625,
+     "layered_direction": "varies",
+     "layered_increase": 0.66455078125,
+     "runs": 4096
+    },
+    "compaction50": {
+     "default_increase_same_draws": 0.5875457875457876,
+     "layered_direction": "varies",
+     "layered_increase": 0.609035409035409,
+     "runs": 4095
+    },
+    "drizzle": {
+     "default_increase_same_draws": 0.19970703125,
+     "layered_direction": "varies",
+     "layered_increase": 0.218017578125,
+     "runs": 4096
+    },
+    "four": {
+     "default_increase_same_draws": 0.199951171875,
+     "layered_direction": "varies",
+     "layered_increase": 0.223388671875,
+     "runs": 4096
+    },
+    "irrigation10": {
+     "default_increase_same_draws": 0.849365234375,
+     "layered_direction": "varies",
+     "layered_increase": 0.917724609375,
+     "runs": 4096
+    },
+    "mulch": {
+     "default_increase_same_draws": 0.981689453125,
+     "layered_direction": "increase",
+     "layered_increase": 0.99853515625,
+     "runs": 4096
+    },
+    "panel": {
+     "default_increase_same_draws": 0.546875,
+     "layered_direction": "varies",
+     "layered_increase": 0.6005859375,
+     "runs": 4096
+    },
+    "seeding": {
+     "default_increase_same_draws": 0.884033203125,
+     "layered_direction": "varies",
+     "layered_increase": 0.900634765625,
+     "runs": 4096
+    },
+    "shade": {
+     "default_increase_same_draws": 0.136962890625,
+     "layered_direction": "varies",
+     "layered_increase": 0.11376953125,
+     "runs": 4096
+    },
+    "soil10": {
+     "default_increase_same_draws": 0.570556640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.601318359375,
+     "runs": 4096
+    }
+   }
+  },
+  "fine5mm": {
+   "draws": 4096,
+   "levels": {
+    "air4": {
+     "default_increase_same_draws": 0.601806640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.591552734375,
+     "runs": 4096
+    },
+    "biochar5": {
+     "default_increase_same_draws": 0.644775390625,
+     "layered_direction": "varies",
+     "layered_increase": 0.669677734375,
+     "runs": 4096
+    },
+    "compaction50": {
+     "default_increase_same_draws": 0.5875457875457876,
+     "layered_direction": "varies",
+     "layered_increase": 0.5650793650793651,
+     "runs": 4095
+    },
+    "drizzle": {
+     "default_increase_same_draws": 0.19970703125,
+     "layered_direction": "varies",
+     "layered_increase": 0.177978515625,
+     "runs": 4096
+    },
+    "four": {
+     "default_increase_same_draws": 0.199951171875,
+     "layered_direction": "varies",
+     "layered_increase": 0.129638671875,
+     "runs": 4096
+    },
+    "irrigation10": {
+     "default_increase_same_draws": 0.849365234375,
+     "layered_direction": "varies",
+     "layered_increase": 0.826416015625,
+     "runs": 4096
+    },
+    "mulch": {
+     "default_increase_same_draws": 0.981689453125,
+     "layered_direction": "increase",
+     "layered_increase": 0.9794921875,
+     "runs": 4096
+    },
+    "panel": {
+     "default_increase_same_draws": 0.546875,
+     "layered_direction": "varies",
+     "layered_increase": 0.52001953125,
+     "runs": 4096
+    },
+    "seeding": {
+     "default_increase_same_draws": 0.884033203125,
+     "layered_direction": "varies",
+     "layered_increase": 0.873291015625,
+     "runs": 4096
+    },
+    "shade": {
+     "default_increase_same_draws": 0.136962890625,
+     "layered_direction": "varies",
+     "layered_increase": 0.14501953125,
+     "runs": 4096
+    },
+    "soil10": {
+     "default_increase_same_draws": 0.570556640625,
+     "layered_direction": "varies",
+     "layered_increase": 0.5546875,
+     "runs": 4096
+    }
+   }
+  }
+ },
+ "windows": 754
+}

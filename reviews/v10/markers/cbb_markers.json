@@ -1,0 +1,274 @@
+{
+ "contrasts": {
+  "marker": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 107,
+    "mean_difference_percentage_points": 4.705654618710973,
+    "site_bootstrap_95": [
+     2.6965081973391816,
+     6.9290369563403855
+    ],
+    "sites": 48
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 69,
+    "mean_difference_percentage_points": 3.219827664747023,
+    "site_bootstrap_95": [
+     1.0135551176525077,
+     5.313673213025463
+    ],
+    "sites": 37
+   }
+  },
+  "marker_bacteria": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 107,
+    "mean_difference_percentage_points": 5.369171755628904,
+    "site_bootstrap_95": [
+     3.3049345702813944,
+     7.660779798866682
+    ],
+    "sites": 48
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 69,
+    "mean_difference_percentage_points": 4.019154031877127,
+    "site_bootstrap_95": [
+     1.832897765543057,
+     6.0924332858606
+    ],
+    "sites": 37
+   }
+  },
+  "marker_candidates": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 107,
+    "mean_difference_percentage_points": 6.98317601940937,
+    "site_bootstrap_95": [
+     4.99548267235965,
+     9.138841779905771
+    ],
+    "sites": 48
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 69,
+    "mean_difference_percentage_points": 5.17081945378494,
+    "site_bootstrap_95": [
+     2.910217798991894,
+     7.312545114368194
+    ],
+    "sites": 37
+   }
+  },
+  "module": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 107,
+    "mean_difference_percentage_points": 4.378198220683834,
+    "site_bootstrap_95": [
+     2.9224288057078116,
+     5.994562371293172
+    ],
+    "sites": 48
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 69,
+    "mean_difference_percentage_points": 3.204043057509656,
+    "site_bootstrap_95": [
+     1.4767686250628955,
+     4.824861119359242
+    ],
+    "sites": 37
+   }
+  },
+  "module_candidates": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 107,
+    "mean_difference_percentage_points": 5.504266218480243,
+    "site_bootstrap_95": [
+     4.046439889386237,
+     7.125631327399267
+    ],
+    "sites": 48
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 69,
+    "mean_difference_percentage_points": 3.7670622208609807,
+    "site_bootstrap_95": [
+     1.9674478411665557,
+     5.388848048161915
+    ],
+    "sites": 37
+   }
+  }
+ },
+ "contrasts_ecology_cohort": {
+  "marker": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 105,
+    "mean_difference_percentage_points": 4.95110515001649,
+    "site_bootstrap_95": [
+     3.0533865777616,
+     7.081584240736257
+    ],
+    "sites": 47
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 68,
+    "mean_difference_percentage_points": 3.3294068202534235,
+    "site_bootstrap_95": [
+     1.0879572019703716,
+     5.371472399694356
+    ],
+    "sites": 36
+   }
+  },
+  "marker_bacteria": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 105,
+    "mean_difference_percentage_points": 5.625135230161653,
+    "site_bootstrap_95": [
+     3.6383734839296786,
+     7.85001685835085
+    ],
+    "sites": 47
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 68,
+    "mean_difference_percentage_points": 4.145519034705195,
+    "site_bootstrap_95": [
+     1.9196402414264697,
+     6.144590262298255
+    ],
+    "sites": 36
+   }
+  },
+  "marker_candidates": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 105,
+    "mean_difference_percentage_points": 7.1543595098467785,
+    "site_bootstrap_95": [
+     5.182591315723435,
+     9.236611862934273
+    ],
+    "sites": 47
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 68,
+    "mean_difference_percentage_points": 5.274246595947047,
+    "site_bootstrap_95": [
+     2.9630110373654115,
+     7.440382328365387
+    ],
+    "sites": 36
+   }
+  },
+  "module": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 105,
+    "mean_difference_percentage_points": 4.521582691525961,
+    "site_bootstrap_95": [
+     3.0177171199599373,
+     6.152392618028666
+    ],
+    "sites": 47
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 68,
+    "mean_difference_percentage_points": 3.300451982729602,
+    "site_bootstrap_95": [
+     1.5072932622284883,
+     4.895167112820837
+    ],
+    "sites": 36
+   }
+  },
+  "module_candidates": {
+   "subsurface_minus_root": {
+    "matched_site_campaigns": 105,
+    "mean_difference_percentage_points": 5.599049265998276,
+    "site_bootstrap_95": [
+     4.117407081287597,
+     7.192068252454059
+    ],
+    "sites": 47
+   },
+   "subsurface_minus_surface": {
+    "matched_site_campaigns": 68,
+    "mean_difference_percentage_points": 3.8494085320663696,
+    "site_bootstrap_95": [
+     2.0172654208311367,
+     5.502058873011352
+    ],
+    "sites": 36
+   }
+  }
+ },
+ "definition": {
+  "marker": "K01601 and K00855 (rbcL and prk), ecology study",
+  "module": "all requirements of KEGG M00165"
+ },
+ "gates": {
+  "marker_candidates": {
+   "closed": 0,
+   "detected_in_reads_alone": 11,
+   "detected_in_reads_alone_by_compartment": {
+    "root_adjacent": 8,
+    "shallow_subsurface": 2,
+    "surface": 1
+   },
+   "open": 539
+  },
+  "module_candidates": {
+   "closed": 0,
+   "detected_in_reads_alone": 21,
+   "detected_in_reads_alone_by_compartment": {
+    "root_adjacent": 12,
+    "shallow_subsurface": 3,
+    "surface": 6
+   },
+   "open": 529
+  }
+ },
+ "libraries": {
+  "ecology_cohort": 545,
+  "mapped": 550
+ },
+ "mags": {
+  "marker": 416,
+  "marker_candidates": 213,
+  "module": 232,
+  "module_and_marker": 232,
+  "module_candidates": 136,
+  "module_candidates_in_marker_candidates": 136,
+  "module_without_marker": 0,
+  "rbcl_with_either_prk_ko": 416
+ },
+ "median_share_pct": {
+  "marker": {
+   "root_adjacent": 9.505354814188099,
+   "shallow_subsurface": 13.286931316485283,
+   "surface": 10.726389343590483
+  },
+  "marker_bacteria": {
+   "root_adjacent": 9.788096642864662,
+   "shallow_subsurface": 14.014756760162236,
+   "surface": 11.042093971261458
+  },
+  "marker_candidates": {
+   "root_adjacent": 2.034105363240932,
+   "shallow_subsurface": 9.114435863995416,
+   "surface": 3.7378633958593137
+  },
+  "module": {
+   "root_adjacent": 5.30388861438318,
+   "shallow_subsurface": 8.611421048742416,
+   "surface": 6.000325385042158
+  },
+  "module_candidates": {
+   "root_adjacent": 1.376731475298303,
+   "shallow_subsurface": 6.523179830335847,
+   "surface": 2.5912881494260875
+  }
+ },
+ "spearman_module_marker": 0.898738129562562
+}

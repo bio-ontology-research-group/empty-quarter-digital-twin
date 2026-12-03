@@ -20,24 +20,24 @@
     "paper/figures/v07_composition.pdf": "7a5cfe277583ad6ee55f3d4fc217679a330b31d4d8a6acfe484f68674ff83754",
     "paper/figures/v07_composition.png": "074b5453c75caf9c63dcf46413ea8b7f7a64244f35b8c608513f1a41a04d11c7",
     "paper/tables/v07_composition.tex": "aac8844f0c020fcfc5602ba964c2d659a14a23e553d98acb90bac51d4c57608d",
-    "reviews/v07/composition/biochar.json": "d04fb2ae96d38637c504a3a9aaf4e2e7af6370a269eee73b1b46012a1f828c57",
-    "reviews/v07/composition/brackish_irrigation.json": "73c611c456b9d9596d0ec5a6315d3baea2a76a1251310cef777e5c6e82ad75ad",
-    "reviews/v07/composition/carbon_fixation_bound.json": "85cdc2a184ae0c6e7a968ff95617890f1d9dc70a9bd35fe2dadb6179e463650b",
-    "reviews/v07/composition/cloud_seeding.json": "fe3b76c227826c5a6d218ba360dd2a568921623cd23bc74ebefbe7d72a59764e",
-    "reviews/v07/composition/compaction.json": "ba820b5cdb53fa983243d956af8764bcd50f7e4a0748cdf7b29f852446f66326",
-    "reviews/v07/composition/drip_vs_flood.json": "32b9cab595e05adaf2448bae5d46355227576dfd3db6f838cb087059cb81b33e",
-    "reviews/v07/composition/h2_leakage.json": "ffe84a5de1c996d20c1c2f4b58b5bd3676d2e2dc904677d3b845d7c92e36efcb",
-    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "98ccddac5f5417e0f27a93359c8e07ca79036de1f6b84f1dcb948da0df1d70cc",
-    "reviews/v07/composition/inoculation.json": "30420dcae5c8d4a03e162a234003a83b9f753db4bae64dc7d847fc6db70d2591",
-    "reviews/v07/composition/mulch_shade.json": "15397c2899e6be2fdef5cef13c9ef471d20f9bf729a98fa77fdf73a1c44588e8",
-    "reviews/v07/composition/solar_park.json": "82a974c1eeca0dd7846ab07fd948eabaa757b9eed8b16ceac42f258d2d3280f3",
+    "reviews/v07/composition/biochar.json": "ebfded158e6399a49d9708106d188c623663872242db177a5c489e3f8d11f04c",
+    "reviews/v07/composition/brackish_irrigation.json": "273ce9dcd8bb7e9017a32d1416957a46d0782514154625068b005db8e6812d5f",
+    "reviews/v07/composition/carbon_fixation_bound.json": "f4e43d82d4c001f96ef5e861f2219da668b02ab5f5570faaddc9dd38b1e5aa2a",
+    "reviews/v07/composition/cloud_seeding.json": "37576de0728abe35b4c80927d75a872f57f08e8e10d6ff434b47b2d9be0c9092",
+    "reviews/v07/composition/compaction.json": "590f985f35351c4a0f34d6d0ddf48d69ca64951827212e725f513a6bde6b91c4",
+    "reviews/v07/composition/drip_vs_flood.json": "f7339fdc5f9565fba418ec1686bcd9b06700bc57d112042c6a55bd69d5ac0965",
+    "reviews/v07/composition/h2_leakage.json": "27f7565d5612dcacb42d1f66a3b0993c744eddf041c97f858388571864380ff2",
+    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "d0e57f35f3eabb4bf71b518ff2309eab31ec2482b72524b8e134688d72e143c2",
+    "reviews/v07/composition/inoculation.json": "4b1de10c77dfc9fd78b5a82769ffee83c0fefbe17c08dbeb299e5dbae9fd75db",
+    "reviews/v07/composition/mulch_shade.json": "f5ae122a3f09c778f328b9fb87d40570ff1ecf4a6a6288f8f7ca18af23ea4894",
+    "reviews/v07/composition/solar_park.json": "3ae07b44b0a9c908bd4b0ef55a10bd3efaf7deec1fb3599512bab4e42a81e75b",
     "reviews/v07/composition/summary.json": "6015756cb4cf4443c3de74eb7bae1549edad0bd6e4d1a96a5b20a835e77ca114",
-    "reviews/v07/composition/warming.json": "6db8c97c140b721326a754912fbc98b18f5ac289b705a18827e9f2bee720fa7b"
+    "reviews/v07/composition/warming.json": "464fe1a5ab8c2f8dfb097f50cb3943d141d596d46c5b60203c1e3b8722b1b641"
   },
   "release": "0.7.0-dev",
   "timings_seconds": {
-    "composition": 8.3,
+    "composition": 7.3,
     "digitise_fig1": 0.6,
-    "figures": 2.8
+    "figures": 2.7
   }
 }
