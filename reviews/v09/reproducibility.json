@@ -237,23 +237,23 @@
   "release": "0.10.0",
   "timings_s": {
     "composition_figure": 1.0,
-    "convergence": 2.8,
+    "convergence": 0.7,
     "derived_priors": 0.0,
-    "energy_exhibits": 2.6,
-    "exhibits": 6.0,
-    "floor_share": 5.5,
+    "energy_exhibits": 1.6,
+    "exhibits": 5.9,
+    "floor_share": 5.4,
     "input_numbers": 0.3,
-    "numbers": 0.2,
+    "numbers": 0.1,
     "numbers_energy": 0.2,
     "parameters_table": 0.0,
-    "questions": 13.9,
+    "questions": 12.3,
     "refusal_conditional": 0.8,
     "scenario_registry": 0.0,
     "sonoran_numbers": 0.0,
-    "uq_exhibits": 3.8,
+    "uq_exhibits": 3.5,
     "weather_exhibits": 4.1,
-    "weather_library": 2.5,
-    "weather_memo": 0.3
+    "weather_library": 2.6,
+    "weather_memo": 0.0
   },
-  "wall_s": 47.4
+  "wall_s": 42.1
 }
