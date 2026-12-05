@@ -46,7 +46,7 @@ def tex_statement(text: str) -> str:
         ("1/(1+exp((dH_d/R)(1/T_h-1/T)))", r"$[1+\exp\{(\Delta H_d/R)(1/T_h-1/T)\}]^{-1}$"),
         ("T_h is unset", r"the inactivation temperature $T_h$ is unspecified"),
         ("0-70 C", r"$0$--$70~^\circ\mathrm{C}$"),
-        ("W_res", r"$W_r$"),
+        ("W_res", r"$W_{\mathrm{res}}$"),
         ("W_e/W_c", r"$W_e/W_c$"),
         ("W_c = 0", r"$W_c=0$"),
         ("W_c", r"$W_c$"),
