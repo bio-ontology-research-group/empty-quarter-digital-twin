@@ -82,3 +82,45 @@ def test_stage2_allocation_uses_evaporating_zone(monkeypatch):
     layered.simulate(0., [{"evaporation_mm": 1., "temp_c": 25.}], p, dz=[0.01]*15, evaporation_depth_m=0.145)
     assert len(seen) == 15
     assert sum(seen) == pytest.approx(6.)
+
+
+def test_partial_cell_exposes_only_overlapping_water():
+    p = replace(P, depth_m=.02, air_dry_water_mm=0., evaporable_water_stage2_mm=0.,
+                drainage_fraction_day=0., integration_steps_per_day=1)
+    r = layered.simulate([0., 0., .2], [{"evaporation_mm": 100., "temp_c": 25.}],
+                         p, dz=[.01]*3, evaporation_depth_m=.025)
+    assert r['trajectory'][0]['evaporation_mm'] == pytest.approx(1.)
+    assert r['trajectory'][0]['water_mm'] == pytest.approx(1.)
+
+
+@pytest.mark.parametrize('boundary', [.02, .03])
+def test_wet_column_continuity_at_evaporation_boundary(boundary):
+    p = replace(P, depth_m=.05, air_dry_water_mm=.5, evaporable_water_stage2_mm=5.)
+    f = [{"water_mm": 12. if d == 0 else 0., "evaporation_mm": 8., "temp_c": 30.} for d in range(14)]
+    results = [layered.simulate(.01, f, p, evaporation_depth_m=z)
+               for z in (boundary - 1e-8, boundary, boundary + 1e-8)]
+    for r in results:
+        rain = sum(x['water_input_mm'] for x in r['trajectory'])
+        loss = sum(x['evaporation_mm'] + x['outflow_mm'] for x in r['trajectory'])
+        assert r['trajectory'][-1]['water_mm'] == pytest.approx(10. + rain - loss)
+    for r in (results[0], results[2]):
+        assert r['summary']['h2_uptake_mol_m2'] == pytest.approx(results[1]['summary']['h2_uptake_mol_m2'], rel=1e-3)
+        assert sum(x['evaporation_mm'] for x in r['trajectory']) == pytest.approx(
+            sum(x['evaporation_mm'] for x in results[1]['trajectory']), rel=1e-3)
+
+
+def test_wet_column_small_depth_change_has_small_effect():
+    p = Parameters(depth_m=.02, porosity=.4, evaporable_water_stage2_mm=5.,
+                   air_dry_water_mm=.2, k_h2_s=1e-3, k_co_s=1e-3)
+    f = [{"water_mm": 12. if d == 0 else 0., "evaporation_mm": 8., "temp_c": 30.} for d in range(14)]
+    results = [layered.simulate(.01, f, replace(p, depth_m=z, air_dry_water_mm=10*z))
+               for z in (.0200, .0201, .0250, .0300)]
+    evaporation = [sum(x['evaporation_mm'] for x in r['trajectory']) for r in results]
+    assert evaporation[1] == pytest.approx(evaporation[0], rel=.01)
+    assert results[1]['summary']['h2_uptake_mol_m2'] == pytest.approx(
+        results[0]['summary']['h2_uptake_mol_m2'], rel=.01)
+    assert evaporation == sorted(evaporation)
+    assert results[1]['dz_m'][2] == pytest.approx(.0001)
+    # The split grid carries a nonuniform spun-up state into the next simulation.
+    continued = layered.simulate(results[1]['final_theta'], f, replace(p, depth_m=.0201), dz=results[1]['dz_m'])
+    assert continued['dz_m'] == results[1]['dz_m']

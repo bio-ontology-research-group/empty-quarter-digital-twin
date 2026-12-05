@@ -12120,7 +12120,7 @@
   },
   {
    "agrees_with_saltelli": true,
-   "change": "+4 C air with faster drying",
+   "change": "+4 $^\\circ$C air with faster drying",
    "convergence": {
     "checked": true,
     "discrete": false,
@@ -12930,7 +12930,7 @@
   },
   {
    "agrees_with_saltelli": true,
-   "change": "+10 C soil, fixed evaporation",
+   "change": "+10 $^\\circ$C soil, fixed evaporation",
    "convergence": {
     "checked": true,
     "discrete": false,
@@ -18598,7 +18598,7 @@
   },
   {
    "agrees_with_saltelli": true,
-   "change": "Twice background H2",
+   "change": "Twice background H$_2$",
    "convergence": {
     "checked": true,
     "discrete": false,
@@ -20999,7 +20999,7 @@
   },
   {
    "agrees_with_saltelli": true,
-   "change": "Bound, F14Dr1 (g C m-2 yr-1)",
+   "change": "Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$)",
    "convergence": {
     "checked": true,
     "discrete": false,
@@ -25040,10 +25040,10 @@
   "Drip or flood: Irrigation every 10 d vs reference",
   "Mulch or shade: Full mulch",
   "Adding microbes: 1 % CO carrier (proportional)",
-  "Air hydrogen: Twice background H2",
+  "Air hydrogen: Twice background H$_2$",
   "Alfalfa bacterium: SA187 relative yield (fitted)",
   "Missing CO genes: CO uptake, open sample V53PRr2",
-  "Carbon fixation: Bound, F14Dr1 (g C m-2 yr-1)"
+  "Carbon fixation: Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$)"
  ],
  "disagree_with_saltelli": [
   "Mulch or shade: Full shade net"

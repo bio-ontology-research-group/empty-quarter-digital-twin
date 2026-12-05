@@ -58,8 +58,8 @@ ITEMS = [
     ("Cloud seeding", "+5 % rain", "cloud-seeding", "seeding-intensity", 2, "h2_uptake_change_pct", None),   # v0.10: no longer
     # a structural direction: with a sampled layer depth the added rain can exceed the pore space of a thin layer
     ("Salty water", "Daily irrigation, 8 dS/m", "salty-water", "daily-irrigation", 3, "h2_uptake_change_pct", None),
-    ("Hotter", "+4 C air with faster drying", "hotter", "warmer-climate", 3, "h2_uptake_change_pct", None),
-    ("Hotter", "+10 C soil, fixed evaporation", "hotter", "warmer-soil-only", 4, "h2_uptake_change_pct", None),
+    ("Hotter", "+4 $^\\circ$C air with faster drying", "hotter", "warmer-climate", 3, "h2_uptake_change_pct", None),
+    ("Hotter", "+10 $^\\circ$C soil, fixed evaporation", "hotter", "warmer-soil-only", 4, "h2_uptake_change_pct", None),
     ("Mulch or shade", "Full mulch", "mulch-shade", "mulch-only", 2, "h2_uptake_change_pct", None),
     ("Mulch or shade", "Full shade net", "mulch-shade", "shade-only", 2, "h2_uptake_change_pct", None),
     ("Solar park", "Full panel cover", "solar-park", "panel-cover", 2, "h2_uptake_change_pct", None),
@@ -67,12 +67,12 @@ ITEMS = [
     ("Biochar", "5 % w/w", "biochar", "biochar-dose", 3, "h2_uptake_change_pct", None),
     ("Adding microbes", "1 % CO carrier (proportional)", "adding-microbes", "V53PRr2-proportional", 1, "co_uptake_change_pct",
      "follows from the assumed proportionality"),
-    ("Air hydrogen", "Twice background H2", "air-hydrogen", "h2-multiplier", 2, "h2_uptake_change_pct",
+    ("Air hydrogen", "Twice background H$_2$", "air-hydrogen", "h2-multiplier", 2, "h2_uptake_change_pct",
      "follows from first-order uptake"),
     ("Alfalfa bacterium", "SA187 relative yield (fitted)", "alfalfa-bacterium", "C_fitted_fresh", 4,
      "relative_yield_alfalfa_sa187", None),
     ("Missing CO genes", "CO uptake, open sample V53PRr2", "missing-co-genes", "co-gate-samples", 6, "co_uptake_umol_m2", None),
-    ("Carbon fixation", "Bound, F14Dr1 (g C m-2 yr-1)", "carbon-fixation", "baseline-12mm", 1, "c_fixed_upper_bound_g_m2_yr", None),
+    ("Carbon fixation", "Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$)", "carbon-fixation", "baseline-12mm", 1, "c_fixed_upper_bound_g_m2_yr", None),
 ]
 COLUMNS = [("v083", "Fixed reference scenario"), ("reference_scenario", "Ref.\\ scenario"), ("joint_12mm", "Joint, 12 mm"),
            ("joint_wc0", "Joint, $W_c{=}0$"), ("joint", "Joint"), ("hot_fast", "Hot"), ("mild_slow", "Mild"), ("dry_start", "Dry start"), ("wet_start", "Wetter start"),
@@ -223,7 +223,8 @@ def directions_figure(rows: list[dict]) -> None:
             a = r["answers"].get(c)
             if a is None or a.get("direction") == "abstains":
                 t = "model abstains" if a is None else f"model abstains in {100 * a['abstain_share']:.1f}% of runs"
-                ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872")
+                ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872", zorder=5,
+                        bbox=dict(fc="white", ec="none", pad=1.2))
         for x in (-95, 95):
             ax.axvline(x, color=INK, lw=.5, ls=":")
         ax.axvline(0, color=INK, lw=.4)

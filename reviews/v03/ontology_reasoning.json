@@ -266,8 +266,8 @@
       "H2AutotrophicCandidateMAG": 136,
       "COCarrierMAG": 198
     },
-    "wall_seconds": 0.8,
-    "workers": 32
+    "wall_seconds": 147.7,
+    "workers": 16
   },
   "_observation_table": {
     "pairs": {
@@ -9791,8 +9791,8 @@
       "H2AutotrophicCandidateMAG": 136,
       "COCarrierMAG": 198
     },
-    "wall_seconds": 0.8,
-    "workers": 32,
+    "wall_seconds": 147.7,
+    "workers": 16,
     "all_verified_subset_minimal": true
   },
   "entailed_candidate_mags": [

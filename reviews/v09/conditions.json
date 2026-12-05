@@ -5,811 +5,1643 @@
  "questions": {
   "WarmSoil": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.75128173828125,
    "median_change_pct": 28.738043430667545,
-   "majority_accuracy_test": 0.7585665465964718,
+   "majority_accuracy_test": 0.8482680110587087,
    "ranking": [
     {
      "predictor": "margin_mean_c",
-     "threshold": 8.871529522949018,
+     "threshold": 7.900411852803522,
      "increase_side": "above",
-     "train_accuracy": 0.8920280727010977,
-     "test_accuracy": 0.9008035466888334
+     "train_accuracy": 0.8842208109428432,
+     "test_accuracy": 0.9370629370629371
     },
     {
      "predictor": "margin_max_c",
-     "threshold": -7.480868668254054,
+     "threshold": -9.239712972700545,
      "increase_side": "above",
-     "train_accuracy": 0.8635954651790535,
-     "test_accuracy": 0.8630276161448232
+     "train_accuracy": 0.8434782608695652,
+     "test_accuracy": 0.9208001301024556
     },
     {
      "predictor": "in_high_temp_h2_c",
-     "threshold": 39.17980734519476,
+     "threshold": 40.9113451382122,
      "increase_side": "above",
-     "train_accuracy": 0.8245456181392837,
-     "test_accuracy": 0.8190634524799113
+     "train_accuracy": 0.8370297997068882,
+     "test_accuracy": 0.76418929907302
     },
     {
      "predictor": "window_mean_soil_temp_c",
-     "threshold": 34.77797619047619,
+     "threshold": 38.0125,
      "increase_side": "below",
-     "train_accuracy": 0.7482454561813928,
-     "test_accuracy": 0.7480373141221022
-    },
-    {
-     "predictor": "window_max_soil_temp_c",
-     "threshold": 52.1,
-     "increase_side": "below",
-     "train_accuracy": 0.7435666726651071,
-     "test_accuracy": 0.7441581232104922
-    },
-    {
-     "predictor": "window_days_soil_above_50",
-     "threshold": 6.0,
-     "increase_side": "below",
-     "train_accuracy": 0.7432067662407774,
-     "test_accuracy": 0.7608755888057633
+     "train_accuracy": 0.7093307278944797,
+     "test_accuracy": 0.8482680110587087
     },
     {
      "predictor": "window_min_soil_temp_c",
      "threshold": 26.8,
      "increase_side": "below",
-     "train_accuracy": 0.7410473276947993,
-     "test_accuracy": 0.7635540777685416
+     "train_accuracy": 0.7004396678065462,
+     "test_accuracy": 0.8482680110587087
     },
     {
-     "predictor": "in_rho_ref_cells_g",
-     "threshold": 159824.42038159227,
+     "predictor": "window_days_soil_above_50",
+     "threshold": 8.0,
+     "increase_side": "below",
+     "train_accuracy": 0.6985832926233513,
+     "test_accuracy": 0.8482680110587087
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 55.5,
+     "increase_side": "below",
+     "train_accuracy": 0.6982901807523205,
+     "test_accuracy": 0.8482680110587087
+    },
+    {
+     "predictor": "window_rain_total_mm",
+     "threshold": 2.8,
      "increase_side": "above",
-     "train_accuracy": 0.7376282166636674,
-     "test_accuracy": 0.7575505680243835
+     "train_accuracy": 0.696238397655105,
+     "test_accuracy": 0.8066352252398764
     }
    ],
    "first": {
     "predictor": "margin_mean_c",
-    "threshold": 8.871529522949018,
+    "threshold": 7.900411852803522,
     "increase_side": "above",
-    "train_accuracy": 0.8920280727010977,
-    "test_accuracy": 0.9008035466888334
+    "train_accuracy": 0.8842208109428432,
+    "test_accuracy": 0.9370629370629371
    },
-   "share_runs_above": 0.72088623046875,
-   "share_increase_above": 0.9502159004318008,
-   "share_increase_below": 0.2374808659523289,
-   "median_change_above_pct": 41.773069048641794,
-   "median_change_below_pct": -21.139439860825526,
+   "share_runs_above": 0.76300048828125,
+   "share_increase_above": 0.9294456443484521,
+   "share_increase_below": 0.17769765645119753,
+   "median_change_above_pct": 39.864618013738486,
+   "median_change_below_pct": -27.27882754136638,
    "informative": true,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 7.925047215689496,
+     "test_accuracy": 0.8583276912660799,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 7.925047215689496,
+     "reported_predictor_accuracy": 0.8583276912660799
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 8.04194099103534,
+     "test_accuracy": 0.9179570140975272,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 8.04194099103534,
+     "reported_predictor_accuracy": 0.9179570140975272
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 8.043935490571506,
+     "test_accuracy": 0.9387755102040817,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 8.043935490571506,
+     "reported_predictor_accuracy": 0.9387755102040817
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 7.900411852803522,
+     "test_accuracy": 0.9344569288389513,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 7.900411852803522,
+     "reported_predictor_accuracy": 0.9344569288389513
+    }
+   ],
    "second": {
     "above": null,
     "below": null
    },
-   "two_level_test_accuracy": 0.9008035466888334,
+   "two_level_test_accuracy": 0.9370629370629371,
    "level": "hotter__warmer-soil-only__4",
    "label": "soil +10 C at fixed evaporation"
   },
   "WarmAir": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.64984130859375,
    "median_change_pct": 3.7562005543050647,
-   "majority_accuracy_test": 0.6650965179643484,
+   "majority_accuracy_test": 0.7093836396161978,
    "ranking": [
     {
      "predictor": "margin_mean_c",
-     "threshold": 10.144988171722211,
+     "threshold": 7.04273967245517,
      "increase_side": "above",
-     "train_accuracy": 0.777937736188591,
-     "test_accuracy": 0.7619839290662234
-    },
-    {
-     "predictor": "margin_max_c",
-     "threshold": -5.133804916067973,
-     "increase_side": "above",
-     "train_accuracy": 0.7471657369084038,
-     "test_accuracy": 0.7234691050152396
+     "train_accuracy": 0.7602344894968246,
+     "test_accuracy": 0.7905350463489998
     },
     {
      "predictor": "in_high_temp_h2_c",
      "threshold": 40.132444647554586,
      "increase_side": "above",
-     "train_accuracy": 0.7244916321756343,
-     "test_accuracy": 0.7283642744989378
+     "train_accuracy": 0.7366878358573522,
+     "test_accuracy": 0.7110099203122459
+    },
+    {
+     "predictor": "margin_max_c",
+     "threshold": -9.42662760515212,
+     "increase_side": "above",
+     "train_accuracy": 0.7263312164142648,
+     "test_accuracy": 0.775573263945357
     },
     {
      "predictor": "in_q10",
-     "threshold": 1.565419589355588,
+     "threshold": 1.5698955933563412,
      "increase_side": "above",
-     "train_accuracy": 0.7070361705956452,
-     "test_accuracy": 0.7296573381361411
+     "train_accuracy": 0.6972154372252076,
+     "test_accuracy": 0.7632135306553911
     },
     {
      "predictor": "window_mean_soil_temp_c",
-     "threshold": 33.22053571428572,
+     "threshold": 37.25922619047619,
      "increase_side": "below",
-     "train_accuracy": 0.6523303940975347,
-     "test_accuracy": 0.6635263692620301
-    },
-    {
-     "predictor": "window_max_soil_temp_c",
-     "threshold": 48.2,
-     "increase_side": "below",
-     "train_accuracy": 0.6399136224581609,
-     "test_accuracy": 0.6517964348388289
+     "train_accuracy": 0.6430874450415242,
+     "test_accuracy": 0.7201170922101154
     },
     {
      "predictor": "window_days_soil_above_50",
-     "threshold": 2.0,
+     "threshold": 6.0,
      "increase_side": "below",
-     "train_accuracy": 0.636494511427029,
-     "test_accuracy": 0.6734090699177981
+     "train_accuracy": 0.6352711284807034,
+     "test_accuracy": 0.7116604325906651
+    },
+    {
+     "predictor": "window_et0_mean_mm",
+     "threshold": 8.351428571428572,
+     "increase_side": "below",
+     "train_accuracy": 0.6289203712750366,
+     "test_accuracy": 0.7505285412262156
     },
     {
      "predictor": "window_rain_total_mm",
-     "threshold": 2.9,
+     "threshold": 4.5,
      "increase_side": "above",
-     "train_accuracy": 0.634155119668886,
-     "test_accuracy": 0.6478248822388474
+     "train_accuracy": 0.6283341475329751,
+     "test_accuracy": 0.5797690681411611
     }
    ],
    "first": {
     "predictor": "margin_mean_c",
-    "threshold": 10.144988171722211,
+    "threshold": 7.04273967245517,
     "increase_side": "above",
-    "train_accuracy": 0.777937736188591,
-    "test_accuracy": 0.7619839290662234
+    "train_accuracy": 0.7602344894968246,
+    "test_accuracy": 0.7905350463489998
    },
-   "share_runs_above": 0.6612548828125,
-   "share_increase_above": 0.8154882776444526,
-   "share_increase_below": 0.3264864864864865,
-   "median_change_above_pct": 7.307504938943749,
-   "median_change_below_pct": -4.511715929633814,
+   "share_runs_above": 0.79791259765625,
+   "share_increase_above": 0.7640939340625718,
+   "share_increase_below": 0.19873150105708245,
+   "median_change_above_pct": 6.084854485601576,
+   "median_change_below_pct": -8.441069401017247,
    "informative": true,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 9.77337435971613,
+     "test_accuracy": 0.706668923493568,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 9.77337435971613,
+     "reported_predictor_accuracy": 0.706668923493568
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 8.187339438247768,
+     "test_accuracy": 0.7993991217933903,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 8.187339438247768,
+     "reported_predictor_accuracy": 0.7993991217933903
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 8.423265890476607,
+     "test_accuracy": 0.8048289738430584,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 8.423265890476607,
+     "reported_predictor_accuracy": 0.8048289738430584
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 8.187339438247768,
+     "test_accuracy": 0.7913857677902622,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": 8.187339438247768,
+     "reported_predictor_accuracy": 0.7913857677902622
+    }
+   ],
    "second": {
     "above": {
      "predictor": "in_q10",
-     "threshold": 1.4690673288889229,
+     "threshold": 1.4643490782007575,
      "increase_side": "above",
-     "share_runs_above": 0.8471478678235186,
-     "share_increase_above": 0.8909348441926346,
-     "share_increase_below": 0.3973429951690821
+     "share_runs_above": 0.8518320201942936,
+     "share_increase_above": 0.8366558908045977,
+     "share_increase_below": 0.3469282395456892
     },
     "below": null
    },
-   "two_level_test_accuracy": 0.778793756349866,
+   "two_level_test_accuracy": 0.82972841112376,
    "level": "hotter__warmer-climate__3",
    "label": "air +4 C with faster drying"
   },
   "Shade": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.03558349609375,
    "median_change_pct": -18.880579510462287,
-   "majority_accuracy_test": 0.9682275792001478,
+   "majority_accuracy_test": 0.9738168807936249,
    "ranking": [
     {
      "predictor": "margin_mean_c",
-     "threshold": -0.5086711927926544,
+     "threshold": -1.8029841060159058,
      "increase_side": "below",
-     "train_accuracy": 0.9614900125967248,
-     "test_accuracy": 0.9734921954373326
+     "train_accuracy": 0.9639472398632145,
+     "test_accuracy": 0.9786957228817694
     },
     {
      "predictor": "margin_max_c",
-     "threshold": -18.88394260039017,
+     "threshold": -19.548143530078264,
      "increase_side": "below",
-     "train_accuracy": 0.9595105272629116,
-     "test_accuracy": 0.9698900895908377
+     "train_accuracy": 0.9621885686370298,
+     "test_accuracy": 0.9759310456984875
     },
     {
      "predictor": "in_high_temp_h2_c",
-     "threshold": 32.74979742298246,
+     "threshold": 32.78080368985852,
      "increase_side": "below",
-     "train_accuracy": 0.9586107612020874,
-     "test_accuracy": 0.9650872817955112
+     "train_accuracy": 0.959648265754763,
+     "test_accuracy": 0.9682875264270613
     },
     {
-     "predictor": "in_rho_ref_cells_g",
-     "threshold": 158203.54595011796,
+     "predictor": "in_d_co_m2_s",
+     "threshold": 2.5144430178058395e-05,
+     "increase_side": "above",
+     "train_accuracy": 0.958866634098681,
+     "test_accuracy": 0.9738168807936249
+    },
+    {
+     "predictor": "in_dry_activity_floor",
+     "threshold": 0.051579279979736915,
+     "increase_side": "above",
+     "train_accuracy": 0.958866634098681,
+     "test_accuracy": 0.9738168807936249
+    },
+    {
+     "predictor": "in_dry_threshold_mpa",
+     "threshold": -99.95288813355614,
      "increase_side": "below",
-     "train_accuracy": 0.9571711355047687,
-     "test_accuracy": 0.9679504941350328
+     "train_accuracy": 0.958866634098681,
+     "test_accuracy": 0.9738168807936249
     },
     {
      "predictor": "in_k_co_s",
      "threshold": 0.00010001470557122755,
      "increase_side": "below",
-     "train_accuracy": 0.9571711355047687,
-     "test_accuracy": 0.9682275792001478
+     "train_accuracy": 0.958866634098681,
+     "test_accuracy": 0.9738168807936249
     },
     {
      "predictor": "in_q10",
      "threshold": 1.3000522308051587,
      "increase_side": "below",
-     "train_accuracy": 0.9571711355047687,
-     "test_accuracy": 0.9682275792001478
-    },
-    {
-     "predictor": "window_mean_soil_temp_c",
-     "threshold": 39.01309523809524,
-     "increase_side": "above",
-     "train_accuracy": 0.9569911822926039,
-     "test_accuracy": 0.9494781564607001
-    },
-    {
-     "predictor": "window_max_soil_temp_c",
-     "threshold": 56.1,
-     "increase_side": "above",
-     "train_accuracy": 0.9569911822926039,
-     "test_accuracy": 0.9665650688094578
+     "train_accuracy": 0.958866634098681,
+     "test_accuracy": 0.9738168807936249
     }
    ],
    "first": {
     "predictor": "margin_mean_c",
-    "threshold": -0.5086711927926544,
+    "threshold": -1.8029841060159058,
     "increase_side": "below",
-    "train_accuracy": 0.9614900125967248,
-    "test_accuracy": 0.9734921954373326
+    "train_accuracy": 0.9639472398632145,
+    "test_accuracy": 0.9786957228817694
    },
-   "share_runs_above": 0.978271484375,
-   "share_increase_above": 0.022710257050162216,
-   "share_increase_below": 0.6151685393258427,
-   "median_change_above_pct": -19.131257723114082,
-   "median_change_below_pct": 2.6208134257279223,
+   "share_runs_above": 0.98773193359375,
+   "share_increase_above": 0.02725081876042761,
+   "share_increase_below": 0.7064676616915423,
+   "median_change_above_pct": -19.022641134254556,
+   "median_change_below_pct": 6.813189213398977,
    "informative": false,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": -0.5086711927926544,
+     "test_accuracy": 0.9454976303317536,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": -0.5086711927926544,
+     "reported_predictor_accuracy": 0.9454976303317536
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": -1.1917964309828974,
+     "test_accuracy": 0.9838225098220476,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": -1.1917964309828974,
+     "reported_predictor_accuracy": 0.9838225098220476
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": -1.1917964309828974,
+     "test_accuracy": 0.9836159816039092,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": -1.1917964309828974,
+     "reported_predictor_accuracy": 0.9836159816039092
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": -1.8029841060159058,
+     "test_accuracy": 0.9726591760299625,
+     "reported_predictor": "margin_mean_c",
+     "reported_predictor_threshold": -1.8029841060159058,
+     "reported_predictor_accuracy": 0.9726591760299625
+    }
+   ],
    "second": {
     "above": null,
     "below": null
    },
-   "two_level_test_accuracy": 0.9734921954373326,
+   "two_level_test_accuracy": 0.9786957228817694,
    "level": "mulch-shade__shade-only__2",
    "label": "full shade net"
   },
   "Panel": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.879150390625,
    "median_change_pct": 17.392107105883156,
-   "majority_accuracy_test": 0.8761429758935994,
+   "majority_accuracy_test": 0.8718490811514067,
    "ranking": [
     {
      "predictor": "const_solar_panel_soil_temp_reduction_c",
-     "threshold": 5.767484140965839,
+     "threshold": 5.874241396472625,
      "increase_side": "below",
-     "train_accuracy": 0.8859096634874932,
-     "test_accuracy": 0.8750346356331393
+     "train_accuracy": 0.8838299951148022,
+     "test_accuracy": 0.8711985688729875
     },
     {
-     "predictor": "in_surface_pressure_hpa",
-     "threshold": 920.1171996090561,
-     "increase_side": "above",
-     "train_accuracy": 0.8855497570631635,
-     "test_accuracy": 0.8754964440749977
-    },
-    {
-     "predictor": "const_solar_panel_evap_reduction_frac",
-     "threshold": 0.15571516798550666,
-     "increase_side": "above",
-     "train_accuracy": 0.8855497570631635,
-     "test_accuracy": 0.875958252516856
-    },
-    {
-     "predictor": "in_dry_threshold_mpa",
-     "threshold": -99.64195505887278,
-     "increase_side": "above",
-     "train_accuracy": 0.8853698038509987,
-     "test_accuracy": 0.8758658908284843
-    },
-    {
-     "predictor": "in_d_co_m2_s",
-     "threshold": 2.5111067311877515e-05,
+     "predictor": "in_retention_b",
+     "threshold": 5.9348788347183445,
      "increase_side": "below",
-     "train_accuracy": 0.8851898506388339,
-     "test_accuracy": 0.875958252516856
+     "train_accuracy": 0.8837322911577918,
+     "test_accuracy": 0.8711985688729875
     },
     {
-     "predictor": "in_deactivation_co_kj_mol",
-     "threshold": 1385.677263192553,
+     "predictor": "in_psi_air_dry_mpa",
+     "threshold": -126.0403295401403,
      "increase_side": "below",
-     "train_accuracy": 0.8851898506388339,
-     "test_accuracy": 0.8761429758935994
+     "train_accuracy": 0.8836345872007816,
+     "test_accuracy": 0.8716864530818019
     },
     {
-     "predictor": "in_depth_m",
-     "threshold": 0.020002626522614,
+     "predictor": "in_d_h2_m2_s",
+     "threshold": 6.173654893437841e-05,
      "increase_side": "above",
-     "train_accuracy": 0.8851898506388339,
-     "test_accuracy": 0.8761429758935994
+     "train_accuracy": 0.8836345872007816,
+     "test_accuracy": 0.8718490811514067
     },
     {
      "predictor": "in_high_temp_co_c",
-     "threshold": 57.4031214336873,
+     "threshold": 33.438661447116104,
+     "increase_side": "above",
+     "train_accuracy": 0.8836345872007816,
+     "test_accuracy": 0.8718490811514067
+    },
+    {
+     "predictor": "in_k_h2_s",
+     "threshold": 0.00010000987224599705,
+     "increase_side": "above",
+     "train_accuracy": 0.8836345872007816,
+     "test_accuracy": 0.8718490811514067
+    },
+    {
+     "predictor": "in_porosity",
+     "threshold": 0.49853075212689046,
      "increase_side": "below",
-     "train_accuracy": 0.8851898506388339,
-     "test_accuracy": 0.8758658908284843
+     "train_accuracy": 0.8836345872007816,
+     "test_accuracy": 0.8716864530818019
+    },
+    {
+     "predictor": "in_wet_activation_mpa",
+     "threshold": -0.29996038348303217,
+     "increase_side": "above",
+     "train_accuracy": 0.8836345872007816,
+     "test_accuracy": 0.8718490811514067
     }
    ],
    "first": {
     "predictor": "const_solar_panel_soil_temp_reduction_c",
-    "threshold": 5.767484140965839,
+    "threshold": 5.874241396472625,
     "increase_side": "below",
-    "train_accuracy": 0.8859096634874932,
-    "test_accuracy": 0.8750346356331393
+    "train_accuracy": 0.8838299951148022,
+    "test_accuracy": 0.8711985688729875
    },
-   "share_runs_above": 0.00360107421875,
-   "share_increase_above": 0.559322033898305,
-   "share_increase_below": 0.8803062787136294,
-   "median_change_above_pct": 4.525272745004358,
-   "median_change_below_pct": 17.41919882816477,
+   "share_runs_above": 0.00103759765625,
+   "share_increase_above": 0.5294117647058824,
+   "share_increase_below": 0.8795136555263641,
+   "median_change_above_pct": 5.559189906181256,
+   "median_change_below_pct": 17.40253484881846,
    "informative": false,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "const_solar_panel_soil_temp_reduction_c",
+     "threshold": 5.940242405103216,
+     "test_accuracy": 0.8820243737305349,
+     "reported_predictor": "const_solar_panel_soil_temp_reduction_c",
+     "reported_predictor_threshold": 5.940242405103216,
+     "reported_predictor_accuracy": 0.8820243737305349
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "margin_mean_c",
+     "threshold": 34.125726740033066,
+     "test_accuracy": 0.8856020337416224,
+     "reported_predictor": "const_solar_panel_soil_temp_reduction_c",
+     "reported_predictor_threshold": 5.906647855847155,
+     "reported_predictor_accuracy": 0.8860642477467068
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "const_solar_panel_soil_temp_reduction_c",
+     "threshold": 5.906647855847155,
+     "test_accuracy": 0.872664558781259,
+     "reported_predictor": "const_solar_panel_soil_temp_reduction_c",
+     "reported_predictor_threshold": 5.906647855847155,
+     "reported_predictor_accuracy": 0.872664558781259
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "const_solar_panel_soil_temp_reduction_c",
+     "threshold": 5.906647855847155,
+     "test_accuracy": 0.8707865168539326,
+     "reported_predictor": "const_solar_panel_soil_temp_reduction_c",
+     "reported_predictor_threshold": 5.906647855847155,
+     "reported_predictor_accuracy": 0.8707865168539326
+    }
+   ],
    "second": {
     "above": null,
     "below": null
    },
-   "two_level_test_accuracy": 0.8750346356331393,
+   "two_level_test_accuracy": 0.8711985688729875,
    "level": "solar-park__panel-cover__2",
    "label": "full panel cover"
   },
   "Showers": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.4193115234375,
    "median_change_pct": -5.4711962563593755,
-   "majority_accuracy_test": 0.5554631938671839,
+   "majority_accuracy_test": 0.6789721906000976,
    "ranking": [
     {
      "predictor": "window_event_mm",
      "threshold": 8.8,
      "increase_side": "above",
-     "train_accuracy": 0.7203527082958431,
-     "test_accuracy": 0.6858778978479727
+     "train_accuracy": 0.7066927210552028,
+     "test_accuracy": 0.6823873800617987
     },
     {
      "predictor": "window_rain_total_mm",
-     "threshold": 18.3,
+     "threshold": 18.7,
      "increase_side": "above",
-     "train_accuracy": 0.6976786035630737,
-     "test_accuracy": 0.6713771127736216
+     "train_accuracy": 0.6753297508549096,
+     "test_accuracy": 0.691657180029273
     },
     {
-     "predictor": "in_depth_m",
-     "threshold": 0.04066977118654217,
-     "increase_side": "below",
-     "train_accuracy": 0.6894007558034911,
-     "test_accuracy": 0.66629721991318
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 24.2,
+     "increase_side": "above",
+     "train_accuracy": 0.6708353688324377,
+     "test_accuracy": 0.6607578468043585
     },
     {
      "predictor": "window_spinup_rain_mm",
-     "threshold": 15.0,
+     "threshold": 3.7,
      "increase_side": "above",
-     "train_accuracy": 0.6885009897426669,
-     "test_accuracy": 0.6444074997690957
+     "train_accuracy": 0.6596971177332682,
+     "test_accuracy": 0.6122946820621239
+    },
+    {
+     "predictor": "in_depth_m",
+     "threshold": 0.054803152713771994,
+     "increase_side": "below",
+     "train_accuracy": 0.6492427943331704,
+     "test_accuracy": 0.7032037729712148
     },
     {
      "predictor": "window_max_soil_temp_c",
-     "threshold": 48.6,
+     "threshold": 47.5,
      "increase_side": "above",
-     "train_accuracy": 0.6753644052546338,
-     "test_accuracy": 0.5933314860995659
+     "train_accuracy": 0.6425012212994626,
+     "test_accuracy": 0.587737843551797
+    },
+    {
+     "predictor": "window_mean_soil_temp_c",
+     "threshold": 31.904761904761905,
+     "increase_side": "above",
+     "train_accuracy": 0.6028334147532975,
+     "test_accuracy": 0.5901772645958693
     },
     {
      "predictor": "window_days_soil_above_50",
      "threshold": 0.0,
      "increase_side": "above",
-     "train_accuracy": 0.6681662767680403,
-     "test_accuracy": 0.5797543179089314
-    },
-    {
-     "predictor": "in_retention_b",
-     "threshold": 2.849957519760003,
-     "increase_side": "below",
-     "train_accuracy": 0.6634874932517545,
-     "test_accuracy": 0.5967488685693174
-    },
-    {
-     "predictor": "window_min_soil_temp_c",
-     "threshold": 24.1,
-     "increase_side": "above",
-     "train_accuracy": 0.6622278207666007,
-     "test_accuracy": 0.666574304978295
+     "train_accuracy": 0.5987298485588667,
+     "test_accuracy": 0.6280696048137908
     }
    ],
    "first": {
     "predictor": "window_event_mm",
     "threshold": 8.8,
     "increase_side": "above",
-    "train_accuracy": 0.7203527082958431,
-    "test_accuracy": 0.6858778978479727
+    "train_accuracy": 0.7066927210552028,
+    "test_accuracy": 0.6823873800617987
    },
    "share_runs_above": 0.27386474609375,
    "share_increase_above": 0.7133942500557166,
@@ -817,705 +1649,1482 @@
    "median_change_above_pct": 36.24310514712163,
    "median_change_below_pct": -10.323780372208022,
    "informative": true,
-   "second": {
-    "above": {
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
      "predictor": "in_depth_m",
-     "threshold": 0.13241068089110505,
-     "increase_side": "below",
-     "share_runs_above": 0.17717851571205706,
-     "share_increase_above": 0.44025157232704404,
-     "share_increase_below": 0.7722101841820151
+     "threshold": 0.03515074629788863,
+     "test_accuracy": 0.5416384563303994,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 11.7,
+     "reported_predictor_accuracy": 0.6987136086662153
     },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "window_event_mm",
+     "threshold": 7.8,
+     "test_accuracy": 0.6648948463138433,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 7.8,
+     "reported_predictor_accuracy": 0.6648948463138433
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "window_event_mm",
+     "threshold": 8.8,
+     "test_accuracy": 0.6605346363897672,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 8.8,
+     "reported_predictor_accuracy": 0.6605346363897672
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "window_event_mm",
+     "threshold": 9.0,
+     "test_accuracy": 0.7108614232209738,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 9.0,
+     "reported_predictor_accuracy": 0.7108614232209738
+    }
+   ],
+   "second": {
+    "above": null,
     "below": {
-     "predictor": "in_retention_b",
-     "threshold": 2.825333871438338,
-     "increase_side": "below",
-     "share_runs_above": 0.9148524838194503,
-     "share_increase_above": 0.27499081220139654,
-     "share_increase_below": 0.667324777887463
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 21.799999999999997,
+     "increase_side": "above",
+     "share_runs_above": 0.0638816508363453,
+     "share_increase_above": 0.7394736842105263,
+     "share_increase_below": 0.2789799766543953
     }
    },
-   "two_level_test_accuracy": 0.7119238939687818,
+   "two_level_test_accuracy": 0.6825500081314034,
    "level": "rain-pattern__rain-schedule__2",
    "label": "four showers against one event"
   },
   "Drizzle": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.34991455078125,
    "median_change_pct": -12.987053874918411,
-   "majority_accuracy_test": 0.6242726517040732,
+   "majority_accuracy_test": 0.7443486745812328,
    "ranking": [
     {
      "predictor": "window_event_mm",
-     "threshold": 12.9,
+     "threshold": 9.9,
      "increase_side": "above",
-     "train_accuracy": 0.7685801691560195,
-     "test_accuracy": 0.7288260829407962
+     "train_accuracy": 0.7417684416218857,
+     "test_accuracy": 0.7386566921450642
     },
     {
      "predictor": "window_spinup_rain_mm",
-     "threshold": 21.2,
+     "threshold": 12.3,
      "increase_side": "above",
-     "train_accuracy": 0.7536440525463379,
-     "test_accuracy": 0.6928050244758475
+     "train_accuracy": 0.7017098192476795,
+     "test_accuracy": 0.7254838185070743
     },
     {
      "predictor": "window_rain_total_mm",
-     "threshold": 20.1,
+     "threshold": 25.7,
      "increase_side": "above",
-     "train_accuracy": 0.7496850818787115,
-     "test_accuracy": 0.6993627043502355
-    },
-    {
-     "predictor": "window_max_soil_temp_c",
-     "threshold": 49.6,
-     "increase_side": "above",
-     "train_accuracy": 0.7288105092675904,
-     "test_accuracy": 0.5925925925925926
-    },
-    {
-     "predictor": "window_days_soil_above_50",
-     "threshold": 0.0,
-     "increase_side": "above",
-     "train_accuracy": 0.7246715853877992,
-     "test_accuracy": 0.5955481666204858
-    },
-    {
-     "predictor": "in_retention_b",
-     "threshold": 2.7791076898991336,
-     "increase_side": "below",
-     "train_accuracy": 0.7214324275688321,
-     "test_accuracy": 0.6509651796434839
+     "train_accuracy": 0.7004396678065462,
+     "test_accuracy": 0.7487396324605627
     },
     {
      "predictor": "window_min_soil_temp_c",
-     "threshold": 24.1,
+     "threshold": 24.9,
      "increase_side": "above",
-     "train_accuracy": 0.7194529422350189,
-     "test_accuracy": 0.6890181952526092
+     "train_accuracy": 0.6997557401074743,
+     "test_accuracy": 0.7316636851520573
     },
     {
      "predictor": "in_depth_m",
-     "threshold": 0.02787303506736033,
+     "threshold": 0.04073209345331346,
      "increase_side": "below",
-     "train_accuracy": 0.7180133165377002,
-     "test_accuracy": 0.6697146023829316
+     "train_accuracy": 0.6538348803126527,
+     "test_accuracy": 0.7404456009107172
+    },
+    {
+     "predictor": "window_max_soil_temp_c",
+     "threshold": 47.6,
+     "increase_side": "above",
+     "train_accuracy": 0.6473864191499755,
+     "test_accuracy": 0.6326231907627257
+    },
+    {
+     "predictor": "window_et0_mean_mm",
+     "threshold": 5.501428571428572,
+     "increase_side": "below",
+     "train_accuracy": 0.6295065950170982,
+     "test_accuracy": 0.6695397625630184
+    },
+    {
+     "predictor": "in_retention_b",
+     "threshold": 3.2928202765694015,
+     "increase_side": "below",
+     "train_accuracy": 0.6269662921348315,
+     "test_accuracy": 0.7345909904049439
     }
    ],
    "first": {
     "predictor": "window_event_mm",
-    "threshold": 12.9,
+    "threshold": 9.9,
     "increase_side": "above",
-    "train_accuracy": 0.7685801691560195,
-    "test_accuracy": 0.7288260829407962
+    "train_accuracy": 0.7417684416218857,
+    "test_accuracy": 0.7386566921450642
    },
-   "share_runs_above": 0.16351318359375,
-   "share_increase_above": 0.7820082120194102,
-   "share_increase_below": 0.26545056548704854,
-   "median_change_above_pct": 64.56474102393904,
-   "median_change_below_pct": -18.34176686625408,
+   "share_runs_above": 0.22723388671875,
+   "share_increase_above": 0.6991673381681439,
+   "share_increase_below": 0.24721585972671986,
+   "median_change_above_pct": 45.54078387269832,
+   "median_change_below_pct": -19.16370575793597,
    "informative": true,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "in_depth_m",
+     "threshold": 0.02726045547315558,
+     "test_accuracy": 0.543331076506432,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 13.1,
+     "reported_predictor_accuracy": 0.7266418415707515
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "window_event_mm",
+     "threshold": 9.9,
+     "test_accuracy": 0.7321469840536168,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 9.9,
+     "reported_predictor_accuracy": 0.7321469840536168
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "window_event_mm",
+     "threshold": 9.9,
+     "test_accuracy": 0.7185972980741593,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 9.9,
+     "reported_predictor_accuracy": 0.7185972980741593
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "window_event_mm",
+     "threshold": 11.7,
+     "test_accuracy": 0.7719101123595505,
+     "reported_predictor": "window_event_mm",
+     "reported_predictor_threshold": 11.7,
+     "reported_predictor_accuracy": 0.7719101123595505
+    }
+   ],
    "second": {
     "above": {
-     "predictor": "in_depth_m",
-     "threshold": 0.14468939747532925,
-     "increase_side": "below",
-     "share_runs_above": 0.14147069802164988,
-     "share_increase_above": 0.49868073878627966,
-     "share_increase_below": 0.828695652173913
+     "predictor": "window_rain_total_mm",
+     "threshold": 16.2,
+     "increase_side": "above",
+     "share_runs_above": 0.7066881547139404,
+     "share_increase_above": 0.8103382744203724,
+     "share_increase_below": 0.43131868131868134
     },
-    "below": null
+    "below": {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 31.8,
+     "increase_side": "above",
+     "share_runs_above": 0.035858147065792594,
+     "share_increase_above": 0.8171806167400881,
+     "share_increase_below": 0.22601785860571802
+    }
    },
-   "two_level_test_accuracy": 0.7276253809919645,
+   "two_level_test_accuracy": 0.7506911692958205,
    "level": "rain-pattern__rain-schedule__3",
    "label": "daily drizzle against one event"
   },
   "Seed": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.8385009765625,
    "median_change_pct": 2.4881881436135123,
-   "majority_accuracy_test": 0.8159231550752748,
+   "majority_accuracy_test": 0.9349487721580745,
    "ranking": [
     {
      "predictor": "window_rain_total_mm",
-     "threshold": 36.0,
+     "threshold": 32.800000000000004,
      "increase_side": "below",
-     "train_accuracy": 0.8855497570631635,
-     "test_accuracy": 0.8300544933961392
-    },
-    {
-     "predictor": "window_max_soil_temp_c",
-     "threshold": 55.6,
-     "increase_side": "below",
-     "train_accuracy": 0.8853698038509987,
-     "test_accuracy": 0.8065946245497367
-    },
-    {
-     "predictor": "window_event_days",
-     "threshold": 5.0,
-     "increase_side": "below",
-     "train_accuracy": 0.8853698038509987,
-     "test_accuracy": 0.817770388842708
+     "train_accuracy": 0.7999022960429898,
+     "test_accuracy": 0.9326719791836071
     },
     {
      "predictor": "window_event_mm",
-     "threshold": 54.8,
+     "threshold": 21.0,
      "increase_side": "below",
-     "train_accuracy": 0.882850458880691,
-     "test_accuracy": 0.8144453680613282
+     "train_accuracy": 0.7964826575476307,
+     "test_accuracy": 0.9336477476012359
     },
     {
-     "predictor": "in_deactivation_co_kj_mol",
-     "threshold": 344.87546268217267,
+     "predictor": "window_event_days",
+     "threshold": 4.0,
+     "increase_side": "below",
+     "train_accuracy": 0.7924767953102101,
+     "test_accuracy": 0.9349487721580745
+    },
+    {
+     "predictor": "window_et0_mean_mm",
+     "threshold": 5.0664285714285695,
      "increase_side": "above",
-     "train_accuracy": 0.882850458880691,
-     "test_accuracy": 0.8158307933869031
+     "train_accuracy": 0.7892525647288715,
+     "test_accuracy": 0.7918360709058383
     },
     {
      "predictor": "in_depth_m",
-     "threshold": 0.02003404248147511,
+     "threshold": 0.020041816415175683,
      "increase_side": "above",
-     "train_accuracy": 0.882850458880691,
-     "test_accuracy": 0.8158307933869031
+     "train_accuracy": 0.7812408402540303,
+     "test_accuracy": 0.9342982598796552
+    },
+    {
+     "predictor": "in_deactivation_co_kj_mol",
+     "threshold": 1385.364360689558,
+     "increase_side": "below",
+     "train_accuracy": 0.7808500244259893,
+     "test_accuracy": 0.9344608879492601
     },
     {
      "predictor": "in_dry_threshold_mpa",
-     "threshold": -99.76617012236794,
+     "threshold": -99.75916061755318,
      "increase_side": "above",
-     "train_accuracy": 0.8826705056685262,
-     "test_accuracy": 0.8160155167636465
+     "train_accuracy": 0.7808500244259893,
+     "test_accuracy": 0.9349487721580745
     },
     {
-     "predictor": "in_high_temp_h2_c",
-     "threshold": 31.116443136943737,
+     "predictor": "in_retention_b",
+     "threshold": 2.067036387817956,
      "increase_side": "above",
-     "train_accuracy": 0.8826705056685262,
-     "test_accuracy": 0.8155537083217881
+     "train_accuracy": 0.7808500244259893,
+     "test_accuracy": 0.9347861440884697
     }
    ],
    "first": {
     "predictor": "window_rain_total_mm",
-    "threshold": 36.0,
+    "threshold": 32.800000000000004,
     "increase_side": "below",
-    "train_accuracy": 0.8855497570631635,
-    "test_accuracy": 0.8300544933961392
+    "train_accuracy": 0.7999022960429898,
+    "test_accuracy": 0.9326719791836071
    },
-   "share_runs_above": 0.1351318359375,
-   "share_increase_above": 0.46160794941282746,
-   "share_increase_below": 0.8973888496824277,
+   "share_runs_above": 0.1470947265625,
+   "share_increase_above": 0.46182572614107886,
+   "share_increase_below": 0.9034635752111063,
    "median_change_above_pct": 0.0,
-   "median_change_below_pct": 3.203625360074855,
+   "median_change_below_pct": 3.259080762512519,
    "informative": true,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "in_retention_b",
+     "threshold": 2.0258431817837557,
+     "test_accuracy": 0.6545362220717671,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 36.0,
+     "reported_predictor_accuracy": 0.6831415030467163
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "window_event_days",
+     "threshold": 3.0,
+     "test_accuracy": 0.8923041368153455,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 32.2,
+     "reported_predictor_accuracy": 0.9339033972729374
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 32.800000000000004,
+     "test_accuracy": 0.9149180799080195,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 32.800000000000004,
+     "reported_predictor_accuracy": 0.9149180799080195
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 32.800000000000004,
+     "test_accuracy": 0.9558052434456928,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 32.800000000000004,
+     "reported_predictor_accuracy": 0.9558052434456928
+    }
+   ],
    "second": {
     "above": {
-     "predictor": "in_depth_m",
-     "threshold": 0.07578870858406844,
+     "predictor": "const_cloud_seeding_rain_increase_frac",
+     "threshold": 0.028051957884192062,
      "increase_side": "below",
-     "share_runs_above": 0.41915085817524844,
-     "share_increase_above": 0.33405172413793105,
-     "share_increase_below": 0.5536547433903577
+     "share_runs_above": 0.8008298755186722,
+     "share_increase_above": 0.40362694300518137,
+     "share_increase_below": 0.6958333333333333
     },
     "below": null
    },
-   "two_level_test_accuracy": 0.8307933869031126,
+   "two_level_test_accuracy": 0.9326719791836071,
    "level": "cloud-seeding__seeding-intensity__2",
    "label": "cloud seeding, central efficacy"
   },
   "Compact": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16382,
    "windows": 754,
    "share_increase": 0.8018556952753022,
    "median_change_pct": 22.346199445713687,
-   "majority_accuracy_test": 0.7799538106235566,
+   "majority_accuracy_test": 0.9133192389006343,
    "ranking": [
     {
      "predictor": "window_rain_total_mm",
-     "threshold": 39.6,
+     "threshold": 32.6,
      "increase_side": "below",
-     "train_accuracy": 0.8700737808169876,
-     "test_accuracy": 0.8064665127020785
+     "train_accuracy": 0.779048177465064,
+     "test_accuracy": 0.9123434704830053
+    },
+    {
+     "predictor": "window_min_soil_temp_c",
+     "threshold": 24.3,
+     "increase_side": "below",
+     "train_accuracy": 0.7703508257597967,
+     "test_accuracy": 0.8837209302325582
     },
     {
      "predictor": "window_spinup_rain_mm",
-     "threshold": 29.0,
+     "threshold": 31.8,
      "increase_side": "below",
-     "train_accuracy": 0.8612560734209106,
-     "test_accuracy": 0.7997228637413395
-    },
-    {
-     "predictor": "window_event_days",
-     "threshold": 5.0,
-     "increase_side": "below",
-     "train_accuracy": 0.8538779917221523,
-     "test_accuracy": 0.781431870669746
+     "train_accuracy": 0.7663441805922017,
+     "test_accuracy": 0.9133192389006343
     },
     {
      "predictor": "window_event_mm",
      "threshold": 15.7,
      "increase_side": "below",
-     "train_accuracy": 0.8527982724491632,
-     "test_accuracy": 0.8000923787528869
+     "train_accuracy": 0.762532981530343,
+     "test_accuracy": 0.9102293055781427
     },
     {
-     "predictor": "window_min_soil_temp_c",
-     "threshold": 25.9,
-     "increase_side": "below",
-     "train_accuracy": 0.8524383660248336,
-     "test_accuracy": 0.7981524249422632
-    },
-    {
-     "predictor": "const_offroad_bd_max_increase_g_cm3",
-     "threshold": 0.16240949124411724,
+     "predictor": "window_et0_mean_mm",
+     "threshold": 5.477857142857142,
      "increase_side": "above",
-     "train_accuracy": 0.8481194889328775,
-     "test_accuracy": 0.7809699769053118
+     "train_accuracy": 0.761946643213134,
+     "test_accuracy": 0.7349162465441536
     },
     {
-     "predictor": "window_max_soil_temp_c",
-     "threshold": 54.2,
+     "predictor": "window_event_days",
+     "threshold": 3.0,
      "increase_side": "below",
-     "train_accuracy": 0.8477595825085478,
-     "test_accuracy": 0.7421709006928406
+     "train_accuracy": 0.7575491058340662,
+     "test_accuracy": 0.9087656529516994
     },
     {
      "predictor": "margin_max_c",
-     "threshold": -17.332584841232205,
+     "threshold": -17.71298004150878,
      "increase_side": "above",
-     "train_accuracy": 0.8472197228720533,
-     "test_accuracy": 0.778013856812933
+     "train_accuracy": 0.7388840027362454,
+     "test_accuracy": 0.9071393722556513
+    },
+    {
+     "predictor": "const_offroad_bd_max_increase_g_cm3",
+     "threshold": 0.15858542298987294,
+     "increase_side": "above",
+     "train_accuracy": 0.7381022183133001,
+     "test_accuracy": 0.9136444950398439
     }
    ],
    "first": {
     "predictor": "window_rain_total_mm",
-    "threshold": 39.6,
+    "threshold": 32.6,
     "increase_side": "below",
-    "train_accuracy": 0.8700737808169876,
-    "test_accuracy": 0.8064665127020785
+    "train_accuracy": 0.779048177465064,
+    "test_accuracy": 0.9123434704830053
    },
-   "share_runs_above": 0.12715175192284214,
-   "share_increase_above": 0.39702352376380223,
-   "share_increase_below": 0.8608294286313728,
-   "median_change_above_pct": -3.30981354348456,
-   "median_change_below_pct": 27.578649573834014,
+   "share_runs_above": 0.14833353680869246,
+   "share_increase_above": 0.4082304526748971,
+   "share_increase_below": 0.8704128440366973,
+   "median_change_above_pct": -3.0938279700603424,
+   "median_change_below_pct": 28.578970234674152,
    "informative": true,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "const_offroad_bd_max_increase_g_cm3",
+     "threshold": 0.16085489791406996,
+     "test_accuracy": 0.599051811716898,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 36.0,
+     "reported_predictor_accuracy": 0.6688113782593972
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 25.4,
+     "test_accuracy": 0.8814421076958632,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 25.4,
+     "reported_predictor_accuracy": 0.8814421076958632
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 32.6,
+     "test_accuracy": 0.8853118712273642,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 32.6,
+     "reported_predictor_accuracy": 0.8853118712273642
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 34.7,
+     "test_accuracy": 0.947565543071161,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 34.7,
+     "reported_predictor_accuracy": 0.947565543071161
+    }
+   ],
    "second": {
     "above": {
      "predictor": "in_depth_m",
-     "threshold": 0.044528130644065356,
+     "threshold": 0.04285202040326443,
      "increase_side": "below",
-     "share_runs_above": 0.6533845415266443,
-     "share_increase_above": 0.24099926524614254,
-     "share_increase_below": 0.6911357340720221
+     "share_runs_above": 0.6695473251028806,
+     "share_increase_above": 0.2569145666871543,
+     "share_increase_below": 0.7148194271481942
     },
     "below": null
    },
-   "two_level_test_accuracy": 0.8240184757505774,
+   "two_level_test_accuracy": 0.913481866970239,
    "level": "compaction__offroad-passes__3",
    "label": "50 vehicle passes"
   },
   "Biochar": {
    "split": {
-    "group": "calendar storm date",
+    "group": "synoptic rain episode",
     "seed": 20261113,
+    "episode_gap_days": 14,
+    "episodes": [
+     {
+      "episode": 0,
+      "start": "2022-04-25",
+      "end": "2022-04-28",
+      "training": false
+     },
+     {
+      "episode": 1,
+      "start": "2022-07-06",
+      "end": "2022-08-01",
+      "training": true
+     },
+     {
+      "episode": 2,
+      "start": "2022-12-27",
+      "end": "2022-12-28",
+      "training": false
+     },
+     {
+      "episode": 3,
+      "start": "2023-01-25",
+      "end": "2023-01-27",
+      "training": false
+     },
+     {
+      "episode": 4,
+      "start": "2023-03-12",
+      "end": "2023-04-21",
+      "training": false
+     },
+     {
+      "episode": 5,
+      "start": "2023-05-20",
+      "end": "2023-05-20",
+      "training": true
+     },
+     {
+      "episode": 6,
+      "start": "2023-10-25",
+      "end": "2023-10-26",
+      "training": true
+     },
+     {
+      "episode": 7,
+      "start": "2024-02-07",
+      "end": "2024-02-12",
+      "training": false
+     },
+     {
+      "episode": 8,
+      "start": "2024-03-06",
+      "end": "2024-03-09",
+      "training": true
+     },
+     {
+      "episode": 9,
+      "start": "2024-03-24",
+      "end": "2024-04-16",
+      "training": true
+     },
+     {
+      "episode": 10,
+      "start": "2024-05-01",
+      "end": "2024-05-05",
+      "training": false
+     },
+     {
+      "episode": 11,
+      "start": "2024-08-20",
+      "end": "2024-08-20",
+      "training": false
+     },
+     {
+      "episode": 12,
+      "start": "2024-10-16",
+      "end": "2024-10-19",
+      "training": true
+     },
+     {
+      "episode": 13,
+      "start": "2025-03-17",
+      "end": "2025-03-24",
+      "training": false
+     },
+     {
+      "episode": 14,
+      "start": "2025-08-20",
+      "end": "2025-08-22",
+      "training": true
+     },
+     {
+      "episode": 15,
+      "start": "2025-09-16",
+      "end": "2025-09-16",
+      "training": true
+     }
+    ],
+    "training_episodes": [
+     1,
+     5,
+     6,
+     8,
+     9,
+     12,
+     14,
+     15
+    ],
+    "test_episodes": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     10,
+     11,
+     13
+    ],
     "training_dates": [
-     "2022-04-28",
      "2022-07-06",
+     "2022-07-07",
+     "2022-07-08",
      "2022-07-09",
+     "2022-07-10",
+     "2022-07-11",
+     "2022-07-12",
      "2022-07-13",
      "2022-07-18",
      "2022-08-01",
-     "2022-12-28",
-     "2023-01-25",
-     "2023-01-27",
-     "2023-03-12",
-     "2023-03-14",
-     "2023-03-18",
-     "2023-04-07",
-     "2023-04-11",
-     "2023-04-19",
      "2023-05-20",
-     "2024-02-11",
+     "2023-10-25",
+     "2023-10-26",
      "2024-03-06",
      "2024-03-07",
      "2024-03-08",
      "2024-03-09",
      "2024-03-24",
      "2024-03-25",
+     "2024-03-26",
      "2024-03-27",
      "2024-03-29",
+     "2024-03-30",
      "2024-03-31",
+     "2024-04-01",
      "2024-04-02",
+     "2024-04-03",
      "2024-04-04",
      "2024-04-15",
-     "2024-05-05",
+     "2024-04-16",
      "2024-10-16",
+     "2024-10-17",
      "2024-10-18",
-     "2025-03-24",
+     "2024-10-19",
+     "2025-08-20",
+     "2025-08-22",
      "2025-09-16"
     ],
     "test_dates": [
      "2022-04-25",
-     "2022-07-07",
-     "2022-07-08",
-     "2022-07-10",
-     "2022-07-11",
-     "2022-07-12",
+     "2022-04-28",
      "2022-12-27",
+     "2022-12-28",
+     "2023-01-25",
      "2023-01-26",
+     "2023-01-27",
+     "2023-03-12",
      "2023-03-13",
+     "2023-03-14",
      "2023-03-15",
      "2023-03-16",
+     "2023-03-18",
      "2023-03-25",
      "2023-03-28",
+     "2023-04-07",
      "2023-04-09",
+     "2023-04-11",
+     "2023-04-19",
      "2023-04-20",
      "2023-04-21",
-     "2023-10-25",
-     "2023-10-26",
      "2024-02-07",
      "2024-02-08",
      "2024-02-09",
+     "2024-02-11",
      "2024-02-12",
-     "2024-03-26",
-     "2024-03-30",
-     "2024-04-01",
-     "2024-04-03",
-     "2024-04-16",
      "2024-05-01",
      "2024-05-02",
+     "2024-05-05",
      "2024-08-20",
-     "2024-10-17",
-     "2024-10-19",
      "2025-03-17",
-     "2025-08-20",
-     "2025-08-22"
+     "2025-03-24"
     ],
-    "overlap_dates": 0
+    "overlap_dates": 0,
+    "minimum_separation_days": 15
    },
    "n": 16384,
    "windows": 754,
    "share_increase": 0.2752685546875,
    "median_change_pct": -3.429482096874208,
-   "majority_accuracy_test": 0.6864320679782027,
+   "majority_accuracy_test": 0.8846966986501871,
    "ranking": [
     {
      "predictor": "window_rain_total_mm",
-     "threshold": 19.6,
+     "threshold": 18.7,
      "increase_side": "above",
-     "train_accuracy": 0.8742127046967788,
-     "test_accuracy": 0.819432899233398
-    },
-    {
-     "predictor": "window_event_mm",
-     "threshold": 12.9,
-     "increase_side": "above",
-     "train_accuracy": 0.85639733669246,
-     "test_accuracy": 0.7784243095963794
+     "train_accuracy": 0.809086468001954,
+     "test_accuracy": 0.8885997723207025
     },
     {
      "predictor": "window_min_soil_temp_c",
-     "threshold": 24.1,
+     "threshold": 24.2,
      "increase_side": "above",
-     "train_accuracy": 0.8414612200827785,
-     "test_accuracy": 0.800498753117207
+     "train_accuracy": 0.7975574010747435,
+     "test_accuracy": 0.8534721092860628
     },
     {
-     "predictor": "window_spinup_rain_mm",
-     "threshold": 29.0,
+     "predictor": "window_event_mm",
+     "threshold": 9.9,
      "increase_side": "above",
-     "train_accuracy": 0.8333633255353609,
-     "test_accuracy": 0.7361226563221576
+     "train_accuracy": 0.7544699560332193,
+     "test_accuracy": 0.8659944706456334
     },
     {
      "predictor": "window_max_soil_temp_c",
-     "threshold": 49.9,
+     "threshold": 47.6,
      "increase_side": "above",
-     "train_accuracy": 0.8189670685621738,
-     "test_accuracy": 0.723930913457098
+     "train_accuracy": 0.7445041524181729,
+     "test_accuracy": 0.7534558464791022
     },
     {
      "predictor": "window_days_soil_above_50",
      "threshold": 0.0,
      "increase_side": "above",
-     "train_accuracy": 0.8189670685621738,
-     "test_accuracy": 0.725870508912903
+     "train_accuracy": 0.7240840254030289,
+     "test_accuracy": 0.8129777199544641
+    },
+    {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 26.2,
+     "increase_side": "above",
+     "train_accuracy": 0.7030776746458232,
+     "test_accuracy": 0.8832330460237438
+    },
+    {
+     "predictor": "window_mean_soil_temp_c",
+     "threshold": 32.316964285714285,
+     "increase_side": "above",
+     "train_accuracy": 0.6888128969223254,
+     "test_accuracy": 0.754594242966336
     },
     {
      "predictor": "window_event_days",
-     "threshold": 4.0,
+     "threshold": 3.0,
      "increase_side": "above",
-     "train_accuracy": 0.8144682382580529,
-     "test_accuracy": 0.7061974692897386
-    },
-    {
-     "predictor": "margin_max_c",
-     "threshold": -14.411409914604405,
-     "increase_side": "below",
-     "train_accuracy": 0.8076300161957891,
-     "test_accuracy": 0.6907730673316709
+     "train_accuracy": 0.678847093307279,
+     "test_accuracy": 0.879492600422833
     }
    ],
    "first": {
     "predictor": "window_rain_total_mm",
-    "threshold": 19.6,
+    "threshold": 18.7,
     "increase_side": "above",
-    "train_accuracy": 0.8742127046967788,
-    "test_accuracy": 0.819432899233398
+    "train_accuracy": 0.809086468001954,
+    "test_accuracy": 0.8885997723207025
    },
-   "share_runs_above": 0.2420654296875,
-   "share_increase_above": 0.7339889056984367,
-   "share_increase_below": 0.12876469640843935,
-   "median_change_above_pct": 2.279606631178005,
-   "median_change_below_pct": -5.09620422973965,
+   "share_runs_above": 0.25128173828125,
+   "share_increase_above": 0.7272285644887053,
+   "share_increase_below": 0.1235835982717861,
+   "median_change_above_pct": 2.195662934012924,
+   "median_change_below_pct": -5.159218929122999,
    "informative": true,
+   "episode_cv": [
+    {
+     "test_episodes": [
+      12,
+      14,
+      8,
+      1
+     ],
+     "predictor": "window_event_mm",
+     "threshold": 15.7,
+     "test_accuracy": 0.6327014218009479,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 36.0,
+     "reported_predictor_accuracy": 0.6888964116452269
+    },
+    {
+     "test_episodes": [
+      5,
+      9,
+      6,
+      15
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 15.100000000000001,
+     "test_accuracy": 0.7628842153917264,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 15.100000000000001,
+     "reported_predictor_accuracy": 0.7628842153917264
+    },
+    {
+     "test_episodes": [
+      4,
+      0,
+      11,
+      3
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 18.7,
+     "test_accuracy": 0.8574302960620868,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 18.7,
+     "reported_predictor_accuracy": 0.8574302960620868
+    },
+    {
+     "test_episodes": [
+      7,
+      10,
+      2,
+      13
+     ],
+     "predictor": "window_rain_total_mm",
+     "threshold": 22.2,
+     "test_accuracy": 0.9277153558052434,
+     "reported_predictor": "window_rain_total_mm",
+     "reported_predictor_threshold": 22.2,
+     "reported_predictor_accuracy": 0.9277153558052434
+    }
+   ],
    "second": {
     "above": {
      "predictor": "window_min_soil_temp_c",
-     "threshold": 17.0,
+     "threshold": 18.7,
      "increase_side": "above",
-     "share_runs_above": 0.875441250630358,
-     "share_increase_above": 0.8021313364055299,
-     "share_increase_below": 0.2550607287449393
+     "share_runs_above": 0.8486762205489434,
+     "share_increase_above": 0.8091013165426445,
+     "share_increase_below": 0.2680577849117175
     },
-    "below": null
+    "below": {
+     "predictor": "window_spinup_rain_mm",
+     "threshold": 31.700000000000003,
+     "increase_side": "above",
+     "share_runs_above": 0.03195565337898427,
+     "share_increase_above": 0.7448979591836735,
+     "share_increase_below": 0.10307368421052632
+    }
    },
-   "two_level_test_accuracy": 0.8377205135309873,
+   "two_level_test_accuracy": 0.8918523337127988,
    "level": "biochar__biochar-dose__3",
    "label": "biochar 5 % w/w"
   }

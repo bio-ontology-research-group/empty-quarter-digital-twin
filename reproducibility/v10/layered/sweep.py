@@ -82,6 +82,8 @@ def chunk(args):
             d = per_level[n][i]
             o = UW.evaluate_draw(spec_of(n), d, win, keep_twin_result=True)
             res = o.get("__result__")
+            if o["refused"] is not None and "stale" in str(o["refused"]).lower():
+                raise RuntimeError(f"Evidence changed during layered sweep: {o['refused']}")
             if o["refused"] is not None or res is None:
                 row["levels"][n] = {"refused": o["refused"] or "no result"}
                 continue
@@ -94,10 +96,10 @@ def chunk(args):
                     spin = scale_evaporation([dict(f) for f in win["spinup"]], float(d["params"].get(EVAPORATION_FACTOR, 1.0)))
                     ev = v.get("evap")
                     s = LY.simulate(theta0, spin, pb, dz=dz, evaporation_depth_m=ev)
-                    lb = LY.simulate(s["final_theta"], base["forcing"], pb, dz=dz, evaporation_depth_m=ev)
+                    lb = LY.simulate(s["final_theta"], base["forcing"], pb, dz=s["dz_m"], evaporation_depth_m=ev)
                     one = LY.simulate(theta0, spin, pb, dz=[pb.depth_m])
                     one = LY.simulate(one["final_theta"], base["forcing"], pb, dz=[pb.depth_m])
-                    cache[key] = (s["final_theta"], lb, umol(one))
+                    cache[key] = (s["final_theta"], s["dz_m"], lb, umol(one))
                     if "inputs" not in row:
                         f = base["forcing"]
                         temps = [t for x in f for t in x.get("temp_profile_c", [x["temp_c"]])]
@@ -109,8 +111,8 @@ def chunk(args):
                                              "evaporable_water_stage2_mm", "field_capacity_fraction", "drainage_fraction_day",
                                              "psi_entry_mpa", "wet_activation_mpa", "dry_threshold_mpa", "high_temp_h2_c",
                                              "q10", "air_dry_water_mm")}}
-                theta_s, lb, one_b = cache[key]
-                li = LY.simulate(theta_s, iv["forcing"], pi, dz=dz, evaporation_depth_m=v.get("evap"))
+                theta_s, spin_grid, lb, one_b = cache[key]
+                li = LY.simulate(theta_s, iv["forcing"], pi, dz=spin_grid, evaporation_depth_m=v.get("evap"))
                 row["levels"][n] = {
                     "refused": None,
                     "bucket_base": umol(base), "bucket_iv": umol(iv), "bucket_check": one_b,

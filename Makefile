@@ -57,7 +57,7 @@ v09:
 	SLURM_CPUS_PER_TASK=$(JOBS) $(PY) reproducibility/v09/reproduce.py $(if $(RAW),--raw $(RAW)) \
 	    $(if $(RAW_WEATHER),--raw-weather $(RAW_WEATHER)) $(if $(RUNS),--runs $(RUNS)) --skip-analyses
 	$(PY) reproducibility/v09/run_checks.py
-	$(if $(RUNS),$(PY) reproducibility/v09/conditions.py --runs $(RUNS))
+	$(PY) reproducibility/v09/conditions.py $(if $(RUNS),--runs $(RUNS),--macros-only)
 	$(PY) reproducibility/v09/paper_numbers.py
 	$(PY) reproducibility/v09/weather_exhibits.py
 

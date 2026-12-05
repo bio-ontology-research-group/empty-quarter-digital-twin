@@ -661,7 +661,8 @@ def v09_weather_macros() -> list[tuple[str, str, str]]:
         m += [("AnnualN", _int(max(c["n"])), "draws N of the annual design"),
               ("AnnualConvOutputsChecked", _int(c["outputs_checked"]), "annual: outputs checked"),
               ("AnnualConvMedianFlagged", _int(len(c["median_flagged"])), "annual: medians shifting > 5 %"),
-              ("AnnualConvOuterFlagged", _int(len(c["outer_flagged"])), "annual: outer quantiles shifting > 5 %")]
+              ("AnnualConvOuterFlagged", _int(len(c["outer_flagged"])), "annual: outer quantiles shifting > 5 %"),
+              ("AnnualConvLevelsOuterFlagged", _int(len({x.split("|")[0] for x in c["outer_flagged"]})), "annual: levels with flagged outer quantiles")]
     m += [("WxDetermined", _int(doc["determined"]), "items with a determined direction in real weather"),
           ("WxItems", _int(len(doc["answers"])), "items of the answers table"),
           ("WxDeterminedEveryStratum", _int(len(doc["determined_in_every_stratum"])), "items determined in every stratum"),

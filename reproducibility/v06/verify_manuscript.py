@@ -40,6 +40,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from manuscript_text import NUM, NUMP, macros_used, mask, normalise  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1875,6 +1877,7 @@ def v9_weather_macro_expectations(E):
     E["AnnualConvOutputsChecked"] = lambda d: conv()["annual"]["outputs_checked"]
     E["AnnualConvMedianFlagged"] = lambda d: len(conv()["annual"]["median_flagged"])
     E["AnnualConvOuterFlagged"] = lambda d: len(conv()["annual"]["outer_flagged"])
+    E["AnnualConvLevelsOuterFlagged"] = lambda d: len({x.split("|")[0] for x in conv()["annual"]["outer_flagged"]})
 
     def direction(b):
         if b.get("frac_neg") is None:            # the twin abstains in every run of this level
@@ -2468,8 +2471,21 @@ def derived_checks_v10(d, det):
                     if any(o.get("conditional_on_valid_runs") for o in l["outputs"].values()):
                         hits.add(doc["slug"])
     claim(hits == {"salty-water", "alfalfa-bacterium"}, f"indices conditional on a valid run occur only in the salinity and alfalfa questions ({sorted(hits)})")
+    from reproducibility.v09.conditions import stability_table
+    expected_stability = stability_table(jl("reviews/v09/conditions.json"))
+    claim((PAPER / "tables/v10_condition_stability.tex").read_text() == expected_stability,
+          "episode stability table matches all stored fold thresholds and accuracies")
+    from reproducibility.v10.predictor_contracts import check as predictor_contracts
+    semantic_errors = predictor_contracts(ROOT)
+    claim(not semantic_errors, "threshold predictors, dimensions and prose agree: " + "; ".join(semantic_errors))
     # Recomputed biomass comparisons must use exactly the current DNA, evidence and weather.
     import hashlib
+    layered = jl("reviews/v10/layered/layered.json")
+    for path, digest in layered["source_sha256"].items():
+        claim(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest,
+              f"layered summary matches current source {path}")
+    claim(layered["draws"] == 32768 and all(x["runs"] + x["refused"] == 32768
+          for x in layered["levels"].values()), "all default layered draws have an audited outcome")
     biomass = jl("data/external/biomass/biomass_results.json")
     required_sources = {"data/external/biomass/sample_dna.tsv", "data/v03/sample_evidence.tsv", "reviews/v09/weather.json"}
     source_hashes = biomass.get("source_sha256", {})

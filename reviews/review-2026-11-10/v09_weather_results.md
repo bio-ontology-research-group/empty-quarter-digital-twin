@@ -25,18 +25,18 @@ Old joint = Saltelli joint design before this change (uniform T_h 35 to 60 C; `r
 | Drip or flood | Irrigation every 10 d vs reference | increase 0.0/100.0 (416 %) | increase 0.0/100.0 (230 %) | increase 1.5/98.5 (97 %) | 0.0 |
 | Cloud seeding | +5 % rain | increase 0.0/100.0 (4.3 %) | 0.8/91.2 (3.39 %) | 13.0/83.9 (2.49 %) | 0.0 |
 | Salty water | Daily irrigation, 8 dS/m | abstains | abstains | abstains in 99.9 % of runs | 99.9 |
-| Hotter | +4 C air with faster drying | 29.0/71.0 (7.33 %) | 38.2/61.8 (5.02 %) | 35.0/65.0 (3.76 %) | 0.0 |
-| Hotter | +10 C soil, fixed evaporation | 25.9/74.1 (47.1 %) | 43.0/57.0 (24.4 %) | 24.9/75.1 (28.7 %) | 0.0 |
+| Hotter | +4 $^\circ$C air with faster drying | 29.0/71.0 (7.33 %) | 38.2/61.8 (5.02 %) | 35.0/65.0 (3.76 %) | 0.0 |
+| Hotter | +10 $^\circ$C soil, fixed evaporation | 25.9/74.1 (47.1 %) | 43.0/57.0 (24.4 %) | 24.9/75.1 (28.7 %) | 0.0 |
 | Mulch or shade | Full mulch | increase 0.0/100.0 (62.9 %) | increase 0.0/100.0 (67.7 %) | increase 0.3/99.7 (56.9 %) | 0.0 |
 | Mulch or shade | Full shade net | 92.5/7.5 (-20.8 %) | 89.8/10.2 (-20.4 %) | decrease 96.4/3.6 (-18.9 %) | 0.0 |
 | Solar park | Full panel cover | 19.4/80.6 (16.1 %) | 14.8/85.2 (20.8 %) | 12.1/87.9 (17.4 %) | 0.0 |
 | Compaction | 50 vehicle passes | 8.0/92.0 (53.4 %) | 8.0/92.0 (36.8 %) | 19.8/80.2 (22.3 %) | 0.0 |
 | Biochar | 5 % w/w | 88.2/11.8 (-6.4 %) | 85.7/14.3 (-5.06 %) | 72.5/27.5 (-3.43 %) | 0.0 |
 | Adding microbes | 1 % CO carrier (proportional) | increase 0.0/100.0 (0.7 %) | increase 0.0/100.0 (0.724 %) | increase 0.0/100.0 (0.662 %) | 0.0 |
-| Air hydrogen | Twice background H2 | increase 0.0/100.0 (100 %) | increase 0.0/100.0 (100 %) | increase 0.0/100.0 (100 %) | 0.0 |
+| Air hydrogen | Twice background H$_2$ | increase 0.0/100.0 (100 %) | increase 0.0/100.0 (100 %) | increase 0.0/100.0 (100 %) | 0.0 |
 | Alfalfa bacterium | SA187 relative yield (fitted) | increase 0.0/100.0 (0.91) | increase 0.0/100.0 (0.911) | increase 0.0/100.0 (0.911) | 0.0 |
 | Missing CO genes | CO uptake, open sample V53PRr2 | increase 0.0/100.0 (20.6) | increase 0.0/100.0 (18.4) | increase 0.0/100.0 (31.8) | 0.0 |
-| Carbon fixation | Bound, F14Dr1 (g C m-2 yr-1) | increase 0.0/100.0 (0.00702) | increase 0.0/100.0 (0.00548) | increase 0.0/100.0 (0.0106) | 0.0 |
+| Carbon fixation | Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$) | increase 0.0/100.0 (0.00702) | increase 0.0/100.0 (0.00548) | increase 0.0/100.0 (0.0106) | 0.0 |
 
 Determined in real weather: 8 of 17 items; in every stratum: 7. Direction differs between real weather and the new Saltelli joint design: Mulch or shade: Full shade net.
 
@@ -49,18 +49,18 @@ Determined in real weather: 8 of 17 items; in every stratum: 7. Direction differ
 | Drip or flood: Irrigation every 10 d vs reference | increase 1.9/98.1 | increase 1.0/99.0 | increase 1.3/98.7 | increase 1.7/98.3 | increase 1.8/98.2 | increase 1.4/98.6 | increase 0.2/99.8 | increase 0.6/99.4 | increase 3.9/96.1 | increase 0.0/100.0 |
 | Cloud seeding: +5 % rain | 20.9/73.8 | 5.0/93.9 | 5.4/94.5 | 20.2/73.6 | 25.0/67.1 | 8.5/90.1 | 5.0/92.3 | increase 3.8/95.3 | 34.7/57.6 | increase 3.4/95.6 |
 | Salty water: Daily irrigation, 8 dS/m | abstains in 100.0 % of runs | abstains in 99.9 % of runs | abstains in 100.0 % of runs | abstains in 99.9 % of runs | abstains | abstains in 99.9 % of runs | abstains | abstains | abstains in 99.7 % of runs | abstains |
-| Hotter: +4 C air with faster drying | 49.4/50.6 | 20.7/79.3 | 35.6/64.4 | 34.5/65.5 | 50.1/49.9 | 29.4/70.6 | 16.6/83.4 | 36.3/63.7 | 43.2/56.8 | 36.8/63.2 |
-| Hotter: +10 C soil, fixed evaporation | 41.2/58.8 | 8.6/91.4 | 25.0/75.0 | 24.8/75.2 | 44.4/55.6 | 17.6/82.4 | increase 1.1/98.9 | 22.8/77.2 | 41.3/58.7 | 27.8/72.2 |
+| Hotter: +4 $^\circ$C air with faster drying | 49.4/50.6 | 20.7/79.3 | 35.6/64.4 | 34.5/65.5 | 50.1/49.9 | 29.4/70.6 | 16.6/83.4 | 36.3/63.7 | 43.2/56.8 | 36.8/63.2 |
+| Hotter: +10 $^\circ$C soil, fixed evaporation | 41.2/58.8 | 8.6/91.4 | 25.0/75.0 | 24.8/75.2 | 44.4/55.6 | 17.6/82.4 | increase 1.1/98.9 | 22.8/77.2 | 41.3/58.7 | 27.8/72.2 |
 | Mulch or shade: Full mulch | increase 0.5/99.5 | increase 0.2/99.8 | increase 0.1/99.9 | increase 0.6/99.4 | increase 0.2/99.8 | increase 0.4/99.6 | increase 0.0/100.0 | increase 0.0/100.0 | increase 1.2/98.8 | increase 0.0/100.0 |
 | Mulch or shade: Full shade net | 93.3/6.7 | decrease 99.6/0.4 | decrease 95.5/4.5 | decrease 97.3/2.7 | 93.0/7.0 | decrease 97.7/2.3 | decrease 100.0/0.0 | decrease 96.6/3.4 | 94.5/5.5 | 95.0/5.0 |
 | Solar park: Full panel cover | 10.1/89.9 | 14.0/86.0 | 13.5/86.5 | 10.8/89.2 | 8.4/91.6 | 13.5/86.5 | 15.0/85.0 | 10.6/89.4 | 12.1/87.9 | 15.0/85.0 |
 | Compaction: 50 vehicle passes | 31.2/68.8 | 8.5/91.5 | 9.0/91.0 | 30.3/69.7 | 38.5/61.5 | 12.9/87.1 | 9.4/90.6 | 7.4/92.6 | 49.7/50.3 | increase 4.3/95.7 |
 | Biochar: 5 % w/w | 56.3/43.7 | 88.6/11.4 | 88.5/11.5 | 57.0/43.0 | 44.0/56.0 | 83.1/16.9 | 88.4/11.6 | 89.5/10.5 | 30.6/69.4 | 94.1/5.9 |
 | Adding microbes: 1 % CO carrier (proportional) | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
-| Air hydrogen: Twice background H2 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
+| Air hydrogen: Twice background H$_2$ | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
 | Alfalfa bacterium: SA187 relative yield (fitted) | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
 | Missing CO genes: CO uptake, open sample V53PRr2 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
-| Carbon fixation: Bound, F14Dr1 (g C m-2 yr-1) | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
+| Carbon fixation: Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$) | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 | increase 0.0/100.0 |
 
 ### Supportable cell density N* and maintenance power (change against the baseline arm)
 
@@ -71,15 +71,15 @@ Determined in real weather: 8 of 17 items; in every stratum: 7. Direction differ
 | Drip or flood: Irrigation every 10 d vs reference | increase 0.0/100.0 (357 %) | increase 0.0/100.0 (205 %) | increase 1.6/98.4 (88.1 %) | increase 1.6/98.4 (88.1 %) | 0.0/0.0 (0 %) |
 | Cloud seeding: +5 % rain | increase 0.0/100.0 (3.86 %) | 1.0/90.9 (3.07 %) | 14.1/82.8 (2.21 %) | 14.1/82.8 (2.21 %) | 0.0/0.0 (0 %) |
 | Salty water: Daily irrigation, 8 dS/m | abstains | abstains | abstains in 99.9 % of runs | abstains in 99.9 % of runs | abstains in 99.9 % of runs |
-| Hotter: +4 C air with faster drying | decrease 100.0/0.0 (-33.9 %) | decrease 100.0/0.0 (-35.5 %) | decrease 100.0/0.0 (-34 %) | 38.0/62.0 (2.81 %) | increase 0.0/100.0 (55.8 %) |
-| Hotter: +10 C soil, fixed evaporation | decrease 100.0/0.0 (-56.3 %) | decrease 100.0/0.0 (-63.1 %) | decrease 100.0/0.0 (-58.8 %) | 25.0/75.0 (25 %) | increase 0.0/100.0 (199 %) |
+| Hotter: +4 $^\circ$C air with faster drying | decrease 100.0/0.0 (-33.9 %) | decrease 100.0/0.0 (-35.5 %) | decrease 100.0/0.0 (-34 %) | 38.0/62.0 (2.81 %) | increase 0.0/100.0 (55.8 %) |
+| Hotter: +10 $^\circ$C soil, fixed evaporation | decrease 100.0/0.0 (-56.3 %) | decrease 100.0/0.0 (-63.1 %) | decrease 100.0/0.0 (-58.8 %) | 25.0/75.0 (25 %) | increase 0.0/100.0 (199 %) |
 | Mulch or shade: Full mulch | increase 0.0/100.0 (60.6 %) | increase 0.0/100.0 (66.4 %) | increase 0.4/99.6 (55.3 %) | increase 0.4/99.6 (55.3 %) | 0.0/0.0 (0 %) |
 | Mulch or shade: Full shade net | increase 0.0/100.0 (43.5 %) | increase 0.0/100.0 (44 %) | increase 0.0/100.0 (42.5 %) | decrease 97.0/3.0 (-17.7 %) | decrease 100.0/0.0 (-43.2 %) |
 | Solar park: Full panel cover | increase 0.0/100.0 (72.6 %) | increase 0.0/100.0 (79.9 %) | increase 0.0/100.0 (69.7 %) | 10.9/89.1 (17.7 %) | decrease 100.0/0.0 (-29.5 %) |
 | Compaction: 50 vehicle passes | 22.9/77.1 (29.5 %) | 9.4/90.6 (34.1 %) | 20.9/79.1 (20.2 %) | 20.9/79.1 (20.2 %) | 0.0/0.0 (0 %) |
 | Biochar: 5 % w/w | 54.6/45.4 (-0.654 %) | 83.6/16.4 (-4.23 %) | 69.9/30.1 (-2.74 %) | 69.9/30.1 (-2.74 %) | 0.0/0.0 (0 %) |
 | Adding microbes: 1 % CO carrier (proportional) | 12.5/87.5 (0.503 %) | 10.4/89.6 (0.545 %) | 13.7/86.3 (0.478 %) | 13.7/86.3 (0.478 %) | 0.0/0.0 (0 %) |
-| Air hydrogen: Twice background H2 | increase 0.0/100.0 (86 %) | increase 0.0/100.0 (84.9 %) | increase 0.0/100.0 (86.2 %) | increase 0.0/100.0 (86.2 %) | 0.0/0.0 (0 %) |
+| Air hydrogen: Twice background H$_2$ | increase 0.0/100.0 (86 %) | increase 0.0/100.0 (84.9 %) | increase 0.0/100.0 (86.2 %) | increase 0.0/100.0 (86.2 %) | 0.0/0.0 (0 %) |
 
 ## 3. Energy budget: median [5 %, 95 %]
 

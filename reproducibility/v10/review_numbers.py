@@ -12,6 +12,7 @@ def revise_registry(registry, allowed, chk, allow):
     retired = set(json.loads((Path(__file__).with_name('retired_prose_templates.json')).read_text())['templates'])
     # Same quantities and expressions, with their current descriptive contexts.
     replacements = {
+        'the model instead': 'the model predicts',
         'no-temperature-amplification member': 'temperature-invariant member',
         'Core site [[h]] belongs': 'Core site [[h]] contributes',
         'covers all [[a]] core sites; no metagenome is available from site [[b]]': 'covers all [[a]] core sites; site [[b]] contributes',
@@ -87,9 +88,6 @@ def revise_registry(registry, allowed, chk, allow):
       ('with temperatures above [[a]] $^\\circ$C',[0]),
     ]:
         chk(pattern,**{k:(lambda d,v=v:v) for k,v in zip('abcefgh',values)})
-    chk('changes [[a]] genome KO sets and preserves all [[b]] complete-CBB memberships',
-        a=lambda d:J('reviews/v10/canonical_ko_sensitivity.json')['changed_genomes'],
-        b=lambda d:J('reviews/v10/canonical_ko_sensitivity.json')['canonical_cbb'])
     chk('genera among [[a]] TEMPURA-labelled reference genomes',a=lambda d:J('reviews/v10/thermal/reproduction.json')['training_genomes'])
     # Literature constants remain tied to the executable constant registry.
     chk('background hydrogen mixing ratio is [[a]] ppm',a=lambda d:d.v7_const('h2_background_ppm'))
@@ -102,3 +100,11 @@ def revise_registry(registry, allowed, chk, allow):
     chk('Evaporation scaling has central value [[a]] $^\\circ$C$^{-1}$ and upper bound [[b]] $^\\circ$C$^{-1}$',a=lambda d:.04,b=lambda d:.06)
     chk('mulch reduction of [[a]] is a linear extrapolation',a=lambda d:d.v7_const('mulch_evap_reduction_frac'))
     allow(r"Spearman's $\rho$ between [[a]] and [[b]]. We converted",'data/external/trace_gas_external/derived/concordance_spearman.tsv:rounded range0.84–1.00')
+
+    conditions = J('reviews/v09/conditions.json')
+    split = conditions['questions']['WarmSoil']['split']
+    for pattern in [r'rain during the preceding [[a]] days',
+                    r'Event dates separated by at most [[a]] days',
+                    r'Event dates within [[a]] days are connected']:
+        chk(pattern, a=lambda d: split['episode_gap_days'])
+    chk(r'NumPy v2.5.4 and seed [[a]]', a=lambda d: conditions['seed'])

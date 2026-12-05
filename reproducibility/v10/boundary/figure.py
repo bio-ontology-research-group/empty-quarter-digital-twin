@@ -121,7 +121,7 @@ def main():
     ax.set_yticks([0, .5, 1])
     ax.set_xlabel("retention exponent $b$")
     ax.set_ylabel("density, scaled to peak")
-    ax.legend(frameon=False, fontsize=5.4, loc="upper right", bbox_to_anchor=(1, .84))
+    ax.legend(frameon=True, facecolor="white", framealpha=1., edgecolor="none", fontsize=5.4, loc="upper right", bbox_to_anchor=(1, .84))
     ax.text(0, 1.03, "g", transform=ax.transAxes, fontweight="bold")
     OUTDIR.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "png"):

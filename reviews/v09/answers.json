@@ -956,7 +956,7 @@
     "share_of_runs": 0.5
    }
   },
-  "change": "+4 C air with faster drying",
+  "change": "+4 $^\\circ$C air with faster drying",
   "determined_in_every_stratum": false,
   "determined_jointly": false,
   "group_ST_joint": {
@@ -1132,7 +1132,7 @@
     "share_of_runs": 0.5
    }
   },
-  "change": "+10 C soil, fixed evaporation",
+  "change": "+10 $^\\circ$C soil, fixed evaporation",
   "determined_in_every_stratum": false,
   "determined_jointly": false,
   "group_ST_joint": {
@@ -2349,7 +2349,7 @@
     "share_of_runs": 0.5
    }
   },
-  "change": "Twice background H2",
+  "change": "Twice background H$_2$",
   "determined_in_every_stratum": true,
   "determined_jointly": true,
   "group_ST_joint": {},
@@ -2876,7 +2876,7 @@
     "share_of_runs": 0.5
    }
   },
-  "change": "Bound, F14Dr1 (g C m-2 yr-1)",
+  "change": "Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$)",
   "determined_in_every_stratum": true,
   "determined_jointly": true,
   "group_ST_joint": {

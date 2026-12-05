@@ -20,7 +20,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from eq_biodt.v03.validation import storm_date_split
+from eq_biodt.v03.validation import storm_date_split, episode_cv_splits
 
 try:  # the macros can be rewritten from the stored JSON without pandas
     import pandas as pd
@@ -134,6 +134,19 @@ def analyse(d: pd.DataFrame, seed: int) -> dict:
                          "share_runs_above": float(inside.sum() / part.sum()),
                          "share_increase_above": float(y[inside].mean()) if inside.any() else None,
                          "share_increase_below": float(y[outside].mean()) if outside.any() else None}
+    stability = []
+    for fit, hold, groups in episode_cv_splits(d.window_index.to_numpy(), seed=seed):
+        candidates = []
+        for name, xx in X.items():
+            acc, thr, side = stump(xx[fit], y[fit])
+            candidates.append((acc, name, thr, side))
+        acc, name, thr, side = max(candidates)
+        _, fixed_thr, fixed_side = stump(X[best["predictor"]][fit], y[fit])
+        stability.append({"test_episodes": groups, "predictor": name, "threshold": thr,
+                          "test_accuracy": float((predict(X[name][hold], thr, side) == y[hold]).mean()),
+                          "reported_predictor": best["predictor"], "reported_predictor_threshold": fixed_thr,
+                          "reported_predictor_accuracy": float((predict(X[best["predictor"]][hold], fixed_thr, fixed_side) == y[hold]).mean())})
+    res["episode_cv"] = stability
     res["second"] = second
     res["two_level_test_accuracy"] = float((pred[te] == y[te]).mean())
     return res
@@ -168,9 +181,16 @@ def macros(res: dict) -> str:
     def m(name: str, value: str) -> None:
         lines.append(f"\\newcommand{{\\{name}}}{{{value}}}")
 
+    split = next(iter(res["questions"].values()))["split"]
+    m("CondEpisodes", str(len(split["episodes"])))
     for key, r in res["questions"].items():
         f = r["first"]
-        m(f"Cond{key}Thr", fmt(f["threshold"], 2))
+        m(f"Cond{key}Thr", (f"{f['threshold']:.1f}" if key in ("WarmSoil", "WarmAir") else fmt(f["threshold"], 2)))
+        cv = r.get("episode_cv", [])
+        if cv:
+            vals = [v["reported_predictor_threshold"] for v in cv]
+            m(f"Cond{key}CvThrMin", f"{min(vals):.1f}")
+            m(f"Cond{key}CvThrMax", f"{max(vals):.1f}")
         m(f"Cond{key}Acc", f"{100 * f['test_accuracy']:.1f}")
         m(f"Cond{key}Majority", f"{100 * r['majority_accuracy_test']:.1f}")
         m(f"Cond{key}TwoAcc", f"{100 * r['two_level_test_accuracy']:.1f}")
@@ -196,6 +216,27 @@ def macros(res: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+
+def stability_table(res: dict) -> str:
+    labels = {'WarmSoil': r'Soil $+10~^\circ$C', 'WarmAir': r'Air $+4~^\circ$C',
+              'Showers': 'Four showers', 'Drizzle': 'Daily drizzle', 'Seed': 'Cloud seeding',
+              'Compact': 'Compaction', 'Biochar': 'Biochar'}
+    variables = {'margin_mean_c': r'Thermal margin ($^\circ$C)',
+                 'window_event_mm': 'Event rain (mm)', 'window_rain_total_mm': 'Window rain (mm)'}
+    lines = [r'\begin{tabular}{@{}llrr@{}}', r'\toprule',
+             r'Action & Quantity (folds selected) & Threshold range & Accuracy range (\%)\\', r'\midrule']
+    for key, label in labels.items():
+        r = res['questions'][key]
+        cv = r['episode_cv']
+        feature = r['first']['predictor']
+        count = sum(x['predictor'] == feature for x in cv)
+        vals = [x['reported_predictor_threshold'] for x in cv]
+        acc = [100*x['reported_predictor_accuracy'] for x in cv]
+        lines.append(f'{label} & {variables[feature]} ({count}/{len(cv)}) & '
+                     f'{min(vals):.1f}--{max(vals):.1f} & {min(acc):.1f}--{max(acc):.1f}' + r'\\')
+    return '\n'.join(lines + [r'\bottomrule', r'\end{tabular}', ''])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs")
@@ -205,7 +246,9 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=20261113)
     a = ap.parse_args()
     if a.macros_only:
-        Path(a.macros).write_text(macros(json.loads(Path(a.out).read_text())))
+        res = json.loads(Path(a.out).read_text())
+        Path(a.macros).write_text(macros(res))
+        (Path(a.macros).parent / "v10_condition_stability.tex").write_text(stability_table(res))
         return
     if not a.runs:
         raise SystemExit("--runs is required")
@@ -235,6 +278,7 @@ def main() -> None:
             print(f"            next: {q['predictor']} {q['increase_side']} {q['threshold']:.4g} test {q['test_accuracy']:.3f}")
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     Path(a.macros).write_text(macros(res))
+    (Path(a.macros).parent / "v10_condition_stability.tex").write_text(stability_table(res))
     print(json.dumps(res["maintenance"], indent=1))
 
 

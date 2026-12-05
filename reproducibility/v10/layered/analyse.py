@@ -3,8 +3,8 @@
 
 For every level: runs evaluated, share of runs in which the 14-day hydrogen uptake rises under each structure, share
 of runs in which the two structures give the same sign, median relative change. For the layered column, the single
-threshold of an input that best separates increases from decreases, chosen on the event windows with an even index and
-scored on those with an odd index. Variants of the column (depth, layer thickness, evaporation depth) are summarised by
+threshold of an input that best separates increases from decreases, chosen on half of the synoptic rain episodes and
+scored on the remaining episodes, with four-fold episode validation. Variants of the column (depth, layer thickness, evaporation depth) are summarised by
 the share of increases on their subsample, next to the default column on the same draws.
 
 Usage: analyse.py --raw DIR      (DIR holds default_*.jsonl and <variant>_*.jsonl)
@@ -13,11 +13,12 @@ Writes reviews/v10/layered/layered.json
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
-from eq_biodt.v03.validation import storm_date_split
+from eq_biodt.v03.validation import storm_date_split, episode_cv_splits
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "reviews/v10/layered/layered.json"
@@ -31,6 +32,13 @@ def load(raw: Path, variant: str):
     for p in sorted(raw.glob(f"{variant}_*.jsonl")):
         with open(p) as fh:
             rows += [json.loads(line) for line in fh]
+    if any("stale" in str(v.get("refused", "")).lower() for r in rows for v in r["levels"].values()):
+        raise ValueError(f"Stale evidence in {variant} sweep; rebuild evidence before rerunning")
+    if rows:
+        ids = [r["draw"] for r in rows]
+        expected = 32768 if variant == "default" else 4096
+        if len(ids) != expected or set(ids) != set(range(expected)):
+            raise ValueError(f"Incomplete or repeated {variant} draws: {len(ids)} / {expected}")
     return rows
 
 
@@ -90,6 +98,19 @@ def level_summary(rows, name, with_rule=True):
                                "increase_share_at_or_below": float(up[x <= q].mean()) if (x <= q).any() else None,
                                "runs_above": int((x > q).sum()), "held_out_accuracy": held,
                                "held_out_frequent_sign": float((up[test] == (up[train].mean() >= 0.5)).mean())}
+        cv = []
+        for fit, hold, groups in episode_cv_splits(win):
+            candidates = []
+            for name, xx in X.items():
+                accuracy, threshold, orientation = best_threshold(xx, up, fit)
+                candidates.append((accuracy, name, threshold, orientation))
+            _, name, threshold, orientation = max(candidates)
+            pred = X[name] > threshold if orientation == 1 else X[name] <= threshold
+            _, fixed_threshold, fixed_orientation = best_threshold(X[k], up, fit)
+            cv.append({"test_episodes": groups, "quantity": name, "threshold": threshold,
+                       "test_accuracy": float((pred[hold] == up[hold]).mean()),
+                       "reported_quantity": k, "reported_quantity_threshold": fixed_threshold})
+        res["episode_cv"] = cv
         ev = X["event_mm"]
         res["layered_increase_by_event_tercile"] = [float(up[(ev >= a) & (ev <= b)].mean()) for a, b in
                                                     zip(np.quantile(ev, [0, 1 / 3, 2 / 3]), np.quantile(ev, [1 / 3, 2 / 3, 1]))]
@@ -146,6 +167,11 @@ def main():
     res["variant_range"] = {n: {"min": float(min([res["levels"][n]["layered_increase"]] + [v["levels"][n]["layered_increase"] for v in res["variants"].values() if n in v["levels"]])),
                                 "max": float(max([res["levels"][n]["layered_increase"]] + [v["levels"][n]["layered_increase"] for v in res["variants"].values() if n in v["levels"]]))}
                             for n in names}
+    sources = ("src/eq_biodt/v03/layered.py", "src/eq_biodt/v03/validation.py",
+               "reproducibility/v10/layered/sweep.py", "reproducibility/v10/layered/analyse.py")
+    res["source_sha256"] = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources}
+    res["raw_manifest"] = [{"file": p.name, "bytes": p.stat().st_size,
+                             "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(raw.glob("*.jsonl"))]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
     print(json.dumps(res, indent=1, sort_keys=True))

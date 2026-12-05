@@ -1769,7 +1769,7 @@
    "uptake": null
   },
   {
-   "change": "+4 C air with faster drying",
+   "change": "+4 $^\\circ$C air with faster drying",
    "determined_opposite": false,
    "level": 3,
    "maintenance_change_pct": {
@@ -2187,7 +2187,7 @@
    }
   },
   {
-   "change": "+10 C soil, fixed evaporation",
+   "change": "+10 $^\\circ$C soil, fixed evaporation",
    "determined_opposite": false,
    "level": 4,
    "maintenance_change_pct": {
@@ -5111,7 +5111,7 @@
    }
   },
   {
-   "change": "Twice background H2",
+   "change": "Twice background H$_2$",
    "determined_opposite": false,
    "level": 2,
    "maintenance_change_pct": {
@@ -6302,7 +6302,7 @@
    }
   },
   {
-   "change": "Bound, F14Dr1 (g C m-2 yr-1)",
+   "change": "Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$)",
    "determined_opposite": false,
    "level": 1,
    "maintenance_change_pct": {
@@ -12373,7 +12373,7 @@
     ]
    },
    {
-    "change": "+4 C air with faster drying",
+    "change": "+4 $^\\circ$C air with faster drying",
     "determined_in_every_stratum_new": false,
     "determined_in_every_stratum_old": false,
     "level": 3,
@@ -12489,7 +12489,7 @@
     ]
    },
    {
-    "change": "+10 C soil, fixed evaporation",
+    "change": "+10 $^\\circ$C soil, fixed evaporation",
     "determined_in_every_stratum_new": false,
     "determined_in_every_stratum_old": true,
     "level": 4,
@@ -13301,7 +13301,7 @@
     ]
    },
    {
-    "change": "Twice background H2",
+    "change": "Twice background H$_2$",
     "determined_in_every_stratum_new": true,
     "determined_in_every_stratum_old": true,
     "level": 2,
@@ -13632,7 +13632,7 @@
     ]
    },
    {
-    "change": "Bound, F14Dr1 (g C m-2 yr-1)",
+    "change": "Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$)",
     "determined_in_every_stratum_new": true,
     "determined_in_every_stratum_old": true,
     "level": 1,
@@ -14682,12 +14682,12 @@
  },
  "nstar_determined_every_stratum": [
   "Drip or flood: Irrigation every 10 d vs reference",
-  "Hotter: +4 C air with faster drying",
-  "Hotter: +10 C soil, fixed evaporation",
+  "Hotter: +4 $^\\circ$C air with faster drying",
+  "Hotter: +10 $^\\circ$C soil, fixed evaporation",
   "Mulch or shade: Full mulch",
   "Mulch or shade: Full shade net",
   "Solar park: Full panel cover",
-  "Air hydrogen: Twice background H2"
+  "Air hydrogen: Twice background H$_2$"
  ],
  "registry": "data/external/energy_parameters.json",
  "thermodynamics": {

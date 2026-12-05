@@ -104,6 +104,12 @@ def values() -> dict[str, str]:
         M[f"Ly{tag}RuleThr"] = f(100 * r["threshold"], 0) if r["quantity"] == "wetted_depth_m" else f(r["threshold"], d_)
         M[f"Ly{tag}RuleAbove"], M[f"Ly{tag}RuleBelow"] = pct(r["increase_share_above"]), pct(r["increase_share_at_or_below"])
         M[f"Ly{tag}RuleAcc"], M[f"Ly{tag}RuleMajority"] = pct(r["held_out_accuracy"]), pct(r["held_out_frequent_sign"])
+        thresholds = [x["reported_quantity_threshold"] for x in L["levels"][name]["episode_cv"]]
+        scale = 100 if r["quantity"] == "wetted_depth_m" else 1
+        decimals = 0 if scale == 100 else 1
+        M[f"Ly{tag}CvMin"] = f(scale * min(thresholds), decimals)
+        M[f"Ly{tag}CvMax"] = f(scale * max(thresholds), decimals)
+
     b = L["baseline"]
     M["LyBaseBucketMed"], M["LyBaseLayeredMed"] = f(b["bucket_uptake_umol_m2"]["median"], 0), f(b["layered_uptake_umol_m2"]["median"], 0)
     M["LyRatioMed"], M["LyRatioLow"], M["LyRatioHigh"] = (f(b["ratio_layered_to_bucket"][x]) for x in ("median", "q05", "q95"))

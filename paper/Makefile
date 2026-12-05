@@ -15,5 +15,6 @@ build:
 	$(PDFLATEX) supplementary.tex
 	$(PDFLATEX) supplementary.tex
 	$(PDFLATEX) main.tex
+	$(PDFLATEX) main.tex
 
 .PHONY: all build

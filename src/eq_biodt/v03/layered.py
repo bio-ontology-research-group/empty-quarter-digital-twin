@@ -5,8 +5,8 @@ process.py and adds no fitted quantity:
 
   water     rain enters the top layer; water above the pore capacity of a layer passes at once to the layer below
             (saturation front); water above field capacity then drains to the next layer (redistribution) with the
-            drainage flux of the bucket. The bucket of depth L loses the fraction f of its water above field capacity
-            per day, a flux q = lambda L (theta - theta_fc) with lambda = -ln(1 - f) per day; the same flux leaves a
+            drainage flux of the bucket. The bucket of depth L loses the fraction d of its water above field capacity
+            per day, a flux q = lambda L (theta - theta_fc) with lambda = -ln(1 - d) per day; the same flux leaves a
             layer of thickness dz, whose excess water therefore decays at the rate lambda L / dz. Water that leaves
             the lowest layer is outflow.
   drying    the evaporative demand of a substep is taken from the top layer first by the two-stage rule of the bucket
@@ -104,6 +104,20 @@ def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz
     z_evap = p.depth_m if evaporation_depth_m is None else evaporation_depth_m
     if not isfinite(z_evap) or z_evap <= 0 or z_evap > sum(dz) + 1e-12:
         raise ValueError("Evaporation depth must lie within the soil column")
+    th0 = [float(theta0)] * n if isinstance(theta0, (int, float)) else [float(v) for v in theta0]
+    if len(th0) != n or any(not isfinite(v) or v < 0 for v in th0):
+        raise ValueError("Invalid initial water content")
+    # Put an exact cell boundary at the evaporation depth. Both new cells inherit
+    # the original volumetric content, preserving the initial water inventory.
+    top = 0.0
+    for j, h in enumerate(dz):
+        overlap = z_evap - top
+        if 1e-12 < overlap < h - 1e-12:
+            dz[j:j + 1] = [overlap, h - overlap]
+            th0[j:j + 1] = [th0[j], th0[j]]
+            break
+        top += h
+    n = len(dz)
     cap = [1000.0 * h * p.porosity for h in dz]
     fc = [c * p.field_capacity_fraction for c in cap]
     w_res = [p.air_dry_water_mm * h / p.depth_m for h in dz]
@@ -114,9 +128,6 @@ def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz
     active = [max(0.0, min(h, z_evap - top)) for h, top in zip(dz, tops)]
     w_c = [min(p.evaporable_water_stage2_mm / z_evap, max(0.0, c - r) / h) * overlap
            for h, c, r, overlap in zip(dz, cap, w_res, active)]
-    th0 = [float(theta0)] * n if isinstance(theta0, (int, float)) else [float(v) for v in theta0]
-    if len(th0) != n or any(not isfinite(v) or v < 0 for v in th0):
-        raise ValueError("Invalid initial water content")
     w = [1000.0 * h * t for h, t in zip(dz, th0)]
     initial_outflow = _settle(w, cap)      # an arm with a lower porosity than the state it inherits passes the excess down
     # layers reached by evaporation: those whose top lies above the evaporation depth (at least the surface layer)

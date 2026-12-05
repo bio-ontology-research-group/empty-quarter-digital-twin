@@ -57,24 +57,24 @@ N* changes by the same factor in both tiers (the per-cell power cancels in the r
 | Drip or flood | Irrigation every 10 d vs reference | **0% dec / 100% inc, median +230 %** | **0% dec / 100% inc, median +205 %** | **0% dec / 100% inc, median +205 %** | 0% dec / 0% inc, median +0 % |  |
 | Cloud seeding | +5 % rain | 1% dec / 91% inc, median +3.39 % | 1% dec / 91% inc, median +3.07 % | 1% dec / 91% inc, median +3.07 % | 0% dec / 0% inc, median +0 % |  |
 | Salty water | Daily irrigation, 8 dS/m | abstains | abstains | abstains | abstains |  |
-| Hotter | +4 C air with faster drying | 38% dec / 62% inc, median +5.02 % | 41% dec / 59% inc, median +3.63 % | **100% dec / 0% inc, median -35.5 %** | **0% dec / 100% inc, median +58 %** | yes |
-| Hotter | +10 C soil, fixed evaporation | 43% dec / 57% inc, median +24.4 % | 43% dec / 57% inc, median +21.6 % | **100% dec / 0% inc, median -63.1 %** | **0% dec / 100% inc, median +208 %** | yes |
+| Hotter | +4 $^\circ$C air with faster drying | 38% dec / 62% inc, median +5.02 % | 41% dec / 59% inc, median +3.63 % | **100% dec / 0% inc, median -35.5 %** | **0% dec / 100% inc, median +58 %** | yes |
+| Hotter | +10 $^\circ$C soil, fixed evaporation | 43% dec / 57% inc, median +24.4 % | 43% dec / 57% inc, median +21.6 % | **100% dec / 0% inc, median -63.1 %** | **0% dec / 100% inc, median +208 %** | yes |
 | Mulch or shade | Full mulch | **0% dec / 100% inc, median +67.7 %** | **0% dec / 100% inc, median +66.4 %** | **0% dec / 100% inc, median +66.4 %** | 0% dec / 0% inc, median +0 % |  |
 | Mulch or shade | Full shade net | 90% dec / 10% inc, median -20.4 % | 90% dec / 10% inc, median -19.1 % | **0% dec / 100% inc, median +44 %** | **100% dec / 0% inc, median -43.9 %** | yes |
 | Solar park | Full panel cover | 15% dec / 85% inc, median +20.8 % | 14% dec / 86% inc, median +21.5 % | **0% dec / 100% inc, median +79.9 %** | **100% dec / 0% inc, median -31.6 %** |  |
 | Compaction | 50 vehicle passes | 8% dec / 92% inc, median +36.8 % | 9% dec / 91% inc, median +34.1 % | 9% dec / 91% inc, median +34.1 % | 0% dec / 0% inc, median +0 % |  |
 | Biochar | 5 % w/w | 86% dec / 14% inc, median -5.06 % | 84% dec / 16% inc, median -4.23 % | 84% dec / 16% inc, median -4.23 % | 0% dec / 0% inc, median +0 % |  |
 | Adding microbes | 1 % CO carrier (proportional) | **0% dec / 100% inc, median +0.724 %** | 10% dec / 90% inc, median +0.545 % | 10% dec / 90% inc, median +0.545 % | 0% dec / 0% inc, median +0 % |  |
-| Air hydrogen | Twice background H2 | **0% dec / 100% inc, median +100 %** | **0% dec / 100% inc, median +84.9 %** | **0% dec / 100% inc, median +84.9 %** | 0% dec / 0% inc, median +0 % |  |
+| Air hydrogen | Twice background H$_2$ | **0% dec / 100% inc, median +100 %** | **0% dec / 100% inc, median +84.9 %** | **0% dec / 100% inc, median +84.9 %** | 0% dec / 0% inc, median +0 % |  |
 
 Not listed: the alfalfa yield, the CO uptake of sample V53PRr2 and the carbon bound are not interventions on the twin (baseline and intervened arms are the same run), so their power and N* changes are zero by construction; their budgets are in sections 3 and 4.
 
-Determined in every stratum (N*): Drip or flood (Irrigation every 10 d vs reference), Hotter (+4 C air with faster drying), Hotter (+10 C soil, fixed evaporation), Mulch or shade (Full mulch), Mulch or shade (Full shade net), Solar park (Full panel cover), Air hydrogen (Twice background H2)
+Determined in every stratum (N*): Drip or flood (Irrigation every 10 d vs reference), Hotter (+4 $^\circ$C air with faster drying), Hotter (+10 $^\circ$C soil, fixed evaporation), Mulch or shade (Full mulch), Mulch or shade (Full shade net), Solar park (Full panel cover), Air hydrogen (Twice background H$_2$)
 
 ## 6. Cases where uptake and N* move in opposite directions
 
-- Hotter, +4 C air with faster drying: uptake 38% dec / 62% inc, median +5.02 %; N* **100% dec / 0% inc, median -35.5 %**; p_m **0% dec / 100% inc, median +58 %**
-- Hotter, +10 C soil, fixed evaporation: uptake 43% dec / 57% inc, median +24.4 %; N* **100% dec / 0% inc, median -63.1 %**; p_m **0% dec / 100% inc, median +208 %**
+- Hotter, +4 $^\circ$C air with faster drying: uptake 38% dec / 62% inc, median +5.02 %; N* **100% dec / 0% inc, median -35.5 %**; p_m **0% dec / 100% inc, median +58 %**
+- Hotter, +10 $^\circ$C soil, fixed evaporation: uptake 43% dec / 57% inc, median +24.4 %; N* **100% dec / 0% inc, median -63.1 %**; p_m **0% dec / 100% inc, median +208 %**
 - Mulch or shade, Full shade net: uptake 90% dec / 10% inc, median -20.4 %; N* **0% dec / 100% inc, median +44 %**; p_m **100% dec / 0% inc, median -43.9 %**
 
 ## 7. Convergence of the energy outputs
@@ -122,18 +122,18 @@ N* against soil temperature (one rain event, primary design; median):
 | Drip or flood | Irrigation every 10 d vs reference | **0% dec / 100% inc, median +404 %** | **0% dec / 100% inc, median +230 %** | determined -> determined | layer depth $L$ 0.56, dry-activity floor $a_0$ 0.36, rain event depth 0.31 |
 | Cloud seeding | +5 % rain | **0% dec / 100% inc, median +6.61 %** | 1% dec / 91% inc, median +3.39 % | determined -> not determined | rain increase per seeding 0.46, layer depth $L$ 0.34, rain event depth 0.26 |
 | Salty water | Daily irrigation, 8 dS/m | abstains | abstains | abstains -> abstains | activation shape $a$ 0.00, crop water demand 0.00, free-air diffusivity 0.00 |
-| Hotter | +4 C air with faster drying | 37% dec / 63% inc, median +3.3 % | 38% dec / 62% inc, median +5.02 % | not determined -> not determined | soil temperature 0.68, H$_2$ inactivation temperature $T_h$ 0.59, H$_2$ deactivation enthalpy 0.05 |
-| Hotter | +10 C soil, fixed evaporation | **0% dec / 100% inc, median +41.3 %** | 43% dec / 57% inc, median +24.4 % | determined -> not determined | soil temperature 0.69, H$_2$ inactivation temperature $T_h$ 0.42, temperature coefficient $Q_{10}$ 0.07 |
+| Hotter | +4 $^\circ$C air with faster drying | 37% dec / 63% inc, median +3.3 % | 38% dec / 62% inc, median +5.02 % | not determined -> not determined | soil temperature 0.68, H$_2$ inactivation temperature $T_h$ 0.59, H$_2$ deactivation enthalpy 0.05 |
+| Hotter | +10 $^\circ$C soil, fixed evaporation | **0% dec / 100% inc, median +41.3 %** | 43% dec / 57% inc, median +24.4 % | determined -> not determined | soil temperature 0.69, H$_2$ inactivation temperature $T_h$ 0.42, temperature coefficient $Q_{10}$ 0.07 |
 | Mulch or shade | Full mulch | **0% dec / 100% inc, median +63 %** | **0% dec / 100% inc, median +67.7 %** | determined -> determined | evaporation reduction under mulch 0.38, dry-activity floor $a_0$ 0.31, layer depth $L$ 0.16 |
 | Mulch or shade | Full shade net | **100% dec / 0% inc, median -15.1 %** | 90% dec / 10% inc, median -20.4 % | determined -> not determined | soil cooling under shade net 1.44, H$_2$ inactivation temperature $T_h$ 0.83, soil temperature 0.75 |
 | Solar park | Full panel cover | 11% dec / 89% inc, median +20.7 % | 15% dec / 85% inc, median +20.8 % | not determined -> not determined | soil temperature 1.52, H$_2$ inactivation temperature $T_h$ 1.46, H$_2$ deactivation enthalpy 0.74 |
 | Compaction | 50 vehicle passes | 7% dec / 93% inc, median +51.5 % | 8% dec / 92% inc, median +36.8 % | not determined -> not determined | retention exponent $b$ 0.39, maximum bulk-density increase 0.30, rain event depth 0.30 |
 | Biochar | 5 % w/w | 89% dec / 11% inc, median -6.33 % | 86% dec / 14% inc, median -5.06 % | not determined -> not determined | rain event depth 0.46, dry-activity floor $a_0$ 0.24, layer depth $L$ 0.20 |
 | Adding microbes | 1 % CO carrier (proportional) | **0% dec / 100% inc, median +0.7 %** | **0% dec / 100% inc, median +0.724 %** | determined -> determined | CO rate constant $k_{\mathrm{CO}}$ 0.43, layer depth $L$ 0.26, dry-activity floor $a_0$ 0.21 |
-| Air hydrogen | Twice background H2 | **0% dec / 100% inc, median +100 %** | **0% dec / 100% inc, median +100 %** | determined -> determined |  |
+| Air hydrogen | Twice background H$_2$ | **0% dec / 100% inc, median +100 %** | **0% dec / 100% inc, median +100 %** | determined -> determined |  |
 | Alfalfa bacterium | SA187 relative yield (fitted) | **0% dec / 100% inc, median +0.911 %** | **0% dec / 100% inc, median +0.911 %** | determined -> determined | trial yield ratio (fresh) 0.53, SA187 yield benefit 0.37, alfalfa salinity slope 0.08 |
 | Missing CO genes | CO uptake, open sample V53PRr2 | **0% dec / 100% inc, median +20.1 %** | **0% dec / 100% inc, median +18.4 %** | determined -> determined | CO rate constant $k_{\mathrm{CO}}$ 0.66, dry-activity floor $a_0$ 0.13, soil temperature 0.10 |
-| Carbon fixation | Bound, F14Dr1 (g C m-2 yr-1) | **0% dec / 100% inc, median +0.00673 %** | **0% dec / 100% inc, median +0.00548 %** | determined -> determined | H$_2$ rate constant $k_{\mathrm{H_2}}$ 0.68, rain event depth 0.15, soil temperature 0.11 |
+| Carbon fixation | Bound, F14Dr1 (g C m$^{-2}$ yr$^{-1}$) | **0% dec / 100% inc, median +0.00673 %** | **0% dec / 100% inc, median +0.00548 %** | determined -> determined | H$_2$ rate constant $k_{\mathrm{H_2}}$ 0.68, rain event depth 0.15, soil temperature 0.11 |
 
 Total-order indices above 1 (shade net, panel cover) are estimator noise from heavy-tailed changes: with T_h near the run temperature the relative change has a long tail, and the Jansen estimator at N = 1024 is not converged for these levels (see the convergence section). They rank the inputs but are not variance shares.
 The cloud-seeding row reflects both D10 and the revised efficacy (0.05 [0, 0.15] instead of 0.10 [0, 0.20]); the level is the central seeding intensity, i.e. +5 % rain at the central efficacy (formerly +10 %).
