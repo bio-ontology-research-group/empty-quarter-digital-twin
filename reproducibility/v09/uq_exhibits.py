@@ -198,10 +198,10 @@ def write_table(rows: list[dict]) -> None:
     (TAB / "v09_answers_saltelli.tex").write_text("\n".join(lines))
 
 
-def _save(fig, stem):
+def _save(fig, stem, *, tight=False):
     FIG.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG / f"{stem}.pdf", metadata={"CreationDate": None, "ModDate": None, "Producer": None})
-    fig.savefig(FIG / f"{stem}.png", dpi=300, metadata={"Software": None})
+    fig.savefig(FIG / f"{stem}.pdf", bbox_inches="tight" if tight else None, metadata={"CreationDate": None, "ModDate": None, "Producer": None})
+    fig.savefig(FIG / f"{stem}.png", dpi=300, bbox_inches="tight" if tight else None, metadata={"Software": None})
     plt.close(fig)
 
 
@@ -261,7 +261,7 @@ def sobol_figure(rows: list[dict]) -> None:
                 ax.text(j, i, f"{mat[i, j]:.2f}", ha="center", va="center", fontsize=4.6, color=INK)
     fig.colorbar(im, ax=ax, fraction=.02, label="total-order Sobol index $S_T$ (joint design; ● scenario input)")
     fig.tight_layout()
-    _save(fig, "v09_sobol")
+    _save(fig, "v09_sobol", tight=True)
 
 
 def main() -> int:
