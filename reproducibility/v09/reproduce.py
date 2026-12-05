@@ -31,6 +31,8 @@ def refresh_manifest():
     """Refresh recorded hashes after all dependent number-generation steps finish."""
     path = ROOT / "reviews/v09/reproducibility.json"
     manifest = json.loads(path.read_text())
+    # This auxiliary figure is deliberately excluded from the manuscript package.
+    manifest["outputs"].pop("paper/figures/v09_scenarios.pdf", None)
     for kind in ("inputs", "outputs"):
         for name in manifest[kind]:
             manifest[kind][name] = digest(ROOT / name)
@@ -120,7 +122,7 @@ def main(argv=None) -> int:
     manifest = {"release": "0.10.0", "timings_s": timings, "wall_s": round(time.time() - t0, 1),
                 "inputs": {str(p.relative_to(ROOT)): digest(p) for p in inputs if p.exists()},
                 "outputs": {str(p.relative_to(ROOT)): digest(p) for p in outputs
-                            if p.name != "reproducibility.json"}}
+                            if p.name not in {"reproducibility.json", "v09_scenarios.pdf"}}}
     (ROOT / "reviews/v09/reproducibility.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(f"v0.9 reproduction complete in {manifest['wall_s']} s")
     return 0

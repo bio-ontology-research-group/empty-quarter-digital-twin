@@ -2483,7 +2483,7 @@ def derived_checks_v10(d, det):
           "episode influence and temperature diagnostics match the frozen weather library")
     manifest = jl("reviews/v09/reproducibility.json")
     import hashlib
-    claim(all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha
+    claim(all((ROOT / name).is_file() and hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha
               for kind in ('inputs', 'outputs') for name, sha in manifest[kind].items()),
           "reproducibility manifest matches final inputs and outputs")
     expected_stability = stability_table(jl("reviews/v09/conditions.json"))
