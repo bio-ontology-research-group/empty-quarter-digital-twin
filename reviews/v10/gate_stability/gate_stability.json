@@ -92,18 +92,18 @@
   "reads_alone_shallow_open_full": 108
  },
  "score": {
-  "auc": 0.6415343915343915,
+  "auc": 0.6435185185185185,
   "auc_site_bootstrap_95": [
-   0.5662570731363945,
-   0.7232879003149782
+   0.5678473874256584,
+   0.7242935593878566
   ],
   "base_rate": 0.7941176470588235,
-  "brier": 0.15710482688455474,
+  "brier": 0.15670368099498852,
   "brier_base_rate": 0.17212551922116193,
-  "brier_skill": 0.08726592317381643,
+  "brier_skill": 0.08959646597410165,
   "brier_skill_site_bootstrap_95": [
-   -0.0312769540059707,
-   0.16719676570992448
+   -0.03059455268045056,
+   0.17051340927104455
   ],
   "by_gate": {
    "candidate": {
@@ -112,7 +112,7 @@
     "opens": 53
    },
    "co": {
-    "auc": 0.38443396226415094,
+    "auc": 0.4009433962264151,
     "libraries": 61,
     "opens": 53
    },
@@ -125,34 +125,34 @@
   "calibration_bins": [
    {
     "libraries": 46,
-    "mean_predicted": 0.6397539934326701,
+    "mean_predicted": 0.6383866987492247,
     "observed_share": 0.6521739130434783,
     "predicted_range": [
-     0.08433984460650452,
-     0.8252012339545391
+     0.08377320330698595,
+     0.8254597241440993
     ]
    },
    {
     "libraries": 45,
-    "mean_predicted": 0.866088661558352,
+    "mean_predicted": 0.8658576654644318,
     "observed_share": 0.9111111111111111,
     "predicted_range": [
-     0.8292633100777186,
-     0.8969581199646698
+     0.8290980244262995,
+     0.8968872073834236
     ]
    },
    {
     "libraries": 45,
-    "mean_predicted": 0.9316287498949348,
+    "mean_predicted": 0.931616290919911,
     "observed_share": 0.8222222222222222,
     "predicted_range": [
-     0.8978066759091117,
-     0.9929890763592746
+     0.8970632885937635,
+     0.9932924688824764
     ]
    }
   ],
-  "calibration_intercept": 0.561443346734758,
-  "calibration_slope": 0.49910600629210256,
+  "calibration_intercept": 0.5577518881092629,
+  "calibration_slope": 0.5029723658299804,
   "feature_means": [
    -1.2718154120302043,
    0.3672049536764704,
@@ -179,7 +179,7 @@
   ],
   "intercept_full_fit": 1.6145142048964074,
   "library_gates": 136,
-  "median_full_share_pct_of_opened": 0.11889613866478281,
+  "median_full_share_pct_of_opened": 0.11892620988668151,
   "opens": 108,
   "predicted_at_least_half": {
    "library_gates": 128,
@@ -204,13 +204,13 @@
   {
    "compartment": "Deep",
    "component": 0.0,
-   "full_share_pct": 0.16786742398999413,
+   "full_share_pct": 0.16826490248160766,
    "gate": "co",
    "library": "13Dr3",
    "log_marker": -1.2813322646837892,
    "mapped": 38.3109,
    "opens": 1,
-   "predicted": 0.9295204044191155,
+   "predicted": 0.9292563179494899,
    "site": "13"
   },
   {
@@ -222,7 +222,7 @@
    "log_marker": -2.279840696594043,
    "mapped": 53.672,
    "opens": 1,
-   "predicted": 0.6845644472474454,
+   "predicted": 0.6844037068749389,
    "site": "14"
   },
   {
@@ -234,19 +234,19 @@
    "log_marker": -2.6903698325741012,
    "mapped": 66.0653,
    "opens": 1,
-   "predicted": 0.5216551597657642,
+   "predicted": 0.5211116809728259,
    "site": "18"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.4442473400180058,
+   "full_share_pct": 0.44453267382358513,
    "gate": "co",
    "library": "1Sr1",
    "log_marker": -1.506123889147177,
    "mapped": 18.1934,
    "opens": 1,
-   "predicted": 0.8969581199646698,
+   "predicted": 0.8970632885937635,
    "site": "1"
   },
   {
@@ -258,67 +258,67 @@
    "log_marker": -1.5807052782465394,
    "mapped": 17.9739,
    "opens": 1,
-   "predicted": 0.8852466375831993,
+   "predicted": 0.8854109283886875,
    "site": "1"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.21620453511408275,
+   "full_share_pct": 0.21627123124086492,
    "gate": "co",
    "library": "22PRr1",
    "log_marker": -1.563837352959244,
    "mapped": 41.7326,
    "opens": 1,
-   "predicted": 0.8397243246369609,
+   "predicted": 0.8396860101150115,
    "site": "22"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.19787461587806257,
+   "full_share_pct": 0.19793804469303375,
    "gate": "co",
    "library": "22PRr3",
    "log_marker": -1.6298571529488979,
    "mapped": 48.8827,
    "opens": 1,
-   "predicted": 0.8408806893571099,
+   "predicted": 0.8407833394749048,
    "site": "22"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.34439307154193716,
+   "full_share_pct": 0.34495945520643256,
    "gate": "co",
    "library": "22Sr2",
    "log_marker": -1.506123889147177,
    "mapped": 27.6372,
    "opens": 1,
-   "predicted": 0.9073751548332757,
+   "predicted": 0.9073704617275381,
    "site": "22"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.25448716439651425,
+   "full_share_pct": 0.2561177632363613,
    "gate": "co",
    "library": "28Sr2",
    "log_marker": -1.4545691705346488,
    "mapped": 37.2088,
    "opens": 1,
-   "predicted": 0.9267230004562761,
+   "predicted": 0.926721467450424,
    "site": "28"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.7529251011769376,
+   "full_share_pct": 0.7532262992213482,
    "gate": "co",
    "library": "2Sr1",
    "log_marker": -1.4450265416667603,
    "mapped": 16.0882,
    "opens": 1,
-   "predicted": 0.8814638624485351,
+   "predicted": 0.8815149338644148,
    "site": "2"
   },
   {
@@ -330,19 +330,19 @@
    "log_marker": -1.4696722102219137,
    "mapped": 11.5928,
    "opens": 1,
-   "predicted": 0.8677407822987317,
+   "predicted": 0.8678348057601393,
    "site": "2"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.10430274547562879,
+   "full_share_pct": 0.10433548277777152,
    "gate": "co",
    "library": "37PRr1",
    "log_marker": -1.617082864912469,
    "mapped": 53.2924,
    "opens": 1,
-   "predicted": 0.8501412246540107,
+   "predicted": 0.8500749444217532,
    "site": "37"
   },
   {
@@ -354,31 +354,31 @@
    "log_marker": -1.9079815292472029,
    "mapped": 54.9629,
    "opens": 1,
-   "predicted": 0.7887672856523984,
+   "predicted": 0.7887727892268757,
    "site": "39"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.02404683876855966,
+   "full_share_pct": 0.024121626415056725,
    "gate": "co",
    "library": "41Sr3",
    "log_marker": -1.7986028756795485,
    "mapped": 58.205,
    "opens": 1,
-   "predicted": 0.9063277287555259,
+   "predicted": 0.9065907759036815,
    "site": "41"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.12147485687088913,
+   "full_share_pct": 0.12149849098961174,
    "gate": "co",
    "library": "42PRr1",
    "log_marker": -1.830325565941193,
    "mapped": 53.064,
    "opens": 1,
-   "predicted": 0.8105650421026117,
+   "predicted": 0.8105573534681562,
    "site": "42"
   },
   {
@@ -390,31 +390,31 @@
    "log_marker": -1.58838029403677,
    "mapped": 44.3668,
    "opens": 1,
-   "predicted": 0.8425121308347618,
+   "predicted": 0.8424881057743835,
    "site": "45"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.09634640966997812,
+   "full_share_pct": 0.09635917703109223,
    "gate": "co",
    "library": "47PRr3",
    "log_marker": -1.6567884098202526,
    "mapped": 45.6908,
    "opens": 1,
-   "predicted": 0.8342887942084117,
+   "predicted": 0.8343017997456028,
    "site": "47"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.022582536064308115,
+   "full_share_pct": 0.02258664553933275,
    "gate": "co",
    "library": "48PRr1",
    "log_marker": -1.133594501621945,
    "mapped": 50.5588,
    "opens": 1,
-   "predicted": 0.9328906900200868,
+   "predicted": 0.9326782904907724,
    "site": "48"
   },
   {
@@ -426,31 +426,31 @@
    "log_marker": -1.4958010814605551,
    "mapped": 47.2606,
    "opens": 1,
-   "predicted": 0.8799265805562642,
+   "predicted": 0.8797488594638909,
    "site": "48"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.5773892534984453,
+   "full_share_pct": 0.5775027263755791,
    "gate": "co",
    "library": "4PRr2",
    "log_marker": -1.3700809644964582,
    "mapped": 25.4648,
    "opens": 1,
-   "predicted": 0.8504346860247559,
+   "predicted": 0.8505323228080053,
    "site": "4"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.027332279026165255,
+   "full_share_pct": 0.02733636362295103,
    "gate": "co",
    "library": "51PRr2",
    "log_marker": -1.583858968831671,
    "mapped": 53.7677,
    "opens": 1,
-   "predicted": 0.9031062078350455,
+   "predicted": 0.9028996795809362,
    "site": "51"
   },
   {
@@ -462,7 +462,7 @@
    "log_marker": -1.4185054577091007,
    "mapped": 61.1343,
    "opens": 0,
-   "predicted": 0.9352345464466196,
+   "predicted": 0.9350278528251598,
    "site": "51"
   },
   {
@@ -474,19 +474,19 @@
    "log_marker": -1.1717913855320545,
    "mapped": 77.6609,
    "opens": 1,
-   "predicted": 0.9921029783326303,
+   "predicted": 0.9925309656870579,
    "site": "55"
   },
   {
    "compartment": "Deep",
    "component": 0.0,
-   "full_share_pct": 0.008298505966647213,
+   "full_share_pct": 0.008299302701004756,
    "gate": "co",
    "library": "55Dr3",
    "log_marker": -1.0641905461900671,
    "mapped": 73.9404,
    "opens": 1,
-   "predicted": 0.9921013713290785,
+   "predicted": 0.9925455334850598,
    "site": "55"
   },
   {
@@ -498,7 +498,7 @@
    "log_marker": -2.5816987086802548,
    "mapped": 60.0729,
    "opens": 0,
-   "predicted": 0.8429760508117663,
+   "predicted": 0.8392426311972527,
    "site": "55"
   },
   {
@@ -510,7 +510,7 @@
    "log_marker": -0.9033680244418391,
    "mapped": 38.8997,
    "opens": 0,
-   "predicted": 0.945398789240592,
+   "predicted": 0.946924969381188,
    "site": "55"
   },
   {
@@ -522,7 +522,7 @@
    "log_marker": -2.869666231504994,
    "mapped": 58.6197,
    "opens": 0,
-   "predicted": 0.9261866501719912,
+   "predicted": 0.9236015250983278,
    "site": "55"
   },
   {
@@ -534,7 +534,7 @@
    "log_marker": -1.2784366816425192,
    "mapped": 79.7751,
    "opens": 1,
-   "predicted": 0.9929890763592746,
+   "predicted": 0.9932924688824764,
    "site": "55"
   },
   {
@@ -546,19 +546,19 @@
    "log_marker": -1.4602967610521744,
    "mapped": 47.8423,
    "opens": 0,
-   "predicted": 0.8998834683154762,
+   "predicted": 0.8997992420952139,
    "site": "58"
   },
   {
    "compartment": "Deep",
    "component": 0.0,
-   "full_share_pct": 1.7852264283653698,
+   "full_share_pct": 1.7853724429854143,
    "gate": "co",
    "library": "5Dr2",
    "log_marker": -1.0227337875727074,
    "mapped": 14.4493,
    "opens": 1,
-   "predicted": 0.9263182134882598,
+   "predicted": 0.9261067739942697,
    "site": "5"
   },
   {
@@ -570,31 +570,31 @@
    "log_marker": -1.7382614526474622,
    "mapped": 2.06775,
    "opens": 0,
-   "predicted": 0.9001594942520524,
+   "predicted": 0.9003153851997899,
    "site": "13"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.825678700363892,
+   "full_share_pct": 0.8264543638917043,
    "gate": "co",
    "library": "F13Sr2",
    "log_marker": -1.6181632000016566,
    "mapped": 19.6056,
    "opens": 1,
-   "predicted": 0.9208350159034477,
+   "predicted": 0.9209435976528704,
    "site": "13"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.5907302828695881,
+   "full_share_pct": 0.5913333815096532,
    "gate": "co",
    "library": "F13Sr3",
    "log_marker": -1.4371126187061207,
    "mapped": 19.05,
    "opens": 1,
-   "predicted": 0.9386660699699624,
+   "predicted": 0.938737105167787,
    "site": "13"
   },
   {
@@ -606,19 +606,19 @@
    "log_marker": -1.3861581781239307,
    "mapped": 14.6849,
    "opens": 1,
-   "predicted": 0.9085313113641584,
+   "predicted": 0.9085871987817666,
    "site": "1"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 1.8934776406371714,
+   "full_share_pct": 1.8973134107408818,
    "gate": "co",
    "library": "F1Sr3",
    "log_marker": -1.239577516576788,
    "mapped": 13.2818,
    "opens": 1,
-   "predicted": 0.9243952665390213,
+   "predicted": 0.9243865311968005,
    "site": "1"
   },
   {
@@ -630,7 +630,7 @@
    "log_marker": -1.7767637268970025,
    "mapped": 52.2475,
    "opens": 1,
-   "predicted": 0.8141461982924812,
+   "predicted": 0.8141343253155333,
    "site": "37"
   },
   {
@@ -642,7 +642,7 @@
    "log_marker": -1.80799040734633,
    "mapped": 33.4619,
    "opens": 1,
-   "predicted": 0.8454986743091597,
+   "predicted": 0.8454262283666331,
    "site": "45"
   },
   {
@@ -654,19 +654,19 @@
    "log_marker": -0.9648505422265372,
    "mapped": 1.5358,
    "opens": 1,
-   "predicted": 0.9211641921897648,
+   "predicted": 0.921122633042177,
    "site": "47"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 4.359095353080229,
+   "full_share_pct": 4.363932876502777,
    "gate": "co",
    "library": "F4Sr3",
    "log_marker": -0.934270940537651,
    "mapped": 13.5948,
    "opens": 1,
-   "predicted": 0.9481359303260256,
+   "predicted": 0.9481780083309443,
    "site": "4"
   },
   {
@@ -678,7 +678,7 @@
    "log_marker": -2.025028005701931,
    "mapped": 0.794525,
    "opens": 0,
-   "predicted": 0.8049773800588388,
+   "predicted": 0.8050616307967302,
    "site": "57"
   },
   {
@@ -690,7 +690,7 @@
    "log_marker": -1.6873995607387406,
    "mapped": 43.1597,
    "opens": 1,
-   "predicted": 0.8409810848536384,
+   "predicted": 0.8410374557430015,
    "site": "58"
   },
   {
@@ -702,7 +702,7 @@
    "log_marker": -1.1639291910848584,
    "mapped": 13.9326,
    "opens": 1,
-   "predicted": 0.9094367978894052,
+   "predicted": 0.909224229600636,
    "site": "5"
   },
   {
@@ -714,7 +714,7 @@
    "log_marker": -1.2668830185579356,
    "mapped": 9.78055,
    "opens": 1,
-   "predicted": 0.8228301346555218,
+   "predicted": 0.8227671613820814,
    "site": "5"
   },
   {
@@ -726,19 +726,19 @@
    "log_marker": -1.4209026734473562,
    "mapped": 8.41942,
    "opens": 1,
-   "predicted": 0.8790810157745041,
+   "predicted": 0.8790456675333186,
    "site": "5"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.9432939545840732,
+   "full_share_pct": 0.9439844732176514,
    "gate": "co",
    "library": "F7Sr1",
    "log_marker": -1.418050341626682,
    "mapped": 23.2265,
    "opens": 1,
-   "predicted": 0.9146391889925247,
+   "predicted": 0.9146735035659779,
    "site": "7"
   },
   {
@@ -750,7 +750,7 @@
    "log_marker": -1.265600257479433,
    "mapped": 15.7303,
    "opens": 1,
-   "predicted": 0.9242985197604785,
+   "predicted": 0.9242874802598884,
    "site": "1"
   },
   {
@@ -762,7 +762,7 @@
    "log_marker": -1.214385475053176,
    "mapped": 30.6455,
    "opens": 1,
-   "predicted": 0.8880706042085194,
+   "predicted": 0.8880353196846917,
    "site": "27"
   },
   {
@@ -774,7 +774,7 @@
    "log_marker": -1.5400047439526086,
    "mapped": 50.4036,
    "opens": 1,
-   "predicted": 0.8613359611483948,
+   "predicted": 0.8612812379054419,
    "site": "39"
   },
   {
@@ -786,7 +786,7 @@
    "log_marker": -1.415781887882595,
    "mapped": 38.592,
    "opens": 1,
-   "predicted": 0.8658152833922967,
+   "predicted": 0.8657807480599886,
    "site": "46"
   },
   {
@@ -798,7 +798,7 @@
    "log_marker": -0.9256590576349227,
    "mapped": 31.8559,
    "opens": 1,
-   "predicted": 0.9491404987811063,
+   "predicted": 0.9490844301927459,
    "site": "49"
   },
   {
@@ -810,7 +810,7 @@
    "log_marker": -1.9645702618154517,
    "mapped": 57.8233,
    "opens": 1,
-   "predicted": 0.7893125639762216,
+   "predicted": 0.7893158151371078,
    "site": "50"
   },
   {
@@ -822,7 +822,7 @@
    "log_marker": -1.3147958655289853,
    "mapped": 51.6643,
    "opens": 1,
-   "predicted": 0.9048458362692644,
+   "predicted": 0.9048039824721751,
    "site": "52"
   },
   {
@@ -834,115 +834,115 @@
    "log_marker": -1.3212995650016957,
    "mapped": 50.0651,
    "opens": 0,
-   "predicted": 0.9397824181387365,
+   "predicted": 0.940870130345821,
    "site": "55"
   },
   {
    "compartment": "Deep",
    "component": 0.0,
-   "full_share_pct": 1.6206382422207202,
+   "full_share_pct": 1.6218393837781657,
    "gate": "co",
    "library": "T2Dr3",
    "log_marker": -1.2782718014272116,
    "mapped": 11.2462,
    "opens": 1,
-   "predicted": 0.8819668700148316,
+   "predicted": 0.8816678955269702,
    "site": "2"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 1.3399113896208117,
+   "full_share_pct": 1.3428736445562224,
    "gate": "co",
    "library": "T2Sr1",
    "log_marker": -1.6337638762817068,
    "mapped": 12.9246,
    "opens": 1,
-   "predicted": 0.8400104168010517,
+   "predicted": 0.8402339775277188,
    "site": "2"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.17636809670976783,
+   "full_share_pct": 0.17644574250970563,
    "gate": "co",
    "library": "V18PRr2",
    "log_marker": -1.3502758140704776,
    "mapped": 31.7875,
    "opens": 1,
-   "predicted": 0.8631583147492179,
+   "predicted": 0.8632034768765008,
    "site": "18"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.3107610459593104,
+   "full_share_pct": 0.3109396577903349,
    "gate": "co",
    "library": "V19PRr2",
    "log_marker": -1.209152096034568,
    "mapped": 33.9241,
    "opens": 1,
-   "predicted": 0.8940581394070772,
+   "predicted": 0.8940113372694307,
    "site": "19"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 1.04280896048279,
+   "full_share_pct": 1.0431616361345735,
    "gate": "co",
    "library": "V2Sr2",
    "log_marker": -1.346016092625931,
    "mapped": 16.4288,
    "opens": 1,
-   "predicted": 0.8968937340510874,
+   "predicted": 0.8968872073834236,
    "site": "2"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.12552976271762306,
+   "full_share_pct": 0.1255433937020084,
    "gate": "co",
    "library": "V58PRr1",
    "log_marker": -1.2358986235237712,
    "mapped": 52.4017,
    "opens": 1,
-   "predicted": 0.9381068095696318,
+   "predicted": 0.9379751816637877,
    "site": "58"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 1.2610370136646984,
+   "full_share_pct": 1.281173217515373,
    "gate": "co",
    "library": "V6Sr1",
    "log_marker": -1.2870978749527773,
    "mapped": 13.1941,
    "opens": 1,
-   "predicted": 0.9190864861544524,
+   "predicted": 0.9190505941296557,
    "site": "6"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.0,
-   "full_share_pct": 0.5642370459691367,
+   "full_share_pct": 0.5643878655272954,
    "gate": "co",
    "library": "V9PRr1",
    "log_marker": -1.3064489144040865,
    "mapped": 35.8088,
    "opens": 1,
-   "predicted": 0.8808990155506978,
+   "predicted": 0.880897366499221,
    "site": "9"
   },
   {
    "compartment": "Surface",
    "component": 0.0,
-   "full_share_pct": 0.024482150706730224,
+   "full_share_pct": 0.024487366756619715,
    "gate": "h2",
    "library": "55Sr1",
    "log_marker": -3.193820026016113,
    "mapped": 58.6197,
    "opens": 1,
-   "predicted": 0.8978066759091117,
+   "predicted": 0.8930253097364922,
    "site": "55"
   },
   {
@@ -954,31 +954,31 @@
    "log_marker": -0.611454779904043,
    "mapped": 2.06775,
    "opens": 1,
-   "predicted": 0.9805583761681307,
+   "predicted": 0.9805608238008323,
    "site": "13"
   },
   {
    "compartment": "Surface",
    "component": 0.8032173680969759,
-   "full_share_pct": 0.09262718785947509,
+   "full_share_pct": 0.09338556667421187,
    "gate": "candidate",
    "library": "12Sr2",
    "log_marker": -0.6191016691608454,
    "mapped": 25.3095,
    "opens": 1,
-   "predicted": 0.9297199980013725,
+   "predicted": 0.9297117132287652,
    "site": "12"
   },
   {
    "compartment": "Surface",
    "component": 0.9180376798662149,
-   "full_share_pct": 0.12494771940829642,
+   "full_share_pct": 0.1252712255893503,
    "gate": "candidate",
    "library": "13Sr1",
    "log_marker": -0.6284703679007055,
    "mapped": 29.5836,
    "opens": 1,
-   "predicted": 0.9395403764241368,
+   "predicted": 0.9395987476531075,
    "site": "13"
   },
   {
@@ -990,7 +990,7 @@
    "log_marker": -1.708409174341999,
    "mapped": 53.672,
    "opens": 0,
-   "predicted": 0.46103046845230655,
+   "predicted": 0.4610363225866984,
    "site": "14"
   },
   {
@@ -1002,7 +1002,7 @@
    "log_marker": -1.6142150411566643,
    "mapped": 53.0647,
    "opens": 1,
-   "predicted": 0.5592719401797941,
+   "predicted": 0.5593939917757729,
    "site": "17"
   },
   {
@@ -1014,19 +1014,19 @@
    "log_marker": -1.8335698861567173,
    "mapped": 66.0653,
    "opens": 1,
-   "predicted": 0.35057294817133167,
+   "predicted": 0.3502932590204932,
    "site": "18"
   },
   {
    "compartment": "Surface",
    "component": 0.4872939580064411,
-   "full_share_pct": 0.07064313912268334,
+   "full_share_pct": 0.07068851221534637,
    "gate": "candidate",
    "library": "1Sr1",
    "log_marker": -0.954990139094176,
    "mapped": 18.1934,
    "opens": 1,
-   "predicted": 0.8796490563952137,
+   "predicted": 0.879448029051791,
    "site": "1"
   },
   {
@@ -1038,55 +1038,55 @@
    "log_marker": -0.8954104728206279,
    "mapped": 17.9739,
    "opens": 0,
-   "predicted": 0.8903667339094933,
+   "predicted": 0.8901433656136029,
    "site": "1"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.45875414884395677,
-   "full_share_pct": 0.09545271909900838,
+   "full_share_pct": 0.0954821649506015,
    "gate": "candidate",
    "library": "22PRr1",
    "log_marker": -0.6591990774044397,
    "mapped": 41.7326,
    "opens": 1,
-   "predicted": 0.8636758517698013,
+   "predicted": 0.8634985255275603,
    "site": "22"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.529707475177348,
-   "full_share_pct": 0.07532132217462904,
+   "full_share_pct": 0.07534546646512531,
    "gate": "candidate",
    "library": "22PRr3",
    "log_marker": -0.6077428386583257,
    "mapped": 48.8827,
    "opens": 1,
-   "predicted": 0.8874124849396411,
+   "predicted": 0.8871943895697257,
    "site": "22"
   },
   {
    "compartment": "Deep",
    "component": -0.195347489785391,
-   "full_share_pct": 0.38823045091740216,
+   "full_share_pct": 0.3884626811234912,
    "gate": "candidate",
    "library": "2Dr2",
    "log_marker": -0.7136109027714814,
    "mapped": 18.4812,
    "opens": 1,
-   "predicted": 0.815824877292701,
+   "predicted": 0.81524165236341,
    "site": "2"
   },
   {
    "compartment": "Surface",
    "component": 0.5154075213182072,
-   "full_share_pct": 0.08574414468198674,
+   "full_share_pct": 0.08577844552898667,
    "gate": "candidate",
    "library": "2Sr1",
    "log_marker": -1.163422725159351,
    "mapped": 16.0882,
    "opens": 1,
-   "predicted": 0.7736720803641667,
+   "predicted": 0.7736871727111688,
    "site": "2"
   },
   {
@@ -1098,43 +1098,43 @@
    "log_marker": -0.7370745306681684,
    "mapped": 11.5928,
    "opens": 1,
-   "predicted": 0.8541700955112543,
+   "predicted": 0.8539228602680553,
    "site": "2"
   },
   {
    "compartment": "PlantRoot",
    "component": -0.12395718300659295,
-   "full_share_pct": 0.11631742045867649,
+   "full_share_pct": 0.1163539287837513,
    "gate": "candidate",
    "library": "37PRr1",
    "log_marker": -1.1621591383444774,
    "mapped": 53.2924,
    "opens": 1,
-   "predicted": 0.7203449292264973,
+   "predicted": 0.7202308813547678,
    "site": "37"
   },
   {
    "compartment": "Surface",
    "component": -3.0,
-   "full_share_pct": 0.01103609503700161,
+   "full_share_pct": 0.011070418200319624,
    "gate": "candidate",
    "library": "41Sr3",
    "log_marker": -0.002063450093524543,
    "mapped": 58.205,
    "opens": 1,
-   "predicted": 0.8919882444543049,
+   "predicted": 0.8923809528751054,
    "site": "41"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.516385956181827,
-   "full_share_pct": 0.0957749392192692,
+   "full_share_pct": 0.09579357316823994,
    "gate": "candidate",
    "library": "42PRr1",
    "log_marker": -0.8991816042684635,
    "mapped": 53.064,
    "opens": 1,
-   "predicted": 0.8459348513060487,
+   "predicted": 0.845854763306032,
    "site": "42"
   },
   {
@@ -1146,7 +1146,7 @@
    "log_marker": -1.233959139618611,
    "mapped": 44.3668,
    "opens": 1,
-   "predicted": 0.7096083509961717,
+   "predicted": 0.7094949321528373,
    "site": "45"
   },
   {
@@ -1158,7 +1158,7 @@
    "log_marker": -0.5824286713092734,
    "mapped": 50.5588,
    "opens": 0,
-   "predicted": 0.7543796116233897,
+   "predicted": 0.7532672061929488,
    "site": "48"
   },
   {
@@ -1170,19 +1170,19 @@
    "log_marker": -1.6617427697537444,
    "mapped": 47.2606,
    "opens": 0,
-   "predicted": 0.4490259994088662,
+   "predicted": 0.44913963340900764,
    "site": "48"
   },
   {
    "compartment": "Surface",
    "component": -0.3335007394383074,
-   "full_share_pct": 0.010751014500021458,
+   "full_share_pct": 0.010755921088681362,
    "gate": "candidate",
    "library": "48Sr1",
    "log_marker": -1.7239980100379497,
    "mapped": 32.9129,
    "opens": 1,
-   "predicted": 0.579585399578381,
+   "predicted": 0.5802068476578761,
    "site": "48"
   },
   {
@@ -1194,7 +1194,7 @@
    "log_marker": -1.5294425147827257,
    "mapped": 46.2798,
    "opens": 1,
-   "predicted": 0.6510029645260278,
+   "predicted": 0.6509976560634906,
    "site": "48"
   },
   {
@@ -1206,7 +1206,7 @@
    "log_marker": -2.123782159408358,
    "mapped": 35.6289,
    "opens": 0,
-   "predicted": 0.21909720097484525,
+   "predicted": 0.21869559809051,
    "site": "49"
   },
   {
@@ -1218,19 +1218,19 @@
    "log_marker": -1.0515381299387165,
    "mapped": 25.8209,
    "opens": 1,
-   "predicted": 0.8462456794230679,
+   "predicted": 0.8462595563835226,
    "site": "4"
   },
   {
    "compartment": "Deep",
    "component": 0.20419326366683457,
-   "full_share_pct": 0.09726525736537167,
+   "full_share_pct": 0.09732059655506427,
    "gate": "candidate",
    "library": "51Dr3",
    "log_marker": -0.3210357193478695,
    "mapped": 44.9895,
    "opens": 1,
-   "predicted": 0.9587330268689737,
+   "predicted": 0.9585589697434143,
    "site": "51"
   },
   {
@@ -1242,7 +1242,7 @@
    "log_marker": -1.308564847855938,
    "mapped": 53.7677,
    "opens": 0,
-   "predicted": 0.7992136387745143,
+   "predicted": 0.7988276743534793,
    "site": "51"
   },
   {
@@ -1254,31 +1254,31 @@
    "log_marker": -1.80493100353141,
    "mapped": 61.1343,
    "opens": 0,
-   "predicted": 0.6372496748772526,
+   "predicted": 0.6369746702283489,
    "site": "51"
   },
   {
    "compartment": "Surface",
    "component": 0.7385578065706209,
-   "full_share_pct": 0.07825802185331426,
+   "full_share_pct": 0.07825897407706019,
    "gate": "candidate",
    "library": "51Sr1",
    "log_marker": -0.9026732642842272,
    "mapped": 26.4593,
    "opens": 1,
-   "predicted": 0.9048447052480867,
+   "predicted": 0.9045821540272455,
    "site": "51"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.286642812608008,
-   "full_share_pct": 0.1049322039015068,
+   "full_share_pct": 0.10495534052247892,
    "gate": "candidate",
    "library": "54PRr2",
    "log_marker": -0.1864723842328957,
    "mapped": 47.5933,
    "opens": 1,
-   "predicted": 0.9264828939444715,
+   "predicted": 0.9267919536392439,
    "site": "54"
   },
   {
@@ -1290,7 +1290,7 @@
    "log_marker": -2.4353339357479107,
    "mapped": 60.0729,
    "opens": 0,
-   "predicted": 0.4630302569522838,
+   "predicted": 0.45172577945350467,
    "site": "55"
   },
   {
@@ -1302,7 +1302,7 @@
    "log_marker": -3.193820026016113,
    "mapped": 58.6197,
    "opens": 0,
-   "predicted": 0.18891602025327353,
+   "predicted": 0.1757338724031342,
    "site": "55"
   },
   {
@@ -1314,7 +1314,7 @@
    "log_marker": -0.5593899917276551,
    "mapped": 43.3117,
    "opens": 0,
-   "predicted": 0.9248100237236261,
+   "predicted": 0.9248017385991278,
    "site": "57"
   },
   {
@@ -1326,7 +1326,7 @@
    "log_marker": -0.5103086446235396,
    "mapped": 47.8423,
    "opens": 0,
-   "predicted": 0.7739078370403817,
+   "predicted": 0.773725072088034,
    "site": "58"
   },
   {
@@ -1338,7 +1338,7 @@
    "log_marker": -0.40692448388646624,
    "mapped": 38.6962,
    "opens": 0,
-   "predicted": 0.9736682810948438,
+   "predicted": 0.9735457677000118,
    "site": "58"
   },
   {
@@ -1350,19 +1350,19 @@
    "log_marker": -0.78012743667646,
    "mapped": 10.818,
    "opens": 1,
-   "predicted": 0.867384838628807,
+   "predicted": 0.8670657828916853,
    "site": "5"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.6568022809644836,
-   "full_share_pct": 0.07467244938158007,
+   "full_share_pct": 0.07469776614064379,
    "gate": "candidate",
    "library": "60PRr1",
    "log_marker": -0.7407406901476367,
    "mapped": 54.8071,
    "opens": 1,
-   "predicted": 0.8863130700534065,
+   "predicted": 0.8863184325127025,
    "site": "60"
   },
   {
@@ -1374,7 +1374,7 @@
    "log_marker": -0.7458145905379081,
    "mapped": 31.4523,
    "opens": 1,
-   "predicted": 0.844419976623054,
+   "predicted": 0.8444345580956556,
    "site": "64"
   },
   {
@@ -1386,7 +1386,7 @@
    "log_marker": -1.1176462536112861,
    "mapped": 34.129,
    "opens": 1,
-   "predicted": 0.6745036314254594,
+   "predicted": 0.6746481135355002,
    "site": "6"
   },
   {
@@ -1398,7 +1398,7 @@
    "log_marker": -0.611454779904043,
    "mapped": 2.06775,
    "opens": 0,
-   "predicted": 0.832498074792832,
+   "predicted": 0.8323214325574624,
    "site": "13"
   },
   {
@@ -1410,7 +1410,7 @@
    "log_marker": -0.5462842482992328,
    "mapped": 34.144,
    "opens": 1,
-   "predicted": 0.939989565629805,
+   "predicted": 0.9399991409244672,
    "site": "15"
   },
   {
@@ -1422,7 +1422,7 @@
    "log_marker": -1.4793854781217641,
    "mapped": 57.0795,
    "opens": 1,
-   "predicted": 0.6117024419160652,
+   "predicted": 0.6117331668841525,
    "site": "27"
   },
   {
@@ -1434,7 +1434,7 @@
    "log_marker": -1.1916539642596051,
    "mapped": 52.2475,
    "opens": 1,
-   "predicted": 0.7015358345774698,
+   "predicted": 0.7014606009758668,
    "site": "37"
   },
   {
@@ -1446,7 +1446,7 @@
    "log_marker": -0.9167841378440025,
    "mapped": 16.9803,
    "opens": 0,
-   "predicted": 0.8786029417992003,
+   "predicted": 0.8784721407678767,
    "site": "46"
   },
   {
@@ -1458,31 +1458,31 @@
    "log_marker": -0.28413866046698927,
    "mapped": 1.5358,
    "opens": 1,
-   "predicted": 0.9144678761464576,
+   "predicted": 0.9144176372738659,
    "site": "47"
   },
   {
    "compartment": "Surface",
    "component": 1.0568705635765245,
-   "full_share_pct": 1.382912464564083,
+   "full_share_pct": 1.3857537065756862,
    "gate": "candidate",
    "library": "F4Sr1",
    "log_marker": -0.28871592588962214,
    "mapped": 11.2309,
    "opens": 1,
-   "predicted": 0.9482913215184517,
+   "predicted": 0.9483304746569904,
    "site": "4"
   },
   {
    "compartment": "Surface",
    "component": 1.0454950974429045,
-   "full_share_pct": 1.6360738132438104,
+   "full_share_pct": 1.6378894526716083,
    "gate": "candidate",
    "library": "F4Sr3",
    "log_marker": -0.28648425679685224,
    "mapped": 13.5948,
    "opens": 1,
-   "predicted": 0.9500717102791083,
+   "predicted": 0.9501116909181031,
    "site": "4"
   },
   {
@@ -1494,7 +1494,7 @@
    "log_marker": -0.4627855614558692,
    "mapped": 61.3177,
    "opens": 1,
-   "predicted": 0.6498913376156756,
+   "predicted": 0.6496052763165396,
    "site": "54"
   },
   {
@@ -1506,7 +1506,7 @@
    "log_marker": -1.6667543010380372,
    "mapped": 0.794525,
    "opens": 0,
-   "predicted": 0.7312541502120887,
+   "predicted": 0.731273082572711,
    "site": "57"
   },
   {
@@ -1518,7 +1518,7 @@
    "log_marker": -1.665948559653108,
    "mapped": 43.1597,
    "opens": 0,
-   "predicted": 0.5262850802240187,
+   "predicted": 0.5267086196841104,
    "site": "58"
   },
   {
@@ -1530,7 +1530,7 @@
    "log_marker": -0.6792100223011938,
    "mapped": 20.1439,
    "opens": 1,
-   "predicted": 0.7995016397836315,
+   "predicted": 0.7989757330387575,
    "site": "2"
   },
   {
@@ -1542,7 +1542,7 @@
    "log_marker": -1.5710557099644256,
    "mapped": 50.4036,
    "opens": 1,
-   "predicted": 0.5141251394946421,
+   "predicted": 0.5143599194487788,
    "site": "39"
   },
   {
@@ -1554,7 +1554,7 @@
    "log_marker": -1.0302580232371457,
    "mapped": 69.3398,
    "opens": 1,
-   "predicted": 0.8722031411242723,
+   "predicted": 0.8722800513343096,
    "site": "43"
   },
   {
@@ -1566,7 +1566,7 @@
    "log_marker": -1.088363066870558,
    "mapped": 38.592,
    "opens": 1,
-   "predicted": 0.771337267545378,
+   "predicted": 0.7712847348938829,
    "site": "46"
   },
   {
@@ -1578,7 +1578,7 @@
    "log_marker": -2.0793549985932125,
    "mapped": 31.8559,
    "opens": 1,
-   "predicted": 0.08433984460650452,
+   "predicted": 0.08377320330698595,
    "site": "49"
   },
   {
@@ -1590,7 +1590,7 @@
    "log_marker": -0.8123382973470405,
    "mapped": 18.0783,
    "opens": 1,
-   "predicted": 0.8252012339545391,
+   "predicted": 0.8254597241440993,
    "site": "49"
   },
   {
@@ -1602,7 +1602,7 @@
    "log_marker": -0.3515131350021297,
    "mapped": 41.173,
    "opens": 1,
-   "predicted": 0.9083697844385218,
+   "predicted": 0.9087056945056833,
    "site": "54"
   },
   {
@@ -1614,7 +1614,7 @@
    "log_marker": -1.3134531009369936,
    "mapped": 50.0651,
    "opens": 1,
-   "predicted": 0.2944548166582887,
+   "predicted": 0.2907976828764528,
    "site": "55"
   },
   {
@@ -1626,19 +1626,19 @@
    "log_marker": -2.2924298239020637,
    "mapped": 36.3717,
    "opens": 0,
-   "predicted": 0.6365704939983007,
+   "predicted": 0.6248921490611362,
    "site": "55"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.4956886158980749,
-   "full_share_pct": 0.05892678729684649,
+   "full_share_pct": 0.0589529604715456,
    "gate": "candidate",
    "library": "S57PRr1",
    "log_marker": -0.7055117289927434,
    "mapped": 34.5128,
    "opens": 1,
-   "predicted": 0.8931451872248968,
+   "predicted": 0.8931384026292577,
    "site": "57"
   },
   {
@@ -1650,7 +1650,7 @@
    "log_marker": -0.7335566187037262,
    "mapped": 13.6098,
    "opens": 1,
-   "predicted": 0.8732477520673361,
+   "predicted": 0.872932763487534,
    "site": "5"
   },
   {
@@ -1662,7 +1662,7 @@
    "log_marker": -0.8404328067663797,
    "mapped": 41.32,
    "opens": 1,
-   "predicted": 0.8209331885856342,
+   "predicted": 0.820840656922107,
    "site": "9"
   },
   {
@@ -1674,7 +1674,7 @@
    "log_marker": -0.7948497908598191,
    "mapped": 32.1281,
    "opens": 1,
-   "predicted": 0.8577414756291286,
+   "predicted": 0.8575253269302988,
    "site": "6"
   },
   {
@@ -1686,19 +1686,19 @@
    "log_marker": -1.1673633724032968,
    "mapped": 32.326,
    "opens": 1,
-   "predicted": 0.6479590674276439,
+   "predicted": 0.6482171436663065,
    "site": "6"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.14921603254174898,
-   "full_share_pct": 0.0823595084287688,
+   "full_share_pct": 0.08237443873778301,
    "gate": "candidate",
    "library": "T6PRr2",
    "log_marker": -1.1577653136527604,
    "mapped": 36.7073,
    "opens": 1,
-   "predicted": 0.6680387214898943,
+   "predicted": 0.6681559840422772,
    "site": "6"
   },
   {
@@ -1710,43 +1710,43 @@
    "log_marker": -1.0926961511660305,
    "mapped": 31.2673,
    "opens": 1,
-   "predicted": 0.6659384799818804,
+   "predicted": 0.6661487544484594,
    "site": "6"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.24656504935424048,
-   "full_share_pct": 0.07451350837305899,
+   "full_share_pct": 0.07453221210178236,
    "gate": "candidate",
    "library": "V20PRr1",
    "log_marker": -0.9987856747138211,
    "mapped": 46.1532,
    "opens": 1,
-   "predicted": 0.7899900416634208,
+   "predicted": 0.7899614815960295,
    "site": "20"
   },
   {
    "compartment": "Surface",
    "component": 0.44534884400282926,
-   "full_share_pct": 0.3633382080548031,
+   "full_share_pct": 0.3634610882219281,
    "gate": "candidate",
    "library": "V2Sr2",
    "log_marker": -0.9156382414485948,
    "mapped": 16.4288,
    "opens": 1,
-   "predicted": 0.8292633100777186,
+   "predicted": 0.8290980244262995,
    "site": "2"
   },
   {
    "compartment": "PlantRoot",
    "component": -0.41489587674547423,
-   "full_share_pct": 0.008635068947543869,
+   "full_share_pct": 0.008636572084635342,
    "gate": "candidate",
    "library": "V45PRr1",
    "log_marker": -0.18778207101879568,
    "mapped": 70.2307,
    "opens": 1,
-   "predicted": 0.9313731631089385,
+   "predicted": 0.931411618339755,
    "site": "45"
   },
   {
@@ -1758,7 +1758,7 @@
    "log_marker": -1.5161275457773264,
    "mapped": 51.7973,
    "opens": 0,
-   "predicted": 0.7057502553762226,
+   "predicted": 0.7054728686046227,
    "site": "51"
   },
   {
@@ -1770,7 +1770,7 @@
    "log_marker": -2.002613615602687,
    "mapped": 54.482,
    "opens": 0,
-   "predicted": 0.8140225149365748,
+   "predicted": 0.8115932525129234,
    "site": "55"
   },
   {
@@ -1782,55 +1782,55 @@
    "log_marker": -2.958607314841775,
    "mapped": 52.3638,
    "opens": 0,
-   "predicted": 0.5527961059860262,
+   "predicted": 0.5356293088529024,
    "site": "55"
   },
   {
    "compartment": "PlantRoot",
    "component": 0.48890026745177045,
-   "full_share_pct": 0.07504121608672895,
+   "full_share_pct": 0.07505916345040384,
    "gate": "candidate",
    "library": "V57PRr2",
    "log_marker": -0.6797290539401678,
    "mapped": 51.3615,
    "opens": 1,
-   "predicted": 0.8941319858736048,
+   "predicted": 0.8941128302075224,
    "site": "57"
   },
   {
    "compartment": "PlantRoot",
    "component": -0.31152500474412675,
-   "full_share_pct": 0.08396354020239438,
+   "full_share_pct": 0.08397265760754723,
    "gate": "candidate",
    "library": "V58PRr1",
    "log_marker": -0.5274190586592734,
    "mapped": 52.4017,
    "opens": 1,
-   "predicted": 0.9171838506647463,
+   "predicted": 0.9169553616372063,
    "site": "58"
   },
   {
    "compartment": "Surface",
    "component": 0.47428475478484616,
-   "full_share_pct": 0.3250626001735075,
+   "full_share_pct": 0.3254640811834528,
    "gate": "candidate",
    "library": "V5Sr3",
    "log_marker": -0.8556749215995118,
    "mapped": 11.3911,
    "opens": 1,
-   "predicted": 0.8471719148214518,
+   "predicted": 0.8468587543170394,
    "site": "5"
   },
   {
    "compartment": "Surface",
    "component": 0.48528549402154214,
-   "full_share_pct": 0.2503828430887056,
+   "full_share_pct": 0.2543809493413474,
    "gate": "candidate",
    "library": "V6Sr1",
    "log_marker": -0.6343997120919931,
    "mapped": 13.1941,
    "opens": 1,
-   "predicted": 0.8883601060616416,
+   "predicted": 0.8881820940195068,
    "site": "6"
   }
  ]

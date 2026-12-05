@@ -1,6 +1,6 @@
 {
-  "answer_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.006 g of carbon per m\u00b2 per year, if a rain like this fell every two weeks and all the energy from hydrogen went into making cell carbon. The model's estimate of this ceiling ranges from 0 to 0.05 g. In a second sample no mapped genome combines the hydrogen and carbon-fixing genes; because its reads contain hydrogen-oxidising genes, the model gives a ceiling between zero and the value with such a genome present, instead of zero.",
-  "answer_science": "We bounded CO\u2082 fixation by H\u2082-oxidising autotrophs by converting the twin's H\u2082 uptake with the knallgas yield (0.167 mol CO\u2082 per mol H\u2082; Bongers 1970), assuming that all oxidised H\u2082 supports growth. In sample F14Dr1, the bound after a single 12 mm rain is 211 \u00b5g C m\u207b\u00b2 over 14 days; repeating such a rain every two weeks gives 0.0055 g C m\u207b\u00b2 yr\u207b\u00b9 (reference parameterisation 0.059 g C m\u207b\u00b2 yr\u207b\u00b9; 90 % interval 0.00033 to 0.054 g C m\u207b\u00b2 yr\u207b\u00b9), with the H\u2082 rate constant k_H2 explaining most of the variance (S_T = 0.69). In sample 14PRr2 the reasoner entails no H\u2082-autotroph candidate, but the sample has H\u2082 marker reads, so the candidate capacity is unresolved and the bound is the interval from 0 to the bound with a candidate present.",
+  "answer_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.005 g of carbon per m\u00b2 per year, if a rain like this fell every two weeks and all the energy from hydrogen went into making cell carbon. The model's estimate of this ceiling ranges from 0 to 0.05 g. In a second sample no mapped genome combines the hydrogen and carbon-fixing genes; because its reads contain hydrogen-oxidising genes, the model gives a ceiling between zero and the value with such a genome present, instead of zero.",
+  "answer_science": "We bounded CO\u2082 fixation by H\u2082-oxidising autotrophs by converting the twin's H\u2082 uptake with the knallgas yield (0.167 mol CO\u2082 per mol H\u2082; Bongers 1970), assuming that all oxidised H\u2082 supports growth. In sample F14Dr1, the bound after a single 12 mm rain is 210 \u00b5g C m\u207b\u00b2 over 14 days; repeating such a rain every two weeks gives 0.0055 g C m\u207b\u00b2 yr\u207b\u00b9 (reference parameterisation 0.059 g C m\u207b\u00b2 yr\u207b\u00b9; 90 % interval 0.00033 to 0.054 g C m\u207b\u00b2 yr\u207b\u00b9), with the H\u2082 rate constant k_H2 explaining most of the variance (S_T = 0.68). In sample 14PRr2 the reasoner entails no H\u2082-autotroph candidate, but the sample has H\u2082 marker reads, so the candidate capacity is unresolved and the bound is the interval from 0 to the bound with a candidate present.",
   "baseline_label": "Sample community under 14-day rain schedule",
   "chain": [
     {
@@ -34,10 +34,10 @@
     "x": "F14Dr1"
   },
   "headline_output": "c_fixed_upper_bound_g_m2_yr",
-  "headline_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.006 g of carbon per m\u00b2 per year if it rained every two weeks; where no candidate genome is mapped the ceiling ranges from zero to the same order, because the hydrogen genes are present in the reads.",
+  "headline_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.005 g of carbon per m\u00b2 per year if it rained every two weeks; where no candidate genome is mapped the ceiling ranges from zero to the same order, because the hydrogen genes are present in the reads.",
   "headline_reference": 0.0589243,
   "headline_science": "We bounded CO\u2082 fixation by H\u2082-oxidising autotrophs by converting the twin's H\u2082 uptake with the knallgas yield (0.167 mol CO\u2082 per mol H\u2082; Bongers 1970), assuming that all oxidised H\u2082 supports growth.",
-  "headline_value": 0.0055019,
+  "headline_value": 0.00548188,
   "level_kind": "sample",
   "limits_plain": "The range shows how much the answer moves when uncertain numbers in the models are varied; the models themselves could also be wrong. This figure is an upper ceiling, not measured net carbon storage in the soil, because microbes also burn energy just to stay alive and release carbon dioxide when they respire.",
   "limits_science": "The bound assumes that all energy from H\u2082 oxidation goes into growth; atmospheric H\u2082 oxidisers use much of it for persistence (Jordaan et al. 2020), so realised fixation lies below the bound. Net carbon removal requires measured stock changes.",
@@ -169,8 +169,8 @@
     ],
     "digests": {
       "constants_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350",
-      "parameter_ranges_sha256": "8dfcce7d22dc07b2c9faef42b8f553e066eda4bf69e585cf399028b53c7bc1c3",
-      "uq_sha256": "2c019694aef04f1f8f32c94b25636f56d8a63f7eb9be50e04cba96952435e5c2"
+      "parameter_ranges_sha256": "5f12fb3608c233875b21910004f417b3190c7b62cd54b5ffe9ce13da7be6069b",
+      "uq_sha256": "6e5d138a09418e9c08905a9665640cc2aa9adb2f976fe4c593ed648c7b1c70f4"
     },
     "files": [
       "src/eq_biodt/v03/questions.py",
@@ -367,10 +367,10 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 0.0107243,
+                  "median": 0.0107219,
                   "n": 16384,
                   "q05": 0.000776561,
-                  "q25": 0.00333612,
+                  "q25": 0.00333497,
                   "q75": 0.0306691,
                   "q95": 0.0909601,
                   "refused": 0
@@ -382,7 +382,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.0127423,
+                    "median": 0.0127408,
                     "n": 8184,
                     "q05": 0.000844249,
                     "q25": 0.00406975,
@@ -397,7 +397,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.0147069,
+                    "median": 0.0147037,
                     "n": 8343,
                     "q05": 0.00132046,
                     "q25": 0.00484598,
@@ -414,7 +414,7 @@
                     "frac_zero": 0.0,
                     "median": 0.00881878,
                     "n": 8200,
-                    "q05": 0.000728227,
+                    "q05": 0.00072696,
                     "q25": 0.00285725,
                     "q75": 0.0263116,
                     "q95": 0.0822293,
@@ -427,7 +427,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.00755119,
+                    "median": 0.0075411,
                     "n": 2754,
                     "q05": 0.000575685,
                     "q25": 0.0024619,
@@ -442,7 +442,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.020068,
+                    "median": 0.0200628,
                     "n": 4777,
                     "q05": 0.00181816,
                     "q25": 0.00697416,
@@ -460,8 +460,8 @@
                     "median": 0.00831641,
                     "n": 7721,
                     "q05": 0.00065665,
-                    "q25": 0.00270491,
-                    "q75": 0.0245949,
+                    "q25": 0.00270255,
+                    "q75": 0.0245848,
                     "q95": 0.0758745,
                     "refused": 0,
                     "share_of_runs": 0.471252
@@ -519,7 +519,7 @@
                     "frac_zero": 0.0,
                     "median": 0.00922648,
                     "n": 11930,
-                    "q05": 0.000702844,
+                    "q05": 0.000699705,
                     "q25": 0.00293546,
                     "q75": 0.0277457,
                     "q95": 0.0879102,
@@ -722,10 +722,10 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 411.062,
+                  "median": 410.971,
                   "n": 16384,
                   "q05": 29.7655,
-                  "q25": 127.873,
+                  "q25": 127.829,
                   "q75": 1175.54,
                   "q95": 3486.49,
                   "refused": 0
@@ -737,7 +737,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 488.41,
+                    "median": 488.354,
                     "n": 8184,
                     "q05": 32.36,
                     "q25": 155.993,
@@ -752,7 +752,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 563.713,
+                    "median": 563.592,
                     "n": 8343,
                     "q05": 50.6131,
                     "q25": 185.746,
@@ -769,7 +769,7 @@
                     "frac_zero": 0.0,
                     "median": 338.023,
                     "n": 8200,
-                    "q05": 27.9129,
+                    "q05": 27.8643,
                     "q25": 109.518,
                     "q75": 1008.52,
                     "q95": 3151.84,
@@ -782,7 +782,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 289.437,
+                    "median": 289.05,
                     "n": 2754,
                     "q05": 22.0659,
                     "q25": 94.3645,
@@ -797,7 +797,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 769.206,
+                    "median": 769.005,
                     "n": 4777,
                     "q05": 69.69,
                     "q25": 267.319,
@@ -815,8 +815,8 @@
                     "median": 318.767,
                     "n": 7721,
                     "q05": 25.1693,
-                    "q25": 103.679,
-                    "q75": 942.719,
+                    "q25": 103.589,
+                    "q75": 942.332,
                     "q95": 2908.26,
                     "refused": 0,
                     "share_of_runs": 0.471252
@@ -874,7 +874,7 @@
                     "frac_zero": 0.0,
                     "median": 353.65,
                     "n": 11930,
-                    "q05": 26.94,
+                    "q05": 26.8196,
                     "q25": 112.516,
                     "q75": 1063.49,
                     "q95": 3369.59,
@@ -1077,10 +1077,10 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 3.42378e-05,
+                  "median": 3.42263e-05,
                   "n": 16384,
                   "q05": 2.47739e-06,
-                  "q25": 1.06497e-05,
+                  "q25": 1.06452e-05,
                   "q75": 9.78623e-05,
                   "q95": 0.000290369,
                   "refused": 0
@@ -1092,7 +1092,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 4.06791e-05,
+                    "median": 4.06592e-05,
                     "n": 8184,
                     "q05": 2.69394e-06,
                     "q25": 1.29869e-05,
@@ -1107,7 +1107,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 4.69362e-05,
+                    "median": 4.69361e-05,
                     "n": 8343,
                     "q05": 4.21641e-06,
                     "q25": 1.54628e-05,
@@ -1124,7 +1124,7 @@
                     "frac_zero": 0.0,
                     "median": 2.81429e-05,
                     "n": 8200,
-                    "q05": 2.32345e-06,
+                    "q05": 2.3208e-06,
                     "q25": 9.11889e-06,
                     "q75": 8.40052e-05,
                     "q95": 0.000262314,
@@ -1137,7 +1137,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 2.40904e-05,
+                    "median": 2.40613e-05,
                     "n": 2754,
                     "q05": 1.83714e-06,
                     "q25": 7.85533e-06,
@@ -1152,7 +1152,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 6.40492e-05,
+                    "median": 6.40364e-05,
                     "n": 4777,
                     "q05": 5.80526e-06,
                     "q25": 2.22461e-05,
@@ -1170,8 +1170,8 @@
                     "median": 2.65514e-05,
                     "n": 7721,
                     "q05": 2.09653e-06,
-                    "q25": 8.63414e-06,
-                    "q75": 7.8495e-05,
+                    "q25": 8.6243e-06,
+                    "q75": 7.84502e-05,
                     "q95": 0.000241976,
                     "refused": 0,
                     "share_of_runs": 0.471252
@@ -1229,7 +1229,7 @@
                     "frac_zero": 0.0,
                     "median": 2.9445e-05,
                     "n": 11930,
-                    "q05": 2.24254e-06,
+                    "q05": 2.23381e-06,
                     "q25": 9.36514e-06,
                     "q75": 8.85418e-05,
                     "q95": 0.000280636,
@@ -1501,7 +1501,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 0.0055019,
+                  "median": 0.00548188,
                   "n": 2048,
                   "q05": 0.000330859,
                   "q25": 0.00174088,
@@ -1515,7 +1515,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 0.00850561,
+                  "median": 0.0084935,
                   "n": 1024,
                   "q05": 0.000658085,
                   "q25": 0.00293096,
@@ -1572,7 +1572,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.00536351,
+                    "median": 0.00532918,
                     "n": 1024,
                     "q05": 0.000326957,
                     "q25": 0.00178583,
@@ -1602,7 +1602,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.00801605,
+                    "median": 0.00797663,
                     "n": 1024,
                     "q05": 0.000553983,
                     "q25": 0.00248782,
@@ -1650,7 +1650,7 @@
                     "median": 0.00584755,
                     "n": 1024,
                     "q05": 0.000360282,
-                    "q25": 0.00172006,
+                    "q25": 0.00171165,
                     "q75": 0.0168367,
                     "q95": 0.0539268,
                     "refused": 0,
@@ -1667,7 +1667,7 @@
                   "n": 16384,
                   "q05": 0.000811682,
                   "q25": 0.00340934,
-                  "q75": 0.0302337,
+                  "q75": 0.0302107,
                   "q95": 0.087828,
                   "refused": 0
                 },
@@ -1678,7 +1678,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.0120176,
+                    "median": 0.0120155,
                     "n": 8184,
                     "q05": 0.00084255,
                     "q25": 0.00385213,
@@ -1696,7 +1696,7 @@
                     "median": 0.0142182,
                     "n": 8343,
                     "q05": 0.00130858,
-                    "q25": 0.00473124,
+                    "q25": 0.00472971,
                     "q75": 0.0364428,
                     "q95": 0.0959356,
                     "refused": 0,
@@ -1711,8 +1711,8 @@
                     "median": 0.00943845,
                     "n": 8200,
                     "q05": 0.000794153,
-                    "q25": 0.00303495,
-                    "q75": 0.0280679,
+                    "q25": 0.00302702,
+                    "q75": 0.0280148,
                     "q95": 0.0848555,
                     "refused": 0,
                     "share_of_runs": 0.500488
@@ -1740,7 +1740,7 @@
                     "frac_zero": 0.0,
                     "median": 0.0182945,
                     "n": 4777,
-                    "q05": 0.00173832,
+                    "q05": 0.00173628,
                     "q25": 0.00663783,
                     "q75": 0.0447774,
                     "q95": 0.106379,
@@ -1757,7 +1757,7 @@
                     "n": 7721,
                     "q05": 0.000692554,
                     "q25": 0.00282923,
-                    "q75": 0.0260398,
+                    "q75": 0.0260397,
                     "q95": 0.0808602,
                     "refused": 0,
                     "share_of_runs": 0.471252
@@ -1783,11 +1783,11 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.00763348,
+                    "median": 0.00763087,
                     "n": 8041,
                     "q05": 0.00056481,
                     "q25": 0.00242112,
-                    "q75": 0.0237429,
+                    "q75": 0.0237391,
                     "q95": 0.0773776,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -1801,7 +1801,7 @@
                     "median": 0.0142787,
                     "n": 4454,
                     "q05": 0.00113176,
-                    "q25": 0.00488526,
+                    "q25": 0.00487951,
                     "q75": 0.0366217,
                     "q95": 0.094205,
                     "refused": 0,
@@ -1816,8 +1816,8 @@
                     "median": 0.00941023,
                     "n": 11930,
                     "q05": 0.000726597,
-                    "q25": 0.0030113,
-                    "q75": 0.027925,
+                    "q25": 0.00300752,
+                    "q75": 0.0279142,
                     "q95": 0.0845808,
                     "refused": 0,
                     "share_of_runs": 0.728149
@@ -1834,7 +1834,7 @@
               "frac_zero": 0.0,
               "label_plain": "Upper bound on carbon fixed per year",
               "label_science": "Stoichiometric upper bound on autotrophic C fixation (annualised)",
-              "median": 0.0055019,
+              "median": 0.00548188,
               "mode": "variance",
               "provenance": "bound",
               "q05": 0.000330859,
@@ -1846,7 +1846,7 @@
               "refusal_reason": null,
               "unit": "g C m\u207b\u00b2 yr\u207b\u00b9",
               "unit_plain": "g of carbon per m\u00b2 per year",
-              "value": 0.0055019
+              "value": 0.00548188
             },
             "c_fixed_upper_bound_ug_m2": {
               "answers": {
@@ -1856,7 +1856,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 210.887,
+                  "median": 210.12,
                   "n": 2048,
                   "q05": 12.6818,
                   "q25": 66.7277,
@@ -1870,7 +1870,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 326.019,
+                  "median": 325.555,
                   "n": 1024,
                   "q05": 25.2244,
                   "q25": 112.343,
@@ -1927,7 +1927,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 205.583,
+                    "median": 204.267,
                     "n": 1024,
                     "q05": 12.5322,
                     "q25": 68.4507,
@@ -1957,7 +1957,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 307.255,
+                    "median": 305.743,
                     "n": 1024,
                     "q05": 21.2341,
                     "q25": 95.3581,
@@ -2005,7 +2005,7 @@
                     "median": 224.136,
                     "n": 1024,
                     "q05": 13.8096,
-                    "q25": 65.9299,
+                    "q25": 65.6072,
                     "q75": 645.349,
                     "q95": 2067.01,
                     "refused": 0,
@@ -2022,7 +2022,7 @@
                   "n": 16384,
                   "q05": 31.1117,
                   "q25": 130.68,
-                  "q75": 1158.85,
+                  "q75": 1157.97,
                   "q95": 3366.44,
                   "refused": 0
                 },
@@ -2033,7 +2033,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 460.635,
+                    "median": 460.551,
                     "n": 8184,
                     "q05": 32.2949,
                     "q25": 147.652,
@@ -2051,7 +2051,7 @@
                     "median": 544.982,
                     "n": 8343,
                     "q05": 50.1577,
-                    "q25": 181.348,
+                    "q25": 181.289,
                     "q75": 1396.85,
                     "q95": 3677.2,
                     "refused": 0,
@@ -2066,8 +2066,8 @@
                     "median": 361.775,
                     "n": 8200,
                     "q05": 30.4398,
-                    "q25": 116.329,
-                    "q75": 1075.84,
+                    "q25": 116.025,
+                    "q75": 1073.8,
                     "q95": 3252.51,
                     "refused": 0,
                     "share_of_runs": 0.500488
@@ -2095,7 +2095,7 @@
                     "frac_zero": 0.0,
                     "median": 701.225,
                     "n": 4777,
-                    "q05": 66.6296,
+                    "q05": 66.5515,
                     "q25": 254.428,
                     "q75": 1716.32,
                     "q95": 4077.49,
@@ -2112,7 +2112,7 @@
                     "n": 7721,
                     "q05": 26.5455,
                     "q25": 108.444,
-                    "q75": 998.103,
+                    "q75": 998.1,
                     "q95": 3099.37,
                     "refused": 0,
                     "share_of_runs": 0.471252
@@ -2138,11 +2138,11 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 292.59,
+                    "median": 292.491,
                     "n": 8041,
                     "q05": 21.6491,
                     "q25": 92.8013,
-                    "q75": 910.063,
+                    "q75": 909.917,
                     "q95": 2965.88,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -2156,7 +2156,7 @@
                     "median": 547.301,
                     "n": 4454,
                     "q05": 43.3801,
-                    "q25": 187.252,
+                    "q25": 187.031,
                     "q75": 1403.71,
                     "q95": 3610.87,
                     "refused": 0,
@@ -2171,8 +2171,8 @@
                     "median": 360.693,
                     "n": 11930,
                     "q05": 27.8504,
-                    "q25": 115.423,
-                    "q75": 1070.36,
+                    "q25": 115.278,
+                    "q75": 1069.95,
                     "q95": 3241.98,
                     "refused": 0,
                     "share_of_runs": 0.728149
@@ -2189,7 +2189,7 @@
               "frac_zero": 0.0,
               "label_plain": "Upper bound on carbon fixed over 14 days",
               "label_science": "14-day stoichiometric upper bound on autotrophic C fixation",
-              "median": 210.887,
+              "median": 210.12,
               "mode": "variance",
               "provenance": "bound",
               "q05": 12.6818,
@@ -2201,7 +2201,7 @@
               "refusal_reason": null,
               "unit": "\u00b5g C m\u207b\u00b2",
               "unit_plain": "micrograms of carbon per m\u00b2",
-              "value": 210.887
+              "value": 210.12
             },
             "co2_fixed_upper_bound_mol_m2": {
               "answers": {
@@ -2211,7 +2211,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 1.75558e-05,
+                  "median": 1.74925e-05,
                   "n": 2048,
                   "q05": 1.05558e-06,
                   "q25": 5.5585e-06,
@@ -2225,7 +2225,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 2.71431e-05,
+                  "median": 2.70997e-05,
                   "n": 1024,
                   "q05": 2.10168e-06,
                   "q25": 9.35754e-06,
@@ -2282,7 +2282,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 1.71203e-05,
+                    "median": 1.70109e-05,
                     "n": 1024,
                     "q05": 1.04305e-06,
                     "q25": 5.69882e-06,
@@ -2312,7 +2312,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 2.55851e-05,
+                    "median": 2.54512e-05,
                     "n": 1024,
                     "q05": 1.76818e-06,
                     "q25": 7.94183e-06,
@@ -2360,7 +2360,7 @@
                     "median": 1.86638e-05,
                     "n": 1024,
                     "q05": 1.15047e-06,
-                    "q25": 5.49163e-06,
+                    "q25": 5.4627e-06,
                     "q75": 5.37273e-05,
                     "q95": 0.000172061,
                     "refused": 0,
@@ -2377,7 +2377,7 @@
                   "n": 16384,
                   "q05": 2.58981e-06,
                   "q25": 1.0877e-05,
-                  "q75": 9.64429e-05,
+                  "q75": 9.64173e-05,
                   "q95": 0.000280307,
                   "refused": 0
                 },
@@ -2388,7 +2388,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 3.83583e-05,
+                    "median": 3.83434e-05,
                     "n": 8184,
                     "q05": 2.68848e-06,
                     "q25": 1.22959e-05,
@@ -2406,7 +2406,7 @@
                     "median": 4.53692e-05,
                     "n": 8343,
                     "q05": 4.17637e-06,
-                    "q25": 1.5101e-05,
+                    "q25": 1.50963e-05,
                     "q75": 0.000116289,
                     "q95": 0.000306149,
                     "refused": 0,
@@ -2421,8 +2421,8 @@
                     "median": 3.01137e-05,
                     "n": 8200,
                     "q05": 2.53441e-06,
-                    "q25": 9.68923e-06,
-                    "q75": 8.96052e-05,
+                    "q25": 9.66107e-06,
+                    "q75": 8.94464e-05,
                     "q95": 0.000270728,
                     "refused": 0,
                     "share_of_runs": 0.500488
@@ -2450,7 +2450,7 @@
                     "frac_zero": 0.0,
                     "median": 5.84092e-05,
                     "n": 4777,
-                    "q05": 5.55024e-06,
+                    "q05": 5.54169e-06,
                     "q25": 2.11875e-05,
                     "q75": 0.000142944,
                     "q95": 0.000339378,
@@ -2467,7 +2467,7 @@
                     "n": 7721,
                     "q05": 2.2101e-06,
                     "q25": 9.02648e-06,
-                    "q75": 8.3124e-05,
+                    "q75": 8.30827e-05,
                     "q95": 0.00025793,
                     "refused": 0,
                     "share_of_runs": 0.471252
@@ -2493,11 +2493,11 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 2.43716e-05,
+                    "median": 2.43566e-05,
                     "n": 8041,
                     "q05": 1.80224e-06,
                     "q25": 7.72586e-06,
-                    "q75": 7.5762e-05,
+                    "q75": 7.57329e-05,
                     "q95": 0.000246964,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -2511,7 +2511,7 @@
                     "median": 4.55793e-05,
                     "n": 4454,
                     "q05": 3.61237e-06,
-                    "q25": 1.55899e-05,
+                    "q25": 1.55743e-05,
                     "q75": 0.000116829,
                     "q95": 0.000300699,
                     "refused": 0,
@@ -2526,8 +2526,8 @@
                     "median": 3.00194e-05,
                     "n": 11930,
                     "q05": 2.31908e-06,
-                    "q25": 9.61351e-06,
-                    "q75": 8.91334e-05,
+                    "q25": 9.5983e-06,
+                    "q75": 8.90872e-05,
                     "q95": 0.000269969,
                     "refused": 0,
                     "share_of_runs": 0.728149
@@ -2544,7 +2544,7 @@
               "frac_zero": 0.0,
               "label_plain": "Upper bound on carbon dioxide fixed over 14 days",
               "label_science": "14-day stoichiometric upper bound on CO\u2082 fixation",
-              "median": 1.75558e-05,
+              "median": 1.74925e-05,
               "mode": "variance",
               "provenance": "bound",
               "q05": 1.05558e-06,
@@ -2556,7 +2556,7 @@
               "refusal_reason": null,
               "unit": "mol CO\u2082 m\u207b\u00b2",
               "unit_plain": "moles of carbon dioxide per m\u00b2",
-              "value": 1.75558e-05
+              "value": 1.74925e-05
             }
           },
           "sample": "F14Dr1",
@@ -2808,7 +2808,7 @@
                   "n": 2048,
                   "q05": 0.000771685,
                   "q25": 0.00435471,
-                  "q75": 0.0342566,
+                  "q75": 0.0342307,
                   "q95": 0.0999472,
                   "refused": 0
                 },
@@ -2879,7 +2879,7 @@
                     "n": 1024,
                     "q05": 0.000771946,
                     "q25": 0.00429085,
-                    "q75": 0.0342307,
+                    "q75": 0.0339794,
                     "q95": 0.0941982,
                     "refused": 0,
                     "share_of_runs": 0.5
@@ -2909,7 +2909,7 @@
                     "n": 1024,
                     "q05": 0.000791078,
                     "q25": 0.00442496,
-                    "q75": 0.0352609,
+                    "q75": 0.0352391,
                     "q95": 0.0965148,
                     "refused": 0,
                     "share_of_runs": 0.5
@@ -2966,10 +2966,10 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 0.0175246,
+                  "median": 0.0175212,
                   "n": 16384,
-                  "q05": 0.00158685,
-                  "q25": 0.00635623,
+                  "q05": 0.00158652,
+                  "q25": 0.00635591,
                   "q75": 0.0427667,
                   "q95": 0.108835,
                   "refused": 0
@@ -2999,7 +2999,7 @@
                     "median": 0.0188028,
                     "n": 8343,
                     "q05": 0.0017479,
-                    "q25": 0.0067418,
+                    "q25": 0.00673924,
                     "q75": 0.0454042,
                     "q95": 0.114383,
                     "refused": 0,
@@ -3013,8 +3013,8 @@
                     "frac_zero": 0.0,
                     "median": 0.0167179,
                     "n": 8200,
-                    "q05": 0.00150857,
-                    "q25": 0.00611718,
+                    "q05": 0.00150344,
+                    "q25": 0.00611172,
                     "q75": 0.0428111,
                     "q95": 0.110765,
                     "refused": 0,
@@ -3029,7 +3029,7 @@
                     "median": 0.01597,
                     "n": 2754,
                     "q05": 0.00134789,
-                    "q25": 0.00599506,
+                    "q25": 0.00597589,
                     "q75": 0.0446558,
                     "q95": 0.118432,
                     "refused": 0,
@@ -3041,10 +3041,10 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.0212246,
+                    "median": 0.021214,
                     "n": 4777,
                     "q05": 0.00216168,
-                    "q25": 0.00766075,
+                    "q25": 0.00765497,
                     "q75": 0.0482675,
                     "q95": 0.114372,
                     "refused": 0,
@@ -3058,7 +3058,7 @@
                     "frac_zero": 0.0,
                     "median": 0.0163556,
                     "n": 7721,
-                    "q05": 0.0014753,
+                    "q05": 0.00147378,
                     "q25": 0.00579007,
                     "q75": 0.0398598,
                     "q95": 0.102886,
@@ -3088,7 +3088,7 @@
                     "frac_zero": 0.0,
                     "median": 0.0162144,
                     "n": 8041,
-                    "q05": 0.00144849,
+                    "q05": 0.00144755,
                     "q25": 0.00592009,
                     "q75": 0.0400351,
                     "q95": 0.101677,
@@ -3118,8 +3118,8 @@
                     "frac_zero": 0.0,
                     "median": 0.0172239,
                     "n": 11930,
-                    "q05": 0.00152188,
-                    "q25": 0.00619878,
+                    "q05": 0.00151568,
+                    "q25": 0.00619786,
                     "q75": 0.0428445,
                     "q95": 0.111306,
                     "refused": 0,
@@ -3142,7 +3142,7 @@
               "provenance": "bound",
               "q05": 0.000771685,
               "q25": 0.00435471,
-              "q75": 0.0342566,
+              "q75": 0.0342307,
               "q95": 0.0999472,
               "reference": 0.0700174,
               "refusal_fraction": 0.0,
@@ -3163,7 +3163,7 @@
                   "n": 2048,
                   "q05": 29.5786,
                   "q25": 166.916,
-                  "q75": 1313.05,
+                  "q75": 1312.06,
                   "q95": 3830.97,
                   "refused": 0
                 },
@@ -3234,7 +3234,7 @@
                     "n": 1024,
                     "q05": 29.5886,
                     "q25": 164.468,
-                    "q75": 1312.06,
+                    "q75": 1302.43,
                     "q95": 3610.61,
                     "refused": 0,
                     "share_of_runs": 0.5
@@ -3264,7 +3264,7 @@
                     "n": 1024,
                     "q05": 30.322,
                     "q25": 169.608,
-                    "q75": 1351.55,
+                    "q75": 1350.71,
                     "q95": 3699.41,
                     "refused": 0,
                     "share_of_runs": 0.5
@@ -3321,10 +3321,10 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 671.718,
+                  "median": 671.586,
                   "n": 16384,
-                  "q05": 60.8239,
-                  "q25": 243.634,
+                  "q05": 60.8111,
+                  "q25": 243.621,
                   "q75": 1639.24,
                   "q95": 4171.63,
                   "refused": 0
@@ -3354,7 +3354,7 @@
                     "median": 720.711,
                     "n": 8343,
                     "q05": 66.9967,
-                    "q25": 258.413,
+                    "q25": 258.314,
                     "q75": 1740.34,
                     "q95": 4384.3,
                     "refused": 0,
@@ -3368,8 +3368,8 @@
                     "frac_zero": 0.0,
                     "median": 640.795,
                     "n": 8200,
-                    "q05": 57.8235,
-                    "q25": 234.471,
+                    "q05": 57.6266,
+                    "q25": 234.262,
                     "q75": 1640.94,
                     "q95": 4245.62,
                     "refused": 0,
@@ -3384,7 +3384,7 @@
                     "median": 612.128,
                     "n": 2754,
                     "q05": 51.6646,
-                    "q25": 229.79,
+                    "q25": 229.055,
                     "q75": 1711.65,
                     "q95": 4539.49,
                     "refused": 0,
@@ -3396,10 +3396,10 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 813.537,
+                    "median": 813.13,
                     "n": 4777,
                     "q05": 82.8572,
-                    "q25": 293.636,
+                    "q25": 293.414,
                     "q75": 1850.09,
                     "q95": 4383.88,
                     "refused": 0,
@@ -3413,7 +3413,7 @@
                     "frac_zero": 0.0,
                     "median": 626.908,
                     "n": 7721,
-                    "q05": 56.548,
+                    "q05": 56.4897,
                     "q25": 221.933,
                     "q75": 1527.82,
                     "q95": 3943.59,
@@ -3443,7 +3443,7 @@
                     "frac_zero": 0.0,
                     "median": 621.495,
                     "n": 8041,
-                    "q05": 55.5203,
+                    "q05": 55.4843,
                     "q25": 226.916,
                     "q75": 1534.54,
                     "q95": 3897.28,
@@ -3473,8 +3473,8 @@
                     "frac_zero": 0.0,
                     "median": 660.192,
                     "n": 11930,
-                    "q05": 58.3335,
-                    "q25": 237.599,
+                    "q05": 58.0957,
+                    "q25": 237.563,
                     "q75": 1642.22,
                     "q95": 4266.33,
                     "refused": 0,
@@ -3497,7 +3497,7 @@
               "provenance": "bound",
               "q05": 29.5786,
               "q25": 166.916,
-              "q75": 1313.05,
+              "q75": 1312.06,
               "q95": 3830.97,
               "reference": 2683.76,
               "refusal_fraction": 0.0,
@@ -3518,7 +3518,7 @@
                   "n": 2048,
                   "q05": 2.4633e-06,
                   "q25": 1.38991e-05,
-                  "q75": 0.000109341,
+                  "q75": 0.000109253,
                   "q95": 0.000318963,
                   "refused": 0
                 },
@@ -3589,7 +3589,7 @@
                     "n": 1024,
                     "q05": 2.46453e-06,
                     "q25": 1.36867e-05,
-                    "q75": 0.000109253,
+                    "q75": 0.000108394,
                     "q95": 0.000300674,
                     "refused": 0,
                     "share_of_runs": 0.5
@@ -3619,7 +3619,7 @@
                     "n": 1024,
                     "q05": 2.52377e-06,
                     "q25": 1.41208e-05,
-                    "q75": 0.000112551,
+                    "q75": 0.000112451,
                     "q95": 0.000307967,
                     "refused": 0,
                     "share_of_runs": 0.5
@@ -3676,10 +3676,10 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 5.5912e-05,
+                  "median": 5.59065e-05,
                   "n": 16384,
-                  "q05": 5.06478e-06,
-                  "q25": 2.0284e-05,
+                  "q05": 5.06322e-06,
+                  "q25": 2.0281e-05,
                   "q75": 0.000136468,
                   "q95": 0.000347341,
                   "refused": 0
@@ -3709,7 +3709,7 @@
                     "median": 6.00204e-05,
                     "n": 8343,
                     "q05": 5.57851e-06,
-                    "q25": 2.15199e-05,
+                    "q25": 2.15062e-05,
                     "q75": 0.000144878,
                     "q95": 0.000365039,
                     "refused": 0,
@@ -3723,8 +3723,8 @@
                     "frac_zero": 0.0,
                     "median": 5.33556e-05,
                     "n": 8200,
-                    "q05": 4.81352e-06,
-                    "q25": 1.95135e-05,
+                    "q05": 4.80094e-06,
+                    "q25": 1.94957e-05,
                     "q75": 0.00013667,
                     "q95": 0.000353544,
                     "refused": 0,
@@ -3739,7 +3739,7 @@
                     "median": 5.09635e-05,
                     "n": 2754,
                     "q05": 4.30181e-06,
-                    "q25": 1.91262e-05,
+                    "q25": 1.90764e-05,
                     "q75": 0.000142504,
                     "q95": 0.00037802,
                     "refused": 0,
@@ -3754,7 +3754,7 @@
                     "median": 6.77175e-05,
                     "n": 4777,
                     "q05": 6.89947e-06,
-                    "q25": 2.44626e-05,
+                    "q25": 2.4431e-05,
                     "q75": 0.000154037,
                     "q95": 0.000364992,
                     "refused": 0,
@@ -3768,7 +3768,7 @@
                     "frac_zero": 0.0,
                     "median": 5.22109e-05,
                     "n": 7721,
-                    "q05": 4.71019e-06,
+                    "q05": 4.70281e-06,
                     "q25": 1.84831e-05,
                     "q75": 0.000127193,
                     "q95": 0.000328311,
@@ -3798,7 +3798,7 @@
                     "frac_zero": 0.0,
                     "median": 5.17409e-05,
                     "n": 8041,
-                    "q05": 4.62433e-06,
+                    "q05": 4.62135e-06,
                     "q25": 1.88832e-05,
                     "q75": 0.000127763,
                     "q95": 0.000324456,
@@ -3828,8 +3828,8 @@
                     "frac_zero": 0.0,
                     "median": 5.49662e-05,
                     "n": 11930,
-                    "q05": 4.8584e-06,
-                    "q25": 1.97846e-05,
+                    "q05": 4.83728e-06,
+                    "q25": 1.97809e-05,
                     "q75": 0.000136728,
                     "q95": 0.000355192,
                     "refused": 0,
@@ -3852,7 +3852,7 @@
               "provenance": "bound",
               "q05": 2.4633e-06,
               "q25": 1.38991e-05,
-              "q75": 0.000109341,
+              "q75": 0.000109253,
               "q95": 0.000318963,
               "reference": 0.000223442,
               "refusal_fraction": 0.0,
@@ -4277,11 +4277,11 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.0169669,
+                    "median": 0.0169574,
                     "n": 8184,
                     "q05": 0.00163399,
-                    "q25": 0.00624104,
-                    "q75": 0.0399735,
+                    "q25": 0.00623843,
+                    "q75": 0.0398973,
                     "q95": 0.0978388,
                     "refused": 0,
                     "share_of_runs": 0.499512
@@ -4296,7 +4296,7 @@
                     "n": 8343,
                     "q05": 0.00167673,
                     "q25": 0.00646603,
-                    "q75": 0.0437627,
+                    "q75": 0.0437472,
                     "q95": 0.107937,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -4311,7 +4311,7 @@
                     "n": 8200,
                     "q05": 0.00158488,
                     "q25": 0.00639727,
-                    "q75": 0.046322,
+                    "q75": 0.0462833,
                     "q95": 0.118093,
                     "refused": 0,
                     "share_of_runs": 0.500488
@@ -4325,7 +4325,7 @@
                     "median": 0.0147101,
                     "n": 2754,
                     "q05": 0.00132832,
-                    "q25": 0.00542447,
+                    "q25": 0.00540228,
                     "q75": 0.0414172,
                     "q95": 0.109766,
                     "refused": 0,
@@ -4354,8 +4354,8 @@
                     "frac_zero": 0.0,
                     "median": 0.0171037,
                     "n": 7721,
-                    "q05": 0.00152702,
-                    "q25": 0.00611666,
+                    "q05": 0.00151978,
+                    "q25": 0.00611331,
                     "q75": 0.0424809,
                     "q95": 0.110266,
                     "refused": 0,
@@ -4382,10 +4382,10 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 0.0169443,
+                    "median": 0.0169294,
                     "n": 8041,
                     "q05": 0.00152971,
-                    "q25": 0.00616616,
+                    "q25": 0.00615955,
                     "q75": 0.0422279,
                     "q95": 0.107774,
                     "refused": 0,
@@ -4416,7 +4416,7 @@
                     "n": 11930,
                     "q05": 0.00157098,
                     "q25": 0.00628064,
-                    "q75": 0.0440055,
+                    "q75": 0.0439514,
                     "q95": 0.112517,
                     "refused": 0,
                     "share_of_runs": 0.728149
@@ -4632,11 +4632,11 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 650.342,
+                    "median": 649.975,
                     "n": 8184,
                     "q05": 62.6305,
-                    "q25": 239.218,
-                    "q75": 1532.18,
+                    "q25": 239.118,
+                    "q75": 1529.26,
                     "q95": 3750.15,
                     "refused": 0,
                     "share_of_runs": 0.499512
@@ -4651,7 +4651,7 @@
                     "n": 8343,
                     "q05": 64.2689,
                     "q25": 247.842,
-                    "q75": 1677.42,
+                    "q75": 1676.82,
                     "q95": 4137.21,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -4666,7 +4666,7 @@
                     "n": 8200,
                     "q05": 60.7483,
                     "q25": 245.207,
-                    "q75": 1775.52,
+                    "q75": 1774.03,
                     "q95": 4526.48,
                     "refused": 0,
                     "share_of_runs": 0.500488
@@ -4680,7 +4680,7 @@
                     "median": 563.836,
                     "n": 2754,
                     "q05": 50.9144,
-                    "q25": 207.919,
+                    "q25": 207.069,
                     "q75": 1587.52,
                     "q95": 4207.33,
                     "refused": 0,
@@ -4709,8 +4709,8 @@
                     "frac_zero": 0.0,
                     "median": 655.582,
                     "n": 7721,
-                    "q05": 58.5307,
-                    "q25": 234.451,
+                    "q05": 58.253,
+                    "q25": 234.323,
                     "q75": 1628.29,
                     "q95": 4226.47,
                     "refused": 0,
@@ -4737,10 +4737,10 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 649.475,
+                    "median": 648.901,
                     "n": 8041,
                     "q05": 58.6338,
-                    "q25": 236.348,
+                    "q25": 236.095,
                     "q75": 1618.59,
                     "q95": 4130.98,
                     "refused": 0,
@@ -4771,7 +4771,7 @@
                     "n": 11930,
                     "q05": 60.2156,
                     "q25": 240.736,
-                    "q75": 1686.73,
+                    "q75": 1684.65,
                     "q95": 4312.78,
                     "refused": 0,
                     "share_of_runs": 0.728149
@@ -4987,11 +4987,11 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 5.41387e-05,
+                    "median": 5.41267e-05,
                     "n": 8184,
                     "q05": 5.21758e-06,
-                    "q25": 1.99174e-05,
-                    "q75": 0.000127523,
+                    "q25": 1.99065e-05,
+                    "q75": 0.000127328,
                     "q95": 0.000312143,
                     "refused": 0,
                     "share_of_runs": 0.499512
@@ -5006,7 +5006,7 @@
                     "n": 8343,
                     "q05": 5.35123e-06,
                     "q25": 2.06321e-05,
-                    "q75": 0.0001397,
+                    "q75": 0.000139604,
                     "q95": 0.000344557,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -5021,7 +5021,7 @@
                     "n": 8200,
                     "q05": 5.06012e-06,
                     "q25": 2.04143e-05,
-                    "q75": 0.000147793,
+                    "q75": 0.000147726,
                     "q95": 0.000376899,
                     "refused": 0,
                     "share_of_runs": 0.500488
@@ -5035,7 +5035,7 @@
                     "median": 4.69597e-05,
                     "n": 2754,
                     "q05": 4.24158e-06,
-                    "q25": 1.73084e-05,
+                    "q25": 1.72449e-05,
                     "q75": 0.000132133,
                     "q95": 0.000350144,
                     "refused": 0,
@@ -5064,8 +5064,8 @@
                     "frac_zero": 0.0,
                     "median": 5.45788e-05,
                     "n": 7721,
-                    "q05": 4.87544e-06,
-                    "q25": 1.95233e-05,
+                    "q05": 4.84679e-06,
+                    "q25": 1.95186e-05,
                     "q75": 0.000135556,
                     "q95": 0.000351797,
                     "refused": 0,
@@ -5092,10 +5092,10 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 5.40717e-05,
+                    "median": 5.40566e-05,
                     "n": 8041,
                     "q05": 4.8824e-06,
-                    "q25": 1.967e-05,
+                    "q25": 1.96686e-05,
                     "q75": 0.000134742,
                     "q95": 0.00034395,
                     "refused": 0,
@@ -5126,7 +5126,7 @@
                     "n": 11930,
                     "q05": 5.01427e-06,
                     "q25": 2.00453e-05,
-                    "q75": 0.00014046,
+                    "q75": 0.000140287,
                     "q95": 0.000359003,
                     "refused": 0,
                     "share_of_runs": 0.728149
@@ -5394,9 +5394,9 @@
   "uncertainty": {
     "S1": {
       "activation_shape": [
-        0.00787929,
-        -0.00495094,
-        0.0245526
+        0.00787997,
+        -0.00495012,
+        0.0245467
       ],
       "d_co_m2_s": [
         0.0,
@@ -5404,9 +5404,9 @@
         0.0
       ],
       "d_h2_m2_s": [
-        -0.000569166,
-        -0.00213778,
-        0.00110486
+        -0.000573262,
+        -0.00213811,
+        0.00109698
       ],
       "deactivation_co_kj_mol": [
         0.0,
@@ -5414,54 +5414,54 @@
         0.0
       ],
       "deactivation_h2_kj_mol": [
-        -0.000588359,
-        -0.00738899,
-        0.00477865
+        -0.000588588,
+        -0.00738886,
+        0.00477799
       ],
       "depth_m": [
-        0.0155974,
-        -0.00565939,
-        0.0391207
+        0.0157076,
+        -0.00560404,
+        0.0391668
       ],
       "drainage_fraction_day": [
-        -3.24476e-05,
-        -0.00020145,
-        0.000145152
+        -3.28161e-05,
+        -0.000202113,
+        0.000144335
       ],
       "dry_activity_floor": [
-        0.0129411,
-        -0.0135951,
-        0.0471005
+        0.0129059,
+        -0.0136055,
+        0.0470657
       ],
       "dry_threshold_mpa": [
-        0.00105711,
-        -0.00042169,
-        0.00263321
+        0.00105508,
+        -0.000423629,
+        0.00263166
       ],
       "evaporable_water_stage2_mm": [
-        0.0138983,
-        -0.00939261,
-        0.0411379
+        0.0137298,
+        -0.00963803,
+        0.0410247
       ],
       "evaporation_demand_factor": [
-        0.00168086,
-        -0.00988845,
-        0.0145516
+        0.00167381,
+        -0.00988733,
+        0.0145382
       ],
       "evaporation_mm": [
-        0.0146176,
-        -0.00483184,
-        0.0402632
+        0.0145744,
+        -0.00485965,
+        0.0402401
       ],
       "event_mm": [
-        0.0366094,
-        0.00463012,
-        0.0783573
+        0.0366488,
+        0.00461139,
+        0.0783759
       ],
       "field_capacity_fraction": [
-        -3.33416e-06,
-        -0.000249782,
-        0.000198003
+        -3.73629e-06,
+        -0.000250187,
+        0.000197321
       ],
       "high_temp_co_c": [
         0.0,
@@ -5469,9 +5469,9 @@
         0.0
       ],
       "high_temp_h2_c": [
-        0.0121378,
-        -0.00877565,
-        0.0314407
+        0.0121365,
+        -0.00877581,
+        0.0314386
       ],
       "k_co_s": [
         0.0,
@@ -5479,66 +5479,66 @@
         0.0
       ],
       "k_h2_s": [
-        0.372744,
-        0.24322,
-        0.550386
+        0.372694,
+        0.243241,
+        0.550269
       ],
       "knallgas_co2_per_h2": [
-        0.0145615,
-        -0.00818949,
-        0.0409698
+        0.0145999,
+        -0.00816015,
+        0.0409929
       ],
       "molar_mass_c_g_mol": [
-        -2.37056e-06,
-        -3.09808e-05,
-        2.58203e-05
+        -2.2817e-06,
+        -3.09131e-05,
+        2.5954e-05
       ],
       "porosity": [
-        0.000896389,
-        -0.00245011,
-        0.0048222
+        0.000884706,
+        -0.00245876,
+        0.00483005
       ],
       "psi_air_dry_mpa": [
-        0.00178894,
-        -0.00209954,
-        0.00646684
+        0.00178469,
+        -0.00210314,
+        0.00646268
       ],
       "psi_entry_mpa": [
-        0.00215791,
-        -0.0213371,
-        0.0260139
+        0.00216756,
+        -0.0213275,
+        0.0260134
       ],
       "q10": [
-        0.00179819,
-        -0.0152123,
-        0.0182303
+        0.00179136,
+        -0.0152231,
+        0.0182183
       ],
       "retention_b": [
-        0.0207908,
-        0.00173107,
-        0.0495292
+        0.0208046,
+        0.00175421,
+        0.0495487
       ],
       "surface_pressure_hpa": [
-        -0.00116036,
-        -0.00450259,
-        0.00203455
+        -0.00115729,
+        -0.00450076,
+        0.00203641
       ],
       "temp_c": [
-        0.00171445,
-        -0.024636,
-        0.0306107
+        0.00169698,
+        -0.0247045,
+        0.0306138
       ],
       "wet_activation_mpa": [
-        0.00283672,
-        -0.00226827,
-        0.00773819
+        0.00283671,
+        -0.00226147,
+        0.00773968
       ]
     },
     "ST": {
       "activation_shape": [
-        0.0218289,
-        0.0137832,
-        0.0314854
+        0.0218276,
+        0.0137821,
+        0.0314842
       ],
       "d_co_m2_s": [
         0.0,
@@ -5546,9 +5546,9 @@
         0.0
       ],
       "d_h2_m2_s": [
-        0.000365098,
-        0.000222931,
-        0.000585882
+        0.000365079,
+        0.000222912,
+        0.000585847
       ],
       "deactivation_co_kj_mol": [
         0.0,
@@ -5556,54 +5556,54 @@
         0.0
       ],
       "deactivation_h2_kj_mol": [
-        0.00316428,
-        0.00139111,
-        0.00610891
+        0.0031641,
+        0.00139102,
+        0.00610855
       ],
       "depth_m": [
-        0.0786219,
-        0.05356,
-        0.110428
+        0.0786619,
+        0.0535743,
+        0.110456
       ],
       "drainage_fraction_day": [
-        3.66824e-06,
-        2.09503e-06,
-        6.21062e-06
+        3.66804e-06,
+        2.09497e-06,
+        6.21024e-06
       ],
       "dry_activity_floor": [
-        0.0775386,
-        0.0537895,
-        0.109272
+        0.0775345,
+        0.0537868,
+        0.109265
       ],
       "dry_threshold_mpa": [
-        0.000306703,
-        0.000199494,
-        0.000419236
+        0.000306686,
+        0.000199487,
+        0.00041922
       ],
       "evaporable_water_stage2_mm": [
-        0.0512129,
-        0.0382462,
-        0.0677411
+        0.051043,
+        0.0381493,
+        0.0674895
       ],
       "evaporation_demand_factor": [
-        0.0252828,
-        0.0127792,
-        0.0377361
+        0.0252796,
+        0.0127771,
+        0.0377323
       ],
       "evaporation_mm": [
-        0.0671963,
-        0.0409436,
-        0.0955189
+        0.0671927,
+        0.0409401,
+        0.0955101
       ],
       "event_mm": [
-        0.145045,
-        0.0832627,
-        0.230351
+        0.145037,
+        0.0832581,
+        0.230335
       ],
       "field_capacity_fraction": [
-        1.57972e-05,
-        8.38811e-06,
-        2.70849e-05
+        1.5796e-05,
+        8.38743e-06,
+        2.70837e-05
       ],
       "high_temp_co_c": [
         0.0,
@@ -5611,9 +5611,9 @@
         0.0
       ],
       "high_temp_h2_c": [
-        0.0704758,
-        0.0377329,
-        0.117428
+        0.0704721,
+        0.0377312,
+        0.117421
       ],
       "k_co_s": [
         0.0,
@@ -5621,59 +5621,59 @@
         0.0
       ],
       "k_h2_s": [
-        0.685002,
-        0.543459,
-        0.861448
+        0.684885,
+        0.543321,
+        0.861111
       ],
       "knallgas_co2_per_h2": [
-        0.0397323,
-        0.0280934,
-        0.0545209
+        0.0397302,
+        0.0280917,
+        0.0545181
       ],
       "molar_mass_c_g_mol": [
-        1.61863e-07,
-        1.08615e-07,
-        2.17807e-07
+        1.61853e-07,
+        1.08612e-07,
+        2.17801e-07
       ],
       "porosity": [
-        0.00124619,
-        0.00071876,
-        0.00183039
+        0.00124547,
+        0.000718374,
+        0.00182889
       ],
       "psi_air_dry_mpa": [
-        0.00162823,
-        0.000746106,
-        0.00294432
+        0.00162789,
+        0.000745798,
+        0.00294391
       ],
       "psi_entry_mpa": [
-        0.0466517,
-        0.0301526,
-        0.0648102
+        0.0466495,
+        0.0301511,
+        0.064807
       ],
       "q10": [
-        0.0264511,
-        0.0164934,
-        0.0358557
+        0.0264489,
+        0.0164915,
+        0.0358539
       ],
       "retention_b": [
-        0.0518026,
-        0.0355704,
-        0.0700856
+        0.0518016,
+        0.0355702,
+        0.0700844
       ],
       "surface_pressure_hpa": [
-        0.000918538,
-        0.000478595,
-        0.00146199
+        0.000918489,
+        0.000478568,
+        0.00146193
       ],
       "temp_c": [
-        0.113914,
-        0.0732666,
-        0.159156
+        0.113883,
+        0.0732226,
+        0.159136
       ],
       "wet_activation_mpa": [
-        0.00314511,
-        0.00224858,
-        0.0042985
+        0.00314466,
+        0.00224817,
+        0.00429823
       ]
     },
     "answers": {
@@ -5683,7 +5683,7 @@
         "frac_neg": 0.0,
         "frac_pos": 1.0,
         "frac_zero": 0.0,
-        "median": 0.0055019,
+        "median": 0.00548188,
         "n": 2048,
         "q05": 0.000330859,
         "q25": 0.00174088,
@@ -5697,7 +5697,7 @@
         "frac_neg": 0.0,
         "frac_pos": 1.0,
         "frac_zero": 0.0,
-        "median": 0.00850561,
+        "median": 0.0084935,
         "n": 1024,
         "q05": 0.000658085,
         "q25": 0.00293096,
@@ -5754,7 +5754,7 @@
           "frac_neg": 0.0,
           "frac_pos": 1.0,
           "frac_zero": 0.0,
-          "median": 0.00536351,
+          "median": 0.00532918,
           "n": 1024,
           "q05": 0.000326957,
           "q25": 0.00178583,
@@ -5784,7 +5784,7 @@
           "frac_neg": 0.0,
           "frac_pos": 1.0,
           "frac_zero": 0.0,
-          "median": 0.00801605,
+          "median": 0.00797663,
           "n": 1024,
           "q05": 0.000553983,
           "q25": 0.00248782,
@@ -5832,7 +5832,7 @@
           "median": 0.00584755,
           "n": 1024,
           "q05": 0.000360282,
-          "q25": 0.00172006,
+          "q25": 0.00171165,
           "q75": 0.0168367,
           "q95": 0.0539268,
           "refused": 0,
@@ -5849,7 +5849,7 @@
         "n": 16384,
         "q05": 0.000811682,
         "q25": 0.00340934,
-        "q75": 0.0302337,
+        "q75": 0.0302107,
         "q95": 0.087828,
         "refused": 0
       },
@@ -5860,7 +5860,7 @@
           "frac_neg": 0.0,
           "frac_pos": 1.0,
           "frac_zero": 0.0,
-          "median": 0.0120176,
+          "median": 0.0120155,
           "n": 8184,
           "q05": 0.00084255,
           "q25": 0.00385213,
@@ -5878,7 +5878,7 @@
           "median": 0.0142182,
           "n": 8343,
           "q05": 0.00130858,
-          "q25": 0.00473124,
+          "q25": 0.00472971,
           "q75": 0.0364428,
           "q95": 0.0959356,
           "refused": 0,
@@ -5893,8 +5893,8 @@
           "median": 0.00943845,
           "n": 8200,
           "q05": 0.000794153,
-          "q25": 0.00303495,
-          "q75": 0.0280679,
+          "q25": 0.00302702,
+          "q75": 0.0280148,
           "q95": 0.0848555,
           "refused": 0,
           "share_of_runs": 0.500488
@@ -5922,7 +5922,7 @@
           "frac_zero": 0.0,
           "median": 0.0182945,
           "n": 4777,
-          "q05": 0.00173832,
+          "q05": 0.00173628,
           "q25": 0.00663783,
           "q75": 0.0447774,
           "q95": 0.106379,
@@ -5939,7 +5939,7 @@
           "n": 7721,
           "q05": 0.000692554,
           "q25": 0.00282923,
-          "q75": 0.0260398,
+          "q75": 0.0260397,
           "q95": 0.0808602,
           "refused": 0,
           "share_of_runs": 0.471252
@@ -5965,11 +5965,11 @@
           "frac_neg": 0.0,
           "frac_pos": 1.0,
           "frac_zero": 0.0,
-          "median": 0.00763348,
+          "median": 0.00763087,
           "n": 8041,
           "q05": 0.00056481,
           "q25": 0.00242112,
-          "q75": 0.0237429,
+          "q75": 0.0237391,
           "q95": 0.0773776,
           "refused": 0,
           "share_of_runs": 0.490784
@@ -5983,7 +5983,7 @@
           "median": 0.0142787,
           "n": 4454,
           "q05": 0.00113176,
-          "q25": 0.00488526,
+          "q25": 0.00487951,
           "q75": 0.0366217,
           "q95": 0.094205,
           "refused": 0,
@@ -5998,8 +5998,8 @@
           "median": 0.00941023,
           "n": 11930,
           "q05": 0.000726597,
-          "q25": 0.0030113,
-          "q75": 0.027925,
+          "q25": 0.00300752,
+          "q75": 0.0279142,
           "q95": 0.0845808,
           "refused": 0,
           "share_of_runs": 0.728149
@@ -6017,66 +6017,66 @@
     "frac_zero": 0.0,
     "group_S1": {
       "derived_from_companion_predictions": [
-        0.0121378,
-        -0.00877565,
-        0.0314407
+        0.0121365,
+        -0.00877581,
+        0.0314386
       ],
       "derived_from_measurement": [
-        0.00937501,
-        -0.0182376,
-        0.0417307
+        0.00932979,
+        -0.0183075,
+        0.0417113
       ],
       "modeller_assumption": [
-        0.536261,
-        0.358154,
-        0.788949
+        0.536345,
+        0.358273,
+        0.789048
       ],
       "scenario": [
-        0.0607705,
-        0.00555873,
-        0.126085
+        0.0607841,
+        0.00558172,
+        0.126075
       ],
       "source_not_checked": [
-        0.0145601,
-        -0.00820385,
-        0.0409627
+        0.0145986,
+        -0.00817445,
+        0.040984
       ],
       "verified_in_source": [
-        0.0138983,
-        -0.00939261,
-        0.0411379
+        0.0137298,
+        -0.00963803,
+        0.0410247
       ]
     },
     "group_ST": {
       "derived_from_companion_predictions": [
-        0.0704758,
-        0.0377329,
-        0.117428
+        0.0704721,
+        0.0377312,
+        0.117421
       ],
       "derived_from_measurement": [
-        0.0985062,
-        0.0703103,
-        0.13337
+        0.0985,
+        0.0703078,
+        0.133364
       ],
       "modeller_assumption": [
-        0.858215,
-        0.694665,
+        0.858179,
+        0.694645,
         1.07467
       ],
       "scenario": [
-        0.308066,
-        0.218554,
-        0.450279
+        0.308027,
+        0.218526,
+        0.450238
       ],
       "source_not_checked": [
-        0.0397214,
-        0.0280861,
-        0.0545079
+        0.0397192,
+        0.0280844,
+        0.0545052
       ],
       "verified_in_source": [
-        0.0512129,
-        0.0382462,
-        0.0677411
+        0.051043,
+        0.0381493,
+        0.0674895
       ]
     },
     "headline_label": "baseline (12 mm pulse); F14Dr1",
@@ -6382,9 +6382,9 @@
         "name": "high_temp_co_c",
         "note": "Derived, not measured in a desert soil. T_h of CO uptake = T_h of the nine polar soils (Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth temperature of the Rub' al-Khali CO carriers (mapped-read-weighted sample means) and of polar soil genomes (9.35 C) + a normal error with the genus-held-out RMSE of the growth-temperature model (4.078 C). Triangular over the 5 and 95 % quantiles with the median as mode, rounded to 0.1 C. The transfer assumes that the inactivation temperature of uptake shifts with the growth optimum of the carriers by the same number of degrees; no uptake measurement in a desert soil tests this. Sampled independently for the two gases. reference_value null = no inactivation (monotone Q10). The range sampled before (uniform 35 to 60 C, modeller assumption) is kept under previous_range.",
         "source": {
-          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; thermal companion study (in preparation)",
+          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; Dlaki\u0107 and Inskeep (2026) architecture",
           "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json (Hutchinson et al. 2026, ISME J 20 wrag020)",
-          "page_or_table": "th_prior.co: th_q05 33.39, th_median 45.11, th_q95 57.68 C; shift 9.35 C; nine polar soils, median T_h 36.63 C. Context, not used for the range: CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)",
+          "page_or_table": "th_prior.co: th_q05 33.39, th_median 45.11, th_q95 57.68 C; shift 9.35 C; nine polar soils, median T_h 36.63 C.",
           "title": "Inactivation temperature of uptake transferred from polar soils by the difference in genome-predicted optimal growth temperature of the carriers",
           "year": 2026
         },
@@ -6402,9 +6402,9 @@
         "name": "high_temp_h2_c",
         "note": "Derived, not measured in a desert soil. T_h of H2 uptake = T_h of the nine polar soils (Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth temperature of the Rub' al-Khali H2 carriers (mapped-read-weighted sample means) and of polar soil genomes (10.82 C) + a normal error with the genus-held-out RMSE of the growth-temperature model (4.078 C). Triangular over the 5 and 95 % quantiles with the median as mode, rounded to 0.1 C. The transfer assumes that the inactivation temperature of uptake shifts with the growth optimum of the carriers by the same number of degrees; no uptake measurement in a desert soil tests this. Sampled independently for the two gases. reference_value null = no inactivation (monotone Q10). The range sampled before (uniform 35 to 60 C, modeller assumption) is kept under previous_range.",
         "source": {
-          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; thermal companion study (in preparation)",
+          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; Dlaki\u0107 and Inskeep (2026) architecture",
           "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json (Hutchinson et al. 2026, ISME J 20 wrag020)",
-          "page_or_table": "th_prior.h2: th_q05 30.81, th_median 44.70, th_q95 55.33 C; shift 10.82 C; nine polar soils, median T_h 35.24 C. Context, not used for the range: CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)",
+          "page_or_table": "th_prior.h2: th_q05 30.81, th_median 44.70, th_q95 55.33 C; shift 10.82 C; nine polar soils, median T_h 35.24 C.",
           "title": "Inactivation temperature of uptake transferred from polar soils by the difference in genome-predicted optimal growth temperature of the carriers",
           "year": 2026
         },
@@ -6665,7 +6665,7 @@
         "value": -0.1
       }
     ],
-    "median": 0.0055019,
+    "median": 0.00548188,
     "mode": "variance",
     "n": 1024,
     "oat": {

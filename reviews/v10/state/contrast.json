@@ -12,113 +12,113 @@
   "cbb": {
    "visits": 107,
    "sites": 48,
-   "visit_weighted": 4.3782,
-   "equal_site": 4.49361,
+   "visit_weighted": 4.3888,
+   "equal_site": 4.5044,
    "sites_positive": 36,
    "blocks": 6,
    "visit_weighted_site": [
-    2.86326,
-    5.98694
+    2.87113,
+    5.9996
    ],
    "equal_site_site": [
-    2.36457,
-    6.98496
+    2.37467,
+    6.99958
    ],
    "visit_weighted_block": [
-    2.93176,
-    6.4025
+    2.93883,
+    6.41839
    ],
    "equal_site_block": [
-    2.6335,
-    6.49744
+    2.63956,
+    6.51569
    ],
    "published_resampling": [
-    2.87827,
-    5.95389
+    2.88752,
+    5.96635
    ]
   },
   "h2": {
    "visits": 107,
    "sites": 48,
-   "visit_weighted": 19.064,
-   "equal_site": 16.6863,
+   "visit_weighted": 19.1003,
+   "equal_site": 16.7223,
    "sites_positive": 40,
    "blocks": 6,
    "visit_weighted_site": [
-    14.8236,
-    22.9819
+    14.8555,
+    23.0251
    ],
    "equal_site_site": [
-    11.7582,
-    21.4873
+    11.7836,
+    21.5296
    ],
    "visit_weighted_block": [
-    13.4203,
-    24.9359
+    13.4473,
+    24.9842
    ],
    "equal_site_block": [
-    10.9911,
-    22.2403
+    11.0157,
+    22.2727
    ],
    "published_resampling": [
-    14.8341,
-    23.0129
+    14.8669,
+    23.0545
    ]
   },
   "h2cbb": {
    "visits": 107,
    "sites": 48,
-   "visit_weighted": 5.50427,
-   "equal_site": 5.41458,
+   "visit_weighted": 5.51338,
+   "equal_site": 5.42351,
    "sites_positive": 42,
    "blocks": 6,
    "visit_weighted_site": [
-    4.03186,
-    7.04497
+    4.04055,
+    7.05389
    ],
    "equal_site_site": [
-    3.45178,
-    7.73987
+    3.45948,
+    7.75077
    ],
    "visit_weighted_block": [
-    3.63651,
-    7.70961
+    3.64243,
+    7.72384
    ],
    "equal_site_block": [
-    3.17031,
-    7.59809
+    3.17732,
+    7.6088
    ],
    "published_resampling": [
-    3.9648,
-    7.06563
+    3.97177,
+    7.07671
    ]
   },
   "co": {
    "visits": 107,
    "sites": 48,
-   "visit_weighted": -0.50424,
-   "equal_site": -0.667029,
+   "visit_weighted": -0.501474,
+   "equal_site": -0.663987,
    "sites_positive": 27,
    "blocks": 6,
    "visit_weighted_site": [
-    -1.45754,
-    0.412375
+    -1.45547,
+    0.415525
    ],
    "equal_site_site": [
-    -1.58578,
-    0.229712
+    -1.58305,
+    0.23285
    ],
    "visit_weighted_block": [
-    -1.66075,
-    0.447965
+    -1.65777,
+    0.450544
    ],
    "equal_site_block": [
-    -1.72811,
-    0.328872
+    -1.72532,
+    0.332242
    ],
    "published_resampling": [
-    -1.4638,
-    0.423142
+    -1.46229,
+    0.426943
    ]
   }
  }

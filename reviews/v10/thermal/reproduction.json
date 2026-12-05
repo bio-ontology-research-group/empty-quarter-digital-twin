@@ -1,0 +1,19 @@
+{
+  "training_genomes": 4895,
+  "genera": 2786,
+  "folds": 5,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rmse_c": 4.078152482200393,
+  "mae_c": 3.07138220615449,
+  "target_genomes": 8567,
+  "maximum_difference_from_stored_c": 0.0004998587989319958,
+  "source_sha256": {
+    "genome_embedding_mean.npz": "3ecb7289a72338d50574c55a90218e2ef632ad4ffcdbe5f9621d275cf2b3953a",
+    "training_metadata.tsv": "5b9a9e87f1103f953817064eee13fb5b45c76d656cf8242b57573aa2d30172d5",
+    "predicted_ogt.tsv": "2eaa28ff96cfd6a7f2d1fcf1d50cb131248b8483e425486107cf2783baa8f43e"
+  }
+}

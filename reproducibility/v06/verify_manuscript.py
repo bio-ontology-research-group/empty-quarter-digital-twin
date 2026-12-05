@@ -910,7 +910,7 @@ def build_registry_v09_results():
     nq = lambda d: len(d.v8_idx["questions"])
     det = lambda d: float(re.search(r"DETERMINED\s*=\s*([\d.]+)", d.src["reproducibility/v09/uq.py"]).group(1)) * 100
     days4 = lambda d, i: [int(x) + 1 for x in re.search(r"FOUR_SHOWER_DAYS = \(([\d, ]+)\)", d.src_q).group(1).split(",")][i]
-    wc0 = lambda d, i: d.v8_run["joint_wc0_rerun"]["four_shower_days"][i]
+    wc0 = lambda d, i: json.loads((ROOT / "reviews/v10/raw_audit/historical_run_record.json").read_text())["joint_wc0_rerun"]["four_shower_days"][i]
     sig_digits = lambda d: int(re.search(r"SIG_DIGITS(?::\s*int)?\s*=\s*(\d+)", d.src["reproducibility/v08/gather.py"]).group(1))
     fs = lambda d, k: round(100 * d.v9_fs["floor_share_of_uptake"][k])
     allow(r"[[a]]--[[b]] range", "quantile levels of every reported range (q05 and q95 in src/eq_biodt/v03/uq.py summaries)",
@@ -938,7 +938,7 @@ def build_registry_v09_results():
     chk(r"sampled scenario settings with a [[a]] mm event (Joint, [[b]] mm)", a=_tw, b=_tw)
     allow(r"evaporation at the full demand until the layer is empty, $W_c=[[a]]$ (Joint, $W_c{=}[[b]]$)",
           "definition: the W_c = 0 limiting case of the two-stage loss (run_record.json joint_wc0_rerun)",
-          lambda d: d.v8_run["joint_wc0_rerun"]["four_shower_days"] == [1, 4, 8, 11])
+          lambda d: json.loads((ROOT / "reviews/v10/raw_audit/historical_run_record.json").read_text())["joint_wc0_rerun"]["four_shower_days"] == [1, 4, 8, 11])
     chk(r"of the [[a]] headline outputs", a=nq)
     chk(r"Indices of at least [[a]] are printed", a=lambda d: float(re.search(r"if mat\[i, j\] >= ([\d.]+):", (ROOT / "reproducibility/v09/uq_exhibits.py").read_text()).group(1)))
     chk(r"(V53PRr2), [[a]]-day CO uptake", a=_days)
@@ -1665,6 +1665,13 @@ def v9_macro_expectations(E):
         return float(r.iloc[0][col])
     for name, args in {"ExtHutchHtwo": ("rank", "h2", "Hutchinson2026", "all 8 soils", "(a)"),
                        "ExtHutchSixteen": ("rank", "h2", "Hutchinson2026", "all 8 soils", "(c)"),
+                       "ExtOrtizSixteen": ("rank", "h2", "Ortiz2021", "16 soils", "(c)"),
+                       "ExtRaySixteen": ("rank", "h2", "Ray2022", "6 site means", "(c)"),
+                       "ExtPooledSixteen": ("pooled", "h2", "pooled within-study ranks (H+O+R)", "all", "(c)"),
+                       "ExtHutchDensity": ("rank", "h2", "Hutchinson2026", "all 8 soils", "(b)"),
+                       "ExtOrtizDensity": ("rank", "h2", "Ortiz2021", "16 soils", "(b)"),
+                       "ExtRayDensity": ("rank", "h2", "Ray2022", "6 site means", "(b)"),
+                       "ExtPooledDensity": ("pooled", "h2", "pooled within-study ranks (H+O+R)", "all", "(b)"),
                        "ExtHutchCO": ("rank", "co", "Hutchinson2026", "all 8 soils", "(a)"),
                        "ExtOrtizHtwo": ("rank", "h2", "Ortiz2021", "16 soils", "(a)"),
                        "ExtOrtizCO": ("rank", "co", "Ortiz2021", "16 soils (3 below detection tied lowest)", "(a)"),
@@ -2734,6 +2741,8 @@ def main():
     build_registry_v09_short()
     build_allow_supplement()
     build_registry_v10()
+    from reproducibility.v10.review_numbers import revise_registry
+    revise_registry(REGISTRY, ALLOW, chk, allow)
     errors, verified, allowed = [], [], []
     covered = {f: [] for f in FILES}
     REGISTRY[:] = [r for r in REGISTRY if r[2] != 0]

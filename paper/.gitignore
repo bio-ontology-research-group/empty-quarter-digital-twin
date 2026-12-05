@@ -12,3 +12,16 @@ supplementary.pdf
 *.md
 *.txt
 *.tdo
+
+# Archived exhibits can be emitted by historical reproduction stages.
+/figures/fig1_transect_cube_architecture.pdf
+/figures/fig2_validation_causal_polytope.pdf
+/figures/fig3_interventions_pareto.pdf
+/figures/forecast_scenarios.pdf
+/figures/intervention_structural_sensitivity.pdf
+/figures/intervention_structural_sensitivity.png
+/figures/process_validation.pdf
+/figures/r24_regime_boundary.pdf
+/figures/v05_primary_twin.pdf
+/figures/v09_scenarios.pdf
+/figures/v09_scenarios.png

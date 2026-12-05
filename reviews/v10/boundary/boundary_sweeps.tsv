@@ -1,257 +1,257 @@
 contrast	a0	varied	value	init	b_star	n_roots	status	sign_at_2	sign_at_6	change_at_2	change_at_4	change_at_6
-four	zero	k_h2_s	0.0001	theta	2.05908	1	crossing	1	-1	0.728298	-51.1743	-100
-four	zero	k_h2_s	0.000177828	theta	2.11193	1	crossing	1	-1	1.47506	-50.3326	-100
-four	zero	k_h2_s	0.000316228	theta	2.18803	1	crossing	1	-1	2.68256	-48.9146	-100
-four	zero	k_h2_s	0.000562341	theta	2.29406	1	crossing	1	-1	4.51271	-46.6104	-100
-four	zero	k_h2_s	0.001	theta	2.44206	1	crossing	1	-1	7.02118	-43.0689	-100
-four	zero	k_h2_s	0.00177828	theta	2.65164	1	crossing	1	-1	9.98824	-38.0466	-100
-four	zero	k_h2_s	0.00316228	theta	2.91357	1	crossing	1	-1	12.8536	-31.6665	-100
-four	zero	k_h2_s	0.00562341	theta	3.18759	1	crossing	1	-1	14.9775	-24.6363	-100
-four	zero	k_h2_s	0.01	theta	3.43354	1	crossing	1	-1	16.1021	-18.1234	-100
-four	zero	depth_m	0.02	theta		0	always_positive	1	1	8.42981	86.1379	154.437
-four	zero	depth_m	0.03	theta		0	always_positive	1	1	11.0797	62.7875	60.5017
-four	zero	depth_m	0.05	theta	4.26258	1	crossing	1	-1	9.48873	4.65339	-59.649
-four	zero	depth_m	0.07	theta	2.90647	1	crossing	1	-1	9.4215	-23.0537	-91.5749
-four	zero	depth_m	0.1	theta	2.44206	1	crossing	1	-1	7.02118	-43.0689	-100
-four	zero	depth_m	0.15	theta	2.13469	1	crossing	1	-1	2.70904	-67.3976	-100
-four	zero	depth_m	0.2	theta	2.00101	1	crossing	1	-1	0.0192617	-80.9238	-100
-four	zero	evaporation_mm	0.5	theta	2.77563	1	crossing	1	-1	10.0673	-25.7369	-77.2673
-four	zero	evaporation_mm	1	theta	2.44206	1	crossing	1	-1	7.02118	-43.0689	-100
-four	zero	evaporation_mm	2	theta	2.93087	1	crossing	1	-1	33.9098	-71.3201	-100
-four	zero	evaporation_mm	3	theta	2.81594	1	crossing	1	-1	64.8973	-79.6684	-100
-four	zero	evaporation_mm	5	theta	2.72529	1	crossing	1	-1	76.9864	-84.1594	-100
-four	zero	event_mm	3	theta	2.85376	1	undefined	1	0	12.8667	-98.5378	
-four	zero	event_mm	6	theta	3.04728	1	crossing	1	-1	8.20661	-81.9435	-100
-four	zero	event_mm	12	theta	2.44206	1	crossing	1	-1	7.02118	-43.0689	-100
-four	zero	event_mm	24	theta	4.53891	1	crossing	1	-1	22.8346	7.65999	-25.991
-four	zero	depth_m	0.02	mm		0	always_positive	1	1	7.43406	87.8687	175.857
-four	zero	depth_m	0.03	mm		0	always_positive	1	1	10.2552	72.1458	95.9578
-four	zero	depth_m	0.05	mm	4.67386	1	crossing	1	-1	9.77367	11.4883	-47.0039
-four	zero	depth_m	0.07	mm	2.98041	1	crossing	1	-1	10.1922	-21.2375	-89.2739
-four	zero	depth_m	0.1	mm	2.44206	1	crossing	1	-1	7.02118	-43.0689	-100
-four	zero	depth_m	0.15	mm	2.0659	1	crossing	1	-1	1.26989	-75.2879	-100
-four	zero	depth_m	0.2	mm		0	always_negative	-1	-1	-2.34011	-95.057	-100
-four	reference	k_h2_s	0.0001	theta	2.05962	1	crossing	1	-1	0.730143	-50.5023	-96.9391
-four	reference	k_h2_s	0.000177828	theta	2.11276	1	crossing	1	-1	1.47656	-49.6544	-96.8846
-four	reference	k_h2_s	0.000316228	theta	2.18925	1	crossing	1	-1	2.68349	-48.2265	-96.7899
-four	reference	k_h2_s	0.000562341	theta	2.29586	1	crossing	1	-1	4.51278	-45.9078	-96.6279
-four	reference	k_h2_s	0.001	theta	2.44496	1	crossing	1	-1	7.02002	-42.3479	-96.357
-four	reference	k_h2_s	0.00177828	theta	2.65632	1	crossing	1	-1	9.98566	-37.3085	-95.9182
-four	reference	k_h2_s	0.00316228	theta	2.92051	1	crossing	1	-1	12.8498	-30.9258	-95.2351
-four	reference	k_h2_s	0.00562341	theta	3.19681	1	crossing	1	-1	14.9731	-23.9274	-94.2185
-four	reference	k_h2_s	0.01	theta	3.44447	1	crossing	1	-1	16.0978	-17.4993	-92.7755
-four	reference	depth_m	0.02	theta		0	always_positive	1	1	8.38297	85.023	150.986
-four	reference	depth_m	0.03	theta		0	always_positive	1	1	11.043	62.0751	59.3624
-four	reference	depth_m	0.05	theta	4.26629	1	crossing	1	-1	9.46757	4.67143	-58.4197
-four	reference	depth_m	0.07	theta	2.9101	1	crossing	1	-1	9.40827	-22.7036	-89.5193
-four	reference	depth_m	0.1	theta	2.44496	1	crossing	1	-1	7.02002	-42.3479	-96.357
-four	reference	depth_m	0.15	theta	2.13747	1	crossing	1	-1	2.74141	-65.8539	-91.5444
-four	reference	depth_m	0.2	theta	2.00392	1	crossing	1	-1	0.0737467	-78.4696	-78.1106
-four	reference	evaporation_mm	0.5	theta	2.77936	1	crossing	1	-1	10.0688	-25.4159	-75.803
-four	reference	evaporation_mm	1	theta	2.44496	1	crossing	1	-1	7.02002	-42.3479	-96.357
-four	reference	evaporation_mm	2	theta	2.93147	1	crossing	1	-1	33.5058	-69.0359	-92.9687
-four	reference	evaporation_mm	3	theta	2.81641	1	crossing	1	-1	63.6272	-75.9117	-89.8106
-four	reference	evaporation_mm	5	theta	2.72573	1	crossing	1	-1	74.4372	-77.7535	-84.0973
-four	reference	event_mm	3	theta	2.85366	2	crossing	1	1	12.6983	-85.4152	0.00226672
-four	reference	event_mm	6	theta	3.04727	1	crossing	1	-1	8.13218	-78.3177	-66.781
-four	reference	event_mm	12	theta	2.44496	1	crossing	1	-1	7.02002	-42.3479	-96.357
-four	reference	event_mm	24	theta	4.55172	1	crossing	1	-1	22.8346	7.78042	-25.4584
-four	reference	depth_m	0.02	mm		0	always_positive	1	1	7.38764	86.7185	171.9
-four	reference	depth_m	0.03	mm		0	always_positive	1	1	10.2187	71.3064	94.057
-four	reference	depth_m	0.05	mm	4.6777	1	crossing	1	-1	9.75575	11.4382	-46.0304
-four	reference	depth_m	0.07	mm	2.98447	1	crossing	1	-1	10.182	-20.9142	-87.4083
-four	reference	depth_m	0.1	mm	2.44496	1	crossing	1	-1	7.02002	-42.3479	-96.357
-four	reference	depth_m	0.15	mm	2.06843	1	crossing	1	-1	1.30634	-73.3592	-88.9731
-four	reference	depth_m	0.2	mm		0	always_negative	-1	-1	-2.27621	-91.3382	-49.1651
-mulch	zero	k_h2_s	0.0001	theta		0	always_positive	1	1	3.24576	53.915	97.3749
-mulch	zero	k_h2_s	0.000177828	theta		0	always_positive	1	1	2.51111	53.2327	97.3313
-mulch	zero	k_h2_s	0.000316228	theta		0	always_positive	1	1	1.31778	52.0952	97.2558
-mulch	zero	k_h2_s	0.000562341	theta	2.03953	1	crossing	-1	1	-0.505996	50.2789	97.1277
-mulch	zero	k_h2_s	0.001	theta	2.22263	1	crossing	-1	1	-3.04391	47.5657	96.9168
-mulch	zero	k_h2_s	0.00177828	theta	2.4273	1	crossing	-1	1	-6.12908	43.884	96.5842
-mulch	zero	k_h2_s	0.00316228	theta	2.63298	1	crossing	-1	1	-9.25426	39.4937	96.09
-mulch	zero	k_h2_s	0.00562341	theta	2.8253	1	crossing	-1	1	-11.7625	35.0366	95.4109
-mulch	zero	k_h2_s	0.01	theta	2.97606	1	crossing	-1	1	-13.2726	31.2739	94.5678
-mulch	zero	depth_m	0.02	theta		0	always_positive	1	1	4.22037	60.5847	84.0767
-mulch	zero	depth_m	0.03	theta		0	always_positive	1	1	1.52823	53.2827	82.0117
-mulch	zero	depth_m	0.05	theta	2.28985	1	crossing	-1	1	-3.38938	40.5005	80.6038
-mulch	zero	depth_m	0.07	theta	2.47885	1	crossing	-1	1	-5.62576	36.5261	83.2593
-mulch	zero	depth_m	0.1	theta	2.22263	1	crossing	-1	1	-3.04391	47.5657	96.9168
-mulch	zero	depth_m	0.15	theta	2.07602	1	crossing	-1	1	-1.174	55.0588	100
-mulch	zero	depth_m	0.2	theta	2.01481	1	crossing	-1	1	-0.240966	59.1949	100
-mulch	zero	evaporation_mm	0.5	theta	3.47418	1	crossing	-1	1	-4.95409	4.44314	27.0096
-mulch	zero	evaporation_mm	1	theta	2.22263	1	crossing	-1	1	-3.04391	47.5657	96.9168
-mulch	zero	evaporation_mm	2	theta		0	always_positive	1	1	47.7866	100	99.9999
-mulch	zero	evaporation_mm	3	theta		0	always_positive	1	1	92.7522	99.9999	100.001
-mulch	zero	evaporation_mm	5	theta		0	always_positive	1	1	99.9993	99.999	99.9992
-mulch	zero	event_mm	3	theta		0	undefined	1	0	35.2257	99.9997	
-mulch	zero	event_mm	6	theta		0	always_positive	1	1	21.2976	99.9999	100
-mulch	zero	event_mm	12	theta	2.22263	1	crossing	-1	1	-3.04391	47.5657	96.9168
-mulch	zero	event_mm	24	theta	5.29929	1	crossing	-1	1	-13.154	-9.97827	6.40385
-mulch	zero	depth_m	0.02	mm		0	always_positive	1	1	4.22037	60.5847	84.0767
-mulch	zero	depth_m	0.03	mm		0	always_positive	1	1	1.52823	53.2827	82.0117
-mulch	zero	depth_m	0.05	mm	2.35515	1	crossing	-1	1	-3.96145	37.2824	77.145
-mulch	zero	depth_m	0.07	mm	2.66612	1	crossing	-1	1	-7.16846	29.5075	76.1691
-mulch	zero	depth_m	0.1	mm	2.22263	1	crossing	-1	1	-3.04391	47.5657	96.9168
-mulch	zero	depth_m	0.15	mm		0	always_positive	1	1	1.48113	66.3168	99.9999
-mulch	zero	depth_m	0.2	mm		0	always_positive	1	1	4.93549	81.8984	100.001
-mulch	reference	k_h2_s	0.0001	theta		0	always_positive	1	1	3.21446	53.2075	94.3942
-mulch	reference	k_h2_s	0.000177828	theta		0	always_positive	1	1	2.48003	52.5163	94.2987
-mulch	reference	k_h2_s	0.000316228	theta		0	always_positive	1	1	1.28707	51.364	94.1332
-mulch	reference	k_h2_s	0.000562341	theta	2.04214	1	crossing	-1	1	-0.536031	49.5237	93.8515
-mulch	reference	k_h2_s	0.001	theta	2.22618	1	crossing	-1	1	-3.07282	46.774	93.3848
-mulch	reference	k_h2_s	0.00177828	theta	2.43195	1	crossing	-1	1	-6.15624	43.0404	92.6406
-mulch	reference	k_h2_s	0.00316228	theta	2.63894	1	crossing	-1	1	-9.27904	38.5805	91.5121
-mulch	reference	k_h2_s	0.00562341	theta	2.8331	1	crossing	-1	1	-11.7846	34.0337	89.9031
-mulch	reference	k_h2_s	0.01	theta	2.98533	1	crossing	-1	1	-13.2925	30.1553	87.7656
-mulch	reference	depth_m	0.02	theta		0	always_positive	1	1	4.17535	59.7563	82.1318
-mulch	reference	depth_m	0.03	theta		0	always_positive	1	1	1.49467	52.5754	80.2299
-mulch	reference	depth_m	0.05	theta	2.29317	1	crossing	-1	1	-3.40805	39.9725	79.0094
-mulch	reference	depth_m	0.07	theta	2.48307	1	crossing	-1	1	-5.64185	36.012	81.3837
-mulch	reference	depth_m	0.1	theta	2.22618	1	crossing	-1	1	-3.07282	46.774	93.3848
-mulch	reference	depth_m	0.15	theta	2.07922	1	crossing	-1	1	-1.21551	53.7921	91.5451
-mulch	reference	depth_m	0.2	theta	2.01779	1	crossing	-1	1	-0.287485	57.404	78.1139
-mulch	reference	evaporation_mm	0.5	theta	3.47822	1	crossing	-1	1	-4.95409	4.36291	26.4782
-mulch	reference	evaporation_mm	1	theta	2.22618	1	crossing	-1	1	-3.07282	46.774	93.3848
-mulch	reference	evaporation_mm	2	theta		0	always_positive	1	1	47.1059	96.8125	92.9674
-mulch	reference	evaporation_mm	3	theta		0	always_positive	1	1	90.8322	95.2935	89.8099
-mulch	reference	evaporation_mm	5	theta		0	always_positive	1	1	96.5967	92.3936	84.0952
-mulch	reference	event_mm	3	theta	5.34752	1	crossing	1	-1	34.7644	86.6812	-0.0102282
-mulch	reference	event_mm	6	theta		0	always_positive	1	1	21.0644	95.5737	66.7774
-mulch	reference	event_mm	12	theta	2.22618	1	crossing	-1	1	-3.07282	46.774	93.3848
-mulch	reference	event_mm	24	theta	5.31355	1	crossing	-1	1	-13.154	-10.0025	6.19913
-mulch	reference	depth_m	0.02	mm		0	always_positive	1	1	4.17535	59.7563	82.1318
-mulch	reference	depth_m	0.03	mm		0	always_positive	1	1	1.49467	52.5754	80.2299
-mulch	reference	depth_m	0.05	mm	2.35863	1	crossing	-1	1	-3.97713	36.8022	75.6643
-mulch	reference	depth_m	0.07	mm	2.67096	1	crossing	-1	1	-7.17926	29.0908	74.5656
-mulch	reference	depth_m	0.1	mm	2.22618	1	crossing	-1	1	-3.07282	46.774	93.3848
-mulch	reference	depth_m	0.15	mm		0	always_positive	1	1	1.42016	64.6148	88.9731
-mulch	reference	depth_m	0.2	mm		0	always_positive	1	1	4.84458	78.7037	49.1659
-panel	zero	k_h2_s	0.0001	theta	3.22839	1	crossing	-1	1	-15.2116	11.9909	16.5528
-panel	zero	k_h2_s	0.000177828	theta	3.21844	1	crossing	-1	1	-15.152	12.3466	16.9271
-panel	zero	k_h2_s	0.000316228	theta	3.20481	1	crossing	-1	1	-15.0728	12.9026	17.5416
-panel	zero	k_h2_s	0.000562341	theta	3.18998	1	crossing	-1	1	-14.9949	13.6991	18.4976
-panel	zero	k_h2_s	0.001	theta	3.18172	1	crossing	-1	1	-14.9757	14.6938	19.8678
-panel	zero	k_h2_s	0.00177828	theta	3.19269	1	crossing	-1	1	-15.1024	15.6958	21.6185
-panel	zero	k_h2_s	0.00316228	theta	3.23301	1	crossing	-1	1	-15.4251	16.3831	23.5511
-panel	zero	k_h2_s	0.00562341	theta	3.29916	1	crossing	-1	1	-15.8711	16.4694	25.354
-panel	zero	k_h2_s	0.01	theta	3.3736	1	crossing	-1	1	-16.2691	15.9259	26.7645
-panel	zero	depth_m	0.02	theta	2.96527	1	crossing	-1	1	-14.0778	17.4269	17.8782
-panel	zero	depth_m	0.03	theta	3.15169	1	crossing	-1	1	-15.2725	13.8479	15.3647
-panel	zero	depth_m	0.05	theta	3.42363	1	crossing	-1	1	-17.004	9.26865	18.1686
-panel	zero	depth_m	0.07	theta	3.46457	1	crossing	-1	1	-17.3985	8.99737	22.198
-panel	zero	depth_m	0.1	theta	3.18172	1	crossing	-1	1	-14.9757	14.6938	19.8678
-panel	zero	depth_m	0.15	theta	2.99653	1	crossing	-1	1	-12.2	19.2703	19.717
-panel	zero	depth_m	0.2	theta	2.95888	1	crossing	-1	1	-10.77	21.7609	19.134
-panel	zero	evaporation_mm	0.5	theta	5.93963	1	crossing	-1	1	-16.9876	-11.3882	0.708748
-panel	zero	evaporation_mm	1	theta	3.18172	1	crossing	-1	1	-14.9757	14.6938	19.8678
-panel	zero	evaporation_mm	2	theta		0	always_positive	1	1	14.9802	20.5364	19.8677
-panel	zero	evaporation_mm	3	theta		0	always_positive	1	1	28.5116	20.5363	19.8683
-panel	zero	evaporation_mm	5	theta		0	always_positive	1	1	32.5704	20.5358	19.8676
-panel	zero	event_mm	3	theta		0	undefined	1	0	3.77106	17.2307	
-panel	zero	event_mm	6	theta	2.16173	1	crossing	-1	1	-3.33889	18.401	16.956
-panel	zero	event_mm	12	theta	3.18172	1	crossing	-1	1	-14.9757	14.6938	19.8678
-panel	zero	event_mm	24	theta		0	always_negative	-1	-1	-19.4742	-16.5296	-6.52983
-panel	zero	depth_m	0.02	mm	2.96527	1	crossing	-1	1	-14.0778	17.4269	17.8782
-panel	zero	depth_m	0.03	mm	3.15169	1	crossing	-1	1	-15.2725	13.8479	15.3647
-panel	zero	depth_m	0.05	mm	3.50634	1	crossing	-1	1	-17.3481	7.74885	18.1333
-panel	zero	depth_m	0.07	mm	3.63781	1	crossing	-1	1	-18.2263	5.77627	23.2747
-panel	zero	depth_m	0.1	mm	3.18172	1	crossing	-1	1	-14.9757	14.6938	19.8678
-panel	zero	depth_m	0.15	mm	2.79688	1	crossing	-1	1	-10.6212	22.8419	19.2236
-panel	zero	depth_m	0.2	mm	2.58676	1	crossing	-1	1	-8.06653	24.3681	17.7207
-panel	reference	k_h2_s	0.0001	theta	3.24081	1	crossing	-1	1	-15.2373	11.5948	15.4809
-panel	reference	k_h2_s	0.000177828	theta	3.23081	1	crossing	-1	1	-15.1777	11.9412	15.8315
-panel	reference	k_h2_s	0.000316228	theta	3.2171	1	crossing	-1	1	-15.0985	12.4813	16.4046
-panel	reference	k_h2_s	0.000562341	theta	3.20219	1	crossing	-1	1	-15.0206	13.2518	17.2896
-panel	reference	k_h2_s	0.001	theta	3.1939	1	crossing	-1	1	-15.0011	14.2056	18.5411
-panel	reference	k_h2_s	0.00177828	theta	3.20497	1	crossing	-1	1	-15.1269	15.1463	20.1001
-panel	reference	k_h2_s	0.00316228	theta	3.24555	1	crossing	-1	1	-15.4482	15.7481	21.7366
-panel	reference	k_h2_s	0.00562341	theta	3.31213	1	crossing	-1	1	-15.8922	15.7237	23.1043
-panel	reference	k_h2_s	0.01	theta	3.38706	1	crossing	-1	1	-16.2883	15.0453	23.9062
-panel	reference	depth_m	0.02	theta	2.97647	1	crossing	-1	1	-14.1148	16.9427	17.0417
-panel	reference	depth_m	0.03	theta	3.16381	1	crossing	-1	1	-15.3005	13.4338	14.6418
-panel	reference	depth_m	0.05	theta	3.43643	1	crossing	-1	1	-17.0201	8.94362	17.4775
-panel	reference	depth_m	0.07	theta	3.47738	1	crossing	-1	1	-17.4126	8.66639	21.3368
-panel	reference	depth_m	0.1	theta	3.1939	1	crossing	-1	1	-15.0011	14.2056	18.5411
-panel	reference	depth_m	0.15	theta	3.00862	1	crossing	-1	1	-12.2367	18.502	16.6119
-panel	reference	depth_m	0.2	theta	2.9715	1	crossing	-1	1	-10.8084	20.688	11.0688
-panel	reference	evaporation_mm	0.5	theta	5.96507	1	crossing	-1	1	-16.9876	-11.4366	0.403626
-panel	reference	evaporation_mm	1	theta	3.1939	1	crossing	-1	1	-15.0011	14.2056	18.5411
-panel	reference	evaporation_mm	2	theta		0	always_positive	1	1	14.5513	19.3412	17.2292
-panel	reference	evaporation_mm	3	theta		0	always_positive	1	1	27.5791	18.7434	16.0072
-panel	reference	evaporation_mm	5	theta		0	always_positive	1	1	30.8714	17.6021	13.795
-panel	reference	event_mm	3	theta	4.75193	1	crossing	1	-1	3.50211	12.4823	-18.7595
-panel	reference	event_mm	6	theta	2.17032	1	crossing	-1	1	-3.47813	16.8055	5.14397
-panel	reference	event_mm	12	theta	3.1939	1	crossing	-1	1	-15.0011	14.2056	18.5411
-panel	reference	event_mm	24	theta		0	always_negative	-1	-1	-19.4742	-16.5521	-6.66794
-panel	reference	depth_m	0.02	mm	2.97647	1	crossing	-1	1	-14.1148	16.9427	17.0417
-panel	reference	depth_m	0.03	mm	3.16381	1	crossing	-1	1	-15.3005	13.4338	14.6418
-panel	reference	depth_m	0.05	mm	3.51935	1	crossing	-1	1	-17.3616	7.44935	17.4667
-panel	reference	depth_m	0.07	mm	3.65127	1	crossing	-1	1	-18.2358	5.49771	22.4592
-panel	reference	depth_m	0.1	mm	3.1939	1	crossing	-1	1	-15.0011	14.2056	18.5411
-panel	reference	depth_m	0.15	mm	2.80814	1	crossing	-1	1	-10.6711	21.8797	15.1812
-panel	reference	depth_m	0.2	mm	2.59765	2	crossing	-1	-1	-8.1313	22.8424	-0.646303
-shade	zero	k_h2_s	0.0001	theta		0	always_negative	-1	-1	-28.6781	-28.6613	-28.7967
-shade	zero	k_h2_s	0.000177828	theta		0	always_negative	-1	-1	-28.2368	-28.2127	-28.4372
-shade	zero	k_h2_s	0.000316228	theta		0	always_negative	-1	-1	-27.5155	-27.4883	-27.843
-shade	zero	k_h2_s	0.000562341	theta		0	always_negative	-1	-1	-26.3991	-26.3891	-26.9083
-shade	zero	k_h2_s	0.001	theta		0	always_negative	-1	-1	-24.8067	-24.867	-25.5457
-shade	zero	k_h2_s	0.00177828	theta		0	always_negative	-1	-1	-22.7783	-23.0019	-23.764
-shade	zero	k_h2_s	0.00316228	theta		0	always_negative	-1	-1	-20.55	-21.0307	-21.7405
-shade	zero	k_h2_s	0.00562341	theta		0	always_negative	-1	-1	-18.5208	-19.258	-19.7929
-shade	zero	k_h2_s	0.01	theta		0	always_negative	-1	-1	-17.0619	-17.9004	-18.2216
-shade	zero	depth_m	0.02	theta		0	always_negative	-1	-1	-28.6281	-28.2785	-27.7512
-shade	zero	depth_m	0.03	theta		0	always_negative	-1	-1	-28.0749	-27.572	-26.8209
-shade	zero	depth_m	0.05	theta		0	always_negative	-1	-1	-26.9153	-26.4004	-25.6962
-shade	zero	depth_m	0.07	theta		0	always_negative	-1	-1	-25.9728	-25.6311	-25.3494
-shade	zero	depth_m	0.1	theta		0	always_negative	-1	-1	-24.8067	-24.867	-25.5457
-shade	zero	depth_m	0.15	theta		0	always_negative	-1	-1	-22.6073	-23.7929	-25.7009
-shade	zero	depth_m	0.2	theta		0	always_negative	-1	-1	-20.6521	-22.8449	-26.2826
-shade	zero	evaporation_mm	0.5	theta		0	always_negative	-1	-1	-23.5569	-23.9759	-25.4932
-shade	zero	evaporation_mm	1	theta		0	always_negative	-1	-1	-24.8067	-24.867	-25.5457
-shade	zero	evaporation_mm	2	theta		0	always_negative	-1	-1	-25.5996	-24.867	-25.5457
-shade	zero	evaporation_mm	3	theta		0	always_negative	-1	-1	-25.5996	-24.867	-25.5457
-shade	zero	evaporation_mm	5	theta		0	always_negative	-1	-1	-25.5996	-24.867	-25.5457
-shade	zero	event_mm	3	theta		0	undefined	-1	0	-27.028	-28.1447	
-shade	zero	event_mm	6	theta		0	always_negative	-1	-1	-26.4022	-27.0043	-28.4097
-shade	zero	event_mm	12	theta		0	always_negative	-1	-1	-24.8067	-24.867	-25.5457
-shade	zero	event_mm	24	theta		0	always_negative	-1	-1	-21.2996	-21.3695	-21.7763
-shade	zero	depth_m	0.02	mm		0	always_negative	-1	-1	-28.6281	-28.2785	-27.7512
-shade	zero	depth_m	0.03	mm		0	always_negative	-1	-1	-28.0749	-27.572	-26.8209
-shade	zero	depth_m	0.05	mm		0	always_negative	-1	-1	-26.7948	-26.2743	-25.5128
-shade	zero	depth_m	0.07	mm		0	always_negative	-1	-1	-25.7677	-25.4545	-25.0718
-shade	zero	depth_m	0.1	mm		0	always_negative	-1	-1	-24.8067	-24.867	-25.5457
-shade	zero	depth_m	0.15	mm		0	always_negative	-1	-1	-22.88	-24.094	-26.1928
-shade	zero	depth_m	0.2	mm		0	always_negative	-1	-1	-21.173	-23.4716	-27.671
-shade	reference	k_h2_s	0.0001	theta		0	always_negative	-1	-1	-28.6781	-28.6631	-28.8026
-shade	reference	k_h2_s	0.000177828	theta		0	always_negative	-1	-1	-28.2368	-28.2158	-28.4478
-shade	reference	k_h2_s	0.000316228	theta		0	always_negative	-1	-1	-27.5155	-27.4937	-27.8617
-shade	reference	k_h2_s	0.000562341	theta		0	always_negative	-1	-1	-26.399	-26.398	-26.941
-shade	reference	k_h2_s	0.001	theta		0	always_negative	-1	-1	-24.8065	-24.8811	-25.6022
-shade	reference	k_h2_s	0.00177828	theta		0	always_negative	-1	-1	-22.7779	-23.0231	-23.8593
-shade	reference	k_h2_s	0.00316228	theta		0	always_negative	-1	-1	-20.5491	-21.061	-21.8947
-shade	reference	k_h2_s	0.00562341	theta		0	always_negative	-1	-1	-18.5197	-19.2993	-20.0299
-shade	reference	k_h2_s	0.01	theta		0	always_negative	-1	-1	-17.0608	-17.9549	-18.5659
-shade	reference	depth_m	0.02	theta		0	always_negative	-1	-1	-28.6283	-28.2842	-27.7741
-shade	reference	depth_m	0.03	theta		0	always_negative	-1	-1	-28.0751	-27.5801	-26.8529
-shade	reference	depth_m	0.05	theta		0	always_negative	-1	-1	-26.9154	-26.4093	-25.7298
-shade	reference	depth_m	0.07	theta		0	always_negative	-1	-1	-25.9729	-25.6403	-25.3854
-shade	reference	depth_m	0.1	theta		0	always_negative	-1	-1	-24.8065	-24.8811	-25.6022
-shade	reference	depth_m	0.15	theta		0	always_negative	-1	-1	-22.6063	-23.8143	-25.8559
-shade	reference	depth_m	0.2	theta		0	always_negative	-1	-1	-20.6502	-22.8773	-26.7059
-shade	reference	evaporation_mm	0.5	theta		0	always_negative	-1	-1	-23.5569	-23.9732	-25.4838
-shade	reference	evaporation_mm	1	theta		0	always_negative	-1	-1	-24.8065	-24.8811	-25.6022
-shade	reference	evaporation_mm	2	theta		0	always_negative	-1	-1	-25.611	-24.951	-25.7311
-shade	reference	evaporation_mm	3	theta		0	always_negative	-1	-1	-25.6362	-25.0187	-25.8512
-shade	reference	evaporation_mm	5	theta		0	always_negative	-1	-1	-25.6857	-25.1479	-26.0685
-shade	reference	event_mm	3	theta		0	always_negative	-1	-1	-27.0269	-28.251	-29.2638
-shade	reference	event_mm	6	theta		0	always_negative	-1	-1	-26.4012	-27.0568	-28.643
-shade	reference	event_mm	12	theta		0	always_negative	-1	-1	-24.8065	-24.8811	-25.6022
-shade	reference	event_mm	24	theta		0	always_negative	-1	-1	-21.2996	-21.3691	-21.7763
-shade	reference	depth_m	0.02	mm		0	always_negative	-1	-1	-28.6283	-28.2842	-27.7741
-shade	reference	depth_m	0.03	mm		0	always_negative	-1	-1	-28.0751	-27.5801	-26.8529
-shade	reference	depth_m	0.05	mm		0	always_negative	-1	-1	-26.795	-26.2828	-25.5462
-shade	reference	depth_m	0.07	mm		0	always_negative	-1	-1	-25.7678	-25.4622	-25.1051
-shade	reference	depth_m	0.1	mm		0	always_negative	-1	-1	-24.8065	-24.8811	-25.6022
-shade	reference	depth_m	0.15	mm		0	always_negative	-1	-1	-22.8786	-24.1239	-26.3878
-shade	reference	depth_m	0.2	mm		0	always_negative	-1	-1	-21.1699	-23.5355	-28.296
+four	zero	k_h2_s	0.0001	theta	2.5683	1	crossing	1	-1	60.2137	-87.5594	-100
+four	zero	k_h2_s	0.000177828	theta	2.58278	1	crossing	1	-1	61.8258	-87.3207	-100
+four	zero	k_h2_s	0.000316228	theta	2.60678	1	crossing	1	-1	64.5005	-86.9153	-100
+four	zero	k_h2_s	0.000562341	theta	2.6446	1	crossing	1	-1	68.7376	-86.2467	-100
+four	zero	k_h2_s	0.001	theta	2.70055	1	crossing	1	-1	74.9926	-85.193	-100
+four	zero	k_h2_s	0.00177828	theta	2.77544	1	crossing	1	-1	83.3428	-83.6353	-100
+four	zero	k_h2_s	0.00316228	theta	2.86408	1	crossing	1	-1	93.1011	-81.5206	-100
+four	zero	k_h2_s	0.00562341	theta	2.9549	1	crossing	1	-1	102.787	-78.9397	-100
+four	zero	k_h2_s	0.01	theta	3.03503	1	crossing	1	-1	110.771	-76.1632	-100
+four	zero	depth_m	0.02	theta		0	always_positive	1	1	224.89	138.848	45.8332
+four	zero	depth_m	0.03	theta	4.77113	1	crossing	1	-1	175.464	43.708	-53.9722
+four	zero	depth_m	0.05	theta	3.40955	1	crossing	1	-1	119.098	-36.9997	-97.6357
+four	zero	depth_m	0.07	theta	2.98907	1	crossing	1	-1	95.3989	-65.731	-100
+four	zero	depth_m	0.1	theta	2.70055	1	crossing	1	-1	74.9926	-85.193	-100
+four	zero	depth_m	0.15	theta	2.46477	1	crossing	1	-1	54.2408	-92.5598	-100
+four	zero	depth_m	0.2	theta	2.33648	1	crossing	1	-1	40.8947	-94.1516	-100
+four	zero	evaporation_mm	4	theta	2.75466	1	crossing	1	-1	75.2398	-82.8214	-100
+four	zero	evaporation_mm	6	theta	2.71102	1	crossing	1	-1	75.9395	-84.7671	-100
+four	zero	evaporation_mm	7.93	theta	2.70055	1	crossing	1	-1	74.9926	-85.193	-100
+four	zero	evaporation_mm	9	theta	2.69857	1	crossing	1	-1	74.8145	-85.2693	-100
+four	zero	evaporation_mm	11	theta	2.69723	1	crossing	1	-1	74.6914	-85.323	-100
+four	zero	event_mm	3	theta	2.29918	1	undefined	1	0	43.2748	-98.5461	
+four	zero	event_mm	6	theta	2.52968	1	crossing	1	-1	69.8085	-92.9441	-100
+four	zero	event_mm	12	theta	2.70055	1	crossing	1	-1	74.9926	-85.193	-100
+four	zero	event_mm	24	theta	3.06417	1	crossing	1	-1	82.5474	-48.9933	-97.3463
+four	zero	depth_m	0.02	mm		0	always_positive	1	1	224.89	138.848	45.8332
+four	zero	depth_m	0.03	mm	4.77113	1	crossing	1	-1	175.464	43.708	-53.9722
+four	zero	depth_m	0.05	mm	3.40955	1	crossing	1	-1	119.098	-36.9997	-97.6357
+four	zero	depth_m	0.07	mm	2.98907	1	crossing	1	-1	95.3989	-65.731	-100
+four	zero	depth_m	0.1	mm	2.70055	1	crossing	1	-1	74.9926	-85.193	-100
+four	zero	depth_m	0.15	mm	2.46477	1	crossing	1	-1	54.2408	-92.5598	-100
+four	zero	depth_m	0.2	mm	2.33648	1	crossing	1	-1	40.8947	-94.1516	-100
+four	reference	k_h2_s	0.0001	theta	2.56837	1	crossing	1	-1	57.5338	-79.2339	-79.9745
+four	reference	k_h2_s	0.000177828	theta	2.5829	1	crossing	1	-1	59.0308	-78.844	-79.6808
+four	reference	k_h2_s	0.000316228	theta	2.60697	1	crossing	1	-1	61.506	-78.1807	-79.1747
+four	reference	k_h2_s	0.000562341	theta	2.64488	1	crossing	1	-1	65.4029	-77.0849	-78.3212
+four	reference	k_h2_s	0.001	theta	2.70099	1	crossing	1	-1	71.0926	-75.3507	-76.928
+four	reference	k_h2_s	0.00177828	theta	2.77608	1	crossing	1	-1	78.5378	-72.7646	-74.7567
+four	reference	k_h2_s	0.00316228	theta	2.86492	1	crossing	1	-1	86.9165	-69.1881	-71.5716
+four	reference	k_h2_s	0.00562341	theta	2.95577	1	crossing	1	-1	94.6179	-64.6586	-67.2238
+four	reference	k_h2_s	0.01	theta	3.03552	1	crossing	1	-1	99.913	-59.4318	-61.7401
+four	reference	depth_m	0.02	theta		0	always_positive	1	1	214.863	126.256	39.6059
+four	reference	depth_m	0.03	theta	4.77608	1	crossing	1	-1	167.919	40.1206	-46.7726
+four	reference	depth_m	0.05	theta	3.41083	1	crossing	1	-1	113.947	-33.7876	-85.3584
+four	reference	depth_m	0.07	theta	2.98983	1	crossing	1	-1	90.9871	-59.5083	-84.6353
+four	reference	depth_m	0.1	theta	2.70099	1	crossing	1	-1	71.0926	-75.3507	-76.928
+four	reference	depth_m	0.15	theta	2.46486	1	crossing	1	-1	50.8611	-78.0313	-57.7069
+four	reference	depth_m	0.2	theta	2.33623	1	crossing	1	-1	37.8819	-75.3216	-31.0163
+four	reference	evaporation_mm	4	theta	2.75465	1	crossing	1	-1	73.2498	-77.6987	-86.86
+four	reference	evaporation_mm	6	theta	2.71146	1	crossing	1	-1	72.929	-77.1418	-81.5047
+four	reference	evaporation_mm	7.93	theta	2.70099	1	crossing	1	-1	71.0926	-75.3507	-76.928
+four	reference	evaporation_mm	9	theta	2.69901	1	crossing	1	-1	70.421	-74.2611	-74.6053
+four	reference	evaporation_mm	11	theta	2.69767	1	crossing	1	-1	69.3859	-72.2366	-70.6198
+four	reference	event_mm	3	theta	2.29912	2	crossing	1	1	39.1187	-44.4233	0.000176605
+four	reference	event_mm	6	theta	2.52964	1	crossing	1	-1	64.6278	-67.9778	-20.2159
+four	reference	event_mm	12	theta	2.70099	1	crossing	1	-1	71.0926	-75.3507	-76.928
+four	reference	event_mm	24	theta	3.06803	1	crossing	1	-1	79.6439	-45.6322	-88.0849
+four	reference	depth_m	0.02	mm		0	always_positive	1	1	214.863	126.256	39.6059
+four	reference	depth_m	0.03	mm	4.77608	1	crossing	1	-1	167.919	40.1206	-46.7726
+four	reference	depth_m	0.05	mm	3.41083	1	crossing	1	-1	113.947	-33.7876	-85.3584
+four	reference	depth_m	0.07	mm	2.98983	1	crossing	1	-1	90.9871	-59.5083	-84.6353
+four	reference	depth_m	0.1	mm	2.70099	1	crossing	1	-1	71.0926	-75.3507	-76.928
+four	reference	depth_m	0.15	mm	2.46486	1	crossing	1	-1	50.8611	-78.0313	-57.7069
+four	reference	depth_m	0.2	mm	2.33623	1	crossing	1	-1	37.8819	-75.3216	-31.0163
+mulch	zero	k_h2_s	0.0001	theta		0	always_positive	1	1	99.9984	99.998	99.9988
+mulch	zero	k_h2_s	0.000177828	theta		0	always_positive	1	1	99.9984	99.9979	99.9987
+mulch	zero	k_h2_s	0.000316228	theta		0	always_positive	1	1	99.9983	99.9978	99.9985
+mulch	zero	k_h2_s	0.000562341	theta		0	always_positive	1	1	99.9983	99.9976	99.9982
+mulch	zero	k_h2_s	0.001	theta		0	always_positive	1	1	99.9983	99.9974	99.9979
+mulch	zero	k_h2_s	0.00177828	theta		0	always_positive	1	1	99.9982	99.9971	99.9974
+mulch	zero	k_h2_s	0.00316228	theta		0	always_positive	1	1	99.9982	99.9967	99.9968
+mulch	zero	k_h2_s	0.00562341	theta		0	always_positive	1	1	99.9982	99.9962	99.9961
+mulch	zero	k_h2_s	0.01	theta		0	always_positive	1	1	99.9982	99.9957	99.9951
+mulch	zero	depth_m	0.02	theta		0	always_positive	1	1	97.9552	95.6142	92.929
+mulch	zero	depth_m	0.03	theta		0	always_positive	1	1	97.0299	93.8295	90.4282
+mulch	zero	depth_m	0.05	theta		0	always_positive	1	1	98.318	96.618	94.7914
+mulch	zero	depth_m	0.07	theta		0	always_positive	1	1	99.9986	99.9968	100.005
+mulch	zero	depth_m	0.1	theta		0	always_positive	1	1	99.9983	99.9974	99.9979
+mulch	zero	depth_m	0.15	theta		0	always_positive	1	1	99.9989	99.9978	100.007
+mulch	zero	depth_m	0.2	theta		0	always_positive	1	1	99.9982	99.9984	99.9953
+mulch	zero	evaporation_mm	4	theta		0	always_positive	1	1	99.9995	99.9994	100.001
+mulch	zero	evaporation_mm	6	theta		0	always_positive	1	1	99.9989	99.9983	99.9995
+mulch	zero	evaporation_mm	7.93	theta		0	always_positive	1	1	99.9983	99.9974	99.9979
+mulch	zero	evaporation_mm	9	theta		0	always_positive	1	1	99.9977	100.001	99.9973
+mulch	zero	evaporation_mm	11	theta		0	always_positive	1	1	99.9966	99.9949	99.9959
+mulch	zero	event_mm	3	theta		0	undefined	1	0	99.9967	99.9825	
+mulch	zero	event_mm	6	theta		0	always_positive	1	1	99.9971	100.003	100.064
+mulch	zero	event_mm	12	theta		0	always_positive	1	1	99.9983	99.9974	99.9979
+mulch	zero	event_mm	24	theta		0	always_positive	1	1	97.5866	95.8485	93.8366
+mulch	zero	depth_m	0.02	mm		0	always_positive	1	1	97.9552	95.6142	92.929
+mulch	zero	depth_m	0.03	mm		0	always_positive	1	1	97.0299	93.8295	90.4282
+mulch	zero	depth_m	0.05	mm		0	always_positive	1	1	98.318	96.618	94.7914
+mulch	zero	depth_m	0.07	mm		0	always_positive	1	1	99.9986	99.9968	100.005
+mulch	zero	depth_m	0.1	mm		0	always_positive	1	1	99.9983	99.9974	99.9979
+mulch	zero	depth_m	0.15	mm		0	always_positive	1	1	99.9989	99.9978	100.007
+mulch	zero	depth_m	0.2	mm		0	always_positive	1	1	99.9982	99.9984	99.9953
+mulch	reference	k_h2_s	0.0001	theta		0	always_positive	1	1	95.5346	90.4906	79.9734
+mulch	reference	k_h2_s	0.000177828	theta		0	always_positive	1	1	95.4552	90.2918	79.6795
+mulch	reference	k_h2_s	0.000316228	theta		0	always_positive	1	1	95.3184	89.9507	79.1732
+mulch	reference	k_h2_s	0.000562341	theta		0	always_positive	1	1	95.0873	89.3787	78.3192
+mulch	reference	k_h2_s	0.001	theta		0	always_positive	1	1	94.7073	88.4503	76.9251
+mulch	reference	k_h2_s	0.00177828	theta		0	always_positive	1	1	94.1043	87.0068	74.7524
+mulch	reference	k_h2_s	0.00316228	theta		0	always_positive	1	1	93.1846	84.8749	71.5645
+mulch	reference	k_h2_s	0.00562341	theta		0	always_positive	1	1	91.8397	81.8989	67.2113
+mulch	reference	k_h2_s	0.01	theta		0	always_positive	1	1	89.9561	77.9805	61.7167
+mulch	reference	depth_m	0.02	theta		0	always_positive	1	1	93.5219	86.7808	79.8244
+mulch	reference	depth_m	0.03	theta		0	always_positive	1	1	92.7372	85.5856	78.662
+mulch	reference	depth_m	0.05	theta		0	always_positive	1	1	93.9701	88.3899	82.885
+mulch	reference	depth_m	0.07	theta		0	always_positive	1	1	95.2791	90.5625	84.6388
+mulch	reference	depth_m	0.1	theta		0	always_positive	1	1	94.7073	88.4503	76.9251
+mulch	reference	depth_m	0.15	theta		0	always_positive	1	1	93.7082	84.3	57.7076
+mulch	reference	depth_m	0.2	theta		0	always_positive	1	1	92.6649	79.9921	31.0066
+mulch	reference	evaporation_mm	4	theta		0	always_positive	1	1	97.2588	93.8211	86.8596
+mulch	reference	evaporation_mm	6	theta		0	always_positive	1	1	95.9434	91.0087	81.503
+mulch	reference	evaporation_mm	7.93	theta		0	always_positive	1	1	94.7073	88.4503	76.9251
+mulch	reference	evaporation_mm	9	theta		0	always_positive	1	1	94.0355	87.0959	74.602
+mulch	reference	evaporation_mm	11	theta		0	always_positive	1	1	92.8048	84.6634	70.6157
+mulch	reference	event_mm	3	theta	5.34164	1	crossing	1	-1	90.4334	45.0697	-0.00194826
+mulch	reference	event_mm	6	theta		0	always_positive	1	1	92.5798	73.1399	20.2265
+mulch	reference	event_mm	12	theta		0	always_positive	1	1	94.7073	88.4503	76.9251
+mulch	reference	event_mm	24	theta		0	always_positive	1	1	93.7682	89.5591	84.9544
+mulch	reference	depth_m	0.02	mm		0	always_positive	1	1	93.5219	86.7808	79.8244
+mulch	reference	depth_m	0.03	mm		0	always_positive	1	1	92.7372	85.5856	78.662
+mulch	reference	depth_m	0.05	mm		0	always_positive	1	1	93.9701	88.3899	82.885
+mulch	reference	depth_m	0.07	mm		0	always_positive	1	1	95.2791	90.5625	84.6388
+mulch	reference	depth_m	0.1	mm		0	always_positive	1	1	94.7073	88.4503	76.9251
+mulch	reference	depth_m	0.15	mm		0	always_positive	1	1	93.7082	84.3	57.7076
+mulch	reference	depth_m	0.2	mm		0	always_positive	1	1	92.6649	79.9921	31.0066
+panel	zero	k_h2_s	0.0001	theta		0	always_positive	1	1	31.875	16.6928	16.5513
+panel	zero	k_h2_s	0.000177828	theta		0	always_positive	1	1	32.4723	17.1586	16.9256
+panel	zero	k_h2_s	0.000316228	theta		0	always_positive	1	1	33.4556	17.904	17.54
+panel	zero	k_h2_s	0.000562341	theta		0	always_positive	1	1	34.9977	19.0197	18.4958
+panel	zero	k_h2_s	0.001	theta		0	always_positive	1	1	37.2547	20.5349	19.8657
+panel	zero	k_h2_s	0.00177828	theta		0	always_positive	1	1	40.272	22.3454	21.6161
+panel	zero	k_h2_s	0.00316228	theta		0	always_positive	1	1	43.8871	24.2044	23.5481
+panel	zero	k_h2_s	0.00562341	theta		0	always_positive	1	1	47.6964	25.8275	25.3503
+panel	zero	k_h2_s	0.01	theta		0	always_positive	1	1	51.1367	27.0371	26.7598
+panel	zero	depth_m	0.02	theta		0	always_positive	1	1	49.9103	27.7163	16.2798
+panel	zero	depth_m	0.03	theta		0	always_positive	1	1	45.1104	19.0482	16.7178
+panel	zero	depth_m	0.05	theta		0	always_positive	1	1	40.1659	18.3835	18.6878
+panel	zero	depth_m	0.07	theta		0	always_positive	1	1	38.5957	19.7701	20.0549
+panel	zero	depth_m	0.1	theta		0	always_positive	1	1	37.2547	20.5349	19.8657
+panel	zero	depth_m	0.15	theta		0	always_positive	1	1	36.0733	21.5944	19.7209
+panel	zero	depth_m	0.2	theta		0	always_positive	1	1	34.9882	22.514	19.1345
+panel	zero	evaporation_mm	4	theta		0	always_positive	1	1	30.5441	20.5361	19.8683
+panel	zero	evaporation_mm	6	theta		0	always_positive	1	1	34.4001	20.5356	19.867
+panel	zero	evaporation_mm	7.93	theta		0	always_positive	1	1	37.2547	20.5349	19.8657
+panel	zero	evaporation_mm	9	theta		0	always_positive	1	1	38.4392	20.5362	19.8654
+panel	zero	evaporation_mm	11	theta		0	always_positive	1	1	39.8746	20.5336	19.8674
+panel	zero	event_mm	3	theta		0	undefined	1	0	51.3833	17.2269	
+panel	zero	event_mm	6	theta		0	always_positive	1	1	43.8592	18.4041	16.9718
+panel	zero	event_mm	12	theta		0	always_positive	1	1	37.2547	20.5349	19.8657
+panel	zero	event_mm	24	theta		0	always_positive	1	1	33.4981	21.7664	21.8245
+panel	zero	depth_m	0.02	mm		0	always_positive	1	1	49.9103	27.7163	16.2798
+panel	zero	depth_m	0.03	mm		0	always_positive	1	1	45.1104	19.0482	16.7178
+panel	zero	depth_m	0.05	mm		0	always_positive	1	1	40.1659	18.3835	18.6878
+panel	zero	depth_m	0.07	mm		0	always_positive	1	1	38.5957	19.7701	20.0549
+panel	zero	depth_m	0.1	mm		0	always_positive	1	1	37.2547	20.5349	19.8657
+panel	zero	depth_m	0.15	mm		0	always_positive	1	1	36.0733	21.5944	19.7209
+panel	zero	depth_m	0.2	mm		0	always_positive	1	1	34.9882	22.514	19.1345
+panel	reference	k_h2_s	0.0001	theta		0	always_positive	1	1	29.6196	13.327	9.48531
+panel	reference	k_h2_s	0.000177828	theta		0	always_positive	1	1	30.1538	13.6818	9.68583
+panel	reference	k_h2_s	0.000316228	theta		0	always_positive	1	1	31.0282	14.2379	10.0019
+panel	reference	k_h2_s	0.000562341	theta		0	always_positive	1	1	32.3862	15.0388	10.4573
+panel	reference	k_h2_s	0.001	theta		0	always_positive	1	1	34.3398	16.05	11.0184
+panel	reference	k_h2_s	0.00177828	theta		0	always_positive	1	1	36.8738	17.0914	11.5277
+panel	reference	k_h2_s	0.00316228	theta		0	always_positive	1	1	39.749	17.8414	11.6801
+panel	reference	k_h2_s	0.00562341	theta		0	always_positive	1	1	42.4757	17.9585	11.1268
+panel	reference	k_h2_s	0.01	theta		0	always_positive	1	1	44.4137	17.2429	9.67463
+panel	reference	depth_m	0.02	theta		0	always_positive	1	1	46.8212	23.4402	11.3503
+panel	reference	depth_m	0.03	theta		0	always_positive	1	1	42.3126	15.7441	12.1238
+panel	reference	depth_m	0.05	theta		0	always_positive	1	1	37.5897	15.2469	14.0195
+panel	reference	depth_m	0.07	theta		0	always_positive	1	1	35.9245	16.1701	14.1359
+panel	reference	depth_m	0.1	theta		0	always_positive	1	1	34.3398	16.05	11.0184
+panel	reference	depth_m	0.15	theta		0	always_positive	1	1	32.7026	15.3531	3.54694
+panel	reference	depth_m	0.2	theta	5.57592	1	crossing	1	-1	31.1601	14.4003	-6.88748
+panel	reference	evaporation_mm	4	theta		0	always_positive	1	1	29.2396	18.164	14.8651
+panel	reference	evaporation_mm	6	theta		0	always_positive	1	1	32.2923	17.0572	12.791
+panel	reference	evaporation_mm	7.93	theta		0	always_positive	1	1	34.3398	16.05	11.0184
+panel	reference	evaporation_mm	9	theta		0	always_positive	1	1	35.0777	15.517	10.1191
+panel	reference	evaporation_mm	11	theta		0	always_positive	1	1	35.7065	14.5595	8.57792
+panel	reference	event_mm	3	theta	3.83032	1	crossing	1	-1	44.71	-2.51365	-18.7585
+panel	reference	event_mm	6	theta	5.04385	1	crossing	1	-1	39.2514	8.45903	-11.5196
+panel	reference	event_mm	12	theta		0	always_positive	1	1	34.3398	16.05	11.0184
+panel	reference	event_mm	24	theta		0	always_positive	1	1	31.5335	19.1887	18.0876
+panel	reference	depth_m	0.02	mm		0	always_positive	1	1	46.8212	23.4402	11.3503
+panel	reference	depth_m	0.03	mm		0	always_positive	1	1	42.3126	15.7441	12.1238
+panel	reference	depth_m	0.05	mm		0	always_positive	1	1	37.5897	15.2469	14.0195
+panel	reference	depth_m	0.07	mm		0	always_positive	1	1	35.9245	16.1701	14.1359
+panel	reference	depth_m	0.1	mm		0	always_positive	1	1	34.3398	16.05	11.0184
+panel	reference	depth_m	0.15	mm		0	always_positive	1	1	32.7026	15.3531	3.54694
+panel	reference	depth_m	0.2	mm	5.57592	1	crossing	1	-1	31.1601	14.4003	-6.88748
+shade	zero	k_h2_s	0.0001	theta		0	always_negative	-1	-1	-28.7836	-28.6613	-28.7967
+shade	zero	k_h2_s	0.000177828	theta		0	always_negative	-1	-1	-28.4194	-28.2127	-28.4372
+shade	zero	k_h2_s	0.000316228	theta		0	always_negative	-1	-1	-27.8251	-27.4883	-27.8431
+shade	zero	k_h2_s	0.000562341	theta		0	always_negative	-1	-1	-26.9074	-26.3892	-26.9083
+shade	zero	k_h2_s	0.001	theta		0	always_negative	-1	-1	-25.5996	-24.8671	-25.5458
+shade	zero	k_h2_s	0.00177828	theta		0	always_negative	-1	-1	-23.9229	-23.002	-23.7642
+shade	zero	k_h2_s	0.00316228	theta		0	always_negative	-1	-1	-22.0295	-21.0308	-21.7407
+shade	zero	k_h2_s	0.00562341	theta		0	always_negative	-1	-1	-20.1681	-19.2581	-19.7931
+shade	zero	k_h2_s	0.01	theta		0	always_negative	-1	-1	-18.5836	-17.9005	-18.222
+shade	zero	depth_m	0.02	theta		0	always_negative	-1	-1	-28.5188	-27.8044	-27.0665
+shade	zero	depth_m	0.03	theta		0	always_negative	-1	-1	-27.9444	-26.8445	-25.8326
+shade	zero	depth_m	0.05	theta		0	always_negative	-1	-1	-27.2356	-26.0356	-25.2112
+shade	zero	depth_m	0.07	theta		0	always_negative	-1	-1	-26.6886	-25.6312	-25.3494
+shade	zero	depth_m	0.1	theta		0	always_negative	-1	-1	-25.5996	-24.8671	-25.5458
+shade	zero	depth_m	0.15	theta		0	always_negative	-1	-1	-23.5919	-23.793	-25.7009
+shade	zero	depth_m	0.2	theta		0	always_negative	-1	-1	-21.7814	-22.8449	-26.2829
+shade	zero	evaporation_mm	4	theta		0	always_negative	-1	-1	-25.5996	-24.867	-25.5457
+shade	zero	evaporation_mm	6	theta		0	always_negative	-1	-1	-25.5996	-24.867	-25.5457
+shade	zero	evaporation_mm	7.93	theta		0	always_negative	-1	-1	-25.5996	-24.8671	-25.5458
+shade	zero	evaporation_mm	9	theta		0	always_negative	-1	-1	-25.5996	-24.867	-25.5458
+shade	zero	evaporation_mm	11	theta		0	always_negative	-1	-1	-25.5996	-24.8671	-25.5459
+shade	zero	event_mm	3	theta		0	undefined	-1	0	-27.0627	-28.1448	
+shade	zero	event_mm	6	theta		0	always_negative	-1	-1	-26.5819	-27.0043	-28.4098
+shade	zero	event_mm	12	theta		0	always_negative	-1	-1	-25.5996	-24.8671	-25.5458
+shade	zero	event_mm	24	theta		0	always_negative	-1	-1	-23.8764	-22.2396	-21.5226
+shade	zero	depth_m	0.02	mm		0	always_negative	-1	-1	-28.5188	-27.8044	-27.0665
+shade	zero	depth_m	0.03	mm		0	always_negative	-1	-1	-27.9444	-26.8445	-25.8326
+shade	zero	depth_m	0.05	mm		0	always_negative	-1	-1	-27.2356	-26.0356	-25.2112
+shade	zero	depth_m	0.07	mm		0	always_negative	-1	-1	-26.6886	-25.6312	-25.3494
+shade	zero	depth_m	0.1	mm		0	always_negative	-1	-1	-25.5996	-24.8671	-25.5458
+shade	zero	depth_m	0.15	mm		0	always_negative	-1	-1	-23.5919	-23.793	-25.7009
+shade	zero	depth_m	0.2	mm		0	always_negative	-1	-1	-21.7814	-22.8449	-26.2829
+shade	reference	k_h2_s	0.0001	theta		0	always_negative	-1	-1	-28.8019	-28.7149	-28.8873
+shade	reference	k_h2_s	0.000177828	theta		0	always_negative	-1	-1	-28.4513	-28.3065	-28.5964
+shade	reference	k_h2_s	0.000316228	theta		0	always_negative	-1	-1	-27.8803	-27.6507	-28.1201
+shade	reference	k_h2_s	0.000562341	theta		0	always_negative	-1	-1	-27.0015	-26.6652	-27.3834
+shade	reference	k_h2_s	0.001	theta		0	always_negative	-1	-1	-25.7557	-25.3237	-26.3412
+shade	reference	k_h2_s	0.00177828	theta		0	always_negative	-1	-1	-24.1739	-23.7301	-25.0487
+shade	reference	k_h2_s	0.00316228	theta		0	always_negative	-1	-1	-22.418	-22.1393	-23.715
+shade	reference	k_h2_s	0.00562341	theta		0	always_negative	-1	-1	-20.7456	-20.86	-22.6479
+shade	reference	k_h2_s	0.01	theta		0	always_negative	-1	-1	-19.4065	-20.094	-22.081
+shade	reference	depth_m	0.02	theta		0	always_negative	-1	-1	-28.5477	-27.9299	-27.362
+shade	reference	depth_m	0.03	theta		0	always_negative	-1	-1	-27.9929	-27.0384	-26.2511
+shade	reference	depth_m	0.05	theta		0	always_negative	-1	-1	-27.3088	-26.284	-25.685
+shade	reference	depth_m	0.07	theta		0	always_negative	-1	-1	-26.787	-25.9403	-25.908
+shade	reference	depth_m	0.1	theta		0	always_negative	-1	-1	-25.7557	-25.3237	-26.3412
+shade	reference	depth_m	0.15	theta		0	always_negative	-1	-1	-23.877	-24.5587	-27.1066
+shade	reference	depth_m	0.2	theta		0	always_negative	-1	-1	-22.2165	-23.9831	-28.2109
+shade	reference	evaporation_mm	4	theta		0	always_negative	-1	-1	-25.6611	-25.0843	-25.9634
+shade	reference	evaporation_mm	6	theta		0	always_negative	-1	-1	-25.7099	-25.2096	-26.1671
+shade	reference	evaporation_mm	7.93	theta		0	always_negative	-1	-1	-25.7557	-25.3237	-26.3412
+shade	reference	evaporation_mm	9	theta		0	always_negative	-1	-1	-25.7806	-25.3841	-26.4296
+shade	reference	evaporation_mm	11	theta		0	always_negative	-1	-1	-25.8261	-25.4925	-26.5812
+shade	reference	event_mm	3	theta		0	always_negative	-1	-1	-27.2449	-28.7386	-29.2665
+shade	reference	event_mm	6	theta		0	always_negative	-1	-1	-26.7505	-27.5756	-29.078
+shade	reference	event_mm	12	theta		0	always_negative	-1	-1	-25.7557	-25.3237	-26.3412
+shade	reference	event_mm	24	theta		0	always_negative	-1	-1	-24.0285	-22.6151	-22.1451
+shade	reference	depth_m	0.02	mm		0	always_negative	-1	-1	-28.5477	-27.9299	-27.362
+shade	reference	depth_m	0.03	mm		0	always_negative	-1	-1	-27.9929	-27.0384	-26.2511
+shade	reference	depth_m	0.05	mm		0	always_negative	-1	-1	-27.3088	-26.284	-25.685
+shade	reference	depth_m	0.07	mm		0	always_negative	-1	-1	-26.787	-25.9403	-25.908
+shade	reference	depth_m	0.1	mm		0	always_negative	-1	-1	-25.7557	-25.3237	-26.3412
+shade	reference	depth_m	0.15	mm		0	always_negative	-1	-1	-23.877	-24.5587	-27.1066
+shade	reference	depth_m	0.2	mm		0	always_negative	-1	-1	-22.2165	-23.9831	-28.2109

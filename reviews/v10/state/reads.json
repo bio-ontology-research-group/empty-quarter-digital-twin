@@ -90,105 +90,105 @@
   "mapped_percent": {
    "pairs": 106,
    "sites": 56,
-   "median_early": 50.5334,
-   "median_late": 49.4814,
+   "median_early": 50.5157,
+   "median_late": 49.4499,
    "pairs_with_zero_early": 0,
-   "median_ratio": 0.932113,
-   "median_difference": -2.81398,
+   "median_ratio": 0.931264,
+   "median_difference": -2.80252,
    "pairs_higher_late": 41,
    "ratio_site": [
-    0.896023,
-    0.984727
+    0.896429,
+    0.984812
    ],
    "difference_site": [
-    -5.29105,
-    -0.928596
+    -5.27988,
+    -0.923225
    ],
    "ratio_block": [
-    0.897261,
-    1.01442
+    0.899037,
+    1.01456
    ],
    "difference_block": [
-    -5.46568,
-    0.585159
+    -5.47607,
+    0.555848
    ]
   },
   "h2_carrier_share_primary": {
    "pairs": 106,
    "sites": 56,
-   "median_early": 20.0213,
-   "median_late": 31.079,
+   "median_early": 20.0319,
+   "median_late": 31.1046,
    "pairs_with_zero_early": 0,
-   "median_ratio": 1.18868,
-   "median_difference": 3.22884,
+   "median_ratio": 1.18813,
+   "median_difference": 3.23449,
    "pairs_higher_late": 65,
    "ratio_site": [
-    1.02238,
-    1.51768
+    1.0231,
+    1.51672
    ],
    "difference_site": [
-    0.493766,
-    9.53281
+    0.493288,
+    9.52525
    ],
    "ratio_block": [
-    0.941738,
-    1.69354
+    0.941842,
+    1.69429
    ],
    "difference_block": [
-    -0.300306,
-    10.1674
+    -0.30026,
+    10.1428
    ]
   },
   "co_carrier_share_primary": {
    "pairs": 106,
    "sites": 56,
-   "median_early": 2.11797,
-   "median_late": 2.90655,
+   "median_early": 2.12359,
+   "median_late": 2.917,
    "pairs_with_zero_early": 1,
-   "median_ratio": 1.4183,
-   "median_difference": 0.822751,
+   "median_ratio": 1.41846,
+   "median_difference": 0.823263,
    "pairs_higher_late": 69,
    "ratio_site": [
-    1.11905,
-    2.03869
+    1.11902,
+    2.04523
    ],
    "difference_site": [
-    0.105267,
-    1.49047
+    0.105281,
+    1.4902
    ],
    "ratio_block": [
-    1.09779,
-    2.50453
+    1.09777,
+    2.50353
    ],
    "difference_block": [
-    0.117155,
-    1.73437
+    0.117273,
+    1.73622
    ]
   },
   "cbb_carrier_share_primary": {
    "pairs": 106,
    "sites": 56,
-   "median_early": 6.02878,
-   "median_late": 9.14242,
+   "median_early": 6.0485,
+   "median_late": 9.16154,
    "pairs_with_zero_early": 0,
-   "median_ratio": 1.28646,
-   "median_difference": 1.63928,
+   "median_ratio": 1.28614,
+   "median_difference": 1.6633,
    "pairs_higher_late": 66,
    "ratio_site": [
-    1.08202,
-    1.50952
+    1.08443,
+    1.50949
    ],
    "difference_site": [
-    0.774222,
-    3.41941
+    0.773484,
+    3.27642
    ],
    "ratio_block": [
-    0.901731,
-    1.64986
+    0.900855,
+    1.65005
    ],
    "difference_block": [
-    -0.265276,
-    4.67988
+    -0.265325,
+    4.67764
    ]
   }
  }

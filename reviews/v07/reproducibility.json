@@ -3,7 +3,7 @@
     "data/external/composition_constants.json": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350",
     "data/external/de_zelicourt_2018/fig1.png": "2ec2c32c63f7cdafea3c43916138593af5d571989ee13269cd2e0227a35eb839",
     "data/external/de_zelicourt_2018/fig1_digitised.json": "bf4573360f45b29febce9ba3043e06795f66d340fe8335f9e7e3cc29626b08a9",
-    "data/ontology/eq_biodt_v03.ofn": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
+    "data/ontology/eq_biodt_v03.ofn": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
     "reproducibility/v06/analyse.py": "b6f7de8927e8c32b8e7f02e9a2560aea082da01be202d630f6b9065f69489feb",
     "reproducibility/v07/composition.py": "3935e773abb6b78e648e5bf160d36eed9569f98b74de7637f9fcafb78758776c",
     "reproducibility/v07/digitise_fig1.py": "043548af04ad752d146c9b54b7a3eeb0f0f977162d79272647ce24ca8bfc5769",
@@ -13,31 +13,31 @@
     "src/eq_biodt/v03/composition.py": "66d0cf70f8b4004b587a7effa9393c0f9284c469fdd5b65c119cabda5c0ec2b5",
     "src/eq_biodt/v03/external_models.py": "47ad7ea0a95f0d892786e5a7b1e53999442490e7577a47f0e00fbdf793d861c8",
     "src/eq_biodt/v03/interventions.py": "078c74b47577f4c290b8062029ffbe9d18bb003aac78885896b885b79e827432",
-    "src/eq_biodt/v03/process.py": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c"
+    "src/eq_biodt/v03/process.py": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78"
   },
   "note": "All outputs are deterministic and byte-identical across runs (timings only here). reproduce.py itself is listed under inputs.",
   "outputs": {
-    "paper/figures/v07_composition.pdf": "7a5cfe277583ad6ee55f3d4fc217679a330b31d4d8a6acfe484f68674ff83754",
-    "paper/figures/v07_composition.png": "074b5453c75caf9c63dcf46413ea8b7f7a64244f35b8c608513f1a41a04d11c7",
+    "paper/figures/v07_composition.pdf": "200f853492a33172a84ec30af9dfc4dc2c25052e275894dad33e236da45eadf5",
+    "paper/figures/v07_composition.png": "63eff3b03c29fbaa22a74482775debf9cbfa94b3adf9ec147f322b26fecc2f30",
     "paper/tables/v07_composition.tex": "aac8844f0c020fcfc5602ba964c2d659a14a23e553d98acb90bac51d4c57608d",
-    "reviews/v07/composition/biochar.json": "ebfded158e6399a49d9708106d188c623663872242db177a5c489e3f8d11f04c",
-    "reviews/v07/composition/brackish_irrigation.json": "273ce9dcd8bb7e9017a32d1416957a46d0782514154625068b005db8e6812d5f",
-    "reviews/v07/composition/carbon_fixation_bound.json": "f4e43d82d4c001f96ef5e861f2219da668b02ab5f5570faaddc9dd38b1e5aa2a",
-    "reviews/v07/composition/cloud_seeding.json": "37576de0728abe35b4c80927d75a872f57f08e8e10d6ff434b47b2d9be0c9092",
-    "reviews/v07/composition/compaction.json": "590f985f35351c4a0f34d6d0ddf48d69ca64951827212e725f513a6bde6b91c4",
-    "reviews/v07/composition/drip_vs_flood.json": "f7339fdc5f9565fba418ec1686bcd9b06700bc57d112042c6a55bd69d5ac0965",
-    "reviews/v07/composition/h2_leakage.json": "27f7565d5612dcacb42d1f66a3b0993c744eddf041c97f858388571864380ff2",
-    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "d0e57f35f3eabb4bf71b518ff2309eab31ec2482b72524b8e134688d72e143c2",
-    "reviews/v07/composition/inoculation.json": "4b1de10c77dfc9fd78b5a82769ffee83c0fefbe17c08dbeb299e5dbae9fd75db",
-    "reviews/v07/composition/mulch_shade.json": "f5ae122a3f09c778f328b9fb87d40570ff1ecf4a6a6288f8f7ca18af23ea4894",
-    "reviews/v07/composition/solar_park.json": "3ae07b44b0a9c908bd4b0ef55a10bd3efaf7deec1fb3599512bab4e42a81e75b",
+    "reviews/v07/composition/biochar.json": "60576ca5e8e48e61295527d361a15609e88c81979b928b1a4754c3d8b7c72ecd",
+    "reviews/v07/composition/brackish_irrigation.json": "63f36b10e66572858da90d0d86a0f9dc3bbd85514c166725c4b71875aba6a325",
+    "reviews/v07/composition/carbon_fixation_bound.json": "0ca02297742c8c83c9ea715e7742252309baf74e54356cd86b69abaa90fb5d20",
+    "reviews/v07/composition/cloud_seeding.json": "e18365d8edb60e5ee4b29b900e37052375e1bab771b9cf1037e7386f415f60f6",
+    "reviews/v07/composition/compaction.json": "8c95199ce9f7756eb00833445fd38ebf3f25592814ba91343b4909503a30cb27",
+    "reviews/v07/composition/drip_vs_flood.json": "bcacea8d3ba620d646d55d849509faf4c1e4bd63217829eb8f9690cc0f307450",
+    "reviews/v07/composition/h2_leakage.json": "01a55bf8680963b157aa23beeae3f10383be037f0c82db038efcf6f7ee4ba7b9",
+    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "168c591e763252e193edf7c1d98e16dae2f028abefcef424b5f08307692db1a7",
+    "reviews/v07/composition/inoculation.json": "d90bc21ec597d6215f49a8008ef25b90299e38aa209385d2451780c914c836fa",
+    "reviews/v07/composition/mulch_shade.json": "4171b3d4e02dfa3727dea3fc05551cdc5b2df4bd5b4e799d847f265699e6cf12",
+    "reviews/v07/composition/solar_park.json": "fc1f8d1ed04290b3bf17fb5b893a3439590fd30c815aa765df01a7a7eb769c40",
     "reviews/v07/composition/summary.json": "6015756cb4cf4443c3de74eb7bae1549edad0bd6e4d1a96a5b20a835e77ca114",
-    "reviews/v07/composition/warming.json": "464fe1a5ab8c2f8dfb097f50cb3943d141d596d46c5b60203c1e3b8722b1b641"
+    "reviews/v07/composition/warming.json": "b85e9e42c8d40cb0fd5fe5c83a955002c1a5e1df464d13bbb21ba306c1d7621d"
   },
   "release": "0.7.0-dev",
   "timings_seconds": {
-    "composition": 7.3,
-    "digitise_fig1": 0.6,
-    "figures": 2.7
+    "composition": 8.5,
+    "digitise_fig1": 0.5,
+    "figures": 3.0
   }
 }

@@ -1,15 +1,57 @@
 {
- "source_directory": "life-on-air analysis of the ecology companion, results/inputs",
- "files": {
-  "sample_ledger_dna.tsv": "559d84d185f920909c07344fd25d993b6d911ce1ecf50976d077d8e688ccd25a",
-  "rep_genome_size.tsv": "74a9305b42d1173f39e9c64a55ac086476e70c4e8f621cc16bb4f3ea968893e1",
-  "coverm_rep_abundance_long.tsv.gz": "2536800baa7479dea190acd4f903154c4481cb57a8c90af4dd816ba902925856"
- },
- "rule": "single distinct finite value per sample (six decimals); positive values used, zeros censored",
- "counts": {
-  "positive": 272,
-  "zero": 33,
-  "conflicting": 0,
-  "absent": 246
- }
+  "source": "data descriptor specimen ledger and canonical genome metadata",
+  "files": {
+    "specimen_dna_complete.tsv": "5ab3753a9f4415277a59532c5c2e6952b989b2c7206e6f48ab32a6041ae0dc97",
+    "canonical_representatives.tsv": "dbe9db11362e77c4274543431ad40ee92ed6b181c2c0f7ddc055c4f5a32971d6",
+    "genome_quality_flags.tsv": "1fd4e77d7383d214bf8cdd5b0329b1b9c279fea3a4f3377420f1df6ccdeb3b5d",
+    "coverm_rep_abundance_long.tsv.gz": "ccd3877653d26f7f4e2ae35cd027b2c182e2bdc8b8ed032ec68941c0343c30a5"
+  },
+  "excluded_genomes": [
+    "V42PRr2__single_SemiBin_33"
+  ],
+  "rule": "single distinct finite concentration per specimen (six decimals); positive used, zero censored, negative invalid",
+  "counts": {
+    "positive": 437,
+    "zero": 33,
+    "negative": 1,
+    "conflicting": 0,
+    "absent": 80
+  },
+  "counts_by_campaign": {
+    "1": {
+      "positive": 122,
+      "zero": 21,
+      "negative": 0,
+      "conflicting": 0,
+      "absent": 67
+    },
+    "2": {
+      "positive": 17,
+      "zero": 9,
+      "negative": 0,
+      "conflicting": 0,
+      "absent": 11
+    },
+    "3": {
+      "positive": 124,
+      "zero": 3,
+      "negative": 0,
+      "conflicting": 0,
+      "absent": 1
+    },
+    "4": {
+      "positive": 84,
+      "zero": 0,
+      "negative": 0,
+      "conflicting": 0,
+      "absent": 1
+    },
+    "5": {
+      "positive": 90,
+      "zero": 0,
+      "negative": 1,
+      "conflicting": 0,
+      "absent": 0
+    }
+  }
 }

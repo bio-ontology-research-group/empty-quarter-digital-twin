@@ -8,28 +8,28 @@
    "label": "hydrogenase carrier share",
    "libraries": 550,
    "raw": {
-    "full": 0.505849,
-    "residual": 0.494151,
+    "full": 0.506119,
+    "residual": 0.493881,
     "full_df": 66,
     "compartment": {
-     "alone": 0.189877,
-     "alone_adjusted": 0.186915,
-     "unique": 0.196805,
+     "alone": 0.189766,
+     "alone_adjusted": 0.186804,
+     "unique": 0.196637,
      "df": 2
     },
     "site": {
-     "alone": 0.279335,
-     "alone_adjusted": 0.19091,
-     "unique": 0.276264,
+     "alone": 0.279695,
+     "alone_adjusted": 0.191314,
+     "unique": 0.276622,
      "df": 60
     },
     "campaign": {
-     "alone": 0.0320931,
-     "alone_adjusted": 0.0249892,
-     "unique": 0.0360747,
+     "alone": 0.0321804,
+     "alone_adjusted": 0.0250771,
+     "unique": 0.0360851,
      "df": 4
     },
-    "shared": -0.00329428,
+    "shared": -0.00322509,
     "order_alone": [
      "site",
      "compartment",
@@ -47,28 +47,28 @@
     ]
    },
    "ranks": {
-    "full": 0.519186,
-    "residual": 0.480814,
+    "full": 0.519512,
+    "residual": 0.480488,
     "full_df": 66,
     "compartment": {
-     "alone": 0.193365,
-     "alone_adjusted": 0.190416,
-     "unique": 0.196992,
+     "alone": 0.19368,
+     "alone_adjusted": 0.190732,
+     "unique": 0.19729,
      "df": 2
     },
     "site": {
-     "alone": 0.296839,
-     "alone_adjusted": 0.210561,
-     "unique": 0.291891,
+     "alone": 0.296831,
+     "alone_adjusted": 0.210553,
+     "unique": 0.291932,
      "df": 60
     },
     "campaign": {
-     "alone": 0.0253396,
-     "alone_adjusted": 0.0181861,
-     "unique": 0.0315055,
+     "alone": 0.0253448,
+     "alone_adjusted": 0.0181913,
+     "unique": 0.0314977,
      "df": 4
     },
-    "shared": -0.0012032,
+    "shared": -0.00120706,
     "order_alone": [
      "site",
      "compartment",
@@ -90,28 +90,28 @@
    "label": "CBB carrier share",
    "libraries": 550,
    "raw": {
-    "full": 0.424057,
-    "residual": 0.575943,
+    "full": 0.424221,
+    "residual": 0.575779,
     "full_df": 66,
     "compartment": {
-     "alone": 0.0612669,
-     "alone_adjusted": 0.0578346,
-     "unique": 0.076027,
+     "alone": 0.0613145,
+     "alone_adjusted": 0.0578824,
+     "unique": 0.0760599,
      "df": 2
     },
     "site": {
-     "alone": 0.305405,
-     "alone_adjusted": 0.220179,
-     "unique": 0.294402,
+     "alone": 0.305599,
+     "alone_adjusted": 0.220397,
+     "unique": 0.294601,
      "df": 60
     },
     "campaign": {
-     "alone": 0.0616285,
-     "alone_adjusted": 0.0547414,
-     "unique": 0.0508713,
+     "alone": 0.0615738,
+     "alone_adjusted": 0.0546863,
+     "unique": 0.0507798,
      "df": 4
     },
-    "shared": 0.00275649,
+    "shared": 0.00277984,
     "order_alone": [
      "site",
      "campaign",
@@ -129,28 +129,28 @@
     ]
    },
    "ranks": {
-    "full": 0.486339,
-    "residual": 0.513661,
+    "full": 0.486346,
+    "residual": 0.513654,
     "full_df": 66,
     "compartment": {
-     "alone": 0.0561913,
-     "alone_adjusted": 0.0527404,
-     "unique": 0.0670991,
+     "alone": 0.0563126,
+     "alone_adjusted": 0.0528622,
+     "unique": 0.0671966,
      "df": 2
     },
     "site": {
-     "alone": 0.384886,
-     "alone_adjusted": 0.309412,
-     "unique": 0.365146,
+     "alone": 0.384852,
+     "alone_adjusted": 0.309374,
+     "unique": 0.365099,
      "df": 60
     },
     "campaign": {
-     "alone": 0.0596924,
-     "alone_adjusted": 0.052791,
-     "unique": 0.0403775,
+     "alone": 0.059634,
+     "alone_adjusted": 0.0527322,
+     "unique": 0.0403109,
      "df": 4
     },
-    "shared": 0.0137164,
+    "shared": 0.0137396,
     "order_alone": [
      "site",
      "campaign",
@@ -158,8 +158,8 @@
     ],
     "order_alone_adjusted": [
      "site",
-     "campaign",
-     "compartment"
+     "compartment",
+     "campaign"
     ],
     "order_unique": [
      "site",
@@ -172,28 +172,28 @@
    "label": "hydrogenase and CBB carrier share",
    "libraries": 550,
    "raw": {
-    "full": 0.424375,
-    "residual": 0.575625,
+    "full": 0.424448,
+    "residual": 0.575552,
     "full_df": 66,
     "compartment": {
-     "alone": 0.103462,
-     "alone_adjusted": 0.100184,
-     "unique": 0.116521,
+     "alone": 0.103377,
+     "alone_adjusted": 0.100098,
+     "unique": 0.116419,
      "df": 2
     },
     "site": {
-     "alone": 0.270451,
-     "alone_adjusted": 0.180936,
-     "unique": 0.268595,
+     "alone": 0.270618,
+     "alone_adjusted": 0.181123,
+     "unique": 0.268769,
      "df": 60
     },
     "campaign": {
-     "alone": 0.044979,
-     "alone_adjusted": 0.0379696,
-     "unique": 0.0458295,
+     "alone": 0.044998,
+     "alone_adjusted": 0.0379888,
+     "unique": 0.045803,
      "df": 4
     },
-    "shared": -0.00657108,
+    "shared": -0.00654314,
     "order_alone": [
      "site",
      "compartment",
@@ -211,28 +211,28 @@
     ]
    },
    "ranks": {
-    "full": 0.515482,
-    "residual": 0.484518,
+    "full": 0.515538,
+    "residual": 0.484462,
     "full_df": 66,
     "compartment": {
-     "alone": 0.124956,
-     "alone_adjusted": 0.121757,
-     "unique": 0.127303,
+     "alone": 0.125056,
+     "alone_adjusted": 0.121857,
+     "unique": 0.127364,
      "df": 2
     },
     "site": {
-     "alone": 0.356852,
-     "alone_adjusted": 0.277938,
-     "unique": 0.347838,
+     "alone": 0.356881,
+     "alone_adjusted": 0.277971,
+     "unique": 0.347863,
      "df": 60
     },
     "campaign": {
-     "alone": 0.03505,
-     "alone_adjusted": 0.0279678,
-     "unique": 0.0381727,
+     "alone": 0.0349978,
+     "alone_adjusted": 0.0279153,
+     "unique": 0.0381198,
      "df": 4
     },
-    "shared": 0.00216801,
+    "shared": 0.00219027,
     "order_alone": [
      "site",
      "compartment",
@@ -254,28 +254,28 @@
    "label": "CO carrier share",
    "libraries": 550,
    "raw": {
-    "full": 0.312142,
-    "residual": 0.687858,
+    "full": 0.312081,
+    "residual": 0.687919,
     "full_df": 66,
     "compartment": {
-     "alone": 0.0161159,
-     "alone_adjusted": 0.0125185,
-     "unique": 0.00614817,
+     "alone": 0.0160353,
+     "alone_adjusted": 0.0124376,
+     "unique": 0.00610991,
      "df": 2
     },
     "site": {
-     "alone": 0.261309,
-     "alone_adjusted": 0.170672,
-     "unique": 0.241965,
+     "alone": 0.261228,
+     "alone_adjusted": 0.170581,
+     "unique": 0.241931,
      "df": 60
     },
     "campaign": {
-     "alone": 0.0590485,
-     "alone_adjusted": 0.0521424,
-     "unique": 0.0413089,
+     "alone": 0.0590853,
+     "alone_adjusted": 0.0521795,
+     "unique": 0.0413837,
      "df": 4
     },
-    "shared": 0.0227194,
+    "shared": 0.0226563,
     "order_alone": [
      "site",
      "campaign",
@@ -293,28 +293,28 @@
     ]
    },
    "ranks": {
-    "full": 0.354202,
-    "residual": 0.645798,
+    "full": 0.354373,
+    "residual": 0.645627,
     "full_df": 66,
     "compartment": {
-     "alone": 0.0277337,
-     "alone_adjusted": 0.0241788,
-     "unique": 0.0203785,
+     "alone": 0.0276735,
+     "alone_adjusted": 0.0241184,
+     "unique": 0.0203366,
      "df": 2
     },
     "site": {
-     "alone": 0.294754,
-     "alone_adjusted": 0.208221,
-     "unique": 0.274265,
+     "alone": 0.294926,
+     "alone_adjusted": 0.208414,
+     "unique": 0.274452,
      "df": 60
     },
     "campaign": {
-     "alone": 0.0537206,
-     "alone_adjusted": 0.0467754,
-     "unique": 0.0381704,
+     "alone": 0.0537462,
+     "alone_adjusted": 0.0468012,
+     "unique": 0.0382263,
      "df": 4
     },
-    "shared": 0.0213889,
+    "shared": 0.0213579,
     "order_alone": [
      "site",
      "campaign",

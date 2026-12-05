@@ -639,7 +639,7 @@ def v09_weather_macros() -> list[tuple[str, str, str]]:
               (f"SampledTh{tag}Mode", f"{e['value']:.1f}", f"sampled T_h of {g}, mode (C)"),
               (f"SampledTh{tag}High", f"{e['high']:.1f}", f"sampled T_h of {g}, upper end (C)")]
     rho = json.loads((ROOT / "data/external/energy_parameters.json").read_text())["reference_cell_density_cells_g"]
-    bio = json.loads((ROOT / "data/external/biomass/biomass_results.json").read_text())["density"]["all"]["genomes_g"]
+    bio = json.loads((ROOT / "data/external/biomass/density_range.json").read_text())["density"]
     m += [("SampledDensityLow", _sci_latex(rho["low"], 2), "sampled cell density, lower end (cells/g)"),
           ("SampledDensityMedian", _sci_latex(rho["value"], 2), "sampled cell density, median (cells/g)"),
           ("SampledDensityHigh", _sci_latex(rho["high"], 2), "sampled cell density, upper end (cells/g)"),

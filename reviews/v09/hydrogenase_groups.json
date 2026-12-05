@@ -9,19 +9,19 @@
     "h2_1h": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          -1.35652,
-          0.911195
+          -1.35281,
+          0.914831
         ],
-        "mean_pp": -0.170353,
+        "mean_pp": -0.167058,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -2.06671,
-          -0.614078
+          -2.06753,
+          -0.612565
         ],
-        "mean_pp": -1.39997,
+        "mean_pp": -1.40033,
         "sites": 37,
         "visits": 69
       }
@@ -29,19 +29,19 @@
     "h2_1l": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          16.0986,
-          23.7863
+          16.1338,
+          23.819
         ],
-        "mean_pp": 20.1045,
+        "mean_pp": 20.1373,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -14.2848,
-          -7.15367
+          -14.2925,
+          -7.14703
         ],
-        "mean_pp": -10.7475,
+        "mean_pp": -10.747,
         "sites": 37,
         "visits": 69
       }
@@ -49,19 +49,19 @@
     "h2_2a": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          -0.831827,
-          0.306472
+          -0.830618,
+          0.307581
         ],
-        "mean_pp": -0.219841,
+        "mean_pp": -0.2187,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -1.01857,
-          -0.325164
+          -1.01994,
+          -0.325523
         ],
-        "mean_pp": -0.641667,
+        "mean_pp": -0.642128,
         "sites": 37,
         "visits": 69
       }
@@ -69,19 +69,19 @@
     "multi": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          0.0720683,
-          1.49392
+          0.0730039,
+          1.4946
         ],
-        "mean_pp": 0.65034,
+        "mean_pp": 0.651223,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -0.573703,
-          -0.282141
+          -0.574343,
+          -0.282641
         ],
-        "mean_pp": -0.421907,
+        "mean_pp": -0.422206,
         "sites": 37,
         "visits": 69
       }
@@ -89,19 +89,19 @@
     "only_1h": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          -1.81925,
-          0.0727278
+          -1.81724,
+          0.0764424
         ],
-        "mean_pp": -0.802039,
+        "mean_pp": -0.799595,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -1.60249,
-          -0.245554
+          -1.60269,
+          -0.245561
         ],
-        "mean_pp": -0.980277,
+        "mean_pp": -0.98031,
         "sites": 37,
         "visits": 69
       }
@@ -109,19 +109,19 @@
     "only_1l": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          15.5242,
-          22.6931
+          15.5536,
+          22.7217
         ],
-        "mean_pp": 19.2819,
+        "mean_pp": 19.3138,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -13.8355,
-          -6.80515
+          -13.8567,
+          -6.80678
         ],
-        "mean_pp": -10.3511,
+        "mean_pp": -10.3502,
         "sites": 37,
         "visits": 69
       }
@@ -129,19 +129,19 @@
     "only_2a": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          -0.616358,
-          0.415331
+          -0.615526,
+          0.416659
         ],
-        "mean_pp": -0.0662197,
+        "mean_pp": -0.0651572,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -0.991216,
-          -0.301857
+          -0.992472,
+          -0.302021
         ],
-        "mean_pp": -0.614027,
+        "mean_pp": -0.614477,
         "sites": 37,
         "visits": 69
       }
@@ -149,19 +149,19 @@
     "union": {
       "shallow_subsurface_minus_root_adjacent": {
         "ci95_pp": [
-          14.9044,
-          22.9529
+          14.9379,
+          22.9918
         ],
-        "mean_pp": 19.064,
+        "mean_pp": 19.1003,
         "sites": 48,
         "visits": 107
       },
       "surface_minus_shallow_subsurface": {
         "ci95_pp": [
-          -15.8359,
-          -8.68064
+          -15.8574,
+          -8.67944
         ],
-        "mean_pp": -12.3673,
+        "mean_pp": -12.3672,
         "sites": 37,
         "visits": 69
       }
@@ -258,12 +258,12 @@
       "only_2a": 0.0672638
     },
     "median_contribution_to_gamma": {
-      "multi": 0.0161395,
-      "only_1h": 0.112881,
-      "only_1l": 0.627811,
-      "only_2a": 0.0351933
+      "multi": 0.0161311,
+      "only_1h": 0.112823,
+      "only_1l": 0.629964,
+      "only_2a": 0.0351784
     },
-    "median_union_share": 0.239627
+    "median_union_share": 0.239751
   },
   "group_1l_scale_check": {
     "ecology_text": {

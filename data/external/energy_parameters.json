@@ -1,62 +1,194 @@
 {
- "schema": "eq-biodt energy budget parameters v1 (v0.9 design D9)",
- "note": "Thermodynamic data, maintenance power tiers, the activation energy of maintenance, the reference cell density and the measured hot-desert cell densities used only as context. Values were checked against the cited sources on 2026-11-12 (NIST-JANAF text tables downloaded from janaf.nist.gov; article texts via the publisher, PMC or Europe PMC); entries whose source could not be opened say so in 'checked'.",
- "thermodynamics": {
-  "standard_pressure_bar": 1.0,
-  "reference_temperature_k": 298.15,
-  "source": {"authors": "Chase MW Jr", "year": 1998, "title": "NIST-JANAF Thermochemical Tables, 4th ed. (J Phys Chem Ref Data Monograph 9)", "doi_or_url": "https://janaf.nist.gov/", "page_or_table": "tables H-050 (H2 ref), O-029 (O2 ref), H-063 (H2O l), C-093 (CO g), C-095 (CO2 g); row 298.15 K"},
-  "checked": "values copied from the downloaded JANAF text tables (298.15 K row, delta-f H and delta-f G, kJ/mol)",
-  "species": {
-   "H2_g": {"dfH_kj_mol": 0.0, "dfG_kj_mol": 0.0, "table": "H-050"},
-   "O2_g": {"dfH_kj_mol": 0.0, "dfG_kj_mol": 0.0, "table": "O-029"},
-   "H2O_l": {"dfH_kj_mol": -285.830, "dfG_kj_mol": -237.141, "table": "H-063"},
-   "CO_g": {"dfH_kj_mol": -110.527, "dfG_kj_mol": -137.163, "table": "C-093"},
-   "CO2_g": {"dfH_kj_mol": -393.522, "dfG_kj_mol": -394.389, "table": "C-095"}
+  "schema": "eq-biodt energy budget parameters v1 (v0.9 design D9)",
+  "note": "Thermodynamic data, maintenance power tiers, the activation energy of maintenance, the reference cell density and the measured hot-desert cell densities used only as context. Values were checked against the cited sources on 2026-11-12 (NIST-JANAF text tables downloaded from janaf.nist.gov; article texts via the publisher, PMC or Europe PMC); entries whose source could not be opened say so in 'checked'.",
+  "thermodynamics": {
+    "standard_pressure_bar": 1.0,
+    "reference_temperature_k": 298.15,
+    "source": {
+      "authors": "Chase MW Jr",
+      "year": 1998,
+      "title": "NIST-JANAF Thermochemical Tables, 4th ed. (J Phys Chem Ref Data Monograph 9)",
+      "doi_or_url": "https://janaf.nist.gov/",
+      "page_or_table": "tables H-050 (H2 ref), O-029 (O2 ref), H-063 (H2O l), C-093 (CO g), C-095 (CO2 g); row 298.15 K"
+    },
+    "checked": "values copied from the downloaded JANAF text tables (298.15 K row, delta-f H and delta-f G, kJ/mol)",
+    "species": {
+      "H2_g": {
+        "dfH_kj_mol": 0.0,
+        "dfG_kj_mol": 0.0,
+        "table": "H-050"
+      },
+      "O2_g": {
+        "dfH_kj_mol": 0.0,
+        "dfG_kj_mol": 0.0,
+        "table": "O-029"
+      },
+      "H2O_l": {
+        "dfH_kj_mol": -285.83,
+        "dfG_kj_mol": -237.141,
+        "table": "H-063"
+      },
+      "CO_g": {
+        "dfH_kj_mol": -110.527,
+        "dfG_kj_mol": -137.163,
+        "table": "C-093"
+      },
+      "CO2_g": {
+        "dfH_kj_mol": -393.522,
+        "dfG_kj_mol": -394.389,
+        "table": "C-095"
+      }
+    },
+    "temperature_dependence": "Gibbs-Helmholtz with constant reaction enthalpy: dG0(T) = dG0(T0) T/T0 + dH0 (1 - T/T0)"
   },
-  "temperature_dependence": "Gibbs-Helmholtz with constant reaction enthalpy: dG0(T) = dG0(T0) T/T0 + dH0 (1 - T/T0)"
- },
- "atmosphere": {
-  "h2_mixing_ratio": {"value": 5.3e-7, "unit": "mol/mol", "source": "data/external/composition_constants.json h2_background_ppm (0.53 ppm, verified_in_source)"},
-  "o2_mixing_ratio": {"value": 0.2095, "unit": "mol/mol", "source": "dry-air mole fraction of O2 (design brief D9; standard composition of dry air)", "status": "modeller_assumption"},
-  "co2_mixing_ratio": {"value": 4.2279e-4, "unit": "mol/mol", "source": "NOAA GML global annual mean 2024, 422.79 ppm (https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt, downloaded 2026-11-12)", "status": "verified_in_source"},
-  "co_mixing_ratio": {"value": null, "unit": "mol/mol", "source": "the model's CO background: Parameters.co_mol_m3 (4.02e-6 mol m-3) divided by the air density of the v0.8 reference (2.13e-5 mol m-3 / 0.53e-6), 1.000e-7 (100 ppbv)", "status": "modeller_assumption"},
-  "partial_pressures": "H2 and CO from the boundary concentration of the run, p = c R T_soil (the model's concentrations scale with pressure and soil temperature, scenario.gas_scale); O2 and CO2 as mixing ratio times the total pressure implied by the run's H2 concentration at 0.53 ppm"
- },
- "maintenance": {
-  "reference_temperature_c": 10.0,
-  "tiers": {
-   "culture": {"power_w_cell": 3.333333e-15, "status": "derived_from_measurement",
-               "derivation": "1.68 kJ per C-mol biomass per hour at 10 C (Tijhuis et al. 1993 as applied by Ji et al. 2017) / 1.4e14 cells per C-mol / 3600 s",
-               "source": {"authors": "Ji M, Greening C, et al.", "year": 2017, "title": "Atmospheric trace gases support primary production in Antarctic desert surface soil", "doi_or_url": "https://doi.org/10.1038/nature25014", "page_or_table": "main text p. 401 and Methods (maintenance energy 1.68 kJ per C-mol per h at 10 C; 1.4e14 cells per C-mol)"},
-               "checked": "Ji et al. 2017 PDF (publisher open copy) text checked"},
-   "basal": {"power_w_cell": 1.9e-17, "status": "verified_in_source",
-             "source": {"authors": "LaRowe DE, Amend JP", "year": 2015, "title": "Power limits for microbial life", "doi_or_url": "https://doi.org/10.3389/fmicb.2015.00718", "page_or_table": "Fig. 3 caption and text: lowest literature maintenance power 19 aW per cell (1.9e-17 W, Marschall et al. 2010)"},
-             "checked": "LaRowe & Amend 2015 PDF checked"},
-   "basal_low_sensitivity": {"power_w_cell": 3.0e-19, "status": "verified_in_source",
-             "source": {"authors": "LaRowe DE, Amend JP", "year": 2015, "title": "Power limits for microbial life", "doi_or_url": "https://doi.org/10.3389/fmicb.2015.00718", "page_or_table": "Abstract: U1370 cells require 50-3500 zW per cell, with most values under ~300 zW"},
-             "checked": "LaRowe & Amend 2015 PDF checked; used only as a deterministic sensitivity (N* scales as 1/power)"}
+  "atmosphere": {
+    "h2_mixing_ratio": {
+      "value": 5.3e-07,
+      "unit": "mol/mol",
+      "source": "data/external/composition_constants.json h2_background_ppm (0.53 ppm, verified_in_source)"
+    },
+    "o2_mixing_ratio": {
+      "value": 0.2095,
+      "unit": "mol/mol",
+      "source": "dry-air mole fraction of O2 (design brief D9; standard composition of dry air)",
+      "status": "modeller_assumption"
+    },
+    "co2_mixing_ratio": {
+      "value": 0.00042279,
+      "unit": "mol/mol",
+      "source": "NOAA GML global annual mean 2024, 422.79 ppm (https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt, downloaded 2026-11-12)",
+      "status": "verified_in_source"
+    },
+    "co_mixing_ratio": {
+      "value": null,
+      "unit": "mol/mol",
+      "source": "the model's CO background: Parameters.co_mol_m3 (4.02e-6 mol m-3) divided by the air density of the v0.8 reference (2.13e-5 mol m-3 / 0.53e-6), 1.000e-7 (100 ppbv)",
+      "status": "modeller_assumption"
+    },
+    "partial_pressures": "H2 and CO from the boundary concentration of the run, p = c R T_soil (the model's concentrations scale with pressure and soil temperature, scenario.gas_scale); O2 and CO2 as mixing ratio times the total pressure implied by the run's H2 concentration at 0.53 ppm"
   },
-  "activation_energy_kj_mol": {"dist": "uniform", "low": 69.0, "value": 89.5, "high": 110.0, "status": "verified_in_source",
-     "source_low": {"authors": "Tijhuis L, van Loosdrecht MCM, Heijnen JJ", "year": 1993, "title": "A thermodynamically based correlation for maintenance Gibbs energy requirements in aerobic and anaerobic chemotrophic growth", "doi_or_url": "https://doi.org/10.1002/bit.260420415", "page_or_table": "Abstract: energy of activation 69 kJ/mol"},
-     "source_high": {"authors": "Price PB, Sowers T", "year": 2004, "title": "Temperature dependence of metabolic rates for microbial growth, maintenance, and survival", "doi_or_url": "https://doi.org/10.1073/pnas.0400522101", "page_or_table": "Abstract: single activation energy of about 110 kJ"},
-     "checked": "Tijhuis abstract (Europe PMC) and Price & Sowers text (PMC384798) checked; value is the midpoint, used only as the central setting"}
- },
- "reference_cell_density_cells_g": {"dist": "loguniform",
-   "low": 128000.0,
-   "value": 4580000.0,
-   "high": 120000000.0,
+  "maintenance": {
+    "reference_temperature_c": 10.0,
+    "tiers": {
+      "culture": {
+        "power_w_cell": 3.333333e-15,
+        "status": "derived_from_measurement",
+        "derivation": "1.68 kJ per C-mol biomass per hour at 10 C (Tijhuis et al. 1993 as applied by Ji et al. 2017) / 1.4e14 cells per C-mol / 3600 s",
+        "source": {
+          "authors": "Ji M, Greening C, et al.",
+          "year": 2017,
+          "title": "Atmospheric trace gases support primary production in Antarctic desert surface soil",
+          "doi_or_url": "https://doi.org/10.1038/nature25014",
+          "page_or_table": "main text p. 401 and Methods (maintenance energy 1.68 kJ per C-mol per h at 10 C; 1.4e14 cells per C-mol)"
+        },
+        "checked": "Ji et al. 2017 PDF (publisher open copy) text checked"
+      },
+      "basal": {
+        "power_w_cell": 1.9e-17,
+        "status": "verified_in_source",
+        "source": {
+          "authors": "LaRowe DE, Amend JP",
+          "year": 2015,
+          "title": "Power limits for microbial life",
+          "doi_or_url": "https://doi.org/10.3389/fmicb.2015.00718",
+          "page_or_table": "Fig. 3 caption and text: lowest literature maintenance power 19 aW per cell (1.9e-17 W, Marschall et al. 2010)"
+        },
+        "checked": "LaRowe & Amend 2015 PDF checked"
+      },
+      "basal_low_sensitivity": {
+        "power_w_cell": 3e-19,
+        "status": "verified_in_source",
+        "source": {
+          "authors": "LaRowe DE, Amend JP",
+          "year": 2015,
+          "title": "Power limits for microbial life",
+          "doi_or_url": "https://doi.org/10.3389/fmicb.2015.00718",
+          "page_or_table": "Abstract: U1370 cells require 50-3500 zW per cell, with most values under ~300 zW"
+        },
+        "checked": "LaRowe & Amend 2015 PDF checked; used only as a deterministic sensitivity (N* scales as 1/power)"
+      }
+    },
+    "activation_energy_kj_mol": {
+      "dist": "uniform",
+      "low": 69.0,
+      "value": 89.5,
+      "high": 110.0,
+      "status": "verified_in_source",
+      "source_low": {
+        "authors": "Tijhuis L, van Loosdrecht MCM, Heijnen JJ",
+        "year": 1993,
+        "title": "A thermodynamically based correlation for maintenance Gibbs energy requirements in aerobic and anaerobic chemotrophic growth",
+        "doi_or_url": "https://doi.org/10.1002/bit.260420415",
+        "page_or_table": "Abstract: energy of activation 69 kJ/mol"
+      },
+      "source_high": {
+        "authors": "Price PB, Sowers T",
+        "year": 2004,
+        "title": "Temperature dependence of metabolic rates for microbial growth, maintenance, and survival",
+        "doi_or_url": "https://doi.org/10.1073/pnas.0400522101",
+        "page_or_table": "Abstract: single activation energy of about 110 kJ"
+      },
+      "checked": "Tijhuis abstract (Europe PMC) and Price & Sowers text (PMC384798) checked; value is the midpoint, used only as the central setting"
+    }
+  },
+  "reference_cell_density_cells_g": {"dist": "loguniform",
+   "low": 158000.0,
+   "value": 2610000.0,
+   "high": 91300000.0,
    "status": "derived_from_measurement",
-   "source": "data/external/biomass/biomass_results.json, density.all.genomes_g (reproducibility/v09/biomass/): genome copies per gram of soil from the DNA mass of the extracts of 271 samples of the ecology companion and the mean genome length of the mapped genomes; 5 % quantile, median and 95 % quantile, three significant digits",
-   "note": "total cell density of the soil (one genome copy counted as one cell), multiplied by the carrier share of the sample to give the carrier density. Loguniform over the 5 to 95 % range of the measured samples. Extraction losses make this a lower estimate of the cells present. The carbon ceiling of sample F14Dr1 uses this sampled density, not the sample's own extract, which is near the detection range.",
+   "source": "data/external/biomass/biomass_results.json, density.all.genomes_g (reproducibility/v09/biomass/): genome copies per gram of soil from the DNA mass of the extracts of 436 samples of the ecology companion and the mean genome length of the mapped genomes; 5 % quantile, median and 95 % quantile, three significant digits",
+   "note": "total cell density of the soil (one genome copy counted as one cell), multiplied by the carrier share of the sample to give the carrier density. Loguniform over the 5 to 95 % range of the measured samples. Recovered genome copies include relic DNA and depend on extraction efficiency. The carbon ceiling of sample F14Dr1 uses this sampled density, not the sample's own extract, which is near the detection range.",
    "previous": {"dist": "loguniform", "low": 100000.0, "value": 1000000.0, "high": 10000000.0, "status": "modeller_assumption"}},
- "particle_density_g_cm3": {"value": 2.65, "source": "data/external/composition_constants.json particle_density_g_cm3", "note": "layer mass per area = (1 - porosity) x particle density x Parameters.depth_m"},
- "synthesis_cost_j_mol_c": {"value": 500000.0, "status": "modeller_assumption", "source": "data/v03/example_resource.json (worked resource query of the v0.5 analysis)"},
- "measured_densities_context": [
-  {"label": "Qatar barchan dune sand, direct counts", "cells_g": 5.3e5, "low": 5.3e5, "high": 5.3e5,
-   "source": {"authors": "Abdul Majid S, et al.", "year": 2016, "title": "Microbial characterization of Qatari barchan sand dunes", "doi_or_url": "https://doi.org/10.1371/journal.pone.0161836", "page_or_table": "Abstract and Results: 5.3 +/- 0.4 x 10^5 cells per g of sand"}, "checked": "PLoS ONE PDF checked"},
-  {"label": "Namib C14 transect, 16S rRNA gene copies", "low": 3.82e5, "high": 3.10e7,
-   "source": {"authors": "Tribbia DZ, et al.", "year": 2026, "title": "Trace gas oxidation supports sub-surface microbial communities across Namib Desert fog and aridity gradients", "doi_or_url": "https://doi.org/10.1128/aem.00265-26", "page_or_table": "Results: 3.82 x 10^5 (C14-2) to 3.10 x 10^7 (C14-16) copies per g soil"}, "checked": "article XML in data/external/tribbia2026 checked; gene copies, not cells"},
-  {"label": "Atacama transect, PLFA cell equivalents", "low": 6.8e3, "high": 5.4e6,
-   "source": {"authors": "Bartholomaeus A, et al.", "year": 2024, "title": "Inside the Atacama Desert: uncovering the living microbiome of an extreme environment", "doi_or_url": "https://doi.org/10.1128/aem.01443-24", "page_or_table": "Results: 6.8 x 10^3 to 5.4 x 10^6 cells per g soil from PLFA"}, "checked": "GFZ repository PDF checked"}
- ]
+ "particle_density_g_cm3": {
+    "value": 2.65,
+    "source": "data/external/composition_constants.json particle_density_g_cm3",
+    "note": "layer mass per area = (1 - porosity) x particle density x Parameters.depth_m"
+  },
+  "synthesis_cost_j_mol_c": {
+    "value": 500000.0,
+    "status": "modeller_assumption",
+    "source": "data/v03/example_resource.json (worked resource query of the v0.5 analysis)"
+  },
+  "measured_densities_context": [
+    {
+      "label": "Qatar barchan dune sand, direct counts",
+      "cells_g": 530000.0,
+      "low": 530000.0,
+      "high": 530000.0,
+      "source": {
+        "authors": "Abdul Majid S, et al.",
+        "year": 2016,
+        "title": "Microbial characterization of Qatari barchan sand dunes",
+        "doi_or_url": "https://doi.org/10.1371/journal.pone.0161836",
+        "page_or_table": "Abstract and Results: 5.3 +/- 0.4 x 10^5 cells per g of sand"
+      },
+      "checked": "PLoS ONE PDF checked"
+    },
+    {
+      "label": "Namib C14 transect, 16S rRNA gene copies",
+      "low": 382000.0,
+      "high": 31000000.0,
+      "source": {
+        "authors": "Tribbia DZ, et al.",
+        "year": 2026,
+        "title": "Trace gas oxidation supports sub-surface microbial communities across Namib Desert fog and aridity gradients",
+        "doi_or_url": "https://doi.org/10.1128/aem.00265-26",
+        "page_or_table": "Results: 3.82 x 10^5 (C14-2) to 3.10 x 10^7 (C14-16) copies per g soil"
+      },
+      "checked": "article XML in data/external/tribbia2026 checked; gene copies, not cells"
+    },
+    {
+      "label": "Atacama transect, PLFA cell equivalents",
+      "low": 6800.0,
+      "high": 5400000.0,
+      "source": {
+        "authors": "Bartholomaeus A, et al.",
+        "year": 2024,
+        "title": "Inside the Atacama Desert: uncovering the living microbiome of an extreme environment",
+        "doi_or_url": "https://doi.org/10.1128/aem.01443-24",
+        "page_or_table": "Results: 6.8 x 10^3 to 5.4 x 10^6 cells per g soil from PLFA"
+      },
+      "checked": "GFZ repository PDF checked"
+    }
+  ]
 }

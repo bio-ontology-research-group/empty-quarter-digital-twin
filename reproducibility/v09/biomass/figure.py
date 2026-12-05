@@ -1,10 +1,8 @@
-"""Figure paper/figures/v09_biomass.pdf: share against amount per gram, and carrier density against N*.
+"""Hydrogenase copies per gram against the annual supportable population.
 
-(a) Root-adjacent over shallow subsurface soil within site visits: fold change of genome copies per gram, of the
-    genome equivalents (share) of each marker and of its copies per gram, with site-bootstrap 95 % intervals.
-(b) Copies per gram of the hydrogenase markers (groups 1l, 1h and 2a) in each sample by compartment, with the
-    median and 5-95 % range of the supportable population N* at natural basal power and at culture maintenance.
-Run: python3 -I reproducibility/v09/biomass/figure.py
+Shows individual samples, compartment medians and the model's median and5–95%
+ranges under natural basal power and culture maintenance. Uses the complete
+specimen concentration extract and current weather summaries.
 """
 import csv, json, random
 from statistics import median

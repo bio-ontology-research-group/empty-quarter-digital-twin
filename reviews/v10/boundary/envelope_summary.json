@@ -2,11 +2,11 @@
  "contrasts": {
   "four": {
    "b_star_quantiles_over_draws_with_root": {
-    "median": 3.14435,
-    "q05": 2.11137,
-    "q25": 2.54595,
-    "q75": 4.204425,
-    "q95": 5.624860000000002
+    "median": 3.1343,
+    "q05": 2.16046,
+    "q25": 2.5908,
+    "q75": 3.9913,
+    "q95": 5.44628
    },
    "inputs": [
     "activation_shape",
@@ -18,6 +18,7 @@
     "drainage_fraction_day",
     "dry_activity_floor",
     "dry_threshold_mpa",
+    "et0_mm",
     "evaporable_water_stage2_mm",
     "evaporation_factor",
     "field_capacity_fraction",
@@ -28,28 +29,29 @@
     "porosity",
     "psi_entry_mpa",
     "q10",
+    "temp_c",
     "wet_activation_mpa"
    ],
-   "mean_prior_mass_negative": 0.5743102868652343,
+   "mean_prior_mass_negative": 0.6858363015136719,
    "n_draws": 4096,
-   "n_multi_root": 2,
-   "n_no_root": 1618,
-   "n_no_root_negative": 670,
-   "n_no_root_positive": 948,
-   "n_one_root": 2476,
+   "n_multi_root": 20,
+   "n_no_root": 563,
+   "n_no_root_negative": 302,
+   "n_no_root_positive": 261,
+   "n_one_root": 3513,
    "n_undefined": 0,
    "n_valid": 4096,
-   "n_with_root": 2478,
-   "prior_mass_below_median_b_star": 0.16369211531250005,
-   "share_negative_at_b4": 0.593505859375
+   "n_with_root": 3533,
+   "prior_mass_below_median_b_star": 0.16082956125000003,
+   "share_negative_at_b4": 0.732421875
   },
   "mulch": {
    "b_star_quantiles_over_draws_with_root": {
-    "median": 2.6719,
-    "q05": 2.0578,
-    "q25": 2.3152,
-    "q75": 3.207,
-    "q95": 4.352
+    "median": 5.704750000000001,
+    "q05": 5.3182,
+    "q25": 5.560675,
+    "q75": 5.88115,
+    "q95": 5.974525
    },
    "inputs": [
     "activation_shape",
@@ -61,6 +63,7 @@
     "drainage_fraction_day",
     "dry_activity_floor",
     "dry_threshold_mpa",
+    "et0_mm",
     "evaporable_water_stage2_mm",
     "evaporation_factor",
     "field_capacity_fraction",
@@ -73,28 +76,29 @@
     "psi_entry_mpa",
     "q10",
     "shade_net_soil_temp_reduction_c",
+    "temp_c",
     "wet_activation_mpa"
    ],
-   "mean_prior_mass_negative": 0.0730797265625,
+   "mean_prior_mass_negative": 0.00022630273437500002,
    "n_draws": 4096,
-   "n_multi_root": 5,
-   "n_no_root": 1795,
-   "n_no_root_negative": 7,
-   "n_no_root_positive": 1788,
-   "n_one_root": 2296,
+   "n_multi_root": 0,
+   "n_no_root": 4040,
+   "n_no_root_negative": 0,
+   "n_no_root_positive": 4040,
+   "n_one_root": 56,
    "n_undefined": 0,
    "n_valid": 4096,
-   "n_with_root": 2301,
-   "prior_mass_below_median_b_star": 0.05643120124999999,
-   "share_negative_at_b4": 0.0341796875
+   "n_with_root": 56,
+   "prior_mass_below_median_b_star": 0.9891034296875001,
+   "share_negative_at_b4": 0.0
   },
   "panel": {
    "b_star_quantiles_over_draws_with_root": {
-    "median": 3.3312,
-    "q05": 2.19997,
-    "q25": 2.7352999999999996,
-    "q75": 4.05955,
-    "q95": 5.240879999999999
+    "median": 4.67305,
+    "q05": 2.387395,
+    "q25": 3.600375,
+    "q75": 5.37035,
+    "q95": 5.882429999999999
    },
    "inputs": [
     "activation_shape",
@@ -106,6 +110,7 @@
     "drainage_fraction_day",
     "dry_activity_floor",
     "dry_threshold_mpa",
+    "et0_mm",
     "evaporable_water_stage2_mm",
     "evaporation_factor",
     "field_capacity_fraction",
@@ -120,20 +125,21 @@
     "q10",
     "solar_panel_evap_reduction_frac",
     "solar_panel_soil_temp_reduction_c",
+    "temp_c",
     "wet_activation_mpa"
    ],
-   "mean_prior_mass_negative": 0.3403667133789063,
+   "mean_prior_mass_negative": 0.09298662524414063,
    "n_draws": 4096,
-   "n_multi_root": 212,
-   "n_no_root": 641,
-   "n_no_root_negative": 287,
-   "n_no_root_positive": 354,
-   "n_one_root": 3243,
+   "n_multi_root": 1,
+   "n_no_root": 3412,
+   "n_no_root_negative": 139,
+   "n_no_root_positive": 3273,
+   "n_one_root": 683,
    "n_undefined": 0,
    "n_valid": 4096,
-   "n_with_root": 3455,
-   "prior_mass_below_median_b_star": 0.22151168,
-   "share_negative_at_b4": 0.2900390625
+   "n_with_root": 684,
+   "prior_mass_below_median_b_star": 0.7799004621875,
+   "share_negative_at_b4": 0.087646484375
   },
   "shade": {
    "b_star_quantiles_over_draws_with_root": null,
@@ -147,6 +153,7 @@
     "drainage_fraction_day",
     "dry_activity_floor",
     "dry_threshold_mpa",
+    "et0_mm",
     "evaporable_water_stage2_mm",
     "evaporation_factor",
     "field_capacity_fraction",
@@ -159,22 +166,23 @@
     "psi_entry_mpa",
     "q10",
     "shade_net_soil_temp_reduction_c",
+    "temp_c",
     "wet_activation_mpa"
    ],
-   "mean_prior_mass_negative": 1.0,
+   "mean_prior_mass_negative": 0.845947265625,
    "n_draws": 4096,
    "n_multi_root": 0,
    "n_no_root": 4096,
-   "n_no_root_negative": 4096,
-   "n_no_root_positive": 0,
+   "n_no_root_negative": 3465,
+   "n_no_root_positive": 631,
    "n_one_root": 0,
    "n_undefined": 0,
    "n_valid": 4096,
    "n_with_root": 0,
    "prior_mass_below_median_b_star": null,
-   "share_negative_at_b4": 1.0
+   "share_negative_at_b4": 0.845947265625
   }
  },
  "n": 4096,
- "parameter_ranges_sha256": "1c409cf31d8c0e76d5662440c3b6947211569f14a893527201fcc54122c90941"
+ "parameter_ranges_sha256": "5f12fb3608c233875b21910004f417b3190c7b62cd54b5ffe9ce13da7be6069b"
 }

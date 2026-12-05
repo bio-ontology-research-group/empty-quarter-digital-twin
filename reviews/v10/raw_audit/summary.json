@@ -1,0 +1,56 @@
+{
+  "cluster": "Shaheen III",
+  "input_hashes": {
+    "constants_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350",
+    "parameter_ranges_sha256": "5f12fb3608c233875b21910004f417b3190c7b62cd54b5ffe9ce13da7be6069b",
+    "scenario_ranges_sha256": "60a893ccddbc1b4c946d2f2fa9d5c24401f2634b321b87d635626003005df027"
+  },
+  "designs": {
+    "process": {
+      "tasks": 1778,
+      "evaluations": 1717248
+    },
+    "joint12": {
+      "tasks": 2020,
+      "evaluations": 2001408
+    },
+    "joint": {
+      "tasks": 4135,
+      "evaluations": 4116480
+    },
+    "joint_nasa": {
+      "tasks": 1074,
+      "evaluations": 1029120
+    },
+    "weather": {
+      "tasks": 1920,
+      "evaluations": 1966080
+    },
+    "weather_daily": {
+      "tasks": 144,
+      "evaluations": 147456
+    },
+    "weather_dry": {
+      "tasks": 16,
+      "evaluations": 16384
+    },
+    "annual": {
+      "tasks": 128,
+      "evaluations": 2048
+    }
+  },
+  "saltelli": {
+    "tasks": 9007,
+    "evaluations": 8864256,
+    "raw_storage": "/scratch/project/k10018/work/revision-20261205/digital-twin/saltelli_raw",
+    "tasks_sha256": "2c0c908a9a114007e2236114a19fe9d67f0dbfda3f4e603e2143694cace1f819",
+    "manifest_sha256": "db83603413b538a6766b9eabdbffbc460b84ff989d671c589cc56cd62a5b2b11"
+  },
+  "weather": {
+    "tasks": 2208,
+    "evaluations": 2131968,
+    "raw_storage": "/scratch/project/k10018/work/revision-20261205/digital-twin/weather_raw",
+    "tasks_sha256": "d7b288f39a3446c974507a4bc6944efe58c8e355b0136dee9410d173567bcf4b",
+    "manifest_sha256": "7f1c0dd1d56772a0c2d62a6d448b4b17ce2a5fa062e7bf1c00b387b8cb08664b"
+  }
+}

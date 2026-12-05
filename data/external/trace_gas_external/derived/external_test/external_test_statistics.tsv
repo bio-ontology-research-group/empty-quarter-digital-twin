@@ -1,6 +1,6 @@
 section	gas	study	subset	temperature_c	predictor	n	statistic	estimate	ci_low	ci_high	p_two_sided	p_one_sided_positive	p_method	note
-model	h2	EQ panel				550	gamma_H2 per GE = ratio_median/median(q_H2CarrierMAG)	1.45744						ratio_median=0.34924, median q=0.23963
-model	co	EQ panel				542	gamma_CO per GE = ratio_median/median(q_COCarrierMAG)	12.5691						ratio_median=0.30915, median q=0.02460
+model	h2	EQ panel				550	gamma_H2 per GE = ratio_median/median(q_H2CarrierMAG)	1.45824						ratio_median=0.34961, median q=0.23975
+model	co	EQ panel				542	gamma_CO per GE = ratio_median/median(q_COCarrierMAG)	12.5724						ratio_median=0.30933, median q=0.02460
 data	h2	Hutchinson2026	BH	17.0			region optimum (grid, mean normalised rate, metagenome soils)	17						
 data	h2	Hutchinson2026	DML	25.0			region optimum (grid, mean normalised rate, metagenome soils)	25						
 data	h2	Hutchinson2026	RR	25.0			region optimum (grid, mean normalised rate, metagenome soils)	25						
@@ -82,35 +82,35 @@ pooled	co	pooled within-study ranks (H+O)	below detection excluded	10	(c) 16S co
 pooled	co	pooled within-study ranks (H+O)	excluding BH	10	(a) gamma_CO (model)	21	correlation of within-study scaled ranks	0.353784			0.12623	0.0633629	stratified Monte Carlo permutation (1000000, seed 20261112)	
 pooled	co	pooled within-study ranks (H+O)	excluding BH	10	(b) gamma_CO x cells per g	21	correlation of within-study scaled ranks	0.123879			0.599736	0.299995	stratified Monte Carlo permutation (1000000, seed 20261112)	
 pooled	co	pooled within-study ranks (H+O)	excluding BH	10	(c) 16S copies per g (null)	21	correlation of within-study scaled ranks	0.1488			0.527614	0.263791	stratified Monte Carlo permutation (1000000, seed 20261112)	
-magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median ratio predicted/measured	2.8274						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
-magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	min ratio predicted/measured	1.66098						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
-magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	max ratio predicted/measured	23.0488						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
-magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median log10 ratio	0.451387						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
-magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median implied k_ref (s-1) for ratio 1	0.000353813						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median ratio predicted/measured	2.82814						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	min ratio predicted/measured	1.66142						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	max ratio predicted/measured	23.0548						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median log10 ratio	0.451501						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
+magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	median implied k_ref (s-1) for ratio 1	0.00035372						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
 magnitude	co	Hutchinson2026	10 C	10	(a) gamma	8	soils with implied k_ref inside prior [0.0001, 0.01]	7						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.1 ppmv
-magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median ratio predicted/measured	0.0757698						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	min ratio predicted/measured	0.0111472						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	max ratio predicted/measured	1.00376						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median log10 ratio	-1.1205						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median implied k_ref (s-1) for ratio 1	0.0135309						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median ratio predicted/measured	0.0758114						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	min ratio predicted/measured	0.0111533						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	max ratio predicted/measured	1.00431						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median log10 ratio	-1.12027						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	median implied k_ref (s-1) for ratio 1	0.0135235						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
 magnitude	h2	Hutchinson2026	10 C	10	(a) gamma	8	soils with implied k_ref inside prior [0.0001, 0.01]	3						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median ratio predicted/measured	6.98757						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
-magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	min ratio predicted/measured	2.27265						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
-magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	max ratio predicted/measured	167.799						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
-magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median log10 ratio	0.844326						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
-magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median implied k_ref (s-1) for ratio 1	0.000143111						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median ratio predicted/measured	6.9894						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	min ratio predicted/measured	2.27325						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	max ratio predicted/measured	167.843						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median log10 ratio	0.84444						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
+magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	median implied k_ref (s-1) for ratio 1	0.000143074						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
 magnitude	co	Ortiz2021	10 C	10	(a) gamma	13	soils with implied k_ref inside prior [0.0001, 0.01]	7						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.09 ppmv
-magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median ratio predicted/measured	0.378637						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	min ratio predicted/measured	0.123357						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	max ratio predicted/measured	74.8989						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median log10 ratio	-0.421776						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median implied k_ref (s-1) for ratio 1	0.00264277						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median ratio predicted/measured	0.378845						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	min ratio predicted/measured	0.123425						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	max ratio predicted/measured	74.94						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median log10 ratio	-0.421538						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	median implied k_ref (s-1) for ratio 1	0.00264132						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
 magnitude	h2	Ortiz2021	10 C	10	(a) gamma	16	soils with implied k_ref inside prior [0.0001, 0.01]	15						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median ratio predicted/measured	0.142736						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ray2022	10 C	10	(a) gamma	6	min ratio predicted/measured	0.0238424						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ray2022	10 C	10	(a) gamma	6	max ratio predicted/measured	0.387235						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median log10 ratio	-0.845465						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
-magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median implied k_ref (s-1) for ratio 1	0.00711096						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median ratio predicted/measured	0.142815						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	min ratio predicted/measured	0.0238555						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	max ratio predicted/measured	0.387448						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median log10 ratio	-0.845227						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
+magnitude	h2	Ray2022	10 C	10	(a) gamma	6	median implied k_ref (s-1) for ratio 1	0.00710706						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
 magnitude	h2	Ray2022	10 C	10	(a) gamma	6	soils with implied k_ref inside prior [0.0001, 0.01]	4						k_ref=0.001 s-1, A=1, Q10=2 about 25 C, rho_b=1.59 g cm-3, 0.53 ppmv
 temperature	h2	Hutchinson2026	BH1			6	Q10 fit below optimum (0C_to_Topt)	1.48367	1.11159	1.9803				temperatures [4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0
 temperature	h2	Hutchinson2026	BH1			8	Q10 fit below optimum (all_sub_Topt)	2.02306	1.38927	2.94598				temperatures [-20.0, -8.0, 4.0, 10.0, 17.0, 25.0, 30.0, 37.0]; model default Q10 = 2.0

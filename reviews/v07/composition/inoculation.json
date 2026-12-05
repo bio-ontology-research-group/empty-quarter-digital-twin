@@ -48,15 +48,15 @@
       },
       {
         "high": [
-          10.3703,
-          77.3745,
-          221.424
+          10.3674,
+          77.3573,
+          221.387
         ],
         "label": "51PRr3 proportional",
         "low": [
-          10.3703,
-          77.3745,
-          221.424
+          10.3674,
+          77.3573,
+          221.387
         ],
         "x": [
           0.1,
@@ -64,9 +64,9 @@
           5.0
         ],
         "y": [
-          10.3703,
-          77.3745,
-          221.424
+          10.3674,
+          77.3573,
+          221.387
         ]
       },
       {
@@ -94,15 +94,15 @@
       },
       {
         "high": [
-          723.673,
-          727.246,
-          742.915
+          723.71,
+          727.28,
+          742.938
         ],
         "label": "V53PRr2 proportional",
         "low": [
-          723.673,
-          727.246,
-          742.915
+          723.71,
+          727.28,
+          742.938
         ],
         "x": [
           0.1,
@@ -110,9 +110,9 @@
           5.0
         ],
         "y": [
-          723.673,
-          727.246,
-          742.915
+          723.71,
+          727.28,
+          742.938
         ]
       }
     ],
@@ -128,7 +128,7 @@
     "gate_already_open": true,
     "negative_control_co_change_gate_umol_m2": 0.0,
     "negative_control_h2_change_gate_umol_m2": 0.0,
-    "negative_control_h2_change_proportional_percent": -4.91219,
+    "negative_control_h2_change_proportional_percent": -4.91223,
     "negative_control_note": "gate: exactly no change. proportional: the inoculum displaces the existing community (shares rescaled by 1-share), so uptake falls by about the share.",
     "open_sample": "V53PRr2",
     "open_sample_co_change_gate_umol_m2": 0.0
@@ -254,11 +254,11 @@
       "sample": "51PRr3",
       "share": 0.001,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -442,11 +442,11 @@
       "sample": "51PRr3",
       "share": 0.01,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -630,11 +630,11 @@
       "sample": "51PRr3",
       "share": 0.05,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -726,7 +726,7 @@
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "mode": "proportional",
         "samples": [
@@ -750,10 +750,10 @@
         },
         "co_uptake_mol_m2": {
           "baseline": 0.0,
-          "high": 1.03703e-05,
-          "low": 1.03703e-05,
+          "high": 1.03674e-05,
+          "low": 1.03674e-05,
           "unit": "mol/m2",
-          "value": 1.03703e-05
+          "value": 1.03674e-05
         },
         "final_salt_mol_m2": {
           "baseline": 0.0,
@@ -770,16 +770,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 8.26849e-05,
-          "high": -8.116e-08,
-          "low": -8.116e-08,
+          "baseline": 8.26531e-05,
+          "high": -8.11293e-08,
+          "low": -8.11293e-08,
           "percent": {
-            "high": -0.0981557,
-            "low": -0.0981557,
-            "value": -0.0981557
+            "high": -0.0981564,
+            "low": -0.0981564,
+            "value": -0.0981564
           },
           "unit": "mol/m2",
-          "value": -8.116e-08
+          "value": -8.11293e-08
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -794,11 +794,11 @@
       "inoculation": {
         "baseline_gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "gamma": {
-          "co": 0.0406566,
-          "h2": 0.05949
+          "co": 0.0406446,
+          "h2": 0.0594666
         },
         "gate_opened": {
           "co": true,
@@ -818,11 +818,11 @@
       "sample": "51PRr3",
       "share": 0.001,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -838,11 +838,11 @@
         },
         "co_uptake_mol_m2": {
           "constants": [],
-          "high": 1.03703e-05,
-          "low": 1.03703e-05,
+          "high": 1.03674e-05,
+          "low": 1.03674e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 1.03703e-05
+          "value": 1.03674e-05
         },
         "final_salt_mol_m2": {
           "constants": [],
@@ -862,11 +862,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 8.26037e-05,
-          "low": 8.26037e-05,
+          "high": 8.25719e-05,
+          "low": 8.25719e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 8.26037e-05
+          "value": 8.25719e-05
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -882,7 +882,7 @@
         "co_uptake_mol_m2": 0.0,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 8.26849e-05,
+        "h2_uptake_mol_m2": 8.26531e-05,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -914,7 +914,7 @@
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "mode": "proportional",
         "samples": [
@@ -938,10 +938,10 @@
         },
         "co_uptake_mol_m2": {
           "baseline": 0.0,
-          "high": 7.73745e-05,
-          "low": 7.73745e-05,
+          "high": 7.73573e-05,
+          "low": 7.73573e-05,
           "unit": "mol/m2",
-          "value": 7.73745e-05
+          "value": 7.73573e-05
         },
         "final_salt_mol_m2": {
           "baseline": 0.0,
@@ -958,16 +958,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 8.26849e-05,
-          "high": -8.11733e-07,
-          "low": -8.11733e-07,
+          "baseline": 8.26531e-05,
+          "high": -8.11427e-07,
+          "low": -8.11427e-07,
           "percent": {
-            "high": -0.981719,
-            "low": -0.981719,
-            "value": -0.981719
+            "high": -0.981726,
+            "low": -0.981726,
+            "value": -0.981726
           },
           "unit": "mol/m2",
-          "value": -8.11733e-07
+          "value": -8.11427e-07
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -982,11 +982,11 @@
       "inoculation": {
         "baseline_gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "gamma": {
-          "co": 0.406566,
-          "h2": 0.058954
+          "co": 0.406446,
+          "h2": 0.0589309
         },
         "gate_opened": {
           "co": true,
@@ -1006,11 +1006,11 @@
       "sample": "51PRr3",
       "share": 0.01,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -1026,11 +1026,11 @@
         },
         "co_uptake_mol_m2": {
           "constants": [],
-          "high": 7.73745e-05,
-          "low": 7.73745e-05,
+          "high": 7.73573e-05,
+          "low": 7.73573e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 7.73745e-05
+          "value": 7.73573e-05
         },
         "final_salt_mol_m2": {
           "constants": [],
@@ -1050,11 +1050,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 8.18731e-05,
-          "low": 8.18731e-05,
+          "high": 8.18416e-05,
+          "low": 8.18416e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 8.18731e-05
+          "value": 8.18416e-05
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -1070,7 +1070,7 @@
         "co_uptake_mol_m2": 0.0,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 8.26849e-05,
+        "h2_uptake_mol_m2": 8.26531e-05,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -1102,7 +1102,7 @@
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "mode": "proportional",
         "samples": [
@@ -1126,10 +1126,10 @@
         },
         "co_uptake_mol_m2": {
           "baseline": 0.0,
-          "high": 0.000221424,
-          "low": 0.000221424,
+          "high": 0.000221387,
+          "low": 0.000221387,
           "unit": "mol/m2",
-          "value": 0.000221424
+          "value": 0.000221387
         },
         "final_salt_mol_m2": {
           "baseline": 0.0,
@@ -1146,16 +1146,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 8.26849e-05,
-          "high": -4.06164e-06,
-          "low": -4.06164e-06,
+          "baseline": 8.26531e-05,
+          "high": -4.0601e-06,
+          "low": -4.0601e-06,
           "percent": {
-            "high": -4.91219,
-            "low": -4.91219,
-            "value": -4.91219
+            "high": -4.91223,
+            "low": -4.91223,
+            "value": -4.91223
           },
           "unit": "mol/m2",
-          "value": -4.06164e-06
+          "value": -4.0601e-06
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -1170,11 +1170,11 @@
       "inoculation": {
         "baseline_gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "gamma": {
-          "co": 2.03283,
-          "h2": 0.056572
+          "co": 2.03223,
+          "h2": 0.0565498
         },
         "gate_opened": {
           "co": true,
@@ -1194,11 +1194,11 @@
       "sample": "51PRr3",
       "share": 0.05,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -1214,11 +1214,11 @@
         },
         "co_uptake_mol_m2": {
           "constants": [],
-          "high": 0.000221424,
-          "low": 0.000221424,
+          "high": 0.000221387,
+          "low": 0.000221387,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 0.000221424
+          "value": 0.000221387
         },
         "final_salt_mol_m2": {
           "constants": [],
@@ -1238,11 +1238,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 7.86232e-05,
-          "low": 7.86232e-05,
+          "high": 7.85929e-05,
+          "low": 7.85929e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 7.86232e-05
+          "value": 7.85929e-05
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -1258,7 +1258,7 @@
         "co_uptake_mol_m2": 0.0,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 8.26849e-05,
+        "h2_uptake_mol_m2": 8.26531e-05,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -1387,11 +1387,11 @@
       "sample": "V53PRr2",
       "share": 0.001,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -1580,11 +1580,11 @@
       "sample": "V53PRr2",
       "share": 0.01,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -1773,11 +1773,11 @@
       "sample": "V53PRr2",
       "share": 0.05,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -1868,8 +1868,8 @@
           "sample": "V53PRr2"
         },
         "gamma": {
-          "co": 19.4225,
-          "h2": 0.156087
+          "co": 19.4245,
+          "h2": 0.156068
         },
         "mode": "proportional",
         "samples": [
@@ -1892,16 +1892,16 @@
           "value": 0
         },
         "co_uptake_mol_m2": {
-          "baseline": 0.000723275,
-          "high": 3.98044e-07,
-          "low": 3.98044e-07,
+          "baseline": 0.000723312,
+          "high": 3.97761e-07,
+          "low": 3.97761e-07,
           "percent": {
-            "high": 0.0550335,
-            "low": 0.0550335,
-            "value": 0.0550335
+            "high": 0.0549916,
+            "low": 0.0549916,
+            "value": 0.0549916
           },
           "unit": "mol/m2",
-          "value": 3.98044e-07
+          "value": 3.97761e-07
         },
         "final_salt_mol_m2": {
           "baseline": 0.0,
@@ -1918,16 +1918,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 0.000210517,
-          "high": -2.00906e-07,
-          "low": -2.00906e-07,
+          "baseline": 0.000210492,
+          "high": -2.00884e-07,
+          "low": -2.00884e-07,
           "percent": {
-            "high": -0.0954348,
-            "low": -0.0954348,
-            "value": -0.0954348
+            "high": -0.0954353,
+            "low": -0.0954353,
+            "value": -0.0954353
           },
           "unit": "mol/m2",
-          "value": -2.00906e-07
+          "value": -2.00884e-07
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -1941,12 +1941,12 @@
       "envelope_refusals": [],
       "inoculation": {
         "baseline_gamma": {
-          "co": 19.4225,
-          "h2": 0.156087
+          "co": 19.4245,
+          "h2": 0.156068
         },
         "gamma": {
-          "co": 19.4438,
-          "h2": 0.155931
+          "co": 19.4457,
+          "h2": 0.155912
         },
         "gate_opened": {
           "co": false,
@@ -1966,11 +1966,11 @@
       "sample": "V53PRr2",
       "share": 0.001,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -1986,11 +1986,11 @@
         },
         "co_uptake_mol_m2": {
           "constants": [],
-          "high": 0.000723673,
-          "low": 0.000723673,
+          "high": 0.00072371,
+          "low": 0.00072371,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 0.000723673
+          "value": 0.00072371
         },
         "final_salt_mol_m2": {
           "constants": [],
@@ -2010,11 +2010,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 0.000210316,
-          "low": 0.000210316,
+          "high": 0.000210291,
+          "low": 0.000210291,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 0.000210316
+          "value": 0.000210291
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -2027,10 +2027,10 @@
       },
       "twin_baseline": {
         "active_days": 12,
-        "co_uptake_mol_m2": 0.000723275,
+        "co_uptake_mol_m2": 0.000723312,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 0.000210517,
+        "h2_uptake_mol_m2": 0.000210492,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -2061,8 +2061,8 @@
           "sample": "V53PRr2"
         },
         "gamma": {
-          "co": 19.4225,
-          "h2": 0.156087
+          "co": 19.4245,
+          "h2": 0.156068
         },
         "mode": "proportional",
         "samples": [
@@ -2085,16 +2085,16 @@
           "value": 0
         },
         "co_uptake_mol_m2": {
-          "baseline": 0.000723275,
-          "high": 3.97057e-06,
-          "low": 3.97057e-06,
+          "baseline": 0.000723312,
+          "high": 3.96776e-06,
+          "low": 3.96776e-06,
           "percent": {
-            "high": 0.54897,
-            "low": 0.54897,
-            "value": 0.54897
+            "high": 0.548554,
+            "low": 0.548554,
+            "value": 0.548554
           },
           "unit": "mol/m2",
-          "value": 3.97057e-06
+          "value": 3.96776e-06
         },
         "final_salt_mol_m2": {
           "baseline": 0.0,
@@ -2111,16 +2111,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 0.000210517,
-          "high": -2.00987e-06,
-          "low": -2.00987e-06,
+          "baseline": 0.000210492,
+          "high": -2.00964e-06,
+          "low": -2.00964e-06,
           "percent": {
-            "high": -0.954732,
-            "low": -0.954732,
-            "value": -0.954732
+            "high": -0.954737,
+            "low": -0.954737,
+            "value": -0.954737
           },
           "unit": "mol/m2",
-          "value": -2.00987e-06
+          "value": -2.00964e-06
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -2134,12 +2134,12 @@
       "envelope_refusals": [],
       "inoculation": {
         "baseline_gamma": {
-          "co": 19.4225,
-          "h2": 0.156087
+          "co": 19.4245,
+          "h2": 0.156068
         },
         "gamma": {
-          "co": 19.6349,
-          "h2": 0.154526
+          "co": 19.6367,
+          "h2": 0.154507
         },
         "gate_opened": {
           "co": false,
@@ -2159,11 +2159,11 @@
       "sample": "V53PRr2",
       "share": 0.01,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -2179,11 +2179,11 @@
         },
         "co_uptake_mol_m2": {
           "constants": [],
-          "high": 0.000727246,
-          "low": 0.000727246,
+          "high": 0.00072728,
+          "low": 0.00072728,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 0.000727246
+          "value": 0.00072728
         },
         "final_salt_mol_m2": {
           "constants": [],
@@ -2203,11 +2203,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 0.000208507,
-          "low": 0.000208507,
+          "high": 0.000208482,
+          "low": 0.000208482,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 0.000208507
+          "value": 0.000208482
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -2220,10 +2220,10 @@
       },
       "twin_baseline": {
         "active_days": 12,
-        "co_uptake_mol_m2": 0.000723275,
+        "co_uptake_mol_m2": 0.000723312,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 0.000210517,
+        "h2_uptake_mol_m2": 0.000210492,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -2254,8 +2254,8 @@
           "sample": "V53PRr2"
         },
         "gamma": {
-          "co": 19.4225,
-          "h2": 0.156087
+          "co": 19.4245,
+          "h2": 0.156068
         },
         "mode": "proportional",
         "samples": [
@@ -2278,16 +2278,16 @@
           "value": 0
         },
         "co_uptake_mol_m2": {
-          "baseline": 0.000723275,
-          "high": 1.96393e-05,
-          "low": 1.96393e-05,
+          "baseline": 0.000723312,
+          "high": 1.96255e-05,
+          "low": 1.96255e-05,
           "percent": {
-            "high": 2.71532,
-            "low": 2.71532,
-            "value": 2.71532
+            "high": 2.71328,
+            "low": 2.71328,
+            "value": 2.71328
           },
           "unit": "mol/m2",
-          "value": 1.96393e-05
+          "value": 1.96255e-05
         },
         "final_salt_mol_m2": {
           "baseline": 0.0,
@@ -2304,16 +2304,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 0.000210517,
-          "high": -1.00673e-05,
-          "low": -1.00673e-05,
+          "baseline": 0.000210492,
+          "high": -1.00662e-05,
+          "low": -1.00662e-05,
           "percent": {
-            "high": -4.78221,
-            "low": -4.78221,
-            "value": -4.78221
+            "high": -4.78224,
+            "low": -4.78224,
+            "value": -4.78224
           },
           "unit": "mol/m2",
-          "value": -1.00673e-05
+          "value": -1.00662e-05
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -2327,12 +2327,12 @@
       "envelope_refusals": [],
       "inoculation": {
         "baseline_gamma": {
-          "co": 19.4225,
-          "h2": 0.156087
+          "co": 19.4245,
+          "h2": 0.156068
         },
         "gamma": {
-          "co": 20.4842,
-          "h2": 0.148283
+          "co": 20.4855,
+          "h2": 0.148264
         },
         "gate_opened": {
           "co": false,
@@ -2352,11 +2352,11 @@
       "sample": "V53PRr2",
       "share": 0.05,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -2372,11 +2372,11 @@
         },
         "co_uptake_mol_m2": {
           "constants": [],
-          "high": 0.000742915,
-          "low": 0.000742915,
+          "high": 0.000742938,
+          "low": 0.000742938,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 0.000742915
+          "value": 0.000742938
         },
         "final_salt_mol_m2": {
           "constants": [],
@@ -2396,11 +2396,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 0.000200449,
-          "low": 0.000200449,
+          "high": 0.000200426,
+          "low": 0.000200426,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 0.000200449
+          "value": 0.000200426
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -2413,10 +2413,10 @@
       },
       "twin_baseline": {
         "active_days": 12,
-        "co_uptake_mol_m2": 0.000723275,
+        "co_uptake_mol_m2": 0.000723312,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 0.000210517,
+        "h2_uptake_mol_m2": 0.000210492,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -2538,11 +2538,11 @@
       "sample": "51PRr3",
       "share": 0.001,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -2724,11 +2724,11 @@
       "sample": "51PRr3",
       "share": 0.01,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -2910,11 +2910,11 @@
       "sample": "51PRr3",
       "share": 0.05,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -3006,7 +3006,7 @@
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "mode": "proportional",
         "samples": [
@@ -3050,16 +3050,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 8.26849e-05,
-          "high": -8.116e-08,
-          "low": -8.116e-08,
+          "baseline": 8.26531e-05,
+          "high": -8.11293e-08,
+          "low": -8.11293e-08,
           "percent": {
-            "high": -0.0981557,
-            "low": -0.0981557,
-            "value": -0.0981557
+            "high": -0.0981564,
+            "low": -0.0981564,
+            "value": -0.0981564
           },
           "unit": "mol/m2",
-          "value": -8.116e-08
+          "value": -8.11293e-08
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -3074,11 +3074,11 @@
       "inoculation": {
         "baseline_gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.05949
+          "h2": 0.0594666
         },
         "gate_opened": {
           "co": false,
@@ -3096,11 +3096,11 @@
       "sample": "51PRr3",
       "share": 0.001,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -3140,11 +3140,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 8.26037e-05,
-          "low": 8.26037e-05,
+          "high": 8.25719e-05,
+          "low": 8.25719e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 8.26037e-05
+          "value": 8.25719e-05
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -3160,7 +3160,7 @@
         "co_uptake_mol_m2": 0.0,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 8.26849e-05,
+        "h2_uptake_mol_m2": 8.26531e-05,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -3192,7 +3192,7 @@
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "mode": "proportional",
         "samples": [
@@ -3236,16 +3236,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 8.26849e-05,
-          "high": -8.11733e-07,
-          "low": -8.11733e-07,
+          "baseline": 8.26531e-05,
+          "high": -8.11427e-07,
+          "low": -8.11427e-07,
           "percent": {
-            "high": -0.981719,
-            "low": -0.981719,
-            "value": -0.981719
+            "high": -0.981726,
+            "low": -0.981726,
+            "value": -0.981726
           },
           "unit": "mol/m2",
-          "value": -8.11733e-07
+          "value": -8.11427e-07
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -3260,11 +3260,11 @@
       "inoculation": {
         "baseline_gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.058954
+          "h2": 0.0589309
         },
         "gate_opened": {
           "co": false,
@@ -3282,11 +3282,11 @@
       "sample": "51PRr3",
       "share": 0.01,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -3326,11 +3326,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 8.18731e-05,
-          "low": 8.18731e-05,
+          "high": 8.18416e-05,
+          "low": 8.18416e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 8.18731e-05
+          "value": 8.18416e-05
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -3346,7 +3346,7 @@
         "co_uptake_mol_m2": 0.0,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 8.26849e-05,
+        "h2_uptake_mol_m2": 8.26531e-05,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,
@@ -3378,7 +3378,7 @@
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "mode": "proportional",
         "samples": [
@@ -3422,16 +3422,16 @@
           "value": 0.0
         },
         "h2_uptake_mol_m2": {
-          "baseline": 8.26849e-05,
-          "high": -4.06164e-06,
-          "low": -4.06164e-06,
+          "baseline": 8.26531e-05,
+          "high": -4.0601e-06,
+          "low": -4.0601e-06,
           "percent": {
-            "high": -4.91219,
-            "low": -4.91219,
-            "value": -4.91219
+            "high": -4.91223,
+            "low": -4.91223,
+            "value": -4.91223
           },
           "unit": "mol/m2",
-          "value": -4.06164e-06
+          "value": -4.0601e-06
         },
         "mean_nacl_mol_l": {
           "baseline": 0.0,
@@ -3446,11 +3446,11 @@
       "inoculation": {
         "baseline_gamma": {
           "co": 0.0,
-          "h2": 0.0595495
+          "h2": 0.0595261
         },
         "gamma": {
           "co": 0.0,
-          "h2": 0.056572
+          "h2": 0.0565498
         },
         "gate_opened": {
           "co": false,
@@ -3468,11 +3468,11 @@
       "sample": "51PRr3",
       "share": 0.05,
       "trace": {
-        "contract_sha256": "79f1d7e98bbc10c175dacac77651953bb4d93fe3b398c7794bc0ad2e64709ba5",
-        "evidence_sha256": "537296f261f0f1bcf0fd05d9cd4cc48f307de49145e6e9b41babbf94096817b6",
+        "contract_sha256": "cf1da8b84749efb6adcc3764114647100ac22c37f6ca67f1f46b8575b4b6b833",
+        "evidence_sha256": "059b8003363359ed0d78aae821a9971db6698c6a358a16911832a6b3cb0f7810",
         "graph_sha256": "642353968d43a13d20b7906b0257149dacc8dabffc0c442824d6da7a16086403",
-        "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
-        "process_code_sha256": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+        "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
+        "process_code_sha256": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
         "targets_replaced": [
           "community.inoculation"
         ]
@@ -3512,11 +3512,11 @@
         },
         "h2_uptake_mol_m2": {
           "constants": [],
-          "high": 7.86232e-05,
-          "low": 7.86232e-05,
+          "high": 7.85929e-05,
+          "low": 7.85929e-05,
           "provenance": "twin",
           "unit": "mol/m2",
-          "value": 7.86232e-05
+          "value": 7.85929e-05
         },
         "mean_nacl_mol_l": {
           "constants": [],
@@ -3532,7 +3532,7 @@
         "co_uptake_mol_m2": 0.0,
         "final_salt_mol_m2": 0.0,
         "final_water_mm": 0.0,
-        "h2_uptake_mol_m2": 8.26849e-05,
+        "h2_uptake_mol_m2": 8.26531e-05,
         "mean_nacl_mol_l": 0.0
       },
       "twin_checks_passed": true,

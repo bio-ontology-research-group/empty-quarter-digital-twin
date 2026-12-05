@@ -19,7 +19,7 @@ def test_candidate_gate_counts_and_default_unchanged():
     assert g["bona_fide_rubisco"]["counts_upper"] == {"232": 225, "136": 133, "100": 97, "34": 33}
     assert g["strict"]["counts_lower"] == {"232": 158, "136": 95, "100": 78, "34": 27}
     c = g["none"]["downstream_lower"]["contrast_cbb_share_shallow_subsurface_minus_root_adjacent"]
-    assert (round(c["mean_pp"], 2), c["visits"]) == (4.38, 107)           # the v0.8 compartment contrast
+    assert (round(c["mean_pp"], 2), c["visits"]) == (4.39, 107)           # canonical mapping after probable-contaminant exclusion
 
 
 def test_candidate_table_matches_reasoner_classes():

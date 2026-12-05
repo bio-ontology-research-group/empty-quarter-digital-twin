@@ -151,7 +151,7 @@ digests are recorded in `reviews/v08/reproducibility.json`.
   is an interval from zero (`community.state_of`, `community.gamma_interval`, `intervene(...)["capacity"]`).
 - **Dry soil** keeps a residual activity `a0` (`dry_activity_floor`), constrained by dry-to-wet bottle rate ratios.
 - **v0.8 special case.** `inputs_for_spec(spec, release="0.8")`, `evaluate(spec, closure="mag_only")` and no scenario
-  reproduce the v0.8.3 numbers (`tests/test_v09_v08_special_case.py`).
+  reproduce the v0.8.3 numbers when paired with the immutable historical mapping snapshot (`tests/test_v09_v08_special_case.py`). Current soil analyses exclude the probable laboratory contaminant.
 
 ```bash
 uv run python reproducibility/v09/reason.py        # reasoner stage only (after a TBox change)
@@ -159,12 +159,7 @@ uv run python reproducibility/v09/uq.py tasks --n 1024 --out tasks.json   # then
 uv run python reproducibility/v09/reproduce.py --raw RAW_DIR               # gather, question files, tables, figures
 ```
 
-Expected wall time (v0.9 regeneration, 11 November 2026): reasoner stage 6 min on 16 cores with the km temporary
-files on node-local memory (`EQ_BIODT_REASONER_WORKDIR`; on a shared network filesystem the justification step is
-disk-bound and takes hours); the v0.3-v0.7 chain 5 min; the sweep (6,977 tasks, 6.8 million design rows) about
-2 h on ~60-90 cores (AMD Threadripper PRO 5965WX nodes; about 0.05-0.2 s per evaluation per core); gathering 6 min on
-16 cores; question files, tables and figures under a minute; pytest 36 min on one core. Do not run pytest in a tree
-where a reproduction is running: the reasoner stage rewrites `data/v03/manifest.json`.
+Run durations and exact task counts are recorded in `reviews/v09/uq/run_record.json` and `reviews/v10/raw_audit/`. Run tests after regeneration finishes because regeneration rewrites the evidence manifest.
 
 ## Install and open the tool
 
@@ -301,7 +296,7 @@ make test      # test suite, one process; 2 to 4 minutes on a Shaheen III node, 
 make paper     # paper/main.pdf and paper/supplementary.pdf; about a minute
 ```
 
-`make all` runs `numbers`, `verify` and `paper`. Run analysis targets inside a compute allocation. `make paper` alone is suitable for a local LaTeX build. `make numbers` includes the biomass inputs, all specimen concentration states, thermal transfer, and density-to-energy comparisons. It reads immutable canonical sources and fails on stale source hashes or missing identifiers. The full specimen ledger and canonical annotation sensitivity are bundled.
+`make all` runs `numbers`, `verify` and `paper`. Run analysis targets inside a compute allocation. `make paper` alone is suitable for a local LaTeX build. `make numbers` includes the biomass inputs, all specimen concentration states, thermal transfer, and density-to-energy comparisons. It reads immutable canonical sources and fails on stale source hashes or missing identifiers. The complete primary concentration extract, the fixed descriptor ledger snapshot and the canonical annotation comparison are bundled. The primary extract includes later campaigns absent from the descriptor package snapshot.
 
 To retrain the proteome growth-temperature regression from the bundled embeddings and TEMPURA labels, run `uv run python reproducibility/v10/thermal/train.py --workers 18` in a compute job. It writes genus-held-out predictions, fitted weights and a comparison with the stored target predictions. Protein-sequence embedding inference is upstream of this rebuild.
 
@@ -319,7 +314,7 @@ Three steps need a cluster and are documented with their job scripts:
 | Mapping of the first 10 million read pairs to the three campaign catalogues | `reproducibility/v10/state/README.md` (needs the reads; per-library tables archived separately) | 1,647 mapping tables |
 
 The run record of the sweeps (cluster, job numbers, sample sizes, convergence
-and cross-machine checks) is `reviews/v09/uq/run_record.json`.
+and raw-output hashes) is `reviews/v09/uq/run_record.json`.
 
 For platforms other than Linux x86_64, build the same
 [km release](https://github.com/bio-ontology-research-group/kobayashi-marust/releases/tag/v1.5.3)
@@ -357,3 +352,11 @@ intervention endpoints return HTTP 410 from the current server.
 Code is [MIT licensed](LICENSE). External data and standards retain their
 original terms; source attribution is in the snapshot README. Cite this release
 using [CITATION.cff](CITATION.cff).
+
+## Source and run audit
+
+The complete original-extraction concentration extract is `data/sources/specimen_dna_complete.tsv`; its provenance identifies the three source workbooks by SHA256 and each retained record by sheet and row. It records 437 positive, 33 zero, one negative and 80 absent concentrations among the 551 libraries. The negative reading is retained as invalid;436 positive records have a mapped genome length and enter the density calculation. Raw laboratory workbooks are outside the package; the small specimen-only extract is the immutable reproduction input.
+
+The full rerun comprises8,864,256 Saltelli design rows in9,007 tasks and2,131,968 weather draws in2,208 tasks. Before gathering raw outputs, run `reproducibility/v10/audit_sweeps.py --tasks TASKS --raw RAW --weather-tasks WEATHER_TASKS --raw-weather WEATHER_RAW` in a compute job. It fails on missing or extra files, changed metadata or input hashes, and truncated outputs. The bundled per-file manifests identify all raw outputs. Five independent sign replicates add983,040 draws. Historical run records remain separately identified in the audit directory.
+
+The manuscript rebuild uses the bundled summaries. Rebuilding the full raw arrays and retraining the growth-temperature network are separate, documented compute jobs. The manuscript's public-archive todo covers depositing raw arrays and replay mapping tables; this local revision has no new public release.

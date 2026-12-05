@@ -29,8 +29,24 @@ def _levels():
                 yield slug, s.id, i, spec, stored[(s.id, i)]
 
 
+@pytest.fixture(scope="module")
+def historical_mapping(tmp_path_factory):
+    """The historical numerical regression uses its own immutable mapping evidence."""
+    import hashlib
+    from eq_biodt.v03 import community
+    sources = tmp_path_factory.mktemp("historical_mapping")
+    path = ROOT / "data/sources/coverm_rep_abundance_catalogue.tsv.gz"
+    (sources / "manifest.json").write_text(json.dumps({"sources":{"read_mapping":{
+        "file":str(path), "sha256":hashlib.sha256(path.read_bytes()).hexdigest()}}}))
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(community, "source_directory", lambda:sources)
+        community._load.cache_clear()
+        yield
+    community._load.cache_clear()
+
+
 @pytest.mark.parametrize("slug", sorted(QUESTIONS))
-def test_v08_central_values_reproduced(slug):
+def test_v08_central_values_reproduced(slug, historical_mapping):
     for sl, sid, i, spec, old in _levels():
         if sl != slug:
             continue

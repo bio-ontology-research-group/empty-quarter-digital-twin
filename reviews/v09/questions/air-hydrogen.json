@@ -130,8 +130,8 @@
     ],
     "digests": {
       "constants_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350",
-      "parameter_ranges_sha256": "8dfcce7d22dc07b2c9faef42b8f553e066eda4bf69e585cf399028b53c7bc1c3",
-      "uq_sha256": "85aaf4cecbdd2a709350b7503c242a5cf85b82ea81463a9eb1fd901f812ba6de"
+      "parameter_ranges_sha256": "5f12fb3608c233875b21910004f417b3190c7b62cd54b5ffe9ce13da7be6069b",
+      "uq_sha256": "41bb7bba13fe387cfadf8c7d9540eec346d7f2ae4c322cde2b8339f661269fa0"
     },
     "files": [
       "src/eq_biodt/v03/questions.py",
@@ -876,12 +876,12 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 105.381,
+                  "median": 105.228,
                   "n": 2048,
                   "q05": 7.78519,
                   "q25": 31.8168,
                   "q75": 322.339,
-                  "q95": 1097.25,
+                  "q95": 1090.77,
                   "refused": 0
                 },
                 "joint_12mm": {
@@ -890,7 +890,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 175.542,
+                  "median": 175.297,
                   "n": 1024,
                   "q05": 14.7895,
                   "q25": 53.8405,
@@ -932,7 +932,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 731.123,
+                  "median": 725.473,
                   "n": 1024,
                   "q05": 76.575,
                   "q25": 242.931,
@@ -952,7 +952,7 @@
                     "q05": 6.61803,
                     "q25": 30.3817,
                     "q75": 306.167,
-                    "q95": 1074.44,
+                    "q95": 1067.21,
                     "refused": 0,
                     "share_of_runs": 0.5
                   },
@@ -967,7 +967,7 @@
                     "q05": 6.99326,
                     "q25": 33.9448,
                     "q75": 304.72,
-                    "q95": 969.563,
+                    "q95": 969.465,
                     "refused": 0,
                     "share_of_runs": 0.25
                   },
@@ -992,7 +992,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 107.271,
+                    "median": 107.087,
                     "n": 512,
                     "q05": 9.34015,
                     "q25": 32.2263,
@@ -1041,8 +1041,8 @@
                   "median": 201.467,
                   "n": 16384,
                   "q05": 15.2112,
-                  "q25": 64.1102,
-                  "q75": 573.758,
+                  "q25": 64.0847,
+                  "q75": 573.611,
                   "q95": 1640.65,
                   "refused": 0
                 },
@@ -1070,9 +1070,9 @@
                     "frac_zero": 0.0,
                     "median": 273.571,
                     "n": 8343,
-                    "q05": 25.225,
+                    "q05": 25.165,
                     "q25": 90.5838,
-                    "q75": 699.566,
+                    "q75": 699.218,
                     "q95": 1825.77,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -1116,7 +1116,7 @@
                     "median": 360.257,
                     "n": 4777,
                     "q05": 33.6278,
-                    "q25": 127.36,
+                    "q25": 127.233,
                     "q75": 875.424,
                     "q95": 2114.82,
                     "refused": 0,
@@ -1162,7 +1162,7 @@
                     "n": 8041,
                     "q05": 10.5246,
                     "q25": 44.524,
-                    "q75": 435.602,
+                    "q75": 435.466,
                     "q95": 1370.08,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -1173,7 +1173,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 279.666,
+                    "median": 279.288,
                     "n": 4454,
                     "q05": 22.5206,
                     "q25": 95.6046,
@@ -1188,7 +1188,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 174.246,
+                    "median": 174.174,
                     "n": 11930,
                     "q05": 13.4601,
                     "q25": 55.7205,
@@ -1202,26 +1202,26 @@
               "convergence": {
                 "discrete": false,
                 "flagged": true,
-                "half_n_shift_frac": 0.0595109
+                "half_n_shift_frac": 0.0538863
               },
               "frac_neg": 0.0,
               "frac_pos": 1.0,
               "frac_zero": 0.0,
               "label_plain": "Hydrogen taken up over 14 days",
               "label_science": "14-day cumulative H\u2082 uptake",
-              "median": 105.381,
+              "median": 105.228,
               "mode": "variance",
               "provenance": "simulated",
               "q05": 7.78519,
               "q25": 31.8168,
               "q75": 322.339,
-              "q95": 1097.25,
+              "q95": 1090.77,
               "reference": 1128.25,
               "refusal_fraction": 0.0,
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 105.381
+              "value": 105.228
             }
           },
           "sample": null,
@@ -1835,7 +1835,7 @@
                   "n": 1024,
                   "q05": 6.98675,
                   "q25": 27.4921,
-                  "q75": 224.25,
+                  "q75": 223.111,
                   "q95": 632.587,
                   "refused": 0
                 },
@@ -1890,7 +1890,7 @@
                     "frac_zero": 0.0,
                     "median": 48.4486,
                     "n": 1024,
-                    "q05": 3.21303,
+                    "q05": 3.18148,
                     "q25": 15.0393,
                     "q75": 158.788,
                     "q95": 528.296,
@@ -1921,7 +1921,7 @@
                     "median": 78.6891,
                     "n": 1024,
                     "q05": 5.33462,
-                    "q25": 24.4327,
+                    "q25": 24.3758,
                     "q75": 220.353,
                     "q95": 617.589,
                     "refused": 0,
@@ -1982,8 +1982,8 @@
                   "median": 100.733,
                   "n": 16384,
                   "q05": 7.60561,
-                  "q25": 32.0551,
-                  "q75": 286.879,
+                  "q25": 32.0424,
+                  "q75": 286.805,
                   "q95": 820.327,
                   "refused": 0
                 },
@@ -2011,9 +2011,9 @@
                     "frac_zero": 0.0,
                     "median": 136.785,
                     "n": 8343,
-                    "q05": 12.6125,
+                    "q05": 12.5825,
                     "q25": 45.2919,
-                    "q75": 349.783,
+                    "q75": 349.609,
                     "q95": 912.883,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -2057,7 +2057,7 @@
                     "median": 180.129,
                     "n": 4777,
                     "q05": 16.8139,
-                    "q25": 63.6799,
+                    "q25": 63.6165,
                     "q75": 437.712,
                     "q95": 1057.41,
                     "refused": 0,
@@ -2103,7 +2103,7 @@
                     "n": 8041,
                     "q05": 5.2623,
                     "q25": 22.262,
-                    "q75": 217.801,
+                    "q75": 217.733,
                     "q95": 685.04,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -2114,7 +2114,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 139.833,
+                    "median": 139.644,
                     "n": 4454,
                     "q05": 11.2603,
                     "q25": 47.8023,
@@ -2129,7 +2129,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 87.1228,
+                    "median": 87.0872,
                     "n": 11930,
                     "q05": 6.73005,
                     "q25": 27.8602,
@@ -2190,7 +2190,7 @@
                   "n": 1024,
                   "q05": 20.9603,
                   "q25": 82.4762,
-                  "q75": 672.751,
+                  "q75": 669.334,
                   "q95": 1897.76,
                   "refused": 0
                 },
@@ -2245,7 +2245,7 @@
                     "frac_zero": 0.0,
                     "median": 145.346,
                     "n": 1024,
-                    "q05": 9.63908,
+                    "q05": 9.54443,
                     "q25": 45.1179,
                     "q75": 476.363,
                     "q95": 1584.89,
@@ -2276,7 +2276,7 @@
                     "median": 236.067,
                     "n": 1024,
                     "q05": 16.0039,
-                    "q25": 73.298,
+                    "q25": 73.1275,
                     "q75": 661.06,
                     "q95": 1852.77,
                     "refused": 0,
@@ -2337,8 +2337,8 @@
                   "median": 302.2,
                   "n": 16384,
                   "q05": 22.8168,
-                  "q25": 96.1653,
-                  "q75": 860.637,
+                  "q25": 96.1271,
+                  "q75": 860.416,
                   "q95": 2460.98,
                   "refused": 0
                 },
@@ -2366,9 +2366,9 @@
                     "frac_zero": 0.0,
                     "median": 410.356,
                     "n": 8343,
-                    "q05": 37.8375,
+                    "q05": 37.7475,
                     "q25": 135.876,
-                    "q75": 1049.35,
+                    "q75": 1048.83,
                     "q95": 2738.65,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -2412,7 +2412,7 @@
                     "median": 540.386,
                     "n": 4777,
                     "q05": 50.4418,
-                    "q25": 191.04,
+                    "q25": 190.85,
                     "q75": 1313.14,
                     "q95": 3172.22,
                     "refused": 0,
@@ -2458,7 +2458,7 @@
                     "n": 8041,
                     "q05": 15.7869,
                     "q25": 66.7859,
-                    "q75": 653.403,
+                    "q75": 653.199,
                     "q95": 2055.12,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -2469,7 +2469,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 419.499,
+                    "median": 418.932,
                     "n": 4454,
                     "q05": 33.781,
                     "q25": 143.407,
@@ -2484,7 +2484,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 261.368,
+                    "median": 261.262,
                     "n": 11930,
                     "q05": 20.1901,
                     "q25": 83.5807,
@@ -3113,7 +3113,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 103.699,
+                  "median": 103.568,
                   "n": 2048,
                   "q05": 7.5072,
                   "q25": 32.0328,
@@ -3184,7 +3184,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 101.758,
+                    "median": 101.525,
                     "n": 1024,
                     "q05": 7.50531,
                     "q25": 28.6816,
@@ -3278,8 +3278,8 @@
                   "median": 201.467,
                   "n": 16384,
                   "q05": 15.2112,
-                  "q25": 64.1102,
-                  "q75": 573.758,
+                  "q25": 64.0847,
+                  "q75": 573.611,
                   "q95": 1640.65,
                   "refused": 0
                 },
@@ -3307,9 +3307,9 @@
                     "frac_zero": 0.0,
                     "median": 273.571,
                     "n": 8343,
-                    "q05": 25.225,
+                    "q05": 25.165,
                     "q25": 90.5838,
-                    "q75": 699.566,
+                    "q75": 699.218,
                     "q95": 1825.77,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -3353,7 +3353,7 @@
                     "median": 360.257,
                     "n": 4777,
                     "q05": 33.6278,
-                    "q25": 127.36,
+                    "q25": 127.233,
                     "q75": 875.424,
                     "q95": 2114.82,
                     "refused": 0,
@@ -3399,7 +3399,7 @@
                     "n": 8041,
                     "q05": 10.5246,
                     "q25": 44.524,
-                    "q75": 435.602,
+                    "q75": 435.466,
                     "q95": 1370.08,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -3410,7 +3410,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 279.666,
+                    "median": 279.288,
                     "n": 4454,
                     "q05": 22.5206,
                     "q25": 95.6046,
@@ -3425,7 +3425,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 174.246,
+                    "median": 174.174,
                     "n": 11930,
                     "q05": 13.4601,
                     "q25": 55.7205,
@@ -3446,7 +3446,7 @@
               "frac_zero": 0.0,
               "label_plain": "Change in hydrogen uptake over 14 days",
               "label_science": "14-day H\u2082 uptake contrast vs baseline",
-              "median": 103.699,
+              "median": 103.568,
               "mode": "variance",
               "provenance": "simulated",
               "q05": 7.5072,
@@ -3458,7 +3458,7 @@
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 103.699
+              "value": 103.568
             },
             "h2_uptake_umol_m2": {
               "answers": {
@@ -3468,7 +3468,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 207.397,
+                  "median": 207.135,
                   "n": 2048,
                   "q05": 15.0144,
                   "q25": 64.0656,
@@ -3539,7 +3539,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 203.517,
+                    "median": 203.051,
                     "n": 1024,
                     "q05": 15.0106,
                     "q25": 57.3632,
@@ -3633,8 +3633,8 @@
                   "median": 402.934,
                   "n": 16384,
                   "q05": 30.4225,
-                  "q25": 128.22,
-                  "q75": 1147.52,
+                  "q25": 128.169,
+                  "q75": 1147.22,
                   "q95": 3281.31,
                   "refused": 0
                 },
@@ -3662,9 +3662,9 @@
                     "frac_zero": 0.0,
                     "median": 547.141,
                     "n": 8343,
-                    "q05": 50.45,
+                    "q05": 50.33,
                     "q25": 181.168,
-                    "q75": 1399.13,
+                    "q75": 1398.44,
                     "q95": 3651.53,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -3708,7 +3708,7 @@
                     "median": 720.515,
                     "n": 4777,
                     "q05": 67.2557,
-                    "q25": 254.72,
+                    "q25": 254.466,
                     "q75": 1750.85,
                     "q95": 4229.63,
                     "refused": 0,
@@ -3754,7 +3754,7 @@
                     "n": 8041,
                     "q05": 21.0492,
                     "q25": 89.0479,
-                    "q75": 871.203,
+                    "q75": 870.932,
                     "q95": 2740.16,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -3765,7 +3765,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 559.332,
+                    "median": 558.576,
                     "n": 4454,
                     "q05": 45.0413,
                     "q25": 191.209,
@@ -3780,7 +3780,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 348.491,
+                    "median": 348.349,
                     "n": 11930,
                     "q05": 26.9202,
                     "q25": 111.441,
@@ -3801,7 +3801,7 @@
               "frac_zero": 0.0,
               "label_plain": "Hydrogen taken up over 14 days",
               "label_science": "14-day cumulative H\u2082 uptake",
-              "median": 207.397,
+              "median": 207.135,
               "mode": "variance",
               "provenance": "simulated",
               "q05": 15.0144,
@@ -3813,7 +3813,7 @@
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 207.397
+              "value": 207.135
             }
           },
           "sample": null,
@@ -4409,9 +4409,9 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 964.076,
+                  "median": 960.63,
                   "n": 2048,
-                  "q05": 61.6738,
+                  "q05": 61.2556,
                   "q25": 280.774,
                   "q75": 2807.81,
                   "q95": 9083.12,
@@ -4442,7 +4442,7 @@
                   "q05": 57.7887,
                   "q25": 208.901,
                   "q75": 2275.62,
-                  "q95": 7457.28,
+                  "q95": 7364.85,
                   "refused": 0
                 },
                 "joint_wc0": {
@@ -4465,7 +4465,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 6548.53,
+                  "median": 6535.73,
                   "n": 1024,
                   "q05": 637.729,
                   "q25": 2192.3,
@@ -4527,7 +4527,7 @@
                     "frac_zero": 0.0,
                     "median": 1001.09,
                     "n": 512,
-                    "q05": 83.3665,
+                    "q05": 81.8487,
                     "q25": 292.506,
                     "q75": 2835.24,
                     "q95": 9115.97,
@@ -4574,8 +4574,8 @@
                   "median": 1813.2,
                   "n": 16384,
                   "q05": 136.901,
-                  "q25": 576.992,
-                  "q75": 5163.82,
+                  "q25": 576.762,
+                  "q75": 5162.5,
                   "q95": 14765.9,
                   "refused": 0
                 },
@@ -4603,9 +4603,9 @@
                     "frac_zero": 0.0,
                     "median": 2462.14,
                     "n": 8343,
-                    "q05": 227.025,
+                    "q05": 226.485,
                     "q25": 815.254,
-                    "q75": 6296.1,
+                    "q75": 6292.96,
                     "q95": 16431.9,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -4649,7 +4649,7 @@
                     "median": 3242.32,
                     "n": 4777,
                     "q05": 302.651,
-                    "q25": 1146.24,
+                    "q25": 1145.1,
                     "q75": 7878.82,
                     "q95": 19033.3,
                     "refused": 0,
@@ -4695,7 +4695,7 @@
                     "n": 8041,
                     "q05": 94.7213,
                     "q25": 400.716,
-                    "q75": 3920.42,
+                    "q75": 3919.19,
                     "q95": 12330.7,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -4706,7 +4706,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 2516.99,
+                    "median": 2513.59,
                     "n": 4454,
                     "q05": 202.686,
                     "q25": 860.442,
@@ -4721,7 +4721,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 1568.21,
+                    "median": 1567.57,
                     "n": 11930,
                     "q05": 121.141,
                     "q25": 501.484,
@@ -4735,17 +4735,17 @@
               "convergence": {
                 "discrete": false,
                 "flagged": false,
-                "half_n_shift_frac": 0.0338417
+                "half_n_shift_frac": 0.0338402
               },
               "frac_neg": 0.0,
               "frac_pos": 1.0,
               "frac_zero": 0.0,
               "label_plain": "Change in hydrogen uptake over 14 days",
               "label_science": "14-day H\u2082 uptake contrast vs baseline",
-              "median": 964.076,
+              "median": 960.63,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": 61.6738,
+              "q05": 61.2556,
               "q25": 280.774,
               "q75": 2807.81,
               "q95": 9083.12,
@@ -4754,7 +4754,7 @@
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 964.076
+              "value": 960.63
             },
             "h2_uptake_umol_m2": {
               "answers": {
@@ -4764,9 +4764,9 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 1071.2,
+                  "median": 1067.37,
                   "n": 2048,
-                  "q05": 68.5265,
+                  "q05": 68.0618,
                   "q25": 311.971,
                   "q75": 3119.79,
                   "q95": 10092.4,
@@ -4797,7 +4797,7 @@
                   "q05": 64.2097,
                   "q25": 232.112,
                   "q75": 2528.47,
-                  "q95": 8285.87,
+                  "q95": 8183.16,
                   "refused": 0
                 },
                 "joint_wc0": {
@@ -4820,7 +4820,7 @@
                   "frac_neg": 0.0,
                   "frac_pos": 1.0,
                   "frac_zero": 0.0,
-                  "median": 7276.15,
+                  "median": 7261.92,
                   "n": 1024,
                   "q05": 708.588,
                   "q25": 2435.89,
@@ -4882,7 +4882,7 @@
                     "frac_zero": 0.0,
                     "median": 1112.33,
                     "n": 512,
-                    "q05": 92.6295,
+                    "q05": 90.943,
                     "q25": 325.006,
                     "q75": 3150.27,
                     "q95": 10128.9,
@@ -4929,8 +4929,8 @@
                   "median": 2014.67,
                   "n": 16384,
                   "q05": 152.112,
-                  "q25": 641.102,
-                  "q75": 5737.58,
+                  "q25": 640.847,
+                  "q75": 5736.11,
                   "q95": 16406.5,
                   "refused": 0
                 },
@@ -4958,9 +4958,9 @@
                     "frac_zero": 0.0,
                     "median": 2735.71,
                     "n": 8343,
-                    "q05": 252.25,
+                    "q05": 251.65,
                     "q25": 905.838,
-                    "q75": 6995.66,
+                    "q75": 6992.18,
                     "q95": 18257.7,
                     "refused": 0,
                     "share_of_runs": 0.509216
@@ -5004,7 +5004,7 @@
                     "median": 3602.57,
                     "n": 4777,
                     "q05": 336.278,
-                    "q25": 1273.6,
+                    "q25": 1272.33,
                     "q75": 8754.24,
                     "q95": 21148.2,
                     "refused": 0,
@@ -5050,7 +5050,7 @@
                     "n": 8041,
                     "q05": 105.246,
                     "q25": 445.24,
-                    "q75": 4356.02,
+                    "q75": 4354.66,
                     "q95": 13700.8,
                     "refused": 0,
                     "share_of_runs": 0.490784
@@ -5061,7 +5061,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 2796.66,
+                    "median": 2792.88,
                     "n": 4454,
                     "q05": 225.206,
                     "q25": 956.046,
@@ -5076,7 +5076,7 @@
                     "frac_neg": 0.0,
                     "frac_pos": 1.0,
                     "frac_zero": 0.0,
-                    "median": 1742.46,
+                    "median": 1741.74,
                     "n": 11930,
                     "q05": 134.601,
                     "q25": 557.205,
@@ -5090,17 +5090,17 @@
               "convergence": {
                 "discrete": false,
                 "flagged": false,
-                "half_n_shift_frac": 0.0338417
+                "half_n_shift_frac": 0.0338402
               },
               "frac_neg": 0.0,
               "frac_pos": 1.0,
               "frac_zero": 0.0,
               "label_plain": "Hydrogen taken up over 14 days",
               "label_science": "14-day cumulative H\u2082 uptake",
-              "median": 1071.2,
+              "median": 1067.37,
               "mode": "variance",
               "provenance": "simulated",
-              "q05": 68.5265,
+              "q05": 68.0618,
               "q25": 311.971,
               "q75": 3119.79,
               "q95": 10092.4,
@@ -5109,7 +5109,7 @@
               "refusal_reason": null,
               "unit": "\u00b5mol m\u207b\u00b2",
               "unit_plain": "millionths of a mole per m\u00b2",
-              "value": 1071.2
+              "value": 1067.37
             }
           },
           "sample": null,
@@ -5348,9 +5348,9 @@
   "uncertainty": {
     "S1": {
       "activation_shape": [
-        0.00290664,
-        -0.00661448,
-        0.0119092
+        0.00291894,
+        -0.00658098,
+        0.0119226
       ],
       "d_co_m2_s": [
         0.0,
@@ -5358,9 +5358,9 @@
         0.0
       ],
       "d_h2_m2_s": [
-        0.00198275,
-        0.00036234,
-        0.00376831
+        0.00198243,
+        0.000362042,
+        0.00376783
       ],
       "deactivation_co_kj_mol": [
         0.0,
@@ -5368,54 +5368,54 @@
         0.0
       ],
       "deactivation_h2_kj_mol": [
-        -0.00563218,
-        -0.0175289,
-        0.00206704
+        -0.00563241,
+        -0.0175287,
+        0.00206707
       ],
       "depth_m": [
-        0.0160587,
-        -0.00607458,
-        0.0425454
+        0.0161413,
+        -0.00602804,
+        0.0426448
       ],
       "drainage_fraction_day": [
-        9.75544e-05,
-        -6.02397e-05,
-        0.000290575
+        9.7388e-05,
+        -6.04887e-05,
+        0.000290645
       ],
       "dry_activity_floor": [
-        0.0405783,
-        0.00657308,
-        0.07719
+        0.0405784,
+        0.00657893,
+        0.0771903
       ],
       "dry_threshold_mpa": [
-        7.05136e-05,
-        -0.00164978,
-        0.00236008
+        7.13735e-05,
+        -0.00164861,
+        0.00236069
       ],
       "evaporable_water_stage2_mm": [
-        0.0101689,
-        -0.00525796,
-        0.0255846
+        0.0102178,
+        -0.00522076,
+        0.0256191
       ],
       "evaporation_demand_factor": [
-        0.0099135,
-        -0.00696598,
-        0.0249533
+        0.00987632,
+        -0.00707971,
+        0.0248953
       ],
       "evaporation_mm": [
-        0.00758558,
-        -0.0141792,
-        0.0254974
+        0.0075609,
+        -0.0141827,
+        0.025466
       ],
       "event_mm": [
-        0.0286039,
-        -0.00196812,
-        0.0645978
+        0.0286137,
+        -0.0019609,
+        0.0646104
       ],
       "field_capacity_fraction": [
-        3.27676e-05,
-        -0.000172115,
-        0.000267991
+        3.36866e-05,
+        -0.000171936,
+        0.000267992
       ],
       "h2_background_ppm": [
         0.0,
@@ -5428,9 +5428,9 @@
         0.0
       ],
       "high_temp_h2_c": [
-        0.0124665,
-        -0.00333633,
-        0.0310611
+        0.0124691,
+        -0.00332959,
+        0.0310701
       ],
       "k_co_s": [
         0.0,
@@ -5438,56 +5438,56 @@
         0.0
       ],
       "k_h2_s": [
-        0.37733,
-        0.279186,
-        0.490066
+        0.377132,
+        0.279162,
+        0.489877
       ],
       "porosity": [
-        -0.000707448,
-        -0.00445225,
-        0.00244032
+        -0.000689809,
+        -0.00442029,
+        0.00245656
       ],
       "psi_air_dry_mpa": [
-        -4.08263e-06,
-        -0.00270115,
-        0.00219655
+        -7.29453e-06,
+        -0.00270337,
+        0.00219518
       ],
       "psi_entry_mpa": [
-        0.0102122,
-        -0.0106683,
-        0.0316781
+        0.0102274,
+        -0.0106538,
+        0.0316971
       ],
       "q10": [
-        0.0122808,
-        0.0036174,
-        0.0212755
+        0.0122882,
+        0.00363712,
+        0.021279
       ],
       "retention_b": [
-        0.0157833,
-        -0.0193079,
-        0.0434128
+        0.0157793,
+        -0.0193044,
+        0.0434142
       ],
       "surface_pressure_hpa": [
-        -0.00254656,
-        -0.00660828,
-        0.000394141
+        -0.00254536,
+        -0.00660801,
+        0.000393146
       ],
       "temp_c": [
-        0.0538361,
-        0.0247007,
-        0.0956887
+        0.053858,
+        0.0247171,
+        0.0957151
       ],
       "wet_activation_mpa": [
-        -0.00370845,
-        -0.00948508,
-        0.00109233
+        -0.00371213,
+        -0.00948818,
+        0.00109344
       ]
     },
     "ST": {
       "activation_shape": [
-        0.0156726,
-        0.0114209,
-        0.0199911
+        0.0156707,
+        0.0114184,
+        0.0199875
       ],
       "d_co_m2_s": [
         0.0,
@@ -5495,9 +5495,9 @@
         0.0
       ],
       "d_h2_m2_s": [
-        0.000742943,
-        0.000434422,
-        0.00112257
+        0.000742929,
+        0.000434429,
+        0.00112255
       ],
       "deactivation_co_kj_mol": [
         0.0,
@@ -5505,54 +5505,54 @@
         0.0
       ],
       "deactivation_h2_kj_mol": [
-        0.00648039,
-        0.00244113,
-        0.0130434
+        0.00648026,
+        0.00244122,
+        0.0130437
       ],
       "depth_m": [
-        0.074664,
-        0.0534142,
-        0.101037
+        0.0746907,
+        0.0534426,
+        0.101085
       ],
       "drainage_fraction_day": [
-        4.90228e-06,
-        2.16256e-06,
-        9.42465e-06
+        4.901e-06,
+        2.1616e-06,
+        9.42347e-06
       ],
       "dry_activity_floor": [
-        0.064745,
-        0.0454773,
-        0.0890436
+        0.0647443,
+        0.0454766,
+        0.0890386
       ],
       "dry_threshold_mpa": [
-        0.000287626,
-        0.000178485,
-        0.000463175
+        0.000287616,
+        0.00017848,
+        0.000463152
       ],
       "evaporable_water_stage2_mm": [
-        0.0581666,
-        0.0409964,
-        0.0776845
+        0.0581282,
+        0.0408897,
+        0.0776294
       ],
       "evaporation_demand_factor": [
-        0.0182409,
-        0.0131775,
-        0.024359
+        0.0182215,
+        0.0131682,
+        0.0243581
       ],
       "evaporation_mm": [
-        0.0651488,
-        0.0424751,
-        0.0948712
+        0.0651403,
+        0.042469,
+        0.0948572
       ],
       "event_mm": [
-        0.125246,
-        0.0903176,
+        0.125243,
+        0.0903217,
         0.16848
       ],
       "field_capacity_fraction": [
-        2.55695e-05,
-        1.34366e-05,
-        4.4047e-05
+        2.55491e-05,
+        1.34186e-05,
+        4.40221e-05
       ],
       "h2_background_ppm": [
         0.0,
@@ -5565,9 +5565,9 @@
         0.0
       ],
       "high_temp_h2_c": [
-        0.0814551,
-        0.0368419,
-        0.144251
+        0.0814527,
+        0.0368416,
+        0.14425
       ],
       "k_co_s": [
         0.0,
@@ -5575,49 +5575,49 @@
         0.0
       ],
       "k_h2_s": [
-        0.714309,
-        0.58681,
-        0.849278
+        0.714246,
+        0.586725,
+        0.849242
       ],
       "porosity": [
-        0.00113621,
-        0.000660126,
-        0.00172463
+        0.00113888,
+        0.00066234,
+        0.00172598
       ],
       "psi_air_dry_mpa": [
-        0.000944526,
-        0.0006665,
-        0.0013598
+        0.000944498,
+        0.000666479,
+        0.00135981
       ],
       "psi_entry_mpa": [
-        0.0467129,
-        0.0318577,
-        0.064786
+        0.0467112,
+        0.0318552,
+        0.0647882
       ],
       "q10": [
-        0.0260894,
-        0.0157133,
-        0.0377953
+        0.0260884,
+        0.0157127,
+        0.037796
       ],
       "retention_b": [
-        0.0795383,
-        0.0522708,
-        0.116009
+        0.0795349,
+        0.0522667,
+        0.116013
       ],
       "surface_pressure_hpa": [
-        0.000648276,
-        0.000441981,
-        0.000879396
+        0.000648174,
+        0.00044192,
+        0.00087924
       ],
       "temp_c": [
-        0.105386,
-        0.0789051,
-        0.138034
+        0.105379,
+        0.0789011,
+        0.13803
       ],
       "wet_activation_mpa": [
-        0.00305763,
-        0.00222718,
-        0.00412598
+        0.00305715,
+        0.00222707,
+        0.00412526
       ]
     },
     "answers": {
@@ -5961,24 +5961,24 @@
     "frac_zero": 0.0,
     "group_S1": {
       "derived_from_companion_predictions": [
-        0.0124665,
-        -0.00333633,
-        0.0310611
+        0.0124691,
+        -0.00332959,
+        0.0310701
       ],
       "derived_from_measurement": [
-        0.0473078,
-        0.0144143,
-        0.0807598
+        0.0473186,
+        0.0144278,
+        0.0807658
       ],
       "modeller_assumption": [
-        0.494322,
-        0.351845,
-        0.648993
+        0.494242,
+        0.351765,
+        0.648964
       ],
       "scenario": [
-        0.0936804,
-        0.0414574,
-        0.165454
+        0.0936921,
+        0.0414716,
+        0.165467
       ],
       "source_not_checked": [
         0.0,
@@ -5986,31 +5986,31 @@
         0.0
       ],
       "verified_in_source": [
-        0.0101689,
-        -0.00525796,
-        0.0255846
+        0.0102178,
+        -0.00522076,
+        0.0256191
       ]
     },
     "group_ST": {
       "derived_from_companion_predictions": [
-        0.0814551,
-        0.0368419,
-        0.144251
+        0.0814527,
+        0.0368416,
+        0.14425
       ],
       "derived_from_measurement": [
-        0.0838519,
-        0.0636798,
-        0.107279
+        0.083851,
+        0.0636789,
+        0.107284
       ],
       "modeller_assumption": [
-        0.783443,
-        0.658885,
-        0.929863
+        0.783394,
+        0.65868,
+        0.929886
       ],
       "scenario": [
-        0.298227,
-        0.205414,
-        0.425988
+        0.298219,
+        0.205399,
+        0.425997
       ],
       "source_not_checked": [
         0.0,
@@ -6018,9 +6018,9 @@
         0.0
       ],
       "verified_in_source": [
-        0.0581666,
-        0.0409964,
-        0.0776845
+        0.0581282,
+        0.0408897,
+        0.0776294
       ]
     },
     "headline_label": "2x background",
@@ -6346,9 +6346,9 @@
         "name": "high_temp_co_c",
         "note": "Derived, not measured in a desert soil. T_h of CO uptake = T_h of the nine polar soils (Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth temperature of the Rub' al-Khali CO carriers (mapped-read-weighted sample means) and of polar soil genomes (9.35 C) + a normal error with the genus-held-out RMSE of the growth-temperature model (4.078 C). Triangular over the 5 and 95 % quantiles with the median as mode, rounded to 0.1 C. The transfer assumes that the inactivation temperature of uptake shifts with the growth optimum of the carriers by the same number of degrees; no uptake measurement in a desert soil tests this. Sampled independently for the two gases. reference_value null = no inactivation (monotone Q10). The range sampled before (uniform 35 to 60 C, modeller assumption) is kept under previous_range.",
         "source": {
-          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; thermal companion study (in preparation)",
+          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; Dlaki\u0107 and Inskeep (2026) architecture",
           "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json (Hutchinson et al. 2026, ISME J 20 wrag020)",
-          "page_or_table": "th_prior.co: th_q05 33.39, th_median 45.11, th_q95 57.68 C; shift 9.35 C; nine polar soils, median T_h 36.63 C. Context, not used for the range: CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)",
+          "page_or_table": "th_prior.co: th_q05 33.39, th_median 45.11, th_q95 57.68 C; shift 9.35 C; nine polar soils, median T_h 36.63 C.",
           "title": "Inactivation temperature of uptake transferred from polar soils by the difference in genome-predicted optimal growth temperature of the carriers",
           "year": 2026
         },
@@ -6366,9 +6366,9 @@
         "name": "high_temp_h2_c",
         "note": "Derived, not measured in a desert soil. T_h of H2 uptake = T_h of the nine polar soils (Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth temperature of the Rub' al-Khali H2 carriers (mapped-read-weighted sample means) and of polar soil genomes (10.82 C) + a normal error with the genus-held-out RMSE of the growth-temperature model (4.078 C). Triangular over the 5 and 95 % quantiles with the median as mode, rounded to 0.1 C. The transfer assumes that the inactivation temperature of uptake shifts with the growth optimum of the carriers by the same number of degrees; no uptake measurement in a desert soil tests this. Sampled independently for the two gases. reference_value null = no inactivation (monotone Q10). The range sampled before (uniform 35 to 60 C, modeller assumption) is kept under previous_range.",
         "source": {
-          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; thermal companion study (in preparation)",
+          "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; Dlaki\u0107 and Inskeep (2026) architecture",
           "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json (Hutchinson et al. 2026, ISME J 20 wrag020)",
-          "page_or_table": "th_prior.h2: th_q05 30.81, th_median 44.70, th_q95 55.33 C; shift 10.82 C; nine polar soils, median T_h 35.24 C. Context, not used for the range: CultureAllPositiveSixty = 60 of CultureAssayed = 76 cultures formed colonies at 60 C (CulturePositiveSixty = 50 of CulturePrimary = 61 primary genome-linked cultures; thermal companion study, in preparation)",
+          "page_or_table": "th_prior.h2: th_q05 30.81, th_median 44.70, th_q95 55.33 C; shift 10.82 C; nine polar soils, median T_h 35.24 C.",
           "title": "Inactivation temperature of uptake transferred from polar soils by the difference in genome-predicted optimal growth temperature of the carriers",
           "year": 2026
         },

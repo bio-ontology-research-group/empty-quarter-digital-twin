@@ -39,6 +39,18 @@ def tex(text):
 def tex_statement(text: str) -> str:
     """Render contract clause statements with proper LaTeX math and chemical formulas."""
     replacements = [
+        ("A = a0 + (1 - a0) ramp(psi)", r"$A=a_0+(1-a_0)r(\psi)$"),
+        ("a0 >= 0", r"$a_0\geq 0$"),
+        ("a0 = 0", r"$a_0=0$"),
+        ("a0 range", r"$a_0$ range"),
+        ("1/(1+exp((dH_d/R)(1/T_h-1/T)))", r"$[1+\exp\{(\Delta H_d/R)(1/T_h-1/T)\}]^{-1}$"),
+        ("T_h is unset", r"the inactivation temperature $T_h$ is unspecified"),
+        ("0-70 C", r"$0$--$70~^\circ\mathrm{C}$"),
+        ("W_res", r"$W_r$"),
+        ("W_e/W_c", r"$W_e/W_c$"),
+        ("W_c = 0", r"$W_c=0$"),
+        ("W_c", r"$W_c$"),
+        ("1-(1-d)^(1/n)", r"$1-(1-d)^{1/n}$"),
         ("matric potential = entry potential times (theta/porosity)^(-b)",
          r"$\psi_m = \psi_e(\theta/\phi)^{-b}$"),
         ("-70 to -100 MPa", r"$-70$ to $-100$~MPa"),

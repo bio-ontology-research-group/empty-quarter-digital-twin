@@ -32,10 +32,10 @@
         "contrast": "Deep minus PlantRoot",
         "matched_site_campaigns": 107,
         "sites": 48,
-        "mean_difference_percentage_points": 4.378198220683834,
+        "mean_difference_percentage_points": 4.3887975124243015,
         "site_bootstrap_95_percentile": [
-          2.9110725503186665,
-          6.002921262319323
+          2.9191466955503307,
+          6.011254217707787
         ]
       },
       {
@@ -43,10 +43,10 @@
         "contrast": "Deep minus Surface",
         "matched_site_campaigns": 69,
         "sites": 37,
-        "mean_difference_percentage_points": 3.204043057509656,
+        "mean_difference_percentage_points": 3.2034151353020217,
         "site_bootstrap_95_percentile": [
-          1.3916731834701865,
-          4.741387293583059
+          1.3900125921788142,
+          4.745350408165161
         ]
       },
       {
@@ -54,10 +54,10 @@
         "contrast": "PlantRoot minus Surface",
         "matched_site_campaigns": 85,
         "sites": 46,
-        "mean_difference_percentage_points": -1.9132294573574222,
+        "mean_difference_percentage_points": -1.9270334913778968,
         "site_bootstrap_95_percentile": [
-          -3.195671620093624,
-          -0.7717493971275085
+          -3.2098562995173423,
+          -0.7802933968148634
         ]
       },
       {
@@ -65,10 +65,10 @@
         "contrast": "Deep minus PlantRoot",
         "matched_site_campaigns": 107,
         "sites": 48,
-        "mean_difference_percentage_points": 5.504266218480243,
+        "mean_difference_percentage_points": 5.51338123251233,
         "site_bootstrap_95_percentile": [
-          3.9535282417634026,
-          7.1053760879568735
+          3.9628878610570824,
+          7.1131768629495475
         ]
       },
       {
@@ -76,10 +76,10 @@
         "contrast": "Deep minus Surface",
         "matched_site_campaigns": 69,
         "sites": 37,
-        "mean_difference_percentage_points": 3.7670622208609807,
+        "mean_difference_percentage_points": 3.7693415101227674,
         "site_bootstrap_95_percentile": [
-          2.0489812641908247,
-          5.35544117026988
+          2.052296043650763,
+          5.354323876521888
         ]
       },
       {
@@ -87,10 +87,10 @@
         "contrast": "PlantRoot minus Surface",
         "matched_site_campaigns": 85,
         "sites": 46,
-        "mean_difference_percentage_points": -2.1333064336393637,
+        "mean_difference_percentage_points": -2.142717531905606,
         "site_bootstrap_95_percentile": [
-          -3.652234236478871,
-          -0.8138343259435937
+          -3.664386940525341,
+          -0.8191137539544934
         ]
       }
     ],
@@ -246,7 +246,7 @@
   "owl_reasoning": {
     "reasoner": "Kobayashi-MaRust (km)",
     "selected_route": "certified_el_production",
-    "logical_axioms": 64835,
+    "logical_axioms": 64838,
     "justification_axiom_count": 38
   },
   "external_bottles": 77,
@@ -258,25 +258,26 @@
     "src/eq_biodt/v03/cli.py": "113e1f8ae0afcdb8c0ced89ec0a60e2faac77a4015db434395f6d462929145c1",
     "src/eq_biodt/v03/community.py": "a7feff392d3c0fcfb0cbdecf20c46b9d06b845034a7eeba8115beeff2da107d0",
     "src/eq_biodt/v03/composition.py": "66d0cf70f8b4004b587a7effa9393c0f9284c469fdd5b65c119cabda5c0ec2b5",
-    "src/eq_biodt/v03/contract.py": "1e1e82d771e55e7bb0b0f4d60012e86b47d5d19b593d03dd8d82a2bae9e82474",
-    "src/eq_biodt/v03/energy.py": "3fa66751258604c171d1115ddd9c199555374dfab0aca073172408edbb06c3eb",
+    "src/eq_biodt/v03/contract.py": "5534cedaa4fddd36fddad9b690740fb64d425878ad4c151e4e21db830120aa65",
+    "src/eq_biodt/v03/energy.py": "ef030c7645b1672b81af4f79ef871a1a2505e474e9058c4a95e5969dc7b97984",
     "src/eq_biodt/v03/evidence.py": "93c7fba039d2f22ce54ddad47e1d8cace4d99768a8182e75791a7b19be0d30f0",
     "src/eq_biodt/v03/external_models.py": "47ad7ea0a95f0d892786e5a7b1e53999442490e7577a47f0e00fbdf793d861c8",
     "src/eq_biodt/v03/forecast.py": "f6f131ee1c39644472235c7b223825eb257fbe3741767cb5e599fd0537b18fcb",
     "src/eq_biodt/v03/identification.py": "bee362f6807971b54c53f61b2eab2fc9ff666af2a6b8da5b629cbdd262ad8a9d",
     "src/eq_biodt/v03/interventions.py": "078c74b47577f4c290b8062029ffbe9d18bb003aac78885896b885b79e827432",
-    "src/eq_biodt/v03/layered.py": "47429f79e283989a2ec8f829600f02d727d2c2543d24dfccc0f6f2b1831a895c",
+    "src/eq_biodt/v03/layered.py": "7b0b121784e0ba004bb6a337a2803e7f914fa6a4cb80eec971cffd9502ea6341",
     "src/eq_biodt/v03/ontology.py": "bbd4cd9cd0f3c5396cc35ce3f80bcd8b694e47e8d660ebd1eeaaf952306d25c3",
     "src/eq_biodt/v03/planning.py": "0ee0a86e6385570dd2ea018dc301a6017d4aee5d8e0924bbec2d37083f0ccc44",
-    "src/eq_biodt/v03/process.py": "9a396bdabf85d71bd87ca9133e462245c1c5a71f19e62e7b3f518fc7837efb8c",
+    "src/eq_biodt/v03/process.py": "6e9f59bfa0ff848c9157feda9488321a92e8824ccb71c1ac6c0470ba6e4e3d78",
     "src/eq_biodt/v03/questions.py": "e6851d79f8026f11e85dbd80ca27b6be8c118e14a0b154c6ece84bfc8035d51f",
     "src/eq_biodt/v03/resources.py": "d27973d88dfdfcbf2f1e10e7675724996c5043d38dceba1a384ad203c17770dd",
     "src/eq_biodt/v03/scenario.py": "758683a2147f6cc3ad374d4c4e4fc7680d8638dda1727b280f5ecadb9665215c",
     "src/eq_biodt/v03/semantics.py": "6792c3a3de516907c52808cc427ea4865bc4f233f4b9b0e261e00ca668778fa6",
     "src/eq_biodt/v03/theory.py": "f3c3a10d5881cbdb3f56ac74ad1bd48e5d17d54c057052eed88db5072741aa50",
-    "src/eq_biodt/v03/uq.py": "0248fb1bbbdac590242a57430ea419a25ed1e1000d461b02b9ef943da73aac57",
+    "src/eq_biodt/v03/uq.py": "d68e5598e04e7f433252e1c5c62af8508e833c176ecbe7c824dd52c76289717b",
     "src/eq_biodt/v03/uq_inputs.py": "a8d5c4f3dd28f317512982df222a664b2aa6f3cdd3b0288c283e23f875c37f2e",
-    "src/eq_biodt/v03/uq_weather.py": "e9a8a3c04fb58e628635a0a2418c86fdf00f87a0772c2007d90beac17d63a013",
+    "src/eq_biodt/v03/uq_weather.py": "67acf722852811e3df58ccb427bd022438b88b25ba3bfb22a1c813f1e1b3604b",
+    "src/eq_biodt/v03/validation.py": "3bec6ef6cad85a00fc1f9932ba56df7e5e11606ff3714dc6d877610a530615f7",
     "src/eq_biodt/v03/weather.py": "95288ca29cc10140570003b5c01a05c3bdd55d0f7ccf4984987d056994130e59"
   }
 }

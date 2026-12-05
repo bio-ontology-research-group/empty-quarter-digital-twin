@@ -1,0 +1,1664 @@
+{
+  "genomes": 5438,
+  "changed_genomes": 174,
+  "legacy_distinct_kos": 11395,
+  "canonical_distinct_kos": 11386,
+  "legacy_cbb": 232,
+  "canonical_cbb": 232,
+  "cbb_changed_genomes": [],
+  "changes": {
+    "14Dr3__self_SemiBin_14_sub": {
+      "added": [
+        "K09983"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "14Dr3__self_SemiBin_835_sub": {
+      "added": [
+        "K03559"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "14Dr3__single_SemiBin_88_sub": {
+      "added": [],
+      "removed": [
+        "K07684"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "14PRr2__self_SemiBin_1281_sub": {
+      "added": [],
+      "removed": [
+        "K02358"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "15Dr1__self_SemiBin_98_sub": {
+      "added": [
+        "K06154"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "16PRr3__self_SemiBin_2544_sub": {
+      "added": [],
+      "removed": [
+        "K02192"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "16Sr3__self_SemiBin_3_sub": {
+      "added": [
+        "K09815"
+      ],
+      "removed": [
+        "K02575",
+        "K02911",
+        "K05343",
+        "K07588"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "19PRr1__self_SemiBin_167_sub": {
+      "added": [
+        "K16514"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "19PRr2__single_SemiBin_50_sub": {
+      "added": [
+        "K11434",
+        "K11439"
+      ],
+      "removed": [
+        "K14160"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "20Dr1__self_SemiBin_98_sub": {
+      "added": [],
+      "removed": [
+        "K03752"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "21Dr1__self_SemiBin_5_sub": {
+      "added": [
+        "K13522"
+      ],
+      "removed": [
+        "K00336",
+        "K00533"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "21PRr2__self_SemiBin_30_sub": {
+      "added": [
+        "K16280"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "22PRr1__self_SemiBin_197_sub": {
+      "added": [],
+      "removed": [
+        "K04762",
+        "K06861"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "22PRr1__single_SemiBin_19_sub": {
+      "added": [
+        "K00185"
+      ],
+      "removed": [
+        "K07064"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "23Dr3__self_SemiBin_46_sub": {
+      "added": [],
+      "removed": [
+        "K21797"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "27PRr2__self_SemiBin_120_sub": {
+      "added": [
+        "K02428",
+        "K07063"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "27PRr2__single_SemiBin_17_sub": {
+      "added": [],
+      "removed": [
+        "K06218"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "27PRr2__single_SemiBin_7_sub": {
+      "added": [
+        "K07341"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "27Sr3__self_SemiBin_38_sub": {
+      "added": [
+        "K07107"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "28Dr1__self_SemiBin_314_sub": {
+      "added": [
+        "K01754"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "30Dr2__self_SemiBin_152_sub": {
+      "added": [],
+      "removed": [
+        "K07483"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "30PRr1__self_SemiBin_65_sub": {
+      "added": [
+        "K19231"
+      ],
+      "removed": [
+        "K03801"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "30PRr1__single_SemiBin_3_sub": {
+      "added": [
+        "K18352"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "30PRr3__self_SemiBin_152_sub": {
+      "added": [],
+      "removed": [
+        "K00872"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "31PRr3__single_SemiBin_125_sub": {
+      "added": [],
+      "removed": [
+        "K03074"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "31Sr3__single_SemiBin_15_sub": {
+      "added": [
+        "K00568",
+        "K00591"
+      ],
+      "removed": [
+        "K06950"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "32PRr2__self_SemiBin_27_sub": {
+      "added": [
+        "K09749"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "34Dr3__self_SemiBin_107_sub": {
+      "added": [
+        "K07716",
+        "K08744"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "35Dr2__single_SemiBin_70_sub": {
+      "added": [],
+      "removed": [
+        "K00486",
+        "K01174"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "36Dr1__self_SemiBin_119_sub": {
+      "added": [
+        "K04655"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "36Dr1__single_SemiBin_58_sub": {
+      "added": [],
+      "removed": [
+        "K08998"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "36PRr1__self_SemiBin_272_sub": {
+      "added": [],
+      "removed": [
+        "K01968"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "36PRr2__single_SemiBin_86_sub": {
+      "added": [
+        "K02853",
+        "K12582"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": true,
+      "canonical_complete_cbb": true
+    },
+    "38Sr1__single_SemiBin_104_sub": {
+      "added": [
+        "K03301"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "38Sr1__single_SemiBin_32_sub": {
+      "added": [
+        "K02527",
+        "K03574",
+        "K07451",
+        "K11712"
+      ],
+      "removed": [
+        "K20023"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "40Sr3__self_SemiBin_170_sub": {
+      "added": [
+        "K21793"
+      ],
+      "removed": [
+        "K17686"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr1__single_SemiBin_134_sub": {
+      "added": [
+        "K01537",
+        "K06221"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr2__self_SemiBin_439_sub": {
+      "added": [
+        "K14160"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr2__self_SemiBin_613_sub": {
+      "added": [
+        "K18983"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr2__single_SemiBin_109_sub": {
+      "added": [],
+      "removed": [
+        "K00591"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr2__single_SemiBin_22_sub": {
+      "added": [
+        "K07171"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr2__single_SemiBin_31_sub": {
+      "added": [
+        "K00571",
+        "K00590"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr3__self_SemiBin_190_sub": {
+      "added": [],
+      "removed": [
+        "K01156"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr3__self_SemiBin_458_sub": {
+      "added": [],
+      "removed": [
+        "K07100"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr3__single_SemiBin_67_sub": {
+      "added": [
+        "K09951"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "41PRr3__single_SemiBin_9_sub": {
+      "added": [],
+      "removed": [
+        "K06938"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "42PRr1__single_SemiBin_10_sub": {
+      "added": [],
+      "removed": [
+        "K02965"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "42Sr2__single_SemiBin_5_sub": {
+      "added": [],
+      "removed": [
+        "K01388",
+        "K01394",
+        "K01396",
+        "K01402",
+        "K07763",
+        "K07994",
+        "K07999"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "43PRr1__self_SemiBin_171_sub": {
+      "added": [],
+      "removed": [
+        "K09819"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "43PRr3__single_SemiBin_74_sub": {
+      "added": [
+        "K02414"
+      ],
+      "removed": [
+        "K10565"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "45PRr2__single_SemiBin_120_sub": {
+      "added": [],
+      "removed": [
+        "K00598"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "46PRr2__self_SemiBin_22_sub": {
+      "added": [
+        "K07305"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "48Sr2__self_SemiBin_253_sub": {
+      "added": [
+        "K02902"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "49Dr2__single_SemiBin_49_sub": {
+      "added": [
+        "K03536"
+      ],
+      "removed": [
+        "K08998"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "49PRr1__single_SemiBin_179_sub": {
+      "added": [
+        "K01732"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "4Sr2__single_SemiBin_0_sub": {
+      "added": [
+        "K03827"
+      ],
+      "removed": [
+        "K20274",
+        "K20534"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "50PRr2__single_SemiBin_68_sub": {
+      "added": [
+        "K00117"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "51Dr1__single_SemiBin_86_sub": {
+      "added": [],
+      "removed": [
+        "K08715"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "51PRr2__self_SemiBin_359_sub": {
+      "added": [],
+      "removed": [
+        "K02929"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "54PRr2__self_SemiBin_562_sub": {
+      "added": [],
+      "removed": [
+        "K02358"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "54PRr2__single_SemiBin_0_sub": {
+      "added": [],
+      "removed": [
+        "K01886"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "55Dr3__self_SemiBin_96_sub": {
+      "added": [
+        "K00590"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "57PRr2__self_SemiBin_337_sub": {
+      "added": [],
+      "removed": [
+        "K00304"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "58PRr3__self_SemiBin_231_sub": {
+      "added": [],
+      "removed": [
+        "K03055"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "58PRr3__self_SemiBin_337_sub": {
+      "added": [],
+      "removed": [
+        "K03053"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "59PRr1__self_SemiBin_286_sub": {
+      "added": [],
+      "removed": [
+        "K15442"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "59PRr1__self_SemiBin_647_sub": {
+      "added": [],
+      "removed": [
+        "K00986"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "59PRr1__single_SemiBin_128_sub": {
+      "added": [
+        "K06218"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "5Sr2__single_SemiBin_2_sub": {
+      "added": [],
+      "removed": [
+        "K09122"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "62PRr2__single_SemiBin_105_sub": {
+      "added": [
+        "K03786"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "62PRr2__single_SemiBin_53_sub": {
+      "added": [],
+      "removed": [
+        "K00240"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "64Dr3__self_SemiBin_1163_sub": {
+      "added": [
+        "K05515"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "64Dr3__self_SemiBin_60_sub": {
+      "added": [
+        "K00075",
+        "K00693",
+        "K01176",
+        "K01790",
+        "K01923",
+        "K01962",
+        "K02503",
+        "K03628",
+        "K03655",
+        "K05837",
+        "K07000",
+        "K07003",
+        "K07497"
+      ],
+      "removed": [
+        "K02656",
+        "K07001",
+        "K07414",
+        "K07418",
+        "K07419",
+        "K10875",
+        "K10877",
+        "K14742",
+        "K17946",
+        "K17955",
+        "K17956",
+        "K17957",
+        "K17958"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "64Dr3__self_SemiBin_969_sub": {
+      "added": [
+        "K05524"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "64PRr2__single_SemiBin_4_sub": {
+      "added": [],
+      "removed": [
+        "K05549"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "6Dr2__self_SemiBin_108_sub": {
+      "added": [],
+      "removed": [
+        "K10778"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "6Dr2__self_SemiBin_816_sub": {
+      "added": [],
+      "removed": [
+        "K07667"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F13Dr1__self_SemiBin_37_sub": {
+      "added": [
+        "K01724"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F13PRr3__single_SemiBin_37_sub": {
+      "added": [
+        "K18676"
+      ],
+      "removed": [
+        "K07065"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F15Dr3__self_SemiBin_45_sub": {
+      "added": [],
+      "removed": [
+        "K17752"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F15Sr2__self_SemiBin_378_sub": {
+      "added": [
+        "K07497"
+      ],
+      "removed": [
+        "K09117"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F21Dr3__single_SemiBin_87_sub": {
+      "added": [
+        "K02242"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F23PRr1__single_SemiBin_181_sub": {
+      "added": [],
+      "removed": [
+        "K00981"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F24PRr1__self_SemiBin_12_sub": {
+      "added": [
+        "K06886"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F24PRr1__single_SemiBin_39_sub": {
+      "added": [
+        "K02914"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F25PRr3__self_SemiBin_506_sub": {
+      "added": [
+        "K05774"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F25PRr3__self_SemiBin_623_sub": {
+      "added": [
+        "K00927",
+        "K03892"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F26PRr1__self_SemiBin_287_sub": {
+      "added": [],
+      "removed": [
+        "K00799"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F26PRr1__self_SemiBin_333_sub": {
+      "added": [
+        "K07774"
+      ],
+      "removed": [
+        "K02483"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F26PRr1__self_SemiBin_672_sub": {
+      "added": [],
+      "removed": [
+        "K02919"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F27Dr1__self_SemiBin_25_sub": {
+      "added": [
+        "K01182",
+        "K01187",
+        "K05343"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F27Dr1__single_SemiBin_32_sub": {
+      "added": [],
+      "removed": [
+        "K08309"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F28Dr1__self_SemiBin_264_sub": {
+      "added": [],
+      "removed": [
+        "K02477"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F33PRr1__single_SemiBin_92_sub": {
+      "added": [],
+      "removed": [
+        "K14979"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F34PRr2__self_SemiBin_635_sub": {
+      "added": [
+        "K02914"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F35PRr1__self_SemiBin_1429_sub": {
+      "added": [
+        "K06905"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F36Sr1__self_SemiBin_61_sub": {
+      "added": [],
+      "removed": [
+        "K09771"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F37Dr2__single_SemiBin_105_sub": {
+      "added": [],
+      "removed": [
+        "K04750"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F38PRr1__self_SemiBin_143_sub": {
+      "added": [
+        "K13490"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F38PRr1__self_SemiBin_209_sub": {
+      "added": [
+        "K00919"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F38Sr1__self_SemiBin_344_sub": {
+      "added": [
+        "K06284"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": true,
+      "canonical_complete_cbb": true
+    },
+    "F41Dr3__self_SemiBin_2_sub": {
+      "added": [],
+      "removed": [
+        "K00951"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F41Dr3__self_SemiBin_31_sub": {
+      "added": [
+        "K07494"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F41PRr1__self_SemiBin_676_sub": {
+      "added": [
+        "K07580"
+      ],
+      "removed": [
+        "K01777"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F49Dr1__self_SemiBin_38_sub": {
+      "added": [],
+      "removed": [
+        "K05807",
+        "K12700"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F4PRr1__self_SemiBin_510_sub": {
+      "added": [],
+      "removed": [
+        "K13979"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F54PRr2__single_SemiBin_27_sub": {
+      "added": [
+        "K18068"
+      ],
+      "removed": [
+        "K00917",
+        "K16370"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F54PRr2__single_SemiBin_3_sub": {
+      "added": [],
+      "removed": [
+        "K05919"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F58PRr1__single_SemiBin_77_sub": {
+      "added": [
+        "K02919",
+        "K03519",
+        "K15023"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F5Dr2__self_SemiBin_127_sub": {
+      "added": [
+        "K01406",
+        "K08084"
+      ],
+      "removed": [
+        "K02246",
+        "K02247",
+        "K02456",
+        "K10924"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F5Dr2__self_SemiBin_42_sub": {
+      "added": [
+        "K02843"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F6PRr3__self_SemiBin_258_sub": {
+      "added": [],
+      "removed": [
+        "K07028"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F6PRr3__self_SemiBin_56_sub": {
+      "added": [],
+      "removed": [
+        "K04043"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "F6PRr3__single_SemiBin_89_sub": {
+      "added": [],
+      "removed": [
+        "K04656"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S14PRr1__single_SemiBin_71_sub": {
+      "added": [
+        "K07214",
+        "K09689"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S2PRr1__single_SemiBin_26_sub": {
+      "added": [],
+      "removed": [
+        "K07172"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S3PRr1__single_SemiBin_15": {
+      "added": [
+        "K00010",
+        "K00012",
+        "K00066",
+        "K00075",
+        "K00114",
+        "K00151",
+        "K00164",
+        "K00208",
+        "K00281",
+        "K00283",
+        "K00286",
+        "K00318",
+        "K00425",
+        "K00448",
+        "K00449",
+        "K00450",
+        "K00479",
+        "K00481",
+        "K00518",
+        "K00525",
+        "K00574",
+        "K00632",
+        "K00635",
+        "K00800",
+        "K00849",
+        "K00876",
+        "K00886",
+        "K00936",
+        "K00966",
+        "K01029",
+        "K01031",
+        "K01032",
+        "K01247",
+        "K01322",
+        "K01433",
+        "K01457",
+        "K01468",
+        "K01473",
+        "K01488",
+        "K01520",
+        "K01616",
+        "K01676",
+        "K01678",
+        "K01681",
+        "K01712",
+        "K01772",
+        "K01790",
+        "K01799",
+        "K01919",
+        "K01935",
+        "K01969",
+        "K02000",
+        "K02001",
+        "K02002",
+        "K02083",
+        "K02204",
+        "K02437",
+        "K03086",
+        "K03087",
+        "K03273",
+        "K03335",
+        "K03336",
+        "K03469",
+        "K03672",
+        "K03709",
+        "K03772",
+        "K03778",
+        "K03780",
+        "K03782",
+        "K03821",
+        "K04708",
+        "K04768",
+        "K05548",
+        "K05845",
+        "K05846",
+        "K05847",
+        "K05873",
+        "K05921",
+        "K06015",
+        "K06016",
+        "K06188",
+        "K06219",
+        "K06287",
+        "K06949",
+        "K06975",
+        "K07008",
+        "K07020",
+        "K07031",
+        "K07074",
+        "K07077",
+        "K07114",
+        "K07245",
+        "K07482",
+        "K07560",
+        "K07768",
+        "K07776",
+        "K08369",
+        "K08642",
+        "K08999",
+        "K09181",
+        "K09386",
+        "K09472",
+        "K09702",
+        "K09703",
+        "K09874",
+        "K09981",
+        "K10554",
+        "K10974",
+        "K11263",
+        "K11410",
+        "K11610",
+        "K11611",
+        "K11959",
+        "K11962",
+        "K11963",
+        "K12257",
+        "K13315",
+        "K14189",
+        "K14267",
+        "K15357",
+        "K15521",
+        "K15629",
+        "K15739",
+        "K15772",
+        "K16137",
+        "K16164",
+        "K16168",
+        "K16329",
+        "K16430",
+        "K16645",
+        "K17243",
+        "K18028",
+        "K18286",
+        "K18347",
+        "K18351",
+        "K18352",
+        "K18911",
+        "K18912",
+        "K19818",
+        "K20423",
+        "K21181",
+        "K21191",
+        "K21474",
+        "K21684",
+        "K21962",
+        "K22107",
+        "K22322"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S3PRr1__single_SemiBin_1_sub": {
+      "added": [
+        "K08998"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S40Dr1__single_SemiBin_11_sub": {
+      "added": [],
+      "removed": [
+        "K07011"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S40Dr1__single_SemiBin_62_sub": {
+      "added": [
+        "K06415"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S42PRr1__self_SemiBin_426_sub": {
+      "added": [],
+      "removed": [
+        "K02122"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S44PRr1__single_SemiBin_40_sub": {
+      "added": [],
+      "removed": [
+        "K02671"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S49PRr1__single_SemiBin_32_sub": {
+      "added": [],
+      "removed": [
+        "K02874"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S52PRr1__self_SemiBin_310_sub": {
+      "added": [
+        "K02358"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S52PRr1__single_SemiBin_59_sub": {
+      "added": [],
+      "removed": [
+        "K10461",
+        "K13959"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S54PRr1__self_SemiBin_160_sub": {
+      "added": [
+        "K02914"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S54PRr1__self_SemiBin_254_sub": {
+      "added": [],
+      "removed": [
+        "K02914"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S54PRr1__single_SemiBin_2_sub": {
+      "added": [
+        "K02520"
+      ],
+      "removed": [
+        "K07063",
+        "K18843"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S54PRr1__single_SemiBin_30_sub": {
+      "added": [],
+      "removed": [
+        "K05341",
+        "K06400"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "S55Sr1__single_SemiBin_7_sub": {
+      "added": [
+        "K00104"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T2Dr2__single_SemiBin_12_sub": {
+      "added": [
+        "K01283"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T2PRr1__single_SemiBin_13_sub": {
+      "added": [],
+      "removed": [
+        "K11690"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T2PRr2__single_SemiBin_23_sub": {
+      "added": [],
+      "removed": [
+        "K05951"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T5PRr3__self_SemiBin_19_sub": {
+      "added": [],
+      "removed": [
+        "K07458"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T6PRr1__self_SemiBin_47_sub": {
+      "added": [],
+      "removed": [
+        "K02621",
+        "K03980"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T7Dr3__single_SemiBin_40_sub": {
+      "added": [
+        "K07458"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T8Dr1__self_SemiBin_244_sub": {
+      "added": [],
+      "removed": [
+        "K00558"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T8Dr1__single_SemiBin_108_sub": {
+      "added": [
+        "K09981"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "T8Dr1__single_SemiBin_24_sub": {
+      "added": [
+        "K02806"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V10PRr3__single_SemiBin_24_sub": {
+      "added": [
+        "K04485"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V12Dr3__self_SemiBin_86_sub": {
+      "added": [
+        "K03733"
+      ],
+      "removed": [
+        "K04763"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V14Sr1__self_SemiBin_494_sub": {
+      "added": [
+        "K20333"
+      ],
+      "removed": [
+        "K01077"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V14Sr1__single_SemiBin_14_sub": {
+      "added": [],
+      "removed": [
+        "K02520",
+        "K02916"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V15PRr2__self_SemiBin_283_sub": {
+      "added": [],
+      "removed": [
+        "K07570"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V15PRr2__single_SemiBin_4_sub": {
+      "added": [
+        "K04762",
+        "K07126"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": true,
+      "canonical_complete_cbb": true
+    },
+    "V15Sr1__single_SemiBin_41_sub": {
+      "added": [],
+      "removed": [
+        "K00344"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V16PRr1__self_SemiBin_40_sub": {
+      "added": [
+        "K09154"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V16PRr1__single_SemiBin_31_sub": {
+      "added": [
+        "K06158",
+        "K16784"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V20PRr1__self_SemiBin_815_sub": {
+      "added": [
+        "K03470"
+      ],
+      "removed": [
+        "K07004"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V2PRr1__self_SemiBin_33_sub": {
+      "added": [],
+      "removed": [
+        "K01061"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V2PRr1__single_SemiBin_40_sub": {
+      "added": [],
+      "removed": [
+        "K20971"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V30PRr1__single_SemiBin_147_sub": {
+      "added": [],
+      "removed": [
+        "K13277"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V3PRr2__self_SemiBin_114_sub": {
+      "added": [
+        "K06938"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V3PRr2__single_SemiBin_3_sub": {
+      "added": [
+        "K00950"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V3PRr2__single_SemiBin_61_sub": {
+      "added": [],
+      "removed": [
+        "K08156"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V40PRr2__single_SemiBin_67_sub": {
+      "added": [
+        "K11527"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V40Sr3__self_SemiBin_409_sub": {
+      "added": [
+        "K02886"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V42PRr2__self_SemiBin_253_sub": {
+      "added": [],
+      "removed": [
+        "K01524"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V43Dr1__self_SemiBin_133_sub": {
+      "added": [],
+      "removed": [
+        "K03417"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V44PRr1__self_SemiBin_184_sub": {
+      "added": [
+        "K07007"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V44PRr1__single_SemiBin_81_sub": {
+      "added": [
+        "K06941"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V48Dr1__self_SemiBin_281_sub": {
+      "added": [
+        "K13004",
+        "K21011"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V48Dr1__self_SemiBin_960_sub": {
+      "added": [],
+      "removed": [
+        "K02914"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V54PRr1__self_SemiBin_272_sub": {
+      "added": [
+        "K01803"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V55PRr1__self_SemiBin_180_sub": {
+      "added": [],
+      "removed": [
+        "K03124"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V55PRr1__single_SemiBin_54_sub": {
+      "added": [
+        "K08998"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V57PRr2__single_SemiBin_30_sub": {
+      "added": [],
+      "removed": [
+        "K00124"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V58PRr1__single_SemiBin_58_sub": {
+      "added": [],
+      "removed": [
+        "K01051"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V58PRr1__single_SemiBin_88_sub": {
+      "added": [
+        "K07484"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V5Dr1__self_SemiBin_59_sub": {
+      "added": [],
+      "removed": [
+        "K06173"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V5Dr1__single_SemiBin_31_sub": {
+      "added": [
+        "K00561"
+      ],
+      "removed": [
+        "K01667"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V60PRr2__self_SemiBin_35_sub": {
+      "added": [
+        "K01807",
+        "K03664"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V60PRr2__self_SemiBin_5861_sub": {
+      "added": [],
+      "removed": [
+        "K02954"
+      ],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    },
+    "V60PRr2__single_SemiBin_5_sub": {
+      "added": [
+        "K01744"
+      ],
+      "removed": [],
+      "legacy_complete_cbb": false,
+      "canonical_complete_cbb": false
+    }
+  },
+  "input_sha256": "1015a2afaec076422bd1bb62869cbdfaf130493c2e8516af02c78021296fdc5f"
+}

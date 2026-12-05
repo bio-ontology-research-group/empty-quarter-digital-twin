@@ -13,7 +13,7 @@ pass the account with `-A` (or set `SBATCH_ACCOUNT`), the log file with `-o`, an
 | `shaheen_pilot.sbatch` | short pilot of every level that measures the seconds per model evaluation (for sizing the sweep) |
 | `shaheen_pytest.sbatch` | the test suite in a copy of the tree |
 
-The other scripts are records of the runs of release 0.9 on other clusters and are kept so that the run record can
+The scripts in `archive/` are records of the runs of release 0.9 on other clusters and are kept so that the run record can
 be traced. They contain the account, partitions and paths of those clusters and are not maintained:
 
 | Script | Record of |

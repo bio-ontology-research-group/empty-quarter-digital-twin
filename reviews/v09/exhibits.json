@@ -2,11 +2,11 @@
  "carbon_bound": {
   "candidate_unresolved_samples": 21,
   "coupling": "proportional (gamma_H2 = q / median q), reference parameters, a0 central, 12 mm every 14 days",
-  "max": 0.145663,
+  "max": 0.14577,
   "median_by_compartment": {
-   "Deep": 0.0807056,
-   "PlantRoot": 0.0389632,
-   "Surface": 0.062242
+   "Deep": 0.0807,
+   "PlantRoot": 0.0389496,
+   "Surface": 0.0623459
   }
  },
  "dry_floor": {
@@ -160,9 +160,9 @@
     "marker": "coxL_formI",
     "method": "ratio through the origin, upper bound GE x Q95(q/GE)",
     "n": 542,
-    "ratio_median": 0.309153,
-    "ratio_q95": 0.700501,
-    "spearman": 0.770914
+    "ratio_median": 0.309325,
+    "ratio_q95": 0.700691,
+    "spearman": 0.771113
    },
    "H2AutotrophicCandidateMAG": {
     "class": "H2AutotrophicCandidateMAG",
@@ -170,9 +170,9 @@
     "marker": "total_h2_marker_ge",
     "method": "ratio through the origin, upper bound GE x Q95(q/GE)",
     "n": 529,
-    "ratio_median": 0.0469235,
-    "ratio_q95": 0.113711,
-    "spearman": 0.901306
+    "ratio_median": 0.0469654,
+    "ratio_q95": 0.113756,
+    "spearman": 0.901368
    },
    "H2CarrierMAG": {
     "class": "H2CarrierMAG",
@@ -180,9 +180,9 @@
     "marker": "total_h2_marker_ge",
     "method": "ratio through the origin, upper bound GE x Q95(q/GE)",
     "n": 550,
-    "ratio_median": 0.349241,
-    "ratio_q95": 0.759708,
-    "spearman": 0.958522
+    "ratio_median": 0.349614,
+    "ratio_q95": 0.759782,
+    "spearman": 0.958481
    }
   },
   "state_counts": {

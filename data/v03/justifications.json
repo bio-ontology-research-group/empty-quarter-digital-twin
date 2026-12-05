@@ -8244,7 +8244,7 @@
   "COCarrierMAG": 198,
   "H2AutotrophicCandidateMAG": 136
  },
- "ontology_sha256": "43da34141559e537ec9659c297303a845928a5d688ccb40207b8fe05661a6198",
+ "ontology_sha256": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
  "reasoner_binary_sha256": "2470b0415f1a78533024e15b5c317f9e743a98916b597739db93b9452a8dd8d4",
  "rules_sha256": "992ed1c9071fb1ad11eddc3ba3432334c5923cf31ec2dda9b8d3bc6c070c544b",
  "schema_version": 1,
@@ -8284,6 +8284,6 @@
   "SubClassOf(kegg:K03841 rak:StepKO_fructose_bisphosphatase)",
   "EquivalentClasses(rak:COCarrierMAG ObjectSomeValuesFrom(rak:hasMarkerGuild rak:RAK_GUILD_COXL_FORMI))"
  ],
- "wall_seconds": 98.3,
- "workers": 16
+ "wall_seconds": 0.8,
+ "workers": 32
 }

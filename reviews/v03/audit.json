@@ -16,10 +16,10 @@
       "contrast": "Deep minus PlantRoot",
       "matched_site_campaigns": 107,
       "sites": 48,
-      "mean_difference_percentage_points": 4.378198220683834,
+      "mean_difference_percentage_points": 4.3887975124243015,
       "site_bootstrap_95_percentile": [
-        2.9110725503186665,
-        6.002921262319323
+        2.9191466955503307,
+        6.011254217707787
       ]
     },
     {
@@ -27,10 +27,10 @@
       "contrast": "Deep minus Surface",
       "matched_site_campaigns": 69,
       "sites": 37,
-      "mean_difference_percentage_points": 3.204043057509656,
+      "mean_difference_percentage_points": 3.2034151353020217,
       "site_bootstrap_95_percentile": [
-        1.3916731834701865,
-        4.741387293583059
+        1.3900125921788142,
+        4.745350408165161
       ]
     },
     {
@@ -38,10 +38,10 @@
       "contrast": "PlantRoot minus Surface",
       "matched_site_campaigns": 85,
       "sites": 46,
-      "mean_difference_percentage_points": -1.9132294573574222,
+      "mean_difference_percentage_points": -1.9270334913778968,
       "site_bootstrap_95_percentile": [
-        -3.195671620093624,
-        -0.7717493971275085
+        -3.2098562995173423,
+        -0.7802933968148634
       ]
     },
     {
@@ -49,10 +49,10 @@
       "contrast": "Deep minus PlantRoot",
       "matched_site_campaigns": 107,
       "sites": 48,
-      "mean_difference_percentage_points": 5.504266218480243,
+      "mean_difference_percentage_points": 5.51338123251233,
       "site_bootstrap_95_percentile": [
-        3.9535282417634026,
-        7.1053760879568735
+        3.9628878610570824,
+        7.1131768629495475
       ]
     },
     {
@@ -60,10 +60,10 @@
       "contrast": "Deep minus Surface",
       "matched_site_campaigns": 69,
       "sites": 37,
-      "mean_difference_percentage_points": 3.7670622208609807,
+      "mean_difference_percentage_points": 3.7693415101227674,
       "site_bootstrap_95_percentile": [
-        2.0489812641908247,
-        5.35544117026988
+        2.052296043650763,
+        5.354323876521888
       ]
     },
     {
@@ -71,10 +71,10 @@
       "contrast": "PlantRoot minus Surface",
       "matched_site_campaigns": 85,
       "sites": 46,
-      "mean_difference_percentage_points": -2.1333064336393637,
+      "mean_difference_percentage_points": -2.142717531905606,
       "site_bootstrap_95_percentile": [
-        -3.652234236478871,
-        -0.8138343259435937
+        -3.664386940525341,
+        -0.8191137539544934
       ]
     }
   ],

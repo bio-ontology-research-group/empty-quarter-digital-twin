@@ -10,7 +10,7 @@
     {
       "id": "O2",
       "kind": "ontological",
-      "statement": "Disjoint gene-copy categories with the same normalizer add to their union. Gene-copy totals may exceed one genome equivalent. Organisms carrying several genes overlap and are classified via OWL class unions."
+      "statement": "Disjoint gene-copy categories with the same normalizer add to their union. Gene-copy totals include multiple copies per genome. Organisms carrying several genes overlap and are classified via OWL class unions."
     },
     {
       "id": "O3",
@@ -20,22 +20,22 @@
     {
       "id": "O4",
       "kind": "ontological",
-      "statement": "A nonnegative part cannot exceed its whole under the same measure. Composition has no minimum other-taxon fraction; zero and one are valid boundaries."
+      "statement": "A part is bounded by its whole under the same measure. Zero and one are valid composition boundaries."
     },
     {
       "id": "O5",
       "kind": "observation",
-      "statement": "Missing measurements remain missing. Aggregates requiring a missing part are unavailable. No projection changes causal leaves or intervention settings."
+      "statement": "Missing measurements remain missing. Aggregates requiring a missing part are unavailable. Projections preserve causal leaves and intervention settings."
     },
     {
       "id": "M1",
       "kind": "observation",
-      "statement": "MAG KO presence comes from corrected post-refinement annotation v2; quality joins use exact MAG identifiers. Missing pathway steps can reflect incompleteness or annotation failure."
+      "statement": "MAG KO presence comes from the canonical Bakta/eggNOG annotations of the data descriptor; quality joins use exact MAG identifiers. Pathway calls describe detected annotations."
     },
     {
       "id": "M2",
       "kind": "observation",
-      "statement": "CBB support is defined in OWL 2 as the conjunction of the 11 KEGG M00165 module requirements, including the alternative SBPase and transaldolase routes, where each step is satisfied by existential restriction over its alternative KOs and classified by Kobayashi-MaRust (km). K01602 is optional in M00165; a separate three-gene class requires it."
+      "statement": "CBB support is defined in OWL 2 as the conjunction of the 11 KEGG M00165 module requirements, including the alternative SBPase and transaldolase routes, where each step is satisfied by existential restriction over its alternative KOs and classified by Kobayashi-MaRust v1.5.3. K01602 is optional in M00165; a separate three-gene class requires it."
     },
     {
       "id": "M3",
@@ -45,12 +45,12 @@
     {
       "id": "M4",
       "kind": "observation",
-      "statement": "Marker genome equivalents use the 60-percent identity-floor read screen and single-copy-gene normalization. They measure relative gene-copy capacity, with no absolute biomass conversion."
+      "statement": "Marker genome equivalents use the 60-percent identity-floor read screen and single-copy-gene normalization. They measure relative gene-copy capacity."
     },
     {
       "id": "M5",
       "kind": "observation",
-      "statement": "The strict quality sensitivity subset requires completeness at least 90 percent and contamination below 5 percent. The rRNA and tRNA criteria are not applied, so it is a declared numerical screen, not the MIMAG high-quality tier."
+      "statement": "The strict quality sensitivity subset requires completeness at least 90 percent and contamination below 5 percent. This numerical screen uses the two stated quality criteria."
     },
     {
       "id": "C1",
@@ -65,17 +65,17 @@
     {
       "id": "C3",
       "kind": "causal assumption",
-      "statement": "Gas diffusion follows Millington-Quirk: D = D0 (porosity-theta)^(10/3)/porosity^2. Saturation closes the gas pathway. Water-phase transport, crust resistance and gas production are omitted."
+      "statement": "Gas diffusion follows Millington-Quirk: D = D0 (porosity-theta)^(10/3)/porosity^2. Saturation closes the gas pathway. The represented pathway is gas-phase transport through the pore space."
     },
     {
       "id": "C4",
       "kind": "causal assumption",
-      "statement": "A steady, first-order reaction layer obeys D C'' - k C = 0 with atmospheric surface concentration and zero basal gradient. Uptake is C_atm sqrt(D k) tanh(L sqrt(k/D)). The approximation is for trace concentrations; kinetic saturation is unmodelled."
+      "statement": "A steady, first-order reaction layer obeys D C'' - k C = 0 with atmospheric surface concentration and zero basal gradient. Uptake is C_atm sqrt(D k) tanh(L sqrt(k/D)). The approximation describes trace concentrations."
     },
     {
       "id": "C5",
       "kind": "causal assumption",
-      "statement": "Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation, Q10^((T-Tref)/10) and the high-temperature inactivation factor 1/(1+exp((dH_d/R)(1/T_h-1/T))) per gas (the factor is one when T_h is unset, which leaves the monotone Q10 response). They are not derived from marker GE. Temperature is restricted to 0-50 C (0-70 C when the inactivation of both gases is set); a day may carry sub-daily temperatures, used by the kinetics and the osmotic term of each substep; diffusion constants are held fixed."
+      "statement": "Reaction coefficients k are independent supplied parameters per bulk-soil volume, multiplied by activation, Q10^((T-Tref)/10) and the high-temperature inactivation factor 1/(1+exp((dH_d/R)(1/T_h-1/T))) per gas (the factor is one when T_h is unset, which leaves the monotone Q10 response). Their priors are specified independently of marker genome equivalents. Temperature is restricted to 0-50 C (0-70 C when the inactivation of both gases is set); a day carries either a daily mean or subdaily temperatures, used by the kinetics and the osmotic term of each substep; diffusion constants are held fixed."
     },
     {
       "id": "C6",
@@ -85,42 +85,42 @@
     {
       "id": "C7",
       "kind": "causal assumption",
-      "statement": "Chemical power uses fixed apparent energy yields of 202 and 243 kJ/mol H2 and CO. Captured power is a supplied fraction. Maintenance coverage is unavailable unless independent area-based demand is supplied; no biomass is inferred."
+      "statement": "Chemical power uses fixed apparent energy yields of 202 and 243 kJ/mol H2 and CO. Captured power is a supplied fraction. The core calculation accepts an independent area-based maintenance demand. The energy analysis evaluates Gibbs yields at the run conditions and divides captured energy by per-cell maintenance to obtain a supportable population."
     },
     {
       "id": "C8",
       "kind": "causal assumption",
-      "statement": "Each day adds and mixes water and NaCl and removes proportional overflow. Within-day steps drain water above field capacity with proportional salt and evaporate water only: evaporation removes the prescribed demand while the evaporable water above the air-dry water W_res exceeds W_c and a share W_e/W_c of it below (two-stage model of FAO-56; W_c = 0 removes the full demand down to W_res), integrated analytically within each step. The substep drainage fraction is 1-(1-d)^(1/n), where d is the daily fraction and n defaults to 96. Gas uptake integrates midpoint rates over substeps. Pore capacity is 1000 L porosity mm."
+      "statement": "Each day adds and mixes water and NaCl and removes proportional overflow. Within-day steps drain water above field capacity with proportional salt and evaporate water only: evaporation removes the prescribed demand while the evaporable water above the air-dry water W_res exceeds W_c and a share W_e/W_c of it below (two-stage model of FAO-56; W_c = 0 removes the full demand down to W_res), integrated analytically within each step. The substep drainage fraction is 1-(1-d)^(1/n), where d is the daily fraction and n defaults to 96. Gas uptake integrates midpoint rates over substeps. Pore capacity is 1000 L porosity mm. Critical Stage-2 water is bounded by pore capacity minus air-dry water."
     },
     {
       "id": "C9",
       "kind": "causal assumption",
-      "statement": "Salt is conservative NaCl formula units, not conductivity-derived salinity. Dilute osmotic potential is -2 phi c R T; the specified coefficient is a sensitivity parameter. Above 0.1 mol/L or in dry saline soil, gas outputs abstain pending nonideal speciation. Salt inventory remains conserved."
+      "statement": "Salt is counted as conservative NaCl formula units. Dilute osmotic potential is -2 phi c R T; the specified coefficient is a sensitivity parameter. Above 0.1 mol/L or in dry saline soil, gas outputs abstain pending nonideal speciation. Salt inventory remains conserved."
     },
     {
       "id": "C10",
       "kind": "causal assumption",
-      "statement": "Compaction prescribes post-disturbance porosity and leaves the retention parameters fixed unless replaced. Temperature and evaporation are prescribed levers. Repeated pulses share water and salt memory; biomass, vegetation and community turnover are unmodelled."
+      "statement": "Compaction prescribes post-disturbance porosity and leaves the retention parameters fixed unless replaced. Temperature and evaporation are prescribed levers. Repeated pulses share water and salt memory; the biological state is fixed over the intervention window."
     },
     {
       "id": "C11",
       "kind": "causal assumption",
-      "statement": "The resource ceiling has three balanced reactions: H2+0.5O2 -> H2O; CO+0.5O2 -> CO2; CO2+2H2 -> CH2O+H2O. It maximizes carbohydrate production with donor, O2, external CO2 and independently supplied energy/maintenance bounds. Checksum-verified OWL entailments admit the conditional ceiling for H2-plus-CBB candidates and permit CO oxidation only with CO marker entailment. Incomplete screens return unavailable; lack of entailment is not biological absence. Nitrogen, growth and sulfate reduction are outside this network."
+      "statement": "The resource ceiling has three balanced reactions: H2+0.5O2 -> H2O; CO+0.5O2 -> CO2; CO2+2H2 -> CH2O+H2O. It maximizes carbohydrate production with donor, O2, external CO2 and independently supplied energy/maintenance bounds. Checksum-verified OWL entailments admit the conditional ceiling for H2-plus-CBB candidates and permit CO oxidation only with CO marker entailment. Complete screens admit the resource calculation; other screens return an unavailable result. The represented resources are hydrogen, carbon monoxide, oxygen, carbon dioxide and energy."
     },
     {
       "id": "C12",
       "kind": "causal assumption",
-      "statement": "Gas exchange is a conditional process calculation. The resource ceiling is a separate optimization over supplied potential flux bounds, not additional realized uptake. They must never be added. Solver infeasibility and numerical failure are separate outcomes."
+      "statement": "Gas exchange is a conditional process calculation. The resource ceiling is a separate optimization over supplied potential flux bounds. Its output and the process uptake retain separate accounting. Solver infeasibility and numerical failure are separate outcomes."
     },
     {
       "id": "A1",
       "kind": "accounting",
-      "statement": "Net carbon removal is unavailable from scenario gas uptake. The optional measured account uses total ecosystem stock change minus imported C, geological C and counterfactual stock change, multiplied by 44/12, then subtracts lifecycle and non-CO2 emissions. Respiration already contributes to stock change. Every term requires a source, interval and spatial boundary; permanence remains separate."
+      "statement": "Net carbon removal requires ecosystem-stock and lifecycle measurements. The optional measured account uses total ecosystem stock change minus imported C, geological C and counterfactual stock change, multiplied by 44/12, then subtracts lifecycle and non-CO2 emissions. Respiration already contributes to stock change. Every term requires a source, interval and spatial boundary; permanence remains separate."
     },
     {
       "id": "F1",
       "kind": "predictive assumption",
-      "statement": "Forecast observations are site-compartment-campaign means of marker GE. Log1p is the target scale. Missing actual collection dates, coordinates or targets are excluded. Curated collection dates replace nominal trip dates; no pooled 16S, pH or DNA imputation enters prediction."
+      "statement": "Forecast observations are site-compartment-campaign means of marker GE. Log1p is the target scale. Missing actual collection dates, coordinates or targets are excluded. Prediction uses curated collection dates and observed marker targets."
     },
     {
       "id": "F2",
@@ -130,32 +130,32 @@
     {
       "id": "F3",
       "kind": "predictive assumption",
-      "statement": "Backtests hold out whole later campaigns, using observations before the test campaign begins. Nominal 90-percent empirical intervals use 5-fold site-held-out residuals fitted on training visits. Persistence uses compartment fallback on unseen calibration sites. Dependence and temporal shift preclude a distribution-free coverage guarantee. The corrected 2026 reference catalogue is fixed throughout, so catalogue discovery is outside the temporal holdout."
+      "statement": "Backtests hold out whole later campaigns, using observations before the test campaign begins. Nominal 90-percent empirical intervals use 5-fold site-held-out residuals fitted on training visits. Persistence uses compartment fallback on unseen calibration sites. Dependence and temporal shift preclude a distribution-free coverage guarantee. The reference catalogue is fixed throughout this marker-prediction comparison."
     },
     {
       "id": "F4",
       "kind": "predictive assumption",
-      "statement": "A forecast freezes issue date, later target date, scoring window (default +/-14 days), source digest, all point predictions and methods. Existing forecasts cannot be overwritten. Scoring verifies the digest and uses only new observations after issuance inside the target window."
+      "statement": "A forecast freezes issue date, later target date, scoring window (default +/-14 days), source digest, all point predictions and methods. Issued forecasts are immutable. Scoring verifies the digest and uses only new observations after issuance inside the target window."
     },
     {
       "id": "D1",
       "kind": "design assumption",
-      "statement": "The experiment crosses six target water potentials (-150,-85,-30,-3,-0.3,-0.03 MPa) with three porosities (0.3,0.4,0.5). Default three randomized complete blocks use seed 42. All -3 MPa units are withheld; repeated time points are not biological replication."
+      "statement": "The experiment crosses six target water potentials (-150,-85,-30,-3,-0.3,-0.03 MPa) with three porosities (0.3,0.4,0.5). Default three randomized complete blocks use seed 42. All -3 MPa units are withheld; biological replication is counted by experimental unit."
     },
     {
       "id": "D2",
       "kind": "design assumption",
-      "statement": "Model disagreement compares the water-activation model and a diffusion-only alternative at 25 C, divided by supplied noise (default 1e-9 mol/m2/s). Illustrative theta uses the assumed retention curve. Replication requires pilot variance; the design has no prospective power guarantee."
+      "statement": "Model disagreement compares the water-activation model and a diffusion-only alternative at 25 C, divided by supplied noise (default 1e-9 mol/m2/s). Illustrative theta uses the assumed retention curve. Replication is sized from pilot variance."
     },
     {
       "id": "R1",
       "kind": "decision assumption",
-      "statement": "The 24-member sensitivity grid crosses retention b in {3,5}, dry threshold in {-70,-100} MPa, activation exponent in {0.5,2}, and kinetic-rate multiplier in {0.1,1,10}. Members are assumptions, not posterior probabilities."
+      "statement": "The 24-member sensitivity grid crosses retention b in {3,5}, dry threshold in {-70,-100} MPa, activation exponent in {0.5,2}, and kinetic-rate multiplier in {0.1,1,10}. Members enumerate stated assumptions."
     },
     {
       "id": "R2",
       "kind": "decision assumption",
-      "statement": "Scenario comparison maximizes conditional H2 uptake and minimizes supplied water, residual salt and prescribed disturbed area. It reports per-member Pareto sets, their intersection and uptake rank reversals. No scalar utility, Shannon desirability or vegetation benefit is assumed."
+      "statement": "Scenario comparison maximizes conditional H2 uptake and minimizes supplied water, residual salt and prescribed disturbed area. It reports per-member Pareto sets, their intersection and uptake rank reversals. The reported objectives are gas uptake, supplied water, residual salt and disturbed area."
     }
   ],
   "parameter_defaults": {

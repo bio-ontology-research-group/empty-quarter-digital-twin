@@ -17,13 +17,13 @@
      "rep": 1,
      "draws": 16384,
      "evaluated": 12941,
-     "share": 0.9331581794297195
+     "share": 0.9332354532107257
     },
     {
      "rep": 2,
      "draws": 16384,
      "evaluated": 13039,
-     "share": 0.9313597668532863
+     "share": 0.9314364598512156
     },
     {
      "rep": 3,
@@ -41,7 +41,7 @@
      "rep": 5,
      "draws": 16384,
      "evaluated": 13091,
-     "share": 0.9330074096707662
+     "share": 0.9331601863875946
     }
    ],
    "share_min": 0.9118839675608235,
@@ -64,7 +64,7 @@
      "rep": 1,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.97491455078125
+     "share": 0.9749755859375
     },
     {
      "rep": 2,
@@ -88,13 +88,13 @@
      "rep": 5,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.97296142578125
+     "share": 0.97308349609375
     }
    ],
    "share_min": 0.96551513671875,
-   "share_max": 0.97491455078125,
+   "share_max": 0.9749755859375,
    "replicate_min": 0.96551513671875,
-   "replicate_max": 0.97491455078125,
+   "replicate_max": 0.9749755859375,
    "crosses_threshold": false
   },
   {
@@ -176,7 +176,7 @@
      "rep": 4,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.98565673828125
+     "share": 0.9857177734375
     },
     {
      "rep": 5,
@@ -223,13 +223,13 @@
      "rep": 4,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.91021728515625
+     "share": 0.9102783203125
     },
     {
      "rep": 5,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.9112548828125
+     "share": 0.91131591796875
     }
    ],
    "share_min": 0.909423828125,
@@ -245,7 +245,7 @@
    "label": "hotter: +2 C soil (27 C)",
    "n": 16384,
    "sign": "increase",
-   "share": 0.905579,
+   "share": 0.90564,
    "prefix": "QHotterWarmerSoilOnlyTwo",
    "replicates": [
     {
@@ -270,7 +270,7 @@
      "rep": 4,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.9053955078125
+     "share": 0.90545654296875
     },
     {
      "rep": 5,
@@ -292,7 +292,7 @@
    "label": "mulch shade: mulch 0, shade 0.5",
    "n": 16384,
    "sign": "decrease",
-   "share": 0.948669,
+   "share": 0.94873,
    "prefix": "QMulchShadeShadeOnlyOne",
    "replicates": [
     {
@@ -305,7 +305,7 @@
      "rep": 2,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.94927978515625
+     "share": 0.9493408203125
     },
     {
      "rep": 3,
@@ -317,7 +317,7 @@
      "rep": 4,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.947021484375
+     "share": 0.94708251953125
     },
     {
      "rep": 5,
@@ -386,7 +386,7 @@
    "label": "mulch shade: mulch 1, shade 1",
    "n": 16384,
    "sign": "increase",
-   "share": 0.90802,
+   "share": 0.907959,
    "prefix": "QMulchShadeMulchAndShadeTwo",
    "replicates": [
     {
@@ -417,7 +417,7 @@
      "rep": 5,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.90875244140625
+     "share": 0.9088134765625
     }
    ],
    "share_min": 0.906494140625,
@@ -440,7 +440,7 @@
      "rep": 1,
      "draws": 16384,
      "evaluated": 16384,
-     "share": 0.91290283203125
+     "share": 0.9129638671875
     },
     {
      "rep": 2,
@@ -467,9 +467,9 @@
      "share": 0.914306640625
     }
    ],
-   "share_min": 0.91290283203125,
+   "share_min": 0.9129638671875,
    "share_max": 0.91510009765625,
-   "replicate_min": 0.91290283203125,
+   "replicate_min": 0.9129638671875,
    "replicate_max": 0.91510009765625,
    "crosses_threshold": false
   },
@@ -480,44 +480,44 @@
    "label": "salty water: EC_w=0.5 dS/m",
    "n": 32768,
    "sign": "increase",
-   "share": 0.960085,
+   "share": 0.960081,
    "prefix": "QSaltyWaterDailyIrrigationZero",
    "replicates": [
     {
      "rep": 1,
      "draws": 32768,
      "evaluated": 20265,
-     "share": 0.9627929928448064
+     "share": 0.9628916851714779
     },
     {
      "rep": 2,
      "draws": 32768,
-     "evaluated": 20403,
-     "share": 0.9598588442876048
+     "evaluated": 20401,
+     "share": 0.9599039262781236
     },
     {
      "rep": 3,
      "draws": 32768,
-     "evaluated": 20388,
-     "share": 0.9603688444182853
+     "evaluated": 20387,
+     "share": 0.9604159513415412
     },
     {
      "rep": 4,
      "draws": 32768,
-     "evaluated": 20128,
-     "share": 0.9449026232114467
+     "evaluated": 20125,
+     "share": 0.944944099378882
     },
     {
      "rep": 5,
      "draws": 32768,
      "evaluated": 20279,
-     "share": 0.9429459046304058
+     "share": 0.9430445288229202
     }
    ],
-   "share_min": 0.9429459046304058,
-   "share_max": 0.9627929928448064,
-   "replicate_min": 0.9429459046304058,
-   "replicate_max": 0.9627929928448064,
+   "share_min": 0.9430445288229202,
+   "share_max": 0.9628916851714779,
+   "replicate_min": 0.9430445288229202,
+   "replicate_max": 0.9628916851714779,
    "crosses_threshold": true
   }
  ]

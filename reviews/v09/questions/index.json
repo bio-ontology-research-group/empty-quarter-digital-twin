@@ -89,10 +89,10 @@
       "title_science": "Microclimate under photovoltaic panels"
     },
     {
-      "answer_plain": "Fifty vehicle passes change hydrogen uptake over two weeks by about +37 % (from 3.9 % lower to 356 % higher), so the change may go up or down. Squeezing the soil slows gas movement through the pores but also changes how tightly the soil holds water.",
-      "answer_science": "Fifty vehicle passes lowered porosity from 0.40 to 0.306 and changed 14-day H\u2082 uptake by a median of +37 %; the 90 % interval includes decreases and increases (\u22123.9 to +356 %). Lower porosity acts in two directions: it reduces the gas-filled pore space, which slows H\u2082 diffusion, and it raises the water saturation reached after the rain, which lengthens activation. The net response to compaction is therefore non-monotonic and depends on the retention exponent b and the maximum compaction (S_T = 0.39 and 0.30).",
+      "answer_plain": "Fifty vehicle passes change hydrogen uptake over two weeks by about +37 % (from 4.8 % lower to 356 % higher), so the change may go up or down. Squeezing the soil slows gas movement through the pores but also changes how tightly the soil holds water.",
+      "answer_science": "Fifty vehicle passes lowered porosity from 0.40 to 0.306 and changed 14-day H\u2082 uptake by a median of +37 %; the 90 % interval includes decreases and increases (\u22124.8 to +356 %). Lower porosity acts in two directions: it reduces the gas-filled pore space, which slows H\u2082 diffusion, and it raises the water saturation reached after the rain, which lengthens activation. The net response to compaction is therefore non-monotonic and depends on the retention exponent b and the maximum compaction (S_T = 0.39 and 0.30).",
       "headline_plain": "Fifty vehicle passes change hydrogen uptake over two weeks by about +37 %, and the change may go up or down.",
-      "headline_science": "Fifty vehicle passes lowered porosity from 0.40 to 0.306 and changed 14-day H\u2082 uptake by a median of +37 %; the 90 % interval includes decreases and increases (\u22123.9 to +356 %).",
+      "headline_science": "Fifty vehicle passes lowered porosity from 0.40 to 0.306 and changed 14-day H\u2082 uptake by a median of +37 %; the 90 % interval includes decreases and increases (\u22124.8 to +356 %).",
       "slug": "compaction",
       "theme": "soil",
       "thumbnail": null,
@@ -101,7 +101,7 @@
     },
     {
       "answer_plain": "Adding five percent biochar by weight changes hydrogen uptake over two weeks by about 5.1 % downwards (from 19 % lower to 2.8 % higher), so the change may go up or down. Biochar adds empty pore space, so one rain fills a smaller share of the pores while gas moves more easily. The two effects nearly cancel, so the net change is small and could go either way.",
-      "answer_science": "Adding 5 % biochar by weight raised porosity to 0.43 and changed 14-day H\u2082 uptake by a median of \u22125.1 %, with a 90 % interval that includes both directions (\u221219 to +2.8 %). The additional pore space lowers the water saturation reached after the 12 mm rain and enlarges the gas-filled volume; the two effects nearly cancel. The variance comes mainly from the rain event depth (S_T = 0.47) and the dry-activity floor a0 (S_T = 0.24).",
+      "answer_science": "Adding 5 % biochar by weight raised porosity to 0.43 and changed 14-day H\u2082 uptake by a median of \u22125.1 %, with a 90 % interval that includes both directions (\u221219 to +2.8 %). The additional pore space lowers the water saturation reached after the 12 mm rain and enlarges the gas-filled volume; the two effects nearly cancel. The variance comes mainly from the rain event depth (S_T = 0.46) and the dry-activity floor a0 (S_T = 0.24).",
       "headline_plain": "Adding five percent biochar by weight changes hydrogen uptake over two weeks by about 5.1 % downwards, and the change may go up or down.",
       "headline_science": "Adding 5 % biochar by weight raised porosity to 0.43 and changed 14-day H\u2082 uptake by a median of \u22125.1 %, with a 90 % interval that includes both directions (\u221219 to +2.8 %).",
       "slug": "biochar",
@@ -144,9 +144,9 @@
       "title_science": "Soil H\u2082 sink under elevated atmospheric H\u2082"
     },
     {
-      "answer_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.006 g of carbon per m\u00b2 per year, if a rain like this fell every two weeks and all the energy from hydrogen went into making cell carbon. The model's estimate of this ceiling ranges from 0 to 0.05 g. In a second sample no mapped genome combines the hydrogen and carbon-fixing genes; because its reads contain hydrogen-oxidising genes, the model gives a ceiling between zero and the value with such a genome present, instead of zero.",
-      "answer_science": "We bounded CO\u2082 fixation by H\u2082-oxidising autotrophs by converting the twin's H\u2082 uptake with the knallgas yield (0.167 mol CO\u2082 per mol H\u2082; Bongers 1970), assuming that all oxidised H\u2082 supports growth. In sample F14Dr1, the bound after a single 12 mm rain is 211 \u00b5g C m\u207b\u00b2 over 14 days; repeating such a rain every two weeks gives 0.0055 g C m\u207b\u00b2 yr\u207b\u00b9 (reference parameterisation 0.059 g C m\u207b\u00b2 yr\u207b\u00b9; 90 % interval 0.00033 to 0.054 g C m\u207b\u00b2 yr\u207b\u00b9), with the H\u2082 rate constant k_H2 explaining most of the variance (S_T = 0.69). In sample 14PRr2 the reasoner entails no H\u2082-autotroph candidate, but the sample has H\u2082 marker reads, so the candidate capacity is unresolved and the bound is the interval from 0 to the bound with a candidate present.",
-      "headline_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.006 g of carbon per m\u00b2 per year if it rained every two weeks; where no candidate genome is mapped the ceiling ranges from zero to the same order, because the hydrogen genes are present in the reads.",
+      "answer_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.005 g of carbon per m\u00b2 per year, if a rain like this fell every two weeks and all the energy from hydrogen went into making cell carbon. The model's estimate of this ceiling ranges from 0 to 0.05 g. In a second sample no mapped genome combines the hydrogen and carbon-fixing genes; because its reads contain hydrogen-oxidising genes, the model gives a ceiling between zero and the value with such a genome present, instead of zero.",
+      "answer_science": "We bounded CO\u2082 fixation by H\u2082-oxidising autotrophs by converting the twin's H\u2082 uptake with the knallgas yield (0.167 mol CO\u2082 per mol H\u2082; Bongers 1970), assuming that all oxidised H\u2082 supports growth. In sample F14Dr1, the bound after a single 12 mm rain is 210 \u00b5g C m\u207b\u00b2 over 14 days; repeating such a rain every two weeks gives 0.0055 g C m\u207b\u00b2 yr\u207b\u00b9 (reference parameterisation 0.059 g C m\u207b\u00b2 yr\u207b\u00b9; 90 % interval 0.00033 to 0.054 g C m\u207b\u00b2 yr\u207b\u00b9), with the H\u2082 rate constant k_H2 explaining most of the variance (S_T = 0.68). In sample 14PRr2 the reasoner entails no H\u2082-autotroph candidate, but the sample has H\u2082 marker reads, so the candidate capacity is unresolved and the bound is the interval from 0 to the bound with a candidate present.",
+      "headline_plain": "In one desert soil sample, hydrogen-oxidising microbes could fix at most about 0.005 g of carbon per m\u00b2 per year if it rained every two weeks; where no candidate genome is mapped the ceiling ranges from zero to the same order, because the hydrogen genes are present in the reads.",
       "headline_science": "We bounded CO\u2082 fixation by H\u2082-oxidising autotrophs by converting the twin's H\u2082 uptake with the knallgas yield (0.167 mol CO\u2082 per mol H\u2082; Bongers 1970), assuming that all oxidised H\u2082 supports growth.",
       "slug": "carbon-fixation",
       "theme": "microbes",
@@ -156,7 +156,7 @@
     }
   ],
   "summary_counts": {
-    "evaluations": 8334336,
+    "evaluations": 8864256,
     "levels": 111,
     "outputs": 1861,
     "questions": 14
