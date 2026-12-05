@@ -6,7 +6,7 @@ For every question whose direction is not shared by 95 % of the runs, the per-ru
 change of hydrogen uptake. This script ranks every sampled input and window attribute, and two derived margins (the
 inactivation temperature of hydrogen uptake minus the mean and minus the maximum soil temperature of the window), by
 how well one threshold on it predicts the sign of the change. Thresholds are chosen on half of the event windows and
-scored on the other half, so that a window never serves both. It then adds one further threshold on each side.
+scored on the other half; whole synoptic episodes stay together. Four-fold validation repeats feature selection. It then adds one further threshold on each side.
 
 Usage: conditions.py --runs <dir with weather/*.parquet> [--out reviews/v09/conditions.json]
                      [--macros paper/tables/v09_conditions_numbers.tex]
@@ -143,6 +143,9 @@ def analyse(d: pd.DataFrame, seed: int) -> dict:
         acc, name, thr, side = max(candidates)
         _, fixed_thr, fixed_side = stump(X[best["predictor"]][fit], y[fit])
         stability.append({"test_episodes": groups, "predictor": name, "threshold": thr,
+                          "increase_side": side, "test_runs": int(hold.sum()),
+                          "majority_accuracy_test": float((y[hold] == (y[fit].mean() >= 0.5)).mean()),
+                          "reported_predictor_train_above": int((X[best["predictor"]][fit] > fixed_thr).sum()),
                           "test_accuracy": float((predict(X[name][hold], thr, side) == y[hold]).mean()),
                           "reported_predictor": best["predictor"], "reported_predictor_threshold": fixed_thr,
                           "reported_predictor_accuracy": float((predict(X[best["predictor"]][hold], fixed_thr, fixed_side) == y[hold]).mean())})
@@ -191,6 +194,7 @@ def macros(res: dict) -> str:
             vals = [v["reported_predictor_threshold"] for v in cv]
             m(f"Cond{key}CvThrMin", f"{min(vals):.1f}")
             m(f"Cond{key}CvThrMax", f"{max(vals):.1f}")
+        m(f"Cond{key}Gain", f"{100 * (f['test_accuracy'] - r['majority_accuracy_test']):.1f}")
         m(f"Cond{key}Acc", f"{100 * f['test_accuracy']:.1f}")
         m(f"Cond{key}Majority", f"{100 * r['majority_accuracy_test']:.1f}")
         m(f"Cond{key}TwoAcc", f"{100 * r['two_level_test_accuracy']:.1f}")
@@ -206,6 +210,18 @@ def macros(res: dict) -> str:
             m(f"Cond{key}{tag}Thr", fmt(s["threshold"], 2))
             for nm, k in (("UpAbove", "share_increase_above"), ("UpBelow", "share_increase_below")):
                 m(f"Cond{key}{tag}{nm}", "n/a" if s[k] is None else f"{100 * s[k]:.1f}")
+    gains = [100 * (res['questions'][k]['first']['test_accuracy'] - res['questions'][k]['majority_accuracy_test'])
+             for k in ('Showers', 'Drizzle', 'Seed', 'Compact', 'Biochar')]
+    m('CondRainGainMin', f"{min(gains):.1f}".replace('-', r'\ensuremath{-}'))
+    m('CondRainGainMax', f"{max(gains):.1f}")
+    first_fold = [res['questions'][k]['episode_cv'][0] for k in ('Showers', 'Drizzle', 'Seed', 'Compact', 'Biochar')]
+    m('CondMonsoonSwitches', str(sum(v['predictor'] != v['reported_predictor'] for v in first_fold)))
+    m('CondRainRules', str(len(first_fold)))
+    m('CondMonsoonForcedRain', f"{res['questions']['Seed']['episode_cv'][0]['reported_predictor_threshold']:.1f}")
+    m('CondMonsoonTrainAbove', str(res['questions']['Seed']['episode_cv'][0]['reported_predictor_train_above']))
+    diag = res["episode_diagnostics"]
+    for key, value in diag["manuscript_values"].items():
+        m("Cond" + key, str(value))
     for key, r in res["maintenance"].items():
         m(f"Cond{key}MaintQtenMin", fmt(r["maintenance_q10_min"]))
         m(f"Cond{key}MaintQtenMax", fmt(r["maintenance_q10_max"]))
@@ -215,6 +231,43 @@ def macros(res: dict) -> str:
         m(f"Cond{key}NstarDown", f"{100 * r['share_nstar_decrease']:.1f}")
     return "\n".join(lines) + "\n"
 
+
+
+def episode_diagnostics(res):
+    """Window counts and split temperatures from the complete frozen weather library."""
+    from eq_biodt.v03.weather import load_library, attributes
+    from eq_biodt.v03.validation import storm_episodes
+    lib = load_library()
+    dates, unique, groups = storm_episodes(lib)
+    row_groups = groups[np.searchsorted(unique, dates.astype('datetime64[D]'))]
+    attrs = [attributes('event', i, lib) for i in range(len(dates))]
+    rain = np.array([a['rain_total_mm'] for a in attrs])
+    temp = np.array([a['mean_soil_temp_c'] for a in attrs])
+    event = np.array([a['event_mm'] for a in attrs])
+    spin = np.array([a['spinup_rain_mm'] for a in attrs])
+    q = res['questions']
+    split = q['WarmAir']['split']
+    train, _ = storm_date_split(np.arange(len(dates)), seed=res['seed'], library=lib)
+    inventory = [dict(e, windows=int((row_groups == e['episode']).sum()),
+                      mean_soil_temp_c=float(temp[row_groups == e['episode']].mean()))
+                 for e in split['episodes']]
+    dominant = max(inventory, key=lambda e:e['windows'])
+    dom = row_groups == dominant['episode']
+    wet = rain > q['Seed']['first']['threshold']
+    secondary = q['Showers']['second']['below']
+    branch = (event <= q['Showers']['first']['threshold']) & (spin > secondary['threshold'])
+    means = [e['mean_soil_temp_c'] for e in inventory]
+    values = {'MonsoonWindows': int(dom.sum()), 'TotalWindows': len(dates),
+              'MonsoonWetWindows': int((dom & wet).sum()), 'WetWindows': int(wet.sum()),
+              'WetRainThreshold': f"{q['Seed']['first']['threshold']:.1f}",
+              'TrainEpisodes': len(split['training_episodes']), 'TestEpisodes': len(split['test_episodes']),
+              'TrainTempMin': f"{min(e['mean_soil_temp_c'] for e in inventory if e['training']):.1f}",
+              'TrainTempMax': f"{max(e['mean_soil_temp_c'] for e in inventory if e['training']):.1f}",
+              'CoolTempMin': f"{min(means):.1f}", 'CoolTempMax': f"{sorted(means)[2]:.1f}"}
+    return {'weather_sha256': lib['sha256'], 'episodes': inventory,
+            'dominant_episode': dominant['episode'], 'wet_test_windows': int((wet & ~train).sum()),
+            'secondary_windows': int(branch.sum()), 'secondary_dominant_windows': int((branch & dom).sum()),
+            'secondary_test_windows': int((branch & ~train).sum()), 'manuscript_values': values}
 
 
 def stability_table(res: dict) -> str:
@@ -237,6 +290,42 @@ def stability_table(res: dict) -> str:
     return '\n'.join(lines + [r'\bottomrule', r'\end{tabular}', ''])
 
 
+
+def fold_table(res, layered):
+    """Every independently selected rule and its training-majority comparator."""
+    labels = {'WarmSoil': r'Soil $+10~^\circ$C', 'WarmAir': r'Air $+4~^\circ$C',
+              'Showers': 'Four showers', 'Drizzle': 'Daily drizzle', 'Seed': 'Cloud seeding',
+              'Compact': 'Compaction', 'Biochar': 'Biochar'}
+    variables = {'margin_mean_c': (r'Thermal margin ($^\circ$C)', 1),
+                 'window_event_mm': ('Event rain (mm)', 1), 'event_mm': ('Event rain (mm)', 1),
+                 'window_rain_total_mm': ('Window rain (mm)', 1), 'rain_mm': ('Window rain (mm)', 1),
+                 'in_depth_m': ('Mixed-layer depth (cm)', 100), 'depth_m': ('Mixed-layer depth (cm)', 100),
+                 'in_retention_b': ('Retention exponent', 1), 'retention_b': ('Retention exponent', 1),
+                 'const_offroad_bd_max_increase_g_cm3': (r'Density increment (g cm$^{-3}$)', 1),
+                 'wetted_depth_m': ('Wetted depth (cm)', 100),
+                 'window_event_days': ('Rain-event days', 1),
+                 'dry_activity_floor': ('Dry activity floor', 1)}
+    head = r'Action & Fold & Selected quantity & Increase when & Rule (\%) & Frequent (\%)\\'
+    lines = [r'\begin{longtable}{@{}lllr rr@{}}',
+             r'\caption{Sign prediction in each held-out episode fold. Each rule selects its quantity and threshold on the training episodes; the comparator predicts their more frequent sign. Fold A holds out the July 2022 monsoon episode. Thresholds for the quantities selected in the primary split are summarised in Table~\ref{tab:condition_stability}.}\label{tab:condition_folds}\\',
+             r'\toprule', head, r'\midrule\endfirsthead', r'\toprule', head, r'\midrule\endhead',
+             r'\bottomrule\endfoot', r'\multicolumn{6}{l}{Mixed layer}\\']
+    def rows(label, cv, field):
+        for fold, v in zip('ABCD', cv):
+            name, scale = variables[v[field]]
+            thr = v['threshold'] * scale
+            precision = 3 if v[field] == 'const_offroad_bd_max_increase_g_cm3' else 3 if v[field] == 'dry_activity_floor' else 2 if 'retention_b' in v[field] else 1
+            side = v.get("increase_side") == "above" if "increase_side" in v else v["increase_above"]
+            symbol = ">" if side else r"\le"
+            lines.append(f"{label} & {fold} & {name} & ${symbol} {thr:.{precision}f}$ & {100*v['test_accuracy']:.1f} & {100*v['majority_accuracy_test']:.1f}" + r'\\')
+    for key, label in labels.items():
+        rows(label, res['questions'][key]['episode_cv'], 'predictor')
+    lines.append(r'\midrule\multicolumn{6}{l}{Layered column}\\')
+    for key, label in [('four','Four showers'), ('drizzle','Daily drizzle'),
+                       ('irrigation10','Irrigation, 10 d'), ('compaction50','Compaction')]:
+        rows(label, layered['levels'][key]['episode_cv'], 'quantity')
+    return '\n'.join(lines + [r'\end{longtable}', ''])
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs")
@@ -249,6 +338,8 @@ def main() -> None:
         res = json.loads(Path(a.out).read_text())
         Path(a.macros).write_text(macros(res))
         (Path(a.macros).parent / "v10_condition_stability.tex").write_text(stability_table(res))
+        layered = json.loads((ROOT / "reviews/v10/layered/layered.json").read_text())
+        (Path(a.macros).parent / "v10_condition_folds.tex").write_text(fold_table(res, layered))
         return
     if not a.runs:
         raise SystemExit("--runs is required")
@@ -276,6 +367,7 @@ def main() -> None:
                   f"up above {s['share_increase_above']} below {s['share_increase_below']}")
         for q in r["ranking"][1:5]:
             print(f"            next: {q['predictor']} {q['increase_side']} {q['threshold']:.4g} test {q['test_accuracy']:.3f}")
+    res["episode_diagnostics"] = episode_diagnostics(res)
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     Path(a.macros).write_text(macros(res))
     (Path(a.macros).parent / "v10_condition_stability.tex").write_text(stability_table(res))

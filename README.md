@@ -159,7 +159,7 @@ uv run python reproducibility/v09/uq.py tasks --n 1024 --out tasks.json   # then
 uv run python reproducibility/v09/reproduce.py --raw RAW_DIR               # gather, question files, tables, figures
 ```
 
-Run durations and exact task counts are recorded in `reviews/v09/uq/run_record.json` and `reviews/v10/raw_audit/`. Run tests after regeneration finishes because regeneration rewrites the evidence manifest.
+Run durations and exact task counts are recorded in `reviews/v09/uq/run_record.json` and `reviews/v10/raw_audit/`. Run tests after regeneration finishes because regeneration rewrites the evidence manifest. The episode audit can be repeated on a cluster with `python reproducibility/v10/threshold_audit.py --runs RUNS`, where `RUNS/weather` contains the archived per-run parquet tables. It checks the thermal thresholds independently and records how adding individual episodes changes the optimum.
 
 ## Install and open the tool
 
@@ -168,7 +168,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 ```bash
 git clone https://github.com/bio-ontology-research-group/empty-quarter-digital-twin.git
 cd empty-quarter-digital-twin
-git checkout revision-20261202
+git checkout main
 uv sync --locked
 uv run eq-biodt serve --port 8000
 ```
@@ -178,7 +178,7 @@ Open <http://127.0.0.1:8000> for scenarios and evidence inspection, or
 to localhost. Python 3.13 is the tested reproduction environment; package
 metadata permits Python 3.10 or later.
 
-The manuscript revision is on `revision-20261202`. Build from this checkout with the commands below; a public archival release remains an author action.
+The default manuscript branch is `main`; the final local revision is on `revision-20261202`. Build from the selected checkout with the commands below; a public archival release remains an author action.
 
 ## Run calculations
 

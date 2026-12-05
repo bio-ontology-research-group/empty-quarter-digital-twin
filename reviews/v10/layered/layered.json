@@ -58,8 +58,11 @@
    "bucket_median_change_pct": 3.7967375836045854,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.44568622470578273,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.624756582846499,
      "reported_quantity_threshold": 32.54821428571429,
      "test_accuracy": 0.624756582846499,
      "test_episodes": [
@@ -68,11 +71,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 32.54821428571429
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6613872832369943,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.7095953757225434,
      "reported_quantity_threshold": 33.5139880952381,
      "test_accuracy": 0.7095953757225434,
      "test_episodes": [
@@ -81,11 +88,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 33.5139880952381
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.7341098648259994,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.7507909117054933,
      "reported_quantity_threshold": 33.22053571428572,
      "test_accuracy": 0.7507909117054933,
      "test_episodes": [
@@ -94,11 +105,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 33.22053571428572
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6893330842518214,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.8767046515972352,
      "reported_quantity_threshold": 33.166666666666664,
      "test_accuracy": 0.8767046515972352,
      "test_episodes": [
@@ -107,6 +122,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 33.166666666666664
     }
    ],
@@ -339,8 +355,11 @@
    "bucket_median_change_pct": -3.395173892296792,
    "episode_cv": [
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.8006096012192024,
      "quantity": "dry_activity_floor",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.8006096012192024,
      "reported_quantity_threshold": 22.066369047619048,
      "test_accuracy": 0.6162052324104649,
      "test_episodes": [
@@ -349,11 +368,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 0.006038332086810721
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.5508670520231214,
      "quantity": "dry_activity_floor",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.5508670520231214,
      "reported_quantity_threshold": 21.517559523809524,
      "test_accuracy": 0.6774566473988439,
      "test_episodes": [
@@ -362,11 +385,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 0.0029514709336720024
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.538107563991947,
      "quantity": "dry_activity_floor",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.5641357492090883,
      "reported_quantity_threshold": 22.066369047619048,
      "test_accuracy": 0.6614897900488927,
      "test_episodes": [
@@ -375,11 +402,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 0.002416905597563133
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.5731365589389128,
      "quantity": "dry_activity_floor",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.5170932187558378,
      "reported_quantity_threshold": 27.032142857142855,
      "test_accuracy": 0.7227722772277227,
      "test_episodes": [
@@ -388,6 +419,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 0.003077897553090827
     }
    ],
@@ -620,8 +652,11 @@
    "bucket_median_change_pct": 22.179934594859358,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.33768214164689936,
      "quantity": "dry_activity_floor",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.699678075228736,
      "reported_quantity_threshold": 29.6,
      "test_accuracy": 0.4344290071162318,
      "test_episodes": [
@@ -630,11 +665,15 @@
       8,
       1
      ],
+     "test_runs": 11804,
      "threshold": 0.026353955030614454
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.7384971098265896,
      "quantity": "rain_mm",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.6813872832369943,
      "reported_quantity_threshold": 20.2,
      "test_accuracy": 0.6813872832369943,
      "test_episodes": [
@@ -643,11 +682,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 20.2
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.7043428242737992,
      "quantity": "rain_mm",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.7076502732240437,
      "reported_quantity_threshold": 25.5,
      "test_accuracy": 0.7076502732240437,
      "test_episodes": [
@@ -656,11 +699,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 25.5
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6975527741453391,
      "quantity": "rain_mm",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.7018494302260415,
      "reported_quantity_threshold": 25.7,
      "test_accuracy": 0.7018494302260415,
      "test_episodes": [
@@ -669,6 +716,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 25.7
     }
    ],
@@ -901,8 +949,11 @@
    "bucket_median_change_pct": -12.983566549454725,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6545593091186183,
      "quantity": "retention_b",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.734738802810939,
      "reported_quantity_threshold": 0.09,
      "test_accuracy": 0.6565913131826263,
      "test_episodes": [
@@ -911,11 +962,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 2.4012890539213596
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.8754913294797688,
      "quantity": "wetted_depth_m",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.8746820809248554,
      "reported_quantity_threshold": 0.11999999999999998,
      "test_accuracy": 0.8746820809248554,
      "test_episodes": [
@@ -924,11 +979,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 0.11999999999999998
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.8973252804141502,
      "quantity": "wetted_depth_m",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.8934426229508197,
      "reported_quantity_threshold": 0.11999999999999998,
      "test_accuracy": 0.8934426229508197,
      "test_episodes": [
@@ -937,11 +996,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 0.11999999999999998
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.874089295722025,
      "quantity": "wetted_depth_m",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.8735288623201943,
      "reported_quantity_threshold": 0.11999999999999998,
      "test_accuracy": 0.8735288623201943,
      "test_episodes": [
@@ -950,6 +1013,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 0.11999999999999998
     }
    ],
@@ -1182,8 +1246,11 @@
    "bucket_median_change_pct": -5.359620048713358,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6685293370586741,
      "quantity": "depth_m",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.7165354330708661,
      "reported_quantity_threshold": 0.09,
      "test_accuracy": 0.6678520023706714,
      "test_episodes": [
@@ -1192,11 +1259,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 0.020925433748875885
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.8850867052023121,
      "quantity": "wetted_depth_m",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.8842774566473989,
      "reported_quantity_threshold": 0.11999999999999998,
      "test_accuracy": 0.8842774566473989,
      "test_episodes": [
@@ -1205,11 +1276,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 0.11999999999999998
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.8884095484613173,
      "quantity": "wetted_depth_m",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.8848144952545298,
      "reported_quantity_threshold": 0.11999999999999998,
      "test_accuracy": 0.8848144952545298,
      "test_episodes": [
@@ -1218,11 +1293,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 0.11999999999999998
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.8752101625256865,
      "quantity": "wetted_depth_m",
      "reported_quantity": "wetted_depth_m",
+     "reported_quantity_accuracy": 0.8746497291238557,
      "reported_quantity_threshold": 0.11999999999999998,
      "test_accuracy": 0.8746497291238557,
      "test_episodes": [
@@ -1231,6 +1310,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 0.11999999999999998
     }
    ],
@@ -1463,8 +1543,11 @@
    "bucket_median_change_pct": 96.73289452135124,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6234019134704936,
      "quantity": "event_mm",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.7217847769028871,
      "reported_quantity_threshold": 29.6,
      "test_accuracy": 0.6866480399627466,
      "test_episodes": [
@@ -1473,11 +1556,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 16.6
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.9579190751445087,
      "quantity": "rain_mm",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.9447398843930636,
      "reported_quantity_threshold": 32.5,
      "test_accuracy": 0.9447398843930636,
      "test_episodes": [
@@ -1486,11 +1573,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 32.5
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.9505320678746045,
      "quantity": "rain_mm",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.9503882657463331,
      "reported_quantity_threshold": 32.6,
      "test_accuracy": 0.9503882657463331,
      "test_episodes": [
@@ -1499,11 +1590,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 32.6
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.9727255744442369,
      "quantity": "rain_mm",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.9727255744442369,
      "reported_quantity_threshold": 32.6,
      "test_accuracy": 0.9727255744442369,
      "test_episodes": [
@@ -1512,6 +1607,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 32.6
     }
    ],
@@ -1744,8 +1840,11 @@
    "bucket_median_change_pct": 56.7575863237868,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.9538565743798154,
      "quantity": "wetted_depth_m",
      "reported_quantity": "depth_m",
+     "reported_quantity_accuracy": 0.9421725510117687,
      "reported_quantity_threshold": 0.020925433748875885,
      "test_accuracy": 0.6281432562865126,
      "test_episodes": [
@@ -1754,11 +1853,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 0.09
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.9960693641618497,
      "quantity": "depth_m",
      "reported_quantity": "depth_m",
+     "reported_quantity_accuracy": 0.9771098265895953,
      "reported_quantity_threshold": 0.020941606478134818,
      "test_accuracy": 0.9771098265895953,
      "test_episodes": [
@@ -1767,11 +1870,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 0.020941606478134818
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.997986770204199,
      "quantity": "depth_m",
      "reported_quantity": "depth_m",
+     "reported_quantity_accuracy": 0.9749784296807593,
      "reported_quantity_threshold": 0.020977330579802094,
      "test_accuracy": 0.9749784296807593,
      "test_episodes": [
@@ -1780,11 +1887,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 0.020977330579802094
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.9988791331963385,
      "quantity": "depth_m",
      "reported_quantity": "depth_m",
+     "reported_quantity_accuracy": 0.9807584532038109,
      "reported_quantity_threshold": 0.020928937840928644,
      "test_accuracy": 0.9807584532038109,
      "test_episodes": [
@@ -1793,6 +1904,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 0.020928937840928644
     }
    ],
@@ -2025,8 +2137,11 @@
    "bucket_median_change_pct": 17.40986992055143,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.5635424604182542,
      "quantity": "dry_activity_floor",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.501481669630006,
      "reported_quantity_threshold": 7.0,
      "test_accuracy": 0.5577851155702311,
      "test_episodes": [
@@ -2035,11 +2150,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 0.007961614113180322
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.5723699421965318,
      "quantity": "mean_temp_c",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.5723699421965318,
      "reported_quantity_threshold": 46.2,
      "test_accuracy": 0.4685549132947977,
      "test_episodes": [
@@ -2048,11 +2167,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 33.826190476190476
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.4715271786022433,
      "quantity": "mean_temp_c",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.4715271786022433,
      "reported_quantity_threshold": 45.4,
      "test_accuracy": 0.5385389703767616,
      "test_episodes": [
@@ -2061,11 +2184,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 33.22053571428572
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.4795441808331777,
      "quantity": "dry_activity_floor",
      "reported_quantity": "rain_mm",
+     "reported_quantity_accuracy": 0.4795441808331777,
      "reported_quantity_threshold": 46.2,
      "test_accuracy": 0.6226415094339622,
      "test_episodes": [
@@ -2074,6 +2201,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 0.009722290421311749
     }
    ],
@@ -2306,8 +2434,11 @@
    "bucket_median_change_pct": 2.4937764698038976,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.7553975107950216,
      "quantity": "dry_activity_floor",
      "reported_quantity": "dry_activity_floor",
+     "reported_quantity_accuracy": 0.7504868343070019,
      "reported_quantity_threshold": 0.04768887116145742,
      "test_accuracy": 0.7504868343070019,
      "test_episodes": [
@@ -2316,11 +2447,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 0.04768887116145742
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.9479768786127167,
      "quantity": "dry_activity_floor",
      "reported_quantity": "dry_activity_floor",
+     "reported_quantity_accuracy": 0.9364161849710982,
      "reported_quantity_threshold": 0.04760209451677917,
      "test_accuracy": 0.9364161849710982,
      "test_episodes": [
@@ -2329,11 +2464,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 0.04760209451677917
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.9411849295369571,
      "quantity": "dry_activity_floor",
      "reported_quantity": "dry_activity_floor",
+     "reported_quantity_accuracy": 0.9280989358642507,
      "reported_quantity_threshold": 0.04765352353858762,
      "test_accuracy": 0.9280989358642507,
      "test_episodes": [
@@ -2342,11 +2481,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 0.04765352353858762
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.9669344292919858,
      "quantity": "dry_activity_floor",
      "reported_quantity": "dry_activity_floor",
+     "reported_quantity_accuracy": 0.956099383523258,
      "reported_quantity_threshold": 0.047660464319529604,
      "test_accuracy": 0.956099383523258,
      "test_episodes": [
@@ -2355,6 +2498,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 0.047660464319529604
     }
    ],
@@ -2587,8 +2731,11 @@
    "bucket_median_change_pct": -18.90103663090346,
    "episode_cv": [
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.7694522055710779,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.7600541867750402,
      "reported_quantity_threshold": 37.27291666666667,
      "test_accuracy": 0.7600541867750402,
      "test_episodes": [
@@ -2597,11 +2744,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 37.27291666666667
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.9176878612716763,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.9195375722543353,
      "reported_quantity_threshold": 38.395535714285714,
      "test_accuracy": 0.9195375722543353,
      "test_episodes": [
@@ -2610,11 +2761,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 38.395535714285714
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.9446361806154732,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.9446361806154732,
      "reported_quantity_threshold": 38.395535714285714,
      "test_accuracy": 0.9446361806154732,
      "test_episodes": [
@@ -2623,11 +2778,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 38.395535714285714
     },
     {
+     "increase_above": true,
+     "majority_accuracy_test": 0.877265084999066,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.877265084999066,
      "reported_quantity_threshold": 38.6735119047619,
      "test_accuracy": 0.877265084999066,
      "test_episodes": [
@@ -2636,6 +2795,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 38.6735119047619
     }
    ],
@@ -2868,8 +3028,11 @@
    "bucket_median_change_pct": 28.72064270569941,
    "episode_cv": [
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.34019134704936077,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.6759800186267039,
      "reported_quantity_threshold": 31.50565476190476,
      "test_accuracy": 0.6759800186267039,
      "test_episodes": [
@@ -2878,11 +3041,15 @@
       8,
       1
      ],
+     "test_runs": 11811,
      "threshold": 31.50565476190476
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6551445086705202,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.7272832369942197,
      "reported_quantity_threshold": 31.535119047619045,
      "test_accuracy": 0.7272832369942197,
      "test_episodes": [
@@ -2891,11 +3058,15 @@
       6,
       15
      ],
+     "test_runs": 8650,
      "threshold": 31.535119047619045
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.7345412712108139,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.7674719585849871,
      "reported_quantity_threshold": 31.508035714285718,
      "test_accuracy": 0.7674719585849871,
      "test_episodes": [
@@ -2904,11 +3075,15 @@
       11,
       3
      ],
+     "test_runs": 6954,
      "threshold": 31.508035714285718
     },
     {
+     "increase_above": false,
+     "majority_accuracy_test": 0.6902671399215393,
      "quantity": "mean_temp_c",
      "reported_quantity": "mean_temp_c",
+     "reported_quantity_accuracy": 0.8858583971604708,
      "reported_quantity_threshold": 31.508035714285718,
      "test_accuracy": 0.8858583971604708,
      "test_episodes": [
@@ -2917,6 +3092,7 @@
       2,
       13
      ],
+     "test_runs": 5353,
      "threshold": 31.508035714285718
     }
    ],
@@ -3191,7 +3367,7 @@
   }
  ],
  "source_sha256": {
-  "reproducibility/v10/layered/analyse.py": "cce330e658c6e30e24bb9ca65214fcde0a2e91f3d5dd2aa1c25a7516316818de",
+  "reproducibility/v10/layered/analyse.py": "df2c6a417add7a08187df385f195c4ed05f7ce25ec4f698c39ed6e0d6242c828",
   "reproducibility/v10/layered/sweep.py": "d277542047a7972c7f20a7f9b76769e7bd200680431762d52973813704bb0fb9",
   "src/eq_biodt/v03/layered.py": "8cf4b011ea47d5a6e71b61847e18a86f476a8bf4c2ae4b9c0dcfb2a184a1d4af",
   "src/eq_biodt/v03/validation.py": "528855a20b31c85e2125b2aa65329d325640663929914ab060fb26c9986a2789"

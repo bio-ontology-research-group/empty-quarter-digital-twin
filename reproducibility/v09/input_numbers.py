@@ -73,7 +73,7 @@ def macros(d: dict) -> list[tuple[str, str]]:
     for dtag, design in DESIGNS.items():
         for name, v in d["overflow"].get(design, {}).items():
             m.append((f"{dtag}RainOverflow{name}Pct", f"{100 * v['share_of_runs']:.1f}"))
-    return m
+    return [(k, r"\ensuremath{-}" + v[1:] if v.startswith("-") else v) for k, v in m]
 
 
 def main(argv=None) -> int:

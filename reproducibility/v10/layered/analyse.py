@@ -108,6 +108,9 @@ def level_summary(rows, name, with_rule=True):
             pred = X[name] > threshold if orientation == 1 else X[name] <= threshold
             _, fixed_threshold, fixed_orientation = best_threshold(X[k], up, fit)
             cv.append({"test_episodes": groups, "quantity": name, "threshold": threshold,
+                       "increase_above": bool(orientation == 1), "test_runs": int(hold.sum()),
+                       "majority_accuracy_test": float((up[hold] == (up[fit].mean() >= 0.5)).mean()),
+                       "reported_quantity_accuracy": float(((X[k][hold] > fixed_threshold if fixed_orientation == 1 else X[k][hold] <= fixed_threshold) == up[hold]).mean()),
                        "test_accuracy": float((pred[hold] == up[hold]).mean()),
                        "reported_quantity": k, "reported_quantity_threshold": fixed_threshold})
         res["episode_cv"] = cv

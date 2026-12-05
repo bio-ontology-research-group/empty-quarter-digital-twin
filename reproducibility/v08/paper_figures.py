@@ -409,7 +409,7 @@ def build_figure_composition_main() -> tuple[Path, Path]:
     ax_a.text(
         0.5,
         54.3,
-        "How composition extends the twin across management inputs, typed ports, and endpoints",
+        "How composition extends the model across management inputs, typed ports, and endpoints",
         fontsize=7.3,
         fontweight="bold",
         color=INK,
@@ -464,11 +464,11 @@ def build_figure_composition_main() -> tuple[Path, Path]:
         y_top,
         33.5,
         h_top,
-        "Twin intervention",
+        "Model intervention",
         "do(water, salt) $\\rightarrow$\nwater storage, salt,\nH$_2$ uptake",
         edge_color=COL_TWIN,
         face_color="#FDF5F1",
-        prov_tag=("twin", COL_TWIN),
+        prov_tag=("model", COL_TWIN),
     )
     # 5. Downstream endpoint models
     _draw_schematic_box(
@@ -547,7 +547,7 @@ def build_figure_composition_main() -> tuple[Path, Path]:
 
     # Provenance legend stacked cleanly in bottom-left of Panel a
     ax_a.text(0.5, 18.2, "Provenance tags:", fontsize=5.6, fontweight="bold", color=INK, va="center")
-    _draw_provenance_tag(ax_a, 6.2, 13.0, "twin", COL_TWIN)
+    _draw_provenance_tag(ax_a, 6.2, 13.0, "model", COL_TWIN)
     ax_a.text(12.8, 13.0, "process model", fontsize=5.3, color=MUTED, va="center")
     _draw_provenance_tag(ax_a, 6.2, 7.6, "external", COL_EXTERNAL)
     ax_a.text(12.8, 7.6, "literature map", fontsize=5.3, color=MUTED, va="center")
@@ -604,7 +604,7 @@ def build_figure_composition_main() -> tuple[Path, Path]:
             f"{pred_fao['value']:.2f} ({pred_fao['low']:.2f}–{pred_fao['high']:.3f})",
         ),
         (
-            "Twin bare-sand\nsalt balance",
+            "Model bare-sand\nsalt balance",
             float(pred_twin["value"]),
             float(pred_twin["low"]),
             float(pred_twin["high"]),

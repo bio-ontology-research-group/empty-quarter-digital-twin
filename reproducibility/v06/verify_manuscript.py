@@ -235,7 +235,7 @@ class D:
 
 # ----------------------------------------------------------------------------------------------- comparison
 def dec_places(lit):
-    core = lit.replace(",", "").rstrip("%")
+    core = lit.replace(r"\ensuremath{-}", "-").replace(",", "").rstrip("%")
     return len(core.split(".")[1]) if "." in core else 0
 
 
@@ -253,7 +253,7 @@ def resolve(lit):
 
 
 def parse(lit):
-    core = lit.replace(",", "").rstrip("%")
+    core = lit.replace(r"\ensuremath{-}", "-").replace(",", "").rstrip("%")
     return Decimal(core.replace("E", "e"))
 
 
@@ -266,6 +266,9 @@ ABSTAINS = "abstains"          # macro value of an output for which the twin abs
 
 
 def literal_matches(lit, value):
+    lit = lit.replace(r"\ensuremath{-}", "-")
+    if isinstance(value, str):
+        value = value.replace(r"\ensuremath{-}", "-")
     if isinstance(value, str) or lit.strip() == ABSTAINS:
         return isinstance(value, str) and lit.strip() == value
     if value is None or (isinstance(value, float) and not np.isfinite(value)):
@@ -1073,7 +1076,7 @@ def build_registry_v09_short():
               r"\WxDryWindows{} [[a]]-day windows without rain", r"in the [[a]] days from an event",
               r"$\mu$mol m$^{-2}$ in [[a]] days without rain", r"falls within [[a]] days after an event",
               r"and in [[a]] days without rain", r"Each compares the [[a]] days from a real rain event",
-              r"the sign of the change in [[a]]-day hydrogen uptake", r"is run through the [[a]] days before the event",
+              r"changes in [[a]]-day hydrogen uptake", r"is run through the [[a]] days before the event",
               r"Dry windows are [[a]]-day periods", r"in a real [[a]]-day event window",
               r"a complete record for the [[a]] preceding", r"Dry windows (\WxDryWindows) are [[a]]-day periods",
               r"runs through the [[a]] days before the event", r"on the first of [[a]] days at a constant",
@@ -2471,7 +2474,18 @@ def derived_checks_v10(d, det):
                     if any(o.get("conditional_on_valid_runs") for o in l["outputs"].values()):
                         hits.add(doc["slug"])
     claim(hits == {"salty-water", "alfalfa-bacterium"}, f"indices conditional on a valid run occur only in the salinity and alfalfa questions ({sorted(hits)})")
-    from reproducibility.v09.conditions import stability_table
+    from reproducibility.v09.conditions import stability_table, fold_table, episode_diagnostics
+    claim((PAPER / "tables/v10_condition_folds.tex").read_text() == fold_table(
+          jl("reviews/v09/conditions.json"), jl("reviews/v10/layered/layered.json")),
+          "each episode fold reports the selected predictor, threshold, accuracy and training-majority baseline")
+    conditions = jl("reviews/v09/conditions.json")
+    claim(conditions['episode_diagnostics'] == episode_diagnostics(conditions),
+          "episode influence and temperature diagnostics match the frozen weather library")
+    manifest = jl("reviews/v09/reproducibility.json")
+    import hashlib
+    claim(all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha
+              for kind in ('inputs', 'outputs') for name, sha in manifest[kind].items()),
+          "reproducibility manifest matches final inputs and outputs")
     expected_stability = stability_table(jl("reviews/v09/conditions.json"))
     claim((PAPER / "tables/v10_condition_stability.tex").read_text() == expected_stability,
           "episode stability table matches all stored fold thresholds and accuracies")

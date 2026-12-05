@@ -154,7 +154,7 @@ def test_macros_defined_once(runs, stats):
     assert all(re.fullmatch(r"SonoranVNine[A-Za-z]+", n) for n in names)
     lines = [ln for ln in tex.splitlines() if ln.strip() and not ln.startswith("%")]
     assert all(ln.startswith("\\newcommand{") for ln in lines)
-    macros = dict(re.findall(r"\\newcommand\{\\([^}]*)\}\{([^}]*)\}", tex))
+    macros = dict(re.findall(r"\\newcommand\{\\([^}]*)\}\{([^}]*)\}", tex.replace(r"\ensuremath{-}", "-")))
     assert macros["SonoranVNineRtwoCalibrated"] == "-0.19"
     assert macros["SonoranVNineRtwoTrainingMean"] == "-0.54"
     assert macros["SonoranVNineSignFlipP"] == "0.180"

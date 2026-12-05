@@ -27,6 +27,16 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def refresh_manifest():
+    """Refresh recorded hashes after all dependent number-generation steps finish."""
+    path = ROOT / "reviews/v09/reproducibility.json"
+    manifest = json.loads(path.read_text())
+    for kind in ("inputs", "outputs"):
+        for name in manifest[kind]:
+            manifest[kind][name] = digest(ROOT / name)
+    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", type=Path, default=None, help="raw files of the Saltelli designs (reproducibility/v09/uq.py)")
@@ -34,7 +44,11 @@ def main(argv=None) -> int:
                     help="raw files of the real-weather designs (reproducibility/v09/weather_sweep.py)")
     ap.add_argument("--runs", type=Path, default=None, help="directory for the per-run tables (default: not written)")
     ap.add_argument("--skip-analyses", action="store_true", help="reuse candidate, hydrogenase and Sonoran outputs")
+    ap.add_argument("--manifest-only", action="store_true")
     args = ap.parse_args(argv)
+    if args.manifest_only:
+        refresh_manifest()
+        return 0
     t0 = time.time()
     timings = {}
 
@@ -56,6 +70,12 @@ def main(argv=None) -> int:
         step("sonoran_stats", sonoran_stats.main)
         from reproducibility.v09 import thermal_fit
         step("thermal_fit", thermal_fit.main)
+    if args.skip_analyses:
+        from reproducibility.v09 import sonoran_stats
+        step("sonoran_numbers", lambda: sonoran_stats.OUT_TEX.write_text(
+            sonoran_stats.render_tex(json.loads(sonoran_stats.OUT_JSON.read_text()))))
+    from reproducibility.v08.paper_figures import build_figure_composition_main
+    step("composition_figure", build_figure_composition_main)
     from reproducibility.v09 import exhibits, figures as v09_figures
     step("exhibits", exhibits.main)
     step("parameters_table", v09_figures.parameters_table)

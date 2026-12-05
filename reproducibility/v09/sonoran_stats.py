@@ -283,7 +283,7 @@ def macros(stats: dict) -> list[tuple[str, str]]:
         ("LopoRtwoCalibrated", _f(lp["calibrated_retention"]["r2_oof"], 2)),
         ("LopoRtwoSameCampaignMean", _f(lp["same_campaign_training_mean"]["r2_oof"], 2)),
     ]
-    return [("SonoranVNine" + k, v) for k, v in m]
+    return [("SonoranVNine" + k, r"\ensuremath{-}" + v[1:] if v.startswith("-") else v) for k, v in m]
 
 
 def render_tex(stats: dict) -> str:

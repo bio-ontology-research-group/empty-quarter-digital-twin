@@ -48,7 +48,7 @@ def revise_registry(registry, allowed, chk, allow):
     # Design and citation values have explicit evidence records; empirical outputs
     # below use the original computed expressions or source result tables.
     designs = [
-      (r'soil warming of [[a]] $^\circ$C or \CondWarmAirThr $^\circ$C for air warming of [[b]] $^\circ$C', 'Warming interventions: questions.py warmer-soil-only=10 and warmer-climate=4'),
+      (r'soil warming of [[a]] $^\circ$C; air warming of [[b]] $^\circ$C', 'Warming interventions: questions.py warmer-soil-only=10 and warmer-climate=4'),
       (r'gates open at [[a]] million read pairs', 'Replay mapping protocol: first ten million read pairs'),
       (r'soil-bootstrap [[a]] interval', 'regime_test.py percentile interval 2.5–97.5%'),
       (r'uptake-temperature curves between [[a]] and [[b]] $^\circ$C', 'Proposed wet-lab design, 20–60 C; not a measured result'),
@@ -103,8 +103,9 @@ def revise_registry(registry, allowed, chk, allow):
 
     conditions = J('reviews/v09/conditions.json')
     split = conditions['questions']['WarmSoil']['split']
-    for pattern in [r'rain during the preceding [[a]] days',
-                    r'Event dates separated by at most [[a]] days',
+    for pattern in [r'Event dates separated by at most [[a]] days',
                     r'Event dates within [[a]] days are connected']:
         chk(pattern, a=lambda d: split['episode_gap_days'])
     chk(r'NumPy v2.5.4 and seed [[a]]', a=lambda d: conditions['seed'])
+
+    chk('July [[a]] monsoon', a=lambda d: int(conditions['episode_diagnostics']['episodes'][conditions['episode_diagnostics']['dominant_episode']]['start'][:4]))

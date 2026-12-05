@@ -82,7 +82,7 @@ def test_macros_and_tables_come_from_weather_json():
     macros = v09_weather_macros()
     assert len(macros) > 500
     for name, val, _ in macros:
-        assert re.fullmatch(r"[A-Za-z]+", name) and defs[name] == val, name
+        assert re.fullmatch(r"[A-Za-z]+", name) and defs[name].replace(r"\ensuremath{-}", "-") == val, name
     doc = _doc()
     for name, key in (("WxEventWindows", "event_windows"), ("WxSiteYears", "site_years"), ("WxDryWindows", "dry_windows")):
         assert int(defs[name].replace("{,}", "")) == doc["library"][key]

@@ -107,7 +107,8 @@ def abstain_share(b: dict) -> float:
 
 def abstention_mark(a: dict) -> str:
     """Table cell of a level in which the model abstains in more than 99 % of runs: the share of abstaining runs."""
-    return f"abst.~{100 * a['abstain_share']:.1f}"
+    frac = a["abstain_share"]
+    return r"abst.~$>99.9$" if .9995 <= frac < 1 else f"abst.~{100 * frac:.1f}"
 
 
 def _direction(b: dict | None) -> dict | None:
@@ -222,7 +223,7 @@ def directions_figure(rows: list[dict]) -> None:
         for c_i, c in enumerate(cols):
             a = r["answers"].get(c)
             if a is None or a.get("direction") == "abstains":
-                t = "model abstains" if a is None else f"model abstains in {100 * a['abstain_share']:.1f}% of runs"
+                t = "model abstains" if a is None else ("model abstains in >99.9% of runs" if .9995 <= a["abstain_share"] < 1 else f"model abstains in {100 * a['abstain_share']:.1f}% of runs")
                 ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872", zorder=5,
                         bbox=dict(fc="white", ec="none", pad=1.2))
         for x in (-95, 95):
@@ -258,7 +259,7 @@ def sobol_figure(rows: list[dict]) -> None:
     for i in range(len(items)):
         for j in range(len(inputs)):
             if mat[i, j] >= .1:
-                ax.text(j, i, f"{mat[i, j]:.2f}", ha="center", va="center", fontsize=4.6, color=INK)
+                ax.text(j, i, f"{mat[i, j]:.2f}", ha="center", va="center", fontsize=4.6, color="white" if mat[i, j] > .65 else INK)
     fig.colorbar(im, ax=ax, fraction=.02, label="total-order Sobol index $S_T$ (joint design; ● scenario input)")
     fig.tight_layout()
     _save(fig, "v09_sobol", tight=True)

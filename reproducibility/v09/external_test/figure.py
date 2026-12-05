@@ -82,7 +82,7 @@ def main() -> int:
     b.set_ylim(bottom=0)
     from eq_biodt.v03.weather import load_library
     soil = load_library()["soil"]
-    b.axvspan(float(np.nanmin(soil)), float(np.nanmax(soil)), color="#D9A441", alpha=.07,
+    b.axvspan(float(np.nanmin(soil)), float(np.nanmax(soil)), facecolor="none", edgecolor="#B47D20", alpha=.45, linewidth=0,
               hatch="//", label="Hourly desert soil temperature range")
     b.set_xlabel("incubation temperature ($^\\circ$C)")
     b.set_ylabel("oxidation rate / soil maximum")

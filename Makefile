@@ -28,6 +28,7 @@ env:
 	$(PY) scripts/install_reasoner.py
 
 numbers: chain v09 state boundary extensions biomass
+	$(PY) reproducibility/v09/reproduce.py --manifest-only
 
 v09: chain
 state extensions: v09

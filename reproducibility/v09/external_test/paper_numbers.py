@@ -102,7 +102,7 @@ def macros(S: pd.DataFrame | None = None) -> list[tuple[str, str, str]]:
         m.append((name, sig2(rr.median()), f"median measured rate(41.6 C)/rate(18.6 C), {gas} (2 significant digits)"))
     r = row(S, section="temperature", study="model", stat_prefix="model Q10 factor")
     m.append(("ExtModelRatioScen", f"{r.estimate:.2f}", "model Q10 = 2 factor over 18.6-41.6 C"))
-    return m
+    return [(n, r"\ensuremath{-}" + v[1:] if v.startswith("-") else v, comment) for n, v, comment in m]
 
 
 def main() -> int:

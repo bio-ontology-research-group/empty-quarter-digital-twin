@@ -16,6 +16,6 @@ def test_predictor_and_units_are_checked_together():
     questions, text = example()
     assert check_mixed(questions, text) == []
     wrong = copy.deepcopy(questions)
-    wrong['Showers']['second']['below']['predictor'] = 'in_retention_b'
-    assert any('Showers/second/below' in x for x in check_mixed(wrong, text))
-    assert any('wording' in x for x in check_mixed(questions, text.replace('mm of rain during', 'm deep during')))
+    wrong['Showers']['first']['predictor'] = 'in_retention_b'
+    assert any('Showers/first' in x for x in check_mixed(wrong, text))
+    assert any('wording' in x for x in check_mixed(questions, text.replace('mm', 'm')))

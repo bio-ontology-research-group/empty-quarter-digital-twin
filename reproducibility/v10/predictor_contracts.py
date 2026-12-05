@@ -9,10 +9,9 @@ import json
 # question, JSON path, expected predictor, required wording around its threshold
 MIXED = [
     ('WarmSoil', ('first',), 'margin_mean_c', r'$T_h$ exceeded the mean soil temperature of the window by more than \CondWarmSoilThr~$^\circ$C'),
-    ('WarmAir', ('first',), 'margin_mean_c', r'the same margin leads (threshold \CondWarmAirThr~$^\circ$C)'),
+    ('WarmAir', ('first',), 'margin_mean_c', r'the same margin leads (primary-split threshold \CondWarmAirThr~$^\circ$C; fold range \CondWarmAirCvThrMin{}--\CondWarmAirCvThrMax~$^\circ$C)'),
     ('WarmAir', ('second', 'above'), 'in_q10', r'a $Q_{10}$ above \CondWarmAirSecAThr'),
     ('Showers', ('first',), 'window_event_mm', r'events deeper than \CondShowersThr~mm'),
-    ('Showers', ('second', 'below'), 'window_spinup_rain_mm', r'more than \CondShowersSecBThr~mm of rain during the preceding 14 days'),
     ('Drizzle', ('first',), 'window_event_mm', r'Daily drizzle for one event & event depth, \CondDrizzleThr~mm'),
     ('Seed', ('first',), 'window_rain_total_mm', r'windows with at most \CondSeedThr~mm of rain'),
     ('Compact', ('first',), 'window_rain_total_mm', r'Compaction, 50 passes & rain in the window, \CondCompactThr~mm'),
