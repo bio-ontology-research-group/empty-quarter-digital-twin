@@ -55,7 +55,8 @@ This section gives the inputs of the model by source, the capacity gates of the 
 \caption{What the model takes from each companion study and what it assumes. Observed quantities are measured in the companion studies or at the sampled sites; derived quantities are computed from observations by a stated rule; assumed relations and parameter ranges come from the model design or from external literature. Reanalysis values are gridded estimates at the site coordinates.}
 \label{tab:inputs}\\
 \toprule
-Model input or mechanism & Source & Status & Where used\\\midrule\endhead
+Model input or mechanism & Source & Status & Where used\\\midrule\endfirsthead
+\toprule Model input or mechanism & Source & Status & Where used\\\midrule\endhead
 \multicolumn{4}{@{}l}{\textit{Biological state}}\\
 Cohort (551 libraries), catalogue of \ReferenceMAGs{} species representatives and the mapping of all read pairs with the 10\% covered-fraction rule (\MappedSamples{} libraries) & Data descriptor \cite{rubalkhali_datapaper} & observed & carrier shares $q_s(C)$ of every sample\\
 Mapping of the first 10 million read pairs to the catalogues of campaigns 1--3, 1--4 and 1--5 (\StGateCoHoldoutLibraries{} libraries) & This study & observed & retrospective replay (Section~\ref{sec:replay_full})\\
@@ -113,62 +114,6 @@ The model rejects requests to clamp uptake, a kinetic coefficient, a carrier sha
 \end{figure}
 
 \FloatBarrier
-\section{Temporal prediction and external-transfer detail}\label{sec:transfer}
-\subsection{Temporal prediction of molecular observations}
-Repeated sampling supports prediction of subsequent molecular observations. Across \TestVisits{} future-campaign visits at 58 sites, geographic and seasonal ridge regression reduced RMSE relative to persistence by 0.055 on the $\log(1+\mathrm{GE})$ scale, with a site-bootstrap interval of 0.019--0.091. Its difference from a compartment mean was small and unresolved, and nominal 90\% residual intervals covered \ConformalCoverage{} of future observations. Compartment structure therefore explains much of the predictable variation in this observation layer, and predictions of physical flux require the separate evaluation of the process mechanisms reported in the main text. Forecasts and compartment contrasts are associational.
-
-Biological replicates are averaged within site--compartment--campaign visits. Ridge regression with penalty 10 predicts $\log(1+\mathrm{GE})$ from training-standardized latitude and longitude, annual sine and cosine of collection day and one-hot compartment. Baselines are the global mean, the compartment mean and the latest site--compartment observation, with a compartment or global fallback at unseen locations. Each test campaign uses training observations collected before its first sample. The reference annotation catalogue is fixed retrospectively across all campaigns, and the forecast therefore holds out later campaigns of a fixed source catalogue. Table~\ref{tab:backtest} reports RMSE on $\log(1+\mathrm{GE})$, with nominal 90\% interval coverage for ridge regression.
-
-Nominal 90\% intervals use absolute residuals from up to five site-held-out training folds, with empirical quantile level $\min\{1,\lceil(n+1)0.9\rceil/n\}$ for $n$ training visits. Fewer than two training sites cause an explicit error. These pooled cross-validation residuals centre intervals on a refit model, and dependence and temporal shift preclude a distribution-free coverage guarantee. Because held-out calibration sites enter as new sites, persistence uses its compartment or global fallback within these calibration folds. We report empirical coverage by campaign and compartment. Paired model-error comparisons (Table~\ref{tab:paired}) resample sites with all their visits, using 2,000 percentile-bootstrap draws and seed 42. Matched ecological contrasts use the same resampling unit after averaging replicates within site and campaign.
-\begin{table}[ht]\centering\small
-\caption{Future-campaign molecular prediction.}\label{tab:backtest}\begin{tabular}{rrrrrrr}\toprule
-Campaign & Visits & Ridge & Persistence & Comp. mean & Global mean & Coverage\\\midrule
-\BacktestRows
-\bottomrule\end{tabular}\end{table}
-\begin{table}[ht]\centering\small
-\caption{Ridge-minus-baseline RMSE differences with site-bootstrap 95\% intervals.}\label{tab:paired}\begin{tabular}{lrr}\toprule
-Baseline & Difference & Interval\\\midrule
-\PairedRows
-\bottomrule\end{tabular}\end{table}
-
-\subsection{Retrospective replay of the capacities}\label{sec:replay_full}
-The replay of the main text (Section~\ref{M-sec:replay}) restricts the catalogue to the species known after campaigns 1 to 3 and 1 to 4 and predicts the carrier shares of the next campaign. Table~\ref{tab:holdout} gives the error of each predictor for the five endpoints, with the standard deviation of the observations and the error of the compartment means of the target campaign itself, which is the lower limit for any predictor that assigns one value per compartment. No forecast explained more than \StHoMaxExplained\% of the variance between the visits of its target campaign. Table~\ref{tab:holdoutintervals} gives the error differences against the compartment mean with intervals from resampling sites and from resampling blocks of neighbouring sites, and Fig.~\ref{fig:holdout} shows the errors. The ordering of the compartments in the training campaigns held in both held-out campaigns for \StOrderHeldEndpoints{} of the \StOrderEndpoints{} endpoints; for CO carriers, whose shares differ little between compartments, the ordering changed between campaigns.
-
-\begin{table}[!htbp]\centering\small
-\caption{Retrospective replay: root-mean-square error (percentage points) of the predicted share for each site and compartment of the held-out campaign. SD, standard deviation of the observed visits. Site state, random-effects estimate from the earlier visits of the site and its compartment; update, the same with the shift of campaign 4 carried forward; compartment means of campaigns 1 to 3, of campaigns 1 to 4 and of the latest campaign before the target; target, compartment means of the target campaign itself.}\label{tab:holdout}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
- & & & & & & \multicolumn{3}{c}{Compartment mean} & \\\cmidrule(lr){7-9}
-Endpoint & Campaign & Visits & SD & Site state & Update & 1--3 & 1--4 & latest & Target\\\midrule
-\HoldoutRows
-\bottomrule\end{tabular}}\end{table}
-
-\begin{table}[!htbp]\centering\small
-\caption{Retrospective replay: difference in root-mean-square error (percentage points) between the site state and the compartment mean of campaigns 1 to 3, and between the updated state and the compartment mean of campaigns 1 to 4, with 95\% intervals from 5,000 bootstrap resamples of sites and of blocks of neighbouring sites. Positive values mean that the compartment mean has the smaller error.}\label{tab:holdoutintervals}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
- & & \multicolumn{3}{c}{Site state minus compartment mean} & \multicolumn{3}{c}{Update minus compartment mean}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Endpoint & Campaign & Difference & Sites & Blocks & Difference & Sites & Blocks\\\midrule
-\HoldoutIntervalRows
-\bottomrule\end{tabular}}\end{table}
-
-\begin{figure}[!htbp]
-\centering\includegraphics[width=\textwidth]{figures/v10_state_holdout.pdf}
-\caption{Retrospective replay of the capacities. Root-mean-square error of each predictor for each endpoint and held-out campaign. The dashed line marks the error of the compartment means of the target campaign itself and the dotted line the standard deviation of the observed visits.}
-\label{fig:holdout}
-\end{figure}
-
-Compartment, site and campaign each explain part of the variance of the carrier shares between libraries (Table~\ref{tab:variance}). For hydrogenase carriers and for the read-level hydrogenase markers the compartment, a factor with three levels, explains about as much variance as the site, a factor with 61 levels, once the number of levels is taken into account; for CO carriers the compartment explains almost none. The campaign explains the least for every endpoint.
-
-\begin{table}[!htbp]\centering\small
-\caption{Share of the variance between libraries (\%) explained by compartment, site and campaign, each as the only factor of an ordinary least-squares model over all five campaigns; values adjusted for the number of levels in parentheses. Residual, variance unexplained by the three factors together.}\label{tab:variance}
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Response & Compartment & Site & Campaign & Residual\\\midrule
-\HoldoutVarianceRows
-\bottomrule\end{tabular}\end{table}
-
-The shift between campaigns 1--3 and campaigns 4--5 is visible in three quantities defined independently of catalogue size. Within \StReadPairs{} pairs of site and compartment at \StReadSites{} sites, the read-level hydrogenase markers rose from a median of \StReadHtwoEarly{} to \StReadHtwoLate{} copies per genome (paired ratio \StReadHtwoRatio, block interval \StReadHtwoRatioBlockLow{} to \StReadHtwoRatioBlockHigh), form-I CoxL from \StReadCoxLEarly{} to \StReadCoxLLate{} (ratio \StReadCoxLRatio, \StReadCoxLRatioLow{} to \StReadCoxLRatioHigh), and the hydrogenase-carrier share under the final catalogue by a ratio of \StReadShareRatio{} (\StReadShareRatioLow{} to \StReadShareRatioHigh). The median mapped share was \StReadMappedEarly\% and \StReadMappedLate\%.
-
-The capacity gates change with the mapping and with the catalogue (Section~\ref{sec:state_full}). Under the mapping of all reads, the gates of the \StGateCoPrimaryLibraries{} libraries are open, unresolved and closed in \StGateCoPrimaryOpen, \StGateCoPrimaryUnresolved{} and \StGateCoPrimaryClosed{} libraries for CO, \StGateHtwoPrimaryOpen, \StGateHtwoPrimaryUnresolved{} and \StGateHtwoPrimaryClosed{} for hydrogen, and \StGateCandPrimaryOpen, \StGateCandPrimaryUnresolved{} and \StGateCandPrimaryClosed{} for the carbon-fixation candidates. Under the mapping of the first 10 million read pairs, the counts for the \StGateCoHoldoutLibraries{} libraries are \StGateCoHoldoutOpen, \StGateCoHoldoutUnresolved{} and \StGateCoHoldoutClosed{} for CO, \StGateHtwoHoldoutOpen, \StGateHtwoHoldoutUnresolved{} and \StGateHtwoHoldoutClosed{} for hydrogen, and \StGateCandHoldoutOpen, \StGateCandHoldoutUnresolved{} and \StGateCandHoldoutClosed{} for the candidates. Every library with an unresolved carrier genome has marker reads under both mappings. Adding the genomes of campaign 4 to the catalogue opened the CO gate of \StGateCoOpenedFour{} library of that campaign and moved \StGateCoClosedFour{} from open to unresolved, because a genome that reaches the coverage rule under one catalogue can miss it when reads are shared with newly added relatives; adding the genomes of campaign 5 opened \StGateCoOpenedFive{} CO gates and moved none.
-
 \subsection{Stability of the capacity gates}\label{sec:gate_stability}
 For the three capacities and the libraries present in both mappings, \GsOpenShallow{} gates are open under the mapping of the first 10 million read pairs, and all \GsOpenBoth{} of them are open under the mapping of all reads. Of the \GsReadsShallow{} gates detected in reads alone under the shallower mapping, \GsReadsOpened{} open under the mapping of all reads, in which the carrier class reaches a median of \GsOpenedShare\% of mapped reads, and \GsReadsStay{} keep their value. We fitted a logistic score for this outcome from quantities available at the shallower depth: the logarithm of the read-level marker, the mapped share of reads, the logarithm of the smaller carrier share of the component classes for the candidate gate, the gate and the compartment.
 
@@ -177,55 +122,6 @@ Each library was scored by a fit that excluded the libraries of its site (\GsSit
 The base rate of \GsBaseRate\% is therefore the forecast we use for a gate detected in reads alone at this depth. Across catalogues, \GsCatUnchanged{} of the \GsCatGates{} gates of the libraries of campaigns 4 and 5 kept their value when the genomes of their own campaign were added; \GsCatReadsOpened{} of \GsCatReadsBefore{} gates detected in reads alone opened, and \GsCatLost{} open gates returned to detection in reads alone.
 
 The genome evidence leaves the direction of the hydrogen answers unchanged. When the rate coefficient was coupled in proportion to the hydrogenase-carrier share of each of the \StAblationLibraries{} libraries with a composition, the change in uptake under four showers and under full mulch in the reference scenario had the same sign as with a community factor of one in every library.
-
-\subsection{Namib hydration}
-In Namib Desert microcosms, 400~$\mu$L of added water increased atmospheric hydrogen oxidation in the two fog-zone soils with quantified dry and wet rates. Mean wet-to-dry ratios were 41.3 (within-site bootstrap 95\% interval 31.1--56.0) at C14-2 and 19.4 (15.6--24.0) at C14-4. Hydrated microcosms from all ten sites reached sub-atmospheric hydrogen concentrations, while dry atmospheric rates remained below quantification at eight sites during the observation period. The eight unquantified dry endpoints contribute to the site denominator. In Namib, the dry and wet conditions use distinct subsamples. The publisher's rounded headspace gas amount reproduces the reported mass-normalized rates to within five parts per million. Historical field water potentials in this study describe a different temporal and experimental support from the incubation bottles, so the observations evaluate the combined retention--activation parameterization.
-
-The predicted direction depends on the assumed bulk density. At 1.2 and 1.5~g~cm$^{-3}$ the reference model predicts higher hydrated than dry uptake at all ten sites. At 1.8~g~cm$^{-3}$, the hydrated C14-2 soil (gravimetric water content 0.218~g~g$^{-1}$) reaches a volumetric water content of 0.39 against porosity 0.40; the predicted dry flux (0.277) then exceeds the hydrated flux (0.0046, both in the model's areal units), whereas the other nine sites retain the positive direction. The direction itself therefore depends on an unmeasured soil property. The reference model also predicts zero dry uptake at the two active fog sites, which exposes a failure of those assumptions.
-
-Namib supplementary tables provide 50 wet and ten dry atmospheric oxidation rates. Dry rates are quantified for two of the ten sites. The remaining dry endpoints remain unquantified, consistent with the reported failure to reach sub-atmospheric concentrations during the observation period. Wet and dry assays use separate subsamples, so fold-change intervals independently resample five observations per condition within each site. The conversion from the first-order coefficient to mass-normalized uptake uses the reported headspace gas amount, atmospheric hydrogen mixing ratio and 2~g soil mass. Gravimetric soil moisture uses the workbook's percentage cell format. Historical field water potential and climatological soil-moisture estimates are excluded as direct measurements of bottle conditions.
-
-\subsection{Sonoran incubations and field measurements}
-Across four soil-source plots at one residence, increasing gravimetric water content from 0.02 to 0.20~g~g$^{-1}$ increased mean hydrogen uptake by 0.37--0.55~nmol~m$^{-2}$~s$^{-1}$. Uptake also increased from 0.10 to 0.20~g~g$^{-1}$ in every plot, by 0.32--0.51~nmol~m$^{-2}$~s$^{-1}$. With the reference retention relation and an assumed bulk density of 1.5~g~cm$^{-3}$, the model instead predicts a decline over this upper interval. The sign of the wetting response therefore leaves the transferable parameter values untested. The source data include small net emissions at dry or intermediate moisture, and these observations retain their sign. Source-batch bootstrap intervals characterize the sampled plots, and the four plots belong to one residence.
-
-In the field comparison, the calibrated model improved on the training mean in three of four held campaigns, with a larger error in August. Every training split selected the temperature-invariant member, $Q_{10}=1$, and the largest tested porosity and retention exponent. The Sonoran field grid contains 54 combinations of porosity, retention exponent, entry potential and temperature response. A kinetic coefficient is fitted separately within each combination and training fold, and training selects the best member before applying it to the held campaign. All four selected members have porosity 0.5, retention exponent 6 and $Q_{10}=1$; entry potential is $-0.001$~MPa when June is held out and $-0.01$~MPa in the other folds.
-
-These grid boundaries mark an unresolved sensitivity of the calibration, and the grid supplies point selections at the tested soil-property values. Both the fixed and calibrated models assume that the reported sensor measurements represent a homogeneous active soil layer. These results identify environmental parameterization as a prerequisite for useful transfer in this one-site seasonal comparison. An independent implementation of the diffusion--reaction equation recomputes all 96 Sonoran field predictions and checks the source aggregation, response-factor-adjusted flux column, fold boundaries and error metrics. The source hashes and generated table hashes are recorded in the reproduction manifest.
-
-In a Sonoran Desert incubation, uptake increased from 0.10 to 0.20~g~g$^{-1}$ gravimetric water content in every plot, by 0.32--0.51~nmol~m$^{-2}$~s$^{-1}$ \cite{buzzard2022h2uptake}, whereas the model with reference retention parameters predicts a decline over this interval. We then asked whether the mechanism, calibrated on field data, predicts the magnitude of uptake. We evaluated it against 64 Sonoran field measurements, aggregated into \SonoranVNineNumMeans{} plot--campaign means, holding out each of the \SonoranVNineNumCampaigns{} campaigns in turn (Table~\ref{tab:transfer}). Calibrating the soil-response parameters within a fixed grid gave an RMSE of \SonoranVNineRmseCalibrated{}~nmol~m$^{-2}$~s$^{-1}$, compared with \SonoranVNineRmseTrainingMean{} for the training mean, and every training fold selected parameter values at the edge of the grid (Section~\ref{sec:transfer}).
-
-Out of fold, the calibrated model has $R^2=\SonoranVNineRtwoCalibrated$ and the training mean $R^2=\SonoranVNineRtwoTrainingMean$, so both predict the held-out means at the level of their overall mean. The RMSE difference between the calibrated model and the training mean is \SonoranVNineRmseDiff{} (95\% interval \SonoranVNineCampaignRmseDiffLow{} to \SonoranVNineCampaignRmseDiffHigh{} when campaigns are resampled, and \SonoranVNinePairedRmseDiffLow{} to \SonoranVNinePairedRmseDiffHigh{} when the \SonoranVNineNumMeans{} means are resampled; exact sign-flip $p=\SonoranVNineSignFlipP$). When plots are held out and campaigns shared, the training mean of the same campaign predicts better than the calibrated model, with RMSE \SonoranVNineLopoRmseSameCampaignMean{} against \SonoranVNineLopoRmseCalibrated{}. The calibrated model therefore predicts Sonoran field uptake at the level of the training mean.
-
-\begin{table}[ht]
-\centering\small
-\caption{Sonoran field prediction with entire campaigns held out. Errors are in nmol~H$_2$~m$^{-2}$~s$^{-1}$ and are computed on \SonoranVNineNumMeans{} plot--campaign means. Calibration uses only the other three campaigns. The final row selects porosity, retention and temperature-response parameters from a specified grid and fits a kinetic coefficient. $R^2$ is computed out of fold against the mean of all \SonoranVNineNumMeans{} observed means. The last column gives the RMSE difference from the training mean with its 95\% campaign-cluster bootstrap interval.}
-\label{tab:transfer}
-\begin{tabular}{lrrrr}\toprule
-Model & RMSE & MAE & $R^2$ & Difference [95\% interval]\\\midrule
-\ExternalRows
-\bottomrule\end{tabular}
-\end{table}
-
-We retrieved the primary supplementary data for Buzzard et al. and Tribbia et al. through the PMC public cloud service and verified their publisher-supplied checksums \cite{buzzard2022h2uptake,tribbia2026namib}. The Sonoran analysis uses the authors' response-factor-adjusted flux column, with sign reversed so that uptake is positive. Controlled incubation data comprise four source batches within each of four plots at three moisture levels (48 bottles). Hydration contrasts match the source batch, and uncertainty resamples the four source batches within each plot (5,000 draws). The four plots belong to one residence. Gravimetric-to-volumetric conversion uses an explicitly assumed bulk density, with sensitivity values 1.2, 1.5 and 1.8~g~cm$^{-3}$.
-
-Sonoran field data comprise four collars per plot at four campaigns. Because collars within a plot--campaign share the sensor-derived environmental inputs, predictions are evaluated against 16 plot--campaign means. Each test fold holds out an entire campaign. A bounded scalar fit selects the kinetic coefficient on training observations. The soil-response calibration additionally searches porosity $\{0.35,0.40,0.50\}$, retention exponent $\{2,4,6\}$, entry potentials of $-0.0001$, $-0.001$ and $-0.01$~MPa and $Q_{10}\in\{1,2\}$, selecting the lowest training mean squared error. The kinetic search is bounded between $10^{-9}$ and $10^2$~s$^{-1}$. The diffusion-only comparator fits its coefficient on identical training data. A training mean and ordinary least-squares model with intercept, moisture and temperature supply empirical baselines.
-
-Campaign holdout includes interpolation across seasons. Out-of-fold $R^2$ pools the held-out predictions of all folds, $R^2=1-\sum_i(y_i-\hat y_i)^2/\sum_i(y_i-\bar y)^2$ over the plot--campaign means $y_i$, with $\hat y_i$ the prediction of the fold that held $y_i$ out and $\bar y$ the mean of all observed means. We compared the calibrated soil-response model with the training mean by the difference in RMSE, with three uncertainty estimates: a paired bootstrap over the plot--campaign means (\SonoranVNinePairedDraws{} draws, seed 42), an exact campaign-cluster bootstrap that enumerates all \SonoranVNineCampaignDraws{} resamples of the four campaigns with their plots, and an exact sign-flip test over all swaps of the paired squared errors of the means.
-
-Because the means come from four campaigns, the campaign-cluster interval is the one that reflects the effective sample size. A leave-one-plot-out comparison fits the calibrated model on three plots and compares it with the training mean of the same campaign in those plots.
-
-\subsection{Transfer among temperate soils}
-Transfer among contrasting temperate environments was uneven. We fitted a common response amplitude on two of the forest, meadow and sand soils of the temperate study and predicted the third. The activation--diffusion envelope improved held-soil bottle-rate RMSE over both diffusion-only and training-mean alternatives for forest and sand, and gave a larger error for meadow. This test extends the within-soil, held-replicate comparison, which is retained as a development comparison, to an environmental shift, while the study still informs the activation threshold. Together, the external results support water-dependent activation as a useful mechanism whose quantitative expression depends on soil and measurement context. The evaluation is retrospective, because the published conclusions were known when the analysis protocol was fixed.
-
-Between three temperate soils, a common activation--diffusion amplitude fitted on two soils improved held-soil prediction for the forest and sand soils and performed worse for the meadow soil \cite{reji2025h2sink}; the activation threshold of the model is informed by the same study.
-
-For the temperate comparison, we fit $C(t)=C(0)e^{-kt}$ to each of 77 dilution-corrected bottle time series, retaining negative fitted rates. A nonnegative common amplitude multiplies either the air-pore diffusion ratio or its product with activation at $\psi_d=-85$~MPa. Each fold fits two soils and predicts the third. The threshold was informed by the same study. All external tests preserve native endpoint units, and source files, exclusions, parameter fits and row-level predictions are released. The retrospective evaluation protocol was written after reading the source studies and before numerical fitting.
-
-\begin{figure}[!htbp]
-\centering\includegraphics[width=\textwidth]{figures/v05_external_transfer.pdf}
-\caption{External observations test different aspects of transfer. (a) Independent dry and hydrated Namib subsamples at the two sites with quantified atmospheric rates in both conditions; points are measurements and lines join means. (b) Mean Sonoran incubation uptake at three controlled moisture levels for each source plot. (c) Sonoran field errors under campaign-held-out calibration. (d) Bottle-rate prediction in each temperate soil after fitting the other two; the activation threshold is informed by the same study. Native measurement units are retained in each panel.}
-\label{fig:external}
-\end{figure}
 
 \section{Invariance, admissibility and versions under intervention}\label{sec:invariance}
 The implementation follows the stratified causal--ontological design of the main Methods. Let $K$ be the OWL axioms, $E$ the evidence, $\Phi$ the constitutive maps and $F$ the mechanisms. A regime $a=\mathrm{do}(X_I=x_I)$ replaces the mechanisms or input values of $I$ and nothing else. Executable assertions in every intervention call and the test suite check the following properties.
@@ -411,6 +307,111 @@ Environment & Profiles & Group 1h & Group 1l & Group 2a\\\midrule
 \MarkerRows
 \bottomrule\end{tabular}\end{table}
 
+\section{Temporal prediction and external-transfer detail}\label{sec:transfer}
+\subsection{Temporal prediction of molecular observations}
+Repeated sampling supports prediction of subsequent molecular observations. Across \TestVisits{} future-campaign visits at 58 sites, geographic and seasonal ridge regression reduced RMSE relative to persistence by 0.055 on the $\log(1+\mathrm{GE})$ scale, with a site-bootstrap interval of 0.019--0.091. Its difference from a compartment mean was small and unresolved, and nominal 90\% residual intervals covered \ConformalCoverage{} of future observations. Compartment structure therefore explains much of the predictable variation in this observation layer, and predictions of physical flux require the separate evaluation of the process mechanisms reported in the main text. Forecasts and compartment contrasts are associational.
+
+Biological replicates are averaged within site--compartment--campaign visits. Ridge regression with penalty 10 predicts $\log(1+\mathrm{GE})$ from training-standardized latitude and longitude, annual sine and cosine of collection day and one-hot compartment. Baselines are the global mean, the compartment mean and the latest site--compartment observation, with a compartment or global fallback at unseen locations. Each test campaign uses training observations collected before its first sample. The reference annotation catalogue is fixed retrospectively across all campaigns, and the forecast therefore holds out later campaigns of a fixed source catalogue. Table~\ref{tab:backtest} reports RMSE on $\log(1+\mathrm{GE})$, with nominal 90\% interval coverage for ridge regression.
+
+Nominal 90\% intervals use absolute residuals from up to five site-held-out training folds, with empirical quantile level $\min\{1,\lceil(n+1)0.9\rceil/n\}$ for $n$ training visits. Fewer than two training sites cause an explicit error. These pooled cross-validation residuals centre intervals on a refit model, and dependence and temporal shift preclude a distribution-free coverage guarantee. Because held-out calibration sites enter as new sites, persistence uses its compartment or global fallback within these calibration folds. We report empirical coverage by campaign and compartment. Paired model-error comparisons (Table~\ref{tab:paired}) resample sites with all their visits, using 2,000 percentile-bootstrap draws and seed 42. Matched ecological contrasts use the same resampling unit after averaging replicates within site and campaign.
+\begin{table}[ht]\centering\small
+\caption{Future-campaign molecular prediction.}\label{tab:backtest}\begin{tabular}{rrrrrrr}\toprule
+Campaign & Visits & Ridge & Persistence & Comp. mean & Global mean & Coverage\\\midrule
+\BacktestRows
+\bottomrule\end{tabular}\end{table}
+\begin{table}[ht]\centering\small
+\caption{Ridge-minus-baseline RMSE differences with site-bootstrap 95\% intervals.}\label{tab:paired}\begin{tabular}{lrr}\toprule
+Baseline & Difference & Interval\\\midrule
+\PairedRows
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Retrospective replay of the capacities}\label{sec:replay_full}
+The replay of the main text (Section~\ref{M-sec:replay}) restricts the catalogue to the species known after campaigns 1 to 3 and 1 to 4 and predicts the carrier shares of the next campaign. Table~\ref{tab:holdout} gives the error of each predictor for the five endpoints, with the standard deviation of the observations and the error of the compartment means of the target campaign itself, which is the lower limit for any predictor that assigns one value per compartment. No forecast explained more than \StHoMaxExplained\% of the variance between the visits of its target campaign. Table~\ref{tab:holdoutintervals} gives the error differences against the compartment mean with intervals from resampling sites and from resampling blocks of neighbouring sites, and Fig.~\ref{fig:holdout} shows the errors. The ordering of the compartments in the training campaigns held in both held-out campaigns for \StOrderHeldEndpoints{} of the \StOrderEndpoints{} endpoints; for CO carriers, whose shares differ little between compartments, the ordering changed between campaigns.
+
+\begin{table}[!htbp]\centering\small
+\caption{Retrospective replay: root-mean-square error (percentage points) of the predicted share for each site and compartment of the held-out campaign. SD, standard deviation of the observed visits. Site state, random-effects estimate from the earlier visits of the site and its compartment; update, the same with the shift of campaign 4 carried forward; compartment means of campaigns 1 to 3, of campaigns 1 to 4 and of the latest campaign before the target; target, compartment means of the target campaign itself.}\label{tab:holdout}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+ & & & & & & \multicolumn{3}{c}{Compartment mean} & \\\cmidrule(lr){7-9}
+Endpoint & Campaign & Visits & SD & Site state & Update & 1--3 & 1--4 & latest & Target\\\midrule
+\HoldoutRows
+\bottomrule\end{tabular}}\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{Retrospective replay: difference in root-mean-square error (percentage points) between the site state and the compartment mean of campaigns 1 to 3, and between the updated state and the compartment mean of campaigns 1 to 4, with 95\% intervals from 5,000 bootstrap resamples of sites and of blocks of neighbouring sites. Positive values mean that the compartment mean has the smaller error.}\label{tab:holdoutintervals}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ & & \multicolumn{3}{c}{Site state minus compartment mean} & \multicolumn{3}{c}{Update minus compartment mean}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Endpoint & Campaign & Difference & Sites & Blocks & Difference & Sites & Blocks\\\midrule
+\HoldoutIntervalRows
+\bottomrule\end{tabular}}\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/v10_state_holdout.pdf}
+\caption{Retrospective replay of the capacities. Root-mean-square error of each predictor for each endpoint and held-out campaign. The dashed line marks the error of the compartment means of the target campaign itself and the dotted line the standard deviation of the observed visits.}
+\label{fig:holdout}
+\end{figure}
+
+Compartment, site and campaign each explain part of the variance of the carrier shares between libraries (Table~\ref{tab:variance}). For hydrogenase carriers and for the read-level hydrogenase markers the compartment, a factor with three levels, explains about as much variance as the site, a factor with 61 levels, once the number of levels is taken into account; for CO carriers the compartment explains almost none. The campaign explains the least for every endpoint.
+
+\begin{table}[!htbp]\centering\small
+\caption{Share of the variance between libraries (\%) explained by compartment, site and campaign, each as the only factor of an ordinary least-squares model over all five campaigns; values adjusted for the number of levels in parentheses. Residual, variance unexplained by the three factors together.}\label{tab:variance}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Response & Compartment & Site & Campaign & Residual\\\midrule
+\HoldoutVarianceRows
+\bottomrule\end{tabular}\end{table}
+
+The shift between campaigns 1--3 and campaigns 4--5 is visible in three quantities defined independently of catalogue size. Within \StReadPairs{} pairs of site and compartment at \StReadSites{} sites, the read-level hydrogenase markers rose from a median of \StReadHtwoEarly{} to \StReadHtwoLate{} copies per genome (paired ratio \StReadHtwoRatio, block interval \StReadHtwoRatioBlockLow{} to \StReadHtwoRatioBlockHigh), form-I CoxL from \StReadCoxLEarly{} to \StReadCoxLLate{} (ratio \StReadCoxLRatio, \StReadCoxLRatioLow{} to \StReadCoxLRatioHigh), and the hydrogenase-carrier share under the final catalogue by a ratio of \StReadShareRatio{} (\StReadShareRatioLow{} to \StReadShareRatioHigh). The median mapped share was \StReadMappedEarly\% and \StReadMappedLate\%.
+
+The capacity gates change with the mapping and with the catalogue (Section~\ref{sec:state_full}). Under the mapping of all reads, the gates of the \StGateCoPrimaryLibraries{} libraries are open, unresolved and closed in \StGateCoPrimaryOpen, \StGateCoPrimaryUnresolved{} and \StGateCoPrimaryClosed{} libraries for CO, \StGateHtwoPrimaryOpen, \StGateHtwoPrimaryUnresolved{} and \StGateHtwoPrimaryClosed{} for hydrogen, and \StGateCandPrimaryOpen, \StGateCandPrimaryUnresolved{} and \StGateCandPrimaryClosed{} for the carbon-fixation candidates. Under the mapping of the first 10 million read pairs, the counts for the \StGateCoHoldoutLibraries{} libraries are \StGateCoHoldoutOpen, \StGateCoHoldoutUnresolved{} and \StGateCoHoldoutClosed{} for CO, \StGateHtwoHoldoutOpen, \StGateHtwoHoldoutUnresolved{} and \StGateHtwoHoldoutClosed{} for hydrogen, and \StGateCandHoldoutOpen, \StGateCandHoldoutUnresolved{} and \StGateCandHoldoutClosed{} for the candidates. Every library with an unresolved carrier genome has marker reads under both mappings. Adding the genomes of campaign 4 to the catalogue opened the CO gate of \StGateCoOpenedFour{} library of that campaign and moved \StGateCoClosedFour{} from open to unresolved, because a genome that reaches the coverage rule under one catalogue can miss it when reads are shared with newly added relatives; adding the genomes of campaign 5 opened \StGateCoOpenedFive{} CO gates and moved none.
+
+\subsection{Namib hydration}
+In Namib Desert microcosms, 400~$\mu$L of added water increased atmospheric hydrogen oxidation in the two fog-zone soils with quantified dry and wet rates. Mean wet-to-dry ratios were 41.3 (within-site bootstrap 95\% interval 31.1--56.0) at C14-2 and 19.4 (15.6--24.0) at C14-4. Hydrated microcosms from all ten sites reached sub-atmospheric hydrogen concentrations, while dry atmospheric rates remained below quantification at eight sites during the observation period. The eight unquantified dry endpoints contribute to the site denominator. In Namib, the dry and wet conditions use distinct subsamples. The publisher's rounded headspace gas amount reproduces the reported mass-normalized rates to within five parts per million. Historical field water potentials in this study describe a different temporal and experimental support from the incubation bottles, so the observations evaluate the combined retention--activation parameterization.
+
+The predicted direction depends on the assumed bulk density. At 1.2 and 1.5~g~cm$^{-3}$ the reference model predicts higher hydrated than dry uptake at all ten sites. At 1.8~g~cm$^{-3}$, the hydrated C14-2 soil (gravimetric water content 0.218~g~g$^{-1}$) reaches a volumetric water content of 0.39 against porosity 0.40; the predicted dry flux (0.277) then exceeds the hydrated flux (0.0046, both in the model's areal units), whereas the other nine sites retain the positive direction. The direction itself therefore depends on an unmeasured soil property. The reference model also predicts zero dry uptake at the two active fog sites, which exposes a failure of those assumptions.
+
+Namib supplementary tables provide 50 wet and ten dry atmospheric oxidation rates. Dry rates are quantified for two of the ten sites. The remaining dry endpoints remain unquantified, consistent with the reported failure to reach sub-atmospheric concentrations during the observation period. Wet and dry assays use separate subsamples, so fold-change intervals independently resample five observations per condition within each site. The conversion from the first-order coefficient to mass-normalized uptake uses the reported headspace gas amount, atmospheric hydrogen mixing ratio and 2~g soil mass. Gravimetric soil moisture uses the workbook's percentage cell format. Historical field water potential and climatological soil-moisture estimates are excluded as direct measurements of bottle conditions.
+
+\subsection{Sonoran incubations and field measurements}
+Across four soil-source plots at one residence, increasing gravimetric water content from 0.02 to 0.20~g~g$^{-1}$ increased mean hydrogen uptake by 0.37--0.55~nmol~m$^{-2}$~s$^{-1}$. Uptake also increased from 0.10 to 0.20~g~g$^{-1}$ in every plot, by 0.32--0.51~nmol~m$^{-2}$~s$^{-1}$. With the reference retention relation and an assumed bulk density of 1.5~g~cm$^{-3}$, the model instead predicts a decline over this upper interval. The sign of the wetting response therefore leaves the transferable parameter values untested. The source data include small net emissions at dry or intermediate moisture, and these observations retain their sign. Source-batch bootstrap intervals characterize the sampled plots, and the four plots belong to one residence.
+
+In the field comparison, the calibrated model improved on the training mean in three of four held campaigns, with a larger error in August. Every training split selected the temperature-invariant member, $Q_{10}=1$, and the largest tested porosity and retention exponent. The Sonoran field grid contains 54 combinations of porosity, retention exponent, entry potential and temperature response. A kinetic coefficient is fitted separately within each combination and training fold, and training selects the best member before applying it to the held campaign. All four selected members have porosity 0.5, retention exponent 6 and $Q_{10}=1$; entry potential is $-0.001$~MPa when June is held out and $-0.01$~MPa in the other folds.
+
+These grid boundaries mark an unresolved sensitivity of the calibration, and the grid supplies point selections at the tested soil-property values. Both the fixed and calibrated models assume that the reported sensor measurements represent a homogeneous active soil layer. These results identify environmental parameterization as a prerequisite for useful transfer in this one-site seasonal comparison. An independent implementation of the diffusion--reaction equation recomputes all 96 Sonoran field predictions and checks the source aggregation, response-factor-adjusted flux column, fold boundaries and error metrics. The source hashes and generated table hashes are recorded in the reproduction manifest.
+
+In a Sonoran Desert incubation, uptake increased from 0.10 to 0.20~g~g$^{-1}$ gravimetric water content in every plot, by 0.32--0.51~nmol~m$^{-2}$~s$^{-1}$ \cite{buzzard2022h2uptake}, whereas the model with reference retention parameters predicts a decline over this interval. We then asked whether the mechanism, calibrated on field data, predicts the magnitude of uptake. We evaluated it against 64 Sonoran field measurements, aggregated into \SonoranVNineNumMeans{} plot--campaign means, holding out each of the \SonoranVNineNumCampaigns{} campaigns in turn (Table~\ref{tab:transfer}). Calibrating the soil-response parameters within a fixed grid gave an RMSE of \SonoranVNineRmseCalibrated{}~nmol~m$^{-2}$~s$^{-1}$, compared with \SonoranVNineRmseTrainingMean{} for the training mean, and every training fold selected parameter values at the edge of the grid (Section~\ref{sec:transfer}).
+
+Out of fold, the calibrated model has $R^2=\SonoranVNineRtwoCalibrated$ and the training mean $R^2=\SonoranVNineRtwoTrainingMean$, so both predict the held-out means at the level of their overall mean. The RMSE difference between the calibrated model and the training mean is \SonoranVNineRmseDiff{} (95\% interval \SonoranVNineCampaignRmseDiffLow{} to \SonoranVNineCampaignRmseDiffHigh{} when campaigns are resampled, and \SonoranVNinePairedRmseDiffLow{} to \SonoranVNinePairedRmseDiffHigh{} when the \SonoranVNineNumMeans{} means are resampled; exact sign-flip $p=\SonoranVNineSignFlipP$). When plots are held out and campaigns shared, the training mean of the same campaign predicts better than the calibrated model, with RMSE \SonoranVNineLopoRmseSameCampaignMean{} against \SonoranVNineLopoRmseCalibrated{}. The calibrated model therefore predicts Sonoran field uptake at the level of the training mean.
+
+\begin{table}[ht]
+\centering\small
+\caption{Sonoran field prediction with entire campaigns held out. Errors are in nmol~H$_2$~m$^{-2}$~s$^{-1}$ and are computed on \SonoranVNineNumMeans{} plot--campaign means. Calibration uses only the other three campaigns. The final row selects porosity, retention and temperature-response parameters from a specified grid and fits a kinetic coefficient. $R^2$ is computed out of fold against the mean of all \SonoranVNineNumMeans{} observed means. The last column gives the RMSE difference from the training mean with its 95\% campaign-cluster bootstrap interval.}
+\label{tab:transfer}
+\begin{tabular}{lrrrr}\toprule
+Model & RMSE & MAE & $R^2$ & Difference [95\% interval]\\\midrule
+\ExternalRows
+\bottomrule\end{tabular}
+\end{table}
+
+We retrieved the primary supplementary data for Buzzard et al. and Tribbia et al. through the PMC public cloud service and verified their publisher-supplied checksums \cite{buzzard2022h2uptake,tribbia2026namib}. The Sonoran analysis uses the authors' response-factor-adjusted flux column, with sign reversed so that uptake is positive. Controlled incubation data comprise four source batches within each of four plots at three moisture levels (48 bottles). Hydration contrasts match the source batch, and uncertainty resamples the four source batches within each plot (5,000 draws). The four plots belong to one residence. Gravimetric-to-volumetric conversion uses an explicitly assumed bulk density, with sensitivity values 1.2, 1.5 and 1.8~g~cm$^{-3}$.
+
+Sonoran field data comprise four collars per plot at four campaigns. Because collars within a plot--campaign share the sensor-derived environmental inputs, predictions are evaluated against 16 plot--campaign means. Each test fold holds out an entire campaign. A bounded scalar fit selects the kinetic coefficient on training observations. The soil-response calibration additionally searches porosity $\{0.35,0.40,0.50\}$, retention exponent $\{2,4,6\}$, entry potentials of $-0.0001$, $-0.001$ and $-0.01$~MPa and $Q_{10}\in\{1,2\}$, selecting the lowest training mean squared error. The kinetic search is bounded between $10^{-9}$ and $10^2$~s$^{-1}$. The diffusion-only comparator fits its coefficient on identical training data. A training mean and ordinary least-squares model with intercept, moisture and temperature supply empirical baselines.
+
+Campaign holdout includes interpolation across seasons. Out-of-fold $R^2$ pools the held-out predictions of all folds, $R^2=1-\sum_i(y_i-\hat y_i)^2/\sum_i(y_i-\bar y)^2$ over the plot--campaign means $y_i$, with $\hat y_i$ the prediction of the fold that held $y_i$ out and $\bar y$ the mean of all observed means. We compared the calibrated soil-response model with the training mean by the difference in RMSE, with three uncertainty estimates: a paired bootstrap over the plot--campaign means (\SonoranVNinePairedDraws{} draws, seed 42), an exact campaign-cluster bootstrap that enumerates all \SonoranVNineCampaignDraws{} resamples of the four campaigns with their plots, and an exact sign-flip test over all swaps of the paired squared errors of the means.
+
+Because the means come from four campaigns, the campaign-cluster interval is the one that reflects the effective sample size. A leave-one-plot-out comparison fits the calibrated model on three plots and compares it with the training mean of the same campaign in those plots.
+
+\subsection{Transfer among temperate soils}
+Transfer among contrasting temperate environments was uneven. We fitted a common response amplitude on two of the forest, meadow and sand soils of the temperate study and predicted the third. The activation--diffusion envelope improved held-soil bottle-rate RMSE over both diffusion-only and training-mean alternatives for forest and sand, and gave a larger error for meadow. This test extends the within-soil, held-replicate comparison, which is retained as a development comparison, to an environmental shift, while the study still informs the activation threshold. Together, the external results support water-dependent activation as a useful mechanism whose quantitative expression depends on soil and measurement context. The evaluation is retrospective, because the published conclusions were known when the analysis protocol was fixed.
+
+Between three temperate soils, a common activation--diffusion amplitude fitted on two soils improved held-soil prediction for the forest and sand soils and performed worse for the meadow soil \cite{reji2025h2sink}; the activation threshold of the model is informed by the same study.
+
+For the temperate comparison, we fit $C(t)=C(0)e^{-kt}$ to each of 77 dilution-corrected bottle time series, retaining negative fitted rates. A nonnegative common amplitude multiplies either the air-pore diffusion ratio or its product with activation at $\psi_d=-85$~MPa. Each fold fits two soils and predicts the third. The threshold was informed by the same study. All external tests preserve native endpoint units, and source files, exclusions, parameter fits and row-level predictions are released. The retrospective evaluation protocol was written after reading the source studies and before numerical fitting.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/v05_external_transfer.pdf}
+\caption{External observations test different aspects of transfer. (a) Independent dry and hydrated Namib subsamples at the two sites with quantified atmospheric rates in both conditions; points are measurements and lines join means. (b) Mean Sonoran incubation uptake at three controlled moisture levels for each source plot. (c) Sonoran field errors under campaign-held-out calibration. (d) Bottle-rate prediction in each temperate soil after fitting the other two; the activation threshold is informed by the same study. Native measurement units are retained in each panel.}
+\label{fig:external}
+\end{figure}
+
 \section{External tests of the mechanisms}\label{sec:external_full}
 Most management answers depend on the model's moisture-response mechanism, in which biological activation rises as water becomes available and gas transport falls as water fills the pores. We tested this mechanism against independent hydration and field measurements from two deserts, preserving each study's measurement units and experimental support (Fig.~\ref{fig:external}). In Namib Desert microcosms, added water increased atmospheric hydrogen oxidation in the two fog-zone soils with quantified dry and wet rates, with mean wet-to-dry ratios of 41.3 at C14-2 and 19.4 at C14-4 \cite{tribbia2026namib}. With the activation ramp alone, the model predicts this positive direction at bulk densities of 1.2 and 1.5~g~cm$^{-3}$. At 1.8~g~cm$^{-3}$, hydrated C14-2 soil nearly fills the pore space, gas diffusion collapses and the predicted direction reverses. The ramp alone also predicts zero dry uptake at both active sites, which the measurements contradict. The smaller of the two ratios, at C14-4, sets the upper end of the dry-state floor $a_0$ (Methods), so these measurements enter the model as a constraint on the dry state.
 
@@ -439,7 +440,20 @@ The direction test scores the sign of the change in uptake between two neighbour
 
 \FloatBarrier
 \section{Answers and annual budget under site weather}\label{sec:wx_full}
-Table~\ref{tab:wxanswers} gives the answer to every question in the design that runs each comparison in a real 14-day event window with hourly soil temperature (\WxN{} runs per level; \WxEventWindows{} event windows at \WxEventSites{} sites, of which \WxEventSoilAboveFiftyPct\% have an hour with soil above 50~$^\circ$C). Of the \WxItems{} items, \WxDetermined{} have a determined direction, \WxDeterminedEveryStratum{} of them in every stratum. Table~\ref{tab:wxenergyanswers} gives the change of chemical power, supportable population and maintenance power per cell, Table~\ref{tab:annual} the budget of whole site-years (\AnnualN{} runs over \AnnualSiteYears{} site-years) with the change under six interventions, and Fig.~\ref{fig:annual} the budget of each site. The supportable population after a rain event is shown by stratum in Fig.~\ref{fig:wxnstar}. With daily mean temperatures in place of hourly ones, the baseline population at basal power has a median of \WxDailyMeanBaseNstarBasalMedian{} cells per gram, against \WxHourlyBaseNstarBasalMedian{} with hourly temperatures, because the Arrhenius relation of maintenance is convex in temperature.
+Table~\ref{tab:wxanswers} gives the answer to every question in the design that runs each comparison in a real 14-day event window with hourly soil temperature (\WxN{} runs per level; \WxEventWindows{} event windows at \WxEventSites{} sites, of which \WxEventSoilAboveFiftyPct\% have an hour with soil above 50~$^\circ$C). Of the \WxItems{} items, \WxDetermined{} have a determined direction, \WxDeterminedEveryStratum{} of them in every stratum. Table~\ref{tab:wxenergyanswers} gives the change of chemical power, supportable population and maintenance power per cell, Table~\ref{tab:annual} the budget of whole site-years (\AnnualN{} runs over \AnnualSiteYears{} site-years) with the change under six interventions, and Fig.~\ref{fig:annual} the budget of each site. The supportable population after a rain event is shown by stratum in Fig.~\ref{fig:wxnstar}. With daily mean temperatures, the baseline population at basal power has a median of \WxDailyMeanBaseNstarBasalMedian{} cells per gram, against \WxHourlyBaseNstarBasalMedian{} with hourly temperatures, because the Arrhenius relation of maintenance is convex in temperature.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Annual budget of trace-gas oxidation over site-years with hourly soil temperature, and its change under six interventions. Values are medians with 5--95\% ranges across runs; changes give the percentage of runs decreasing and increasing with the median change.}
+\label{tab:annual}
+\resizebox{\textwidth}{!}{\input{tables/v09_annual_budget}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/v09_annual_transect.pdf}
+\caption{Annual budget at each of the \AnnualSites{} sites, ordered from west to east: supportable population $N^\ast$ at natural basal power and annual hydrogen uptake, as medians with interquartile ranges across the runs of a site.}
+\label{fig:annual}
+\end{figure}
 
 \begin{sidewaystable}
 \centering\scriptsize
@@ -455,18 +469,9 @@ Table~\ref{tab:wxanswers} gives the answer to every question in the design that 
 \resizebox{\textwidth}{!}{\input{tables/v09_energy_answers}}
 \end{table}
 
-\begin{table}[!htbp]
-\centering\small
-\caption{Annual budget of trace-gas oxidation over site-years with hourly soil temperature, and its change under six interventions. Values are medians with 5--95\% ranges across runs; changes give the percentage of runs decreasing and increasing with the median change.}
-\label{tab:annual}
-\resizebox{\textwidth}{!}{\input{tables/v09_annual_budget}}
-\end{table}
 
-\begin{figure}[!htbp]
-\centering\includegraphics[width=\textwidth]{figures/v09_annual_transect.pdf}
-\caption{Annual budget at each of the \AnnualSites{} sites, ordered from west to east: supportable population $N^\ast$ at natural basal power and annual hydrogen uptake, as medians with interquartile ranges across the runs of a site.}
-\label{fig:annual}
-\end{figure}
+
+
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\textwidth]{figures/v09_weather_nstar.pdf}
@@ -495,10 +500,7 @@ Across all samples the gross fixation lies more than an order of magnitude below
 \section{Uncertainty quantification}\label{sec:uq}
 Joint uncertainty propagation and global sensitivity analysis evaluate 14 management and community questions across \UQLevels{} scenario levels and \UQOutputs{} output series. Table~\ref{tab:parameters} lists the uncertain process parameters with their distributions, ranges and verification statuses, and Table~\ref{tab:scenario_ranges} lists the scenario settings sampled from site measurements and reanalysis. For each scenario level, the active input vector combines the process parameters (excluding $\phi$ where an intervention sets porosity to a fixed value), the scenario settings of the design and the constants referenced by the level's upstream and downstream models from the registry of Section~\ref{sec:composition} (42 constants in total, each assigned a triangular distribution over its low, central and high values).
 
-\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Process-parameter uncertainty registry. Each parameter has a reference value, a sampling range and a verification status. The range of the dry-state activation floor $a_0$ is derived from the dry-to-wet hydrogen oxidation ratios of Jordaan et al. (2020) and Tribbia et al. (2026), and the range of the critical evaporable water $W_c$ is the difference between total and readily evaporable water for sand in an evaporating layer of 10~cm in FAO-56 (Table 19); the other ranges are modeller assumptions. Porosity is excluded from sampling in levels where the intervention directly clamps soil porosity.}\label{tab:parameters}
-\resizebox{\textwidth}{!}{\input{tables/v09_parameters}}
-\end{table}
+
 
 \begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Scenario settings sampled from site measurements and reanalysis at the sampled sites. Each setting is drawn independently from the empirical distribution of its site values between the 5th and 95th percentiles; the median splits the runs into the scenario strata of the main Methods. Soil temperature (daily mean, 0--7~cm), evaporative demand (daily FAO-56 reference evapotranspiration) and the primary rain product are from the Open-Meteo archive for 2022--2025; the second rain product is NASA POWER precipitation at the core sites. Rain event depths are daily amounts of wet days deep enough to raise the reference layer above the activation threshold. The air-dry water potential is computed by the Kelvin relation from relative humidity and air temperature recorded at site visits, and surface pressure is recorded at site visits. The last column gives the source status and, in parentheses, the reference value used by the design with a fixed scenario.}\label{tab:scenario_ranges}
@@ -612,6 +614,22 @@ Warming the soil by 10~$^\circ$C decreased $N^\ast$ in every run (median change 
 \label{fig:energytemp}
 \end{figure}
 
+\subsection{Sign boundaries in the retention exponent}\label{sec:boundary}
+The Campbell retention exponent $b$ is sampled between 2 and 6. We located the boundary $b^\ast$ at which the change in 14-day hydrogen uptake is zero for four contrasts: four showers against one event, full organic mulch, full solar-panel cover and a full shade net (Fig.~\ref{fig:boundary}). The reference scenario has one 12~mm event, a soil temperature of 25~$^\circ$C and evaporative demand of 7.93~mm per day. Four showers raise uptake below $b=\BdFourStarRef$ and lower it above this boundary. Mulch and panel cover raise uptake throughout the range; the shade net lowers it. Setting the dry-state activity floor to zero preserves these directions and the rounded four-shower boundary.
+
+The boundary varies with the other inputs. Across rate constants between $10^{-4}$ and $10^{-2}$~s$^{-1}$, the four-shower boundary lies between \BdFourKLow{} and \BdFourKHigh. Across layer depths between 2 and 20~cm, the boundary lies between \BdFourLLow{} and \BdFourLHigh{} among depths with a sign change. Event depths between 3 and 24~mm give boundaries between \BdFourEventLow{} and \BdFourEventHigh. The evaporative-demand sensitivity spans 4 to 11~mm per day.
+
+For the joint sensitivity, we drew \BdEnvDraws{} scrambled Sobol' points of the other inputs, with evaporative demand uniform between 4 and 11~mm per day and temperature uniform between 20 and 45~$^\circ$C. Among draws with a boundary, its median for four showers is \BdFourEnvMed{} (5--95\% range \BdFourEnvLow{} to \BdFourEnvHigh), for mulch \BdMulchEnvMed{} (\BdMulchEnvLow{} to \BdMulchEnvHigh) and for panel cover \BdPanelEnvMed{} (\BdPanelEnvLow{} to \BdPanelEnvHigh). Uptake under mulch remains higher across the entire exponent range in \BdMulchEnvNoRootPos\% of draws, and uptake under panel cover in \BdPanelEnvNoRootPos\%. Integrating each draw over the triangular exponent distribution gives decreases in \BdFourEnvNegShare\% of draws for four showers, \BdMulchEnvNegShare\% for mulch, \BdPanelEnvNegShare\% for panel cover and \BdShadeEnvNegShare\% for shade. These proportions account for draws with a constant sign as well as draws with a boundary.
+
+The published class means for sand, \BdCosbySand{} \cite{cosby1984statistical} and \BdClappSand{} \cite{clapp1978empirical}, bracket the median four-shower boundary and both lie below the median panel-cover boundary. The primary soil-survey tables supply both means and their standard deviations.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{figures/v10_boundary.pdf}
+\caption{Retention exponent $b^\ast$ at which the change in 14-day hydrogen uptake is zero in the reference scenario. (a--d) $b^\ast$ against the rate constant of uptake, the layer depth, the evaporative demand and the event depth, with the other inputs at their reference values; gaps mark a constant sign throughout the sampled exponent range, and horizontal lines mark the exponents published for sand. (e, f) Change in uptake under four showers and under full panel cover against $b$ and layer depth; the line is $b^\ast$. (g) Distribution of $b^\ast$ over \BdEnvDraws{} draws of all other sampled inputs, with medians (dashed), the assumed distribution of $b$ (grey) and the published exponents for sand.}
+\label{fig:boundary}
+\end{figure}
+
+\FloatBarrier
 \subsection{Inputs that decide the answers}
 Total-order Sobol' indices identify the inputs that decide each answer whose direction varies between runs (Fig.~\ref{fig:sobol}). For the rain pattern, the layer depth $L$ ($S_T=\QRainFourSTOne$) and the event depth ($S_T=\QRainFourSTTwo$) lead for four showers, and the retention exponent $b$, the critical evaporable water $W_c$, the air-entry potential $\psi_e$ and the activation shape $a$ add smaller indices. The layer depth sets how far the water of a shower raises the water content of the layer, the event depth sets the single event against which the showers are compared, and $b$ and $W_c$ set how far a small addition raises the water potential and how long it stays in the layer.
 
@@ -627,20 +645,6 @@ For the supportable population, whose direction is determined for most intervent
 \label{fig:sobol}
 \end{figure}
 
-\subsection{Sign boundaries in the retention exponent}\label{sec:boundary}
-The Campbell retention exponent $b$ is sampled between 2 and 6. We located the boundary $b^\ast$ at which the change in 14-day hydrogen uptake is zero for four contrasts: four showers against one event, full organic mulch, full solar-panel cover and a full shade net (Fig.~\ref{fig:boundary}). The reference scenario has one 12~mm event, a soil temperature of 25~$^\circ$C and evaporative demand of 7.93~mm per day. Four showers raise uptake below $b=\BdFourStarRef$ and lower it above this boundary. Mulch and panel cover raise uptake throughout the range; the shade net lowers it. Setting the dry-state activity floor to zero preserves these directions and the rounded four-shower boundary.
-
-The boundary varies with the other inputs. Across rate constants between $10^{-4}$ and $10^{-2}$~s$^{-1}$, the four-shower boundary lies between \BdFourKLow{} and \BdFourKHigh. Across layer depths between 2 and 20~cm, the boundary lies between \BdFourLLow{} and \BdFourLHigh{} among depths with a sign change. Event depths between 3 and 24~mm give boundaries between \BdFourEventLow{} and \BdFourEventHigh. The evaporative-demand sensitivity spans 4 to 11~mm per day.
-
-For the joint sensitivity, we drew \BdEnvDraws{} scrambled Sobol' points of the other inputs, with evaporative demand uniform between 4 and 11~mm per day and temperature uniform between 20 and 45~$^\circ$C. Among draws with a boundary, its median for four showers is \BdFourEnvMed{} (5--95\% range \BdFourEnvLow{} to \BdFourEnvHigh), for mulch \BdMulchEnvMed{} (\BdMulchEnvLow{} to \BdMulchEnvHigh) and for panel cover \BdPanelEnvMed{} (\BdPanelEnvLow{} to \BdPanelEnvHigh). Uptake under mulch remains higher across the entire exponent range in \BdMulchEnvNoRootPos\% of draws, and uptake under panel cover in \BdPanelEnvNoRootPos\%. Integrating each draw over the triangular exponent distribution gives decreases in \BdFourEnvNegShare\% of draws for four showers, \BdMulchEnvNegShare\% for mulch, \BdPanelEnvNegShare\% for panel cover and \BdShadeEnvNegShare\% for shade. These proportions account for draws with a constant sign as well as draws with a boundary.
-
-The published class means for sand, \BdCosbySand{} \cite{cosby1984statistical} and \BdClappSand{} \cite{clapp1978empirical}, bracket the median four-shower boundary and both lie below the median panel-cover boundary. The primary soil-survey tables supply both means and their standard deviations.
-
-\begin{figure}[!htbp]
-\centering\includegraphics[width=\textwidth]{figures/v10_boundary.pdf}
-\caption{Retention exponent $b^\ast$ at which the change in 14-day hydrogen uptake is zero in the reference scenario. (a--d) $b^\ast$ against the rate constant of uptake, the layer depth, the evaporative demand and the event depth, with the other inputs at their reference values; gaps mark a constant sign throughout the sampled exponent range, and horizontal lines mark the exponents published for sand. (e, f) Change in uptake under four showers and under full panel cover against $b$ and layer depth; the line is $b^\ast$. (g) Distribution of $b^\ast$ over \BdEnvDraws{} draws of all other sampled inputs, with medians (dashed), the assumed distribution of $b$ (grey) and the published exponents for sand.}
-\label{fig:boundary}
-\end{figure}
 
 \FloatBarrier
 \section{Layered soil column}\label{sec:layered_full}
@@ -667,6 +671,11 @@ The threshold on the wetted depth predicts the sign of the rain-splitting answer
 
 \FloatBarrier
 \section{Complete methods}\label{sec:methods_full}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Process-parameter uncertainty registry. Each parameter has a reference value, a sampling range and a verification status. The range of the dry-state activation floor $a_0$ is derived from the dry-to-wet hydrogen oxidation ratios of Jordaan et al. (2020) and Tribbia et al. (2026), and the range of the critical evaporable water $W_c$ is the difference between total and readily evaporable water for sand in an evaporating layer of 10~cm in FAO-56 (Table 19); the other ranges are modeller assumptions. Porosity is excluded from sampling in levels where the intervention directly clamps soil porosity.}\label{tab:parameters}
+\resizebox{\textwidth}{!}{\input{tables/v09_parameters}}
+\end{table}
+
 \subsection{A stratified causal--ontological model}
 The twin separates three kinds of change. An observation update changes the evidence $E$ (annotations, marker assignments, mapping weights). A model revision changes the ontology $K$ or a mechanism. An intervention changes exogenous physical inputs while $E$ and $K$ remain fixed. Selecting a sampled community conditions the model on evidence.
 
