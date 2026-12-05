@@ -27,12 +27,29 @@ env:
 	uv sync --locked
 	$(PY) scripts/install_reasoner.py
 
-numbers: chain v09 state boundary extensions
+numbers: chain v09 state boundary extensions biomass
+
+v09: chain
+state extensions: v09
+
+biomass: v09
+	$(PY) reproducibility/v09/biomass/build_inputs.py
+	$(PY) reproducibility/v09/biomass/analysis.py
+	$(PY) reproducibility/v09/biomass/paper_numbers.py
+	$(PY) reproducibility/v09/biomass/figure.py
 
 # Evidence tables, ontology classification with the reasoner, external tests and composition chains.
 chain:
+	$(PY) reproducibility/v10/canonical_ko.py
+	$(PY) reproducibility/v10/reconcile_inputs.py
 	$(PY) reproducibility/v06/reproduce.py
 	$(PY) reproducibility/v07/reproduce.py
+	$(PY) reproducibility/v09/thermal_prior.py
+	$(PY) reproducibility/v09/biomass/build_inputs.py
+	$(PY) reproducibility/v09/biomass/analysis.py --density-only
+	$(PY) reproducibility/v09/derived_priors.py
+	$(PY) reproducibility/v09/external_test/paper_numbers.py
+	$(PY) reproducibility/v09/external_test/figure.py
 
 # Questions, energy budget, real-weather answers, conditions, input ranges, refusal and sign-stability summaries,
 # from the gathered sweep summaries in reviews/v09/uq/ (pass RAW=... RAW_WEATHER=... RUNS=... after `make sweeps`).
@@ -61,7 +78,7 @@ extensions:
 	$(PY) reproducibility/v10/extensions/numbers.py
 
 # RAW_LAYERED is the folder with the per-run output of reproducibility/v10/layered/sweep.py (a cluster job).
-extensions-run:
+extensions-run: chain
 	$(PY) reproducibility/v10/markers/cbb_markers.py
 	$(PY) reproducibility/v10/moisture_optimum/drewer.py
 	$(PY) reproducibility/v10/regime_test/regime_test.py
@@ -82,8 +99,8 @@ paper:
 	$(MAKE) -C paper
 
 analyses:
-	$(SBATCH) --wait reproducibility/v10/state/run.sbatch analyses
-	bash reproducibility/v10/boundary/run.sh
+	$(SBATCH) reproducibility/v10/state/run.sbatch analyses
+	SBATCH_ACCOUNT=$(ACCOUNT) bash reproducibility/v10/boundary/run.sh
 
 sweeps:
 	@echo "Full sweeps (Slurm; see reproducibility/v09/slurm/README.md):"

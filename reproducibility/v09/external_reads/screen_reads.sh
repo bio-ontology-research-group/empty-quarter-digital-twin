@@ -7,9 +7,8 @@
 #   screen_reads.sh SAMPLE R1.fastq.gz OUTDIR DBDIR TMPDIR [THREADS]
 set -euo pipefail
 S=$1; R1=$2; OUT=$3; DB=$4; TMP=$5; T=${6:-16}
-CONDA=/ibex/scratch/projects/c2014/rob/miniconda3/envs
-DIAMOND=$CONDA/eggnog/bin/diamond
-SEQTK=$CONDA/eco_probes/bin/seqtk
+DIAMOND=${DIAMOND:-diamond}
+SEQTK=${SEQTK:-seqtk}
 NSUB=10000000
 SEED=11
 mkdir -p "$OUT" "$TMP"

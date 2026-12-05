@@ -71,6 +71,16 @@ def macros(S: pd.DataFrame | None = None) -> list[tuple[str, str, str]]:
     n = rank("ExtPooledCO", "co", "pooled within-study ranks (H+O)", "all", "(a)", section="pooled")
     m.append(("ExtPooledCON", str(n), "pooled CO soils"))
 
+    for prefix, study, subset, section in (
+        ("ExtHutch", "Hutchinson2026", "all 8 soils", "rank"),
+        ("ExtOrtiz", "Ortiz2021", "16 soils", "rank"),
+        ("ExtRay", "Ray2022", "6 site means", "rank"),
+        ("ExtPooled", "pooled within-study ranks (H+O+R)", "all", "pooled"),
+    ):
+        if prefix != "ExtHutch":
+            rank(prefix + "Sixteen", "h2", study, subset, "(c)", section=section)
+        rank(prefix + "Density", "h2", study, subset, "(b)", section=section)
+
     for name, study, gas in (("ExtRatioHtwoHutch", "Hutchinson2026", "h2"), ("ExtRatioHtwoOrtiz", "Ortiz2021", "h2"),
                              ("ExtRatioHtwoRay", "Ray2022", "h2"), ("ExtRatioCOHutch", "Hutchinson2026", "co"),
                              ("ExtRatioCOOrtiz", "Ortiz2021", "co")):

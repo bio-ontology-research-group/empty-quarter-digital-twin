@@ -10,9 +10,11 @@
 #   sbatch -A <account> -o <logdir>/regen_%j.out --export=ALL,TREE=<tree>,RAW=<raw>,RAW_WEATHER=<raw>,LOGDIR=<dir>[,RUNS=<dir>]
 #     [,SIGN_RAW=<raw dir of the sign-stability replicates>][,SKIP_CHAIN=1] shaheen_regen.sbatch
 set -euo pipefail
+[ -n "${EQ_ENVS_MOUNTED:-}" ] || exec /project/k10018/sw/sqsh/with-sqsh bash "$0" "$@"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 : "${TREE:?set TREE}" "${LOGDIR:?set LOGDIR}"
 export SLURM_CPUS_PER_TASK=${JOBS:-64}             # worker count read by reproduce.py
-export TMPDIR="/dev/shm/eqbdt_regen_${SLURM_JOB_ID}"; mkdir -p "$TMPDIR"; trap 'rm -rf "$TMPDIR"' EXIT
+export TMPDIR="${TREE}/../work/eqbdt_regen_${SLURM_JOB_ID}"; mkdir -p "$TMPDIR"; trap 'rm -rf "$TMPDIR"' EXIT
 export MPLCONFIGDIR="$TMPDIR/mpl" PYTHONDONTWRITEBYTECODE=1
 # km writes many temporary files: keep them on node-local memory
 export EQ_BIODT_REASONER_WORKDIR="$TMPDIR" EQ_BIODT_KM_CACHE="${KM_CACHE:-$TREE/../km-cache}" EQ_BIODT_KM_WORKERS=32

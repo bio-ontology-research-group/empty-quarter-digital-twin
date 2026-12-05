@@ -8,9 +8,11 @@
 # at N_SALTELLI, run with the node pool; prints seconds per evaluation per design (from the timing files).
 #   sbatch -A <account> -o <logdir>/pilot_%j.out --export=ALL,TREE=<tree>,WORK=<dir>[,N_WX=256,N_SALTELLI=16,N_ANNUAL=32] shaheen_pilot.sbatch
 set -euo pipefail
+[ -n "${EQ_ENVS_MOUNTED:-}" ] || exec /project/k10018/sw/sqsh/with-sqsh bash "$0" "$@"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 : "${TREE:?set TREE}" "${WORK:?set WORK}"
 N_WX=${N_WX:-256}; N_SALTELLI=${N_SALTELLI:-16}; N_ANNUAL=${N_ANNUAL:-32}
-export TMPDIR="/dev/shm/eqbdt_${SLURM_JOB_ID}"; mkdir -p "$TMPDIR"; trap 'rm -rf "$TMPDIR"' EXIT
+export TMPDIR="${TREE}/../work/eqbdt_${SLURM_JOB_ID}"; mkdir -p "$TMPDIR"; trap 'rm -rf "$TMPDIR"' EXIT
 export MPLCONFIGDIR="$TMPDIR/mpl" PYTHONDONTWRITEBYTECODE=1
 cd "$TREE"; PY=.venv/bin/python; mkdir -p "$WORK"
 $PY reproducibility/v09/weather_sweep.py tasks --n "$N_WX" --chunk "$N_WX" --n-annual "$N_ANNUAL" --chunk-annual 16 --out "$WORK/wx_tasks.json"

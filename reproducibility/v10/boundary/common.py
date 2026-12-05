@@ -63,11 +63,11 @@ def initial_water_mm(depth_m: float, init: str = "theta") -> float:
 
 
 def change_pct(key: str, release: str = "0.9", params: dict | None = None, constants: dict | None = None,
-               evap_mm: float = 1.0, event_mm: float = 12.0, init: str = "theta") -> float | None:
+               evap_mm: float = 7.93, event_mm: float = 12.0, init: str = "theta", temp_c: float = 25.0) -> float | None:
     """Percentage change of 14-day H2 uptake of contrast `key`. `params` overrides the reference parameters.
     None when the run is refused or the baseline uptake is zero."""
     p = {**reference_params(release), **(params or {})}
-    scen = None if (evap_mm == 1.0 and event_mm == 12.0) else {"evaporation_mm": float(evap_mm), "event_mm": float(event_mm)}
+    scen = {"evaporation_mm": float(evap_mm), "event_mm": float(event_mm), "temp_c": float(temp_c)}
     saved = _scen.REFERENCE_INITIAL_WATER_MM
     _scen.REFERENCE_INITIAL_WATER_MM = initial_water_mm(float(p.get("depth_m", REF_DEPTH_M)), init)
     try:

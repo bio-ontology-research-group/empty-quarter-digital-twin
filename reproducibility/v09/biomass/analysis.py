@@ -11,7 +11,7 @@ recovered genome copy, including extracellular DNA and DNA of dead cells, and om
 Carrier copies per gram of a marker = GE * genome copies per gram.
 Run: python3 -I reproducibility/v09/biomass/analysis.py
 """
-import csv, json, math, random
+import csv, json, math, random, hashlib, argparse
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
@@ -66,7 +66,8 @@ def paired(rows, a, b, same_kit=False):
     for v, d in by.items():
         if not d.get(a) or not d.get(b):
             continue
-        if same_kit and len({r["dna_kit"] for r in d[a] + d[b]}) != 1:
+        if same_kit and (len({r["dna_kit"] for r in d[a] + d[b]}) != 1
+                         or any(not r["dna_kit"] or "|" in r["dna_kit"] for r in d[a] + d[b])):
             continue
         rec = {"visit": v, "site": v.split("|")[0]}
         rec["dna"] = math.log2(median(r["genomes_g"] for r in d[a]) / median(r["genomes_g"] for r in d[b]))
@@ -129,16 +130,16 @@ def slope_within(rows, m, rng, absolute):
     return {"slope": est, "low": q(bs, .025), "high": q(bs, .975), "n": len(pts), "n_sites": len(sites)}
 
 
-def main():
+def main(density_only=False):
     rng = random.Random(SEED)
     rows = load()
     pos = [r for r in rows if "genomes_g" in r]
     res = {"constants": {"elution_ul": V_UL, "soil_mass_g": M_G, "soil_mass_range_g": [M_LOW, M_HIGH],
                          "ng_per_bp": NG_PER_BP, "pseudocount_ge": EPS_GE, "bootstrap": NB, "seed": SEED,
                          "soil_mass_factor_range": [M_G / M_HIGH, M_G / M_LOW]},
-           "counts": {k: sum(1 for r in rows if r["dna_status"] == k) for k in ("positive", "zero", "absent")},
+           "counts": {k: sum(1 for r in rows if r["dna_status"] == k) for k in ("positive", "zero", "negative", "conflicting", "absent")},
            "counts_by_compartment": {c: {k: sum(1 for r in rows if r["dna_status"] == k and r["compartment"] == c)
-                                         for k in ("positive", "zero", "absent")} for c in ("Surface", "Deep", "PlantRoot")},
+                                         for k in ("positive", "zero", "negative", "conflicting", "absent")} for c in ("Surface", "Deep", "PlantRoot")},
            "mean_genome_bp": summ([float(r["mean_genome_bp_completeness_corrected"]) for r in pos])}
     res["density"] = {}
     for c in ("Surface", "Deep", "PlantRoot", "all"):
@@ -158,6 +159,13 @@ def main():
             res["paired"][name + ("_same_kit" if sk else "")] = {k: site_boot(recs, k, rng) for k in keys}
     res["scaling"] = {m: {"ge_on_biomass": slope_within(rows, m, rng, False), "copies_on_biomass": slope_within(rows, m, rng, True)}
                       for m in MARKERS}
+    density = res["density"]["all"]["genomes_g"]
+    (D / "density_range.json").write_text(json.dumps({"density": density, "counts": res["counts"],
+        "sample_dna_sha256": hashlib.sha256((D / "sample_dna.tsv").read_bytes()).hexdigest()}, indent=2) + "\n")
+    if density_only:
+        return res
+    res["source_sha256"] = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in
+        (D / "sample_dna.tsv", ROOT / "data/v03/sample_evidence.tsv", ROOT / "reviews/v09/weather.json")}
     # comparison with N* of the primary analysis (median and 5-95 % range across runs)
     wx = json.loads((ROOT / "reviews/v09/weather.json").read_text())
     en = {"after_rain": wx["budget"]["event_windows"]["all"], "no_rain": wx["budget"]["dry_windows"]["all"],
@@ -191,7 +199,12 @@ def main():
 
 
 if __name__ == "__main__":
-    r = main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--density-only", action="store_true")
+    args = ap.parse_args()
+    r = main(density_only=args.density_only)
+    if args.density_only:
+        raise SystemExit(0)
     for c, d in r["density"].items():
         print(c, "n", d["genomes_g"]["n"], "genomes/g med %.3g [%.3g, %.3g]" % (d["genomes_g"]["median"], d["genomes_g"]["q05"], d["genomes_g"]["q95"]),
               "H2 carriers/g %.3g" % d["carriers_g_h2"]["median"], "1l/g %.3g" % d["carriers_g_hydB_1l"]["median"])

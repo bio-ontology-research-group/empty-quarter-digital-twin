@@ -52,7 +52,7 @@ INK = "#26323A"
 
 # (question, change, slug, series, level, output, model-property note or None)
 ITEMS = [
-    ("Rain pattern", "Four 3 mm showers vs one event", "rain-pattern", "rain-schedule", 2, "h2_uptake_change_pct", None),
+    ("Rain pattern", "Four equal showers vs one event", "rain-pattern", "rain-schedule", 2, "h2_uptake_change_pct", None),
     ("Rain pattern", "Daily drizzle vs one event", "rain-pattern", "rain-schedule", 3, "h2_uptake_change_pct", None),
     ("Drip or flood", "Irrigation every 10 d vs reference", "drip-or-flood", "irrigation-interval", 2, "h2_uptake_change_pct", None),
     ("Cloud seeding", "+5 % rain", "cloud-seeding", "seeding-intensity", 2, "h2_uptake_change_pct", None),   # v0.10: no longer

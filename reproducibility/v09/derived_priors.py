@@ -14,6 +14,7 @@ Usage: python reproducibility/v09/derived_priors.py
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,7 +40,10 @@ def th_values(gas: str) -> dict:
 
 
 def density_values() -> dict:
-    d = json.loads(BIOMASS.read_text())["density"]["all"]["genomes_g"]
+    doc = json.loads((BIOMASS.parent / "density_range.json").read_text())
+    if doc["sample_dna_sha256"] != hashlib.sha256((BIOMASS.parent / "sample_dna.tsv").read_bytes()).hexdigest():
+        raise ValueError("Density prior is stale; rebuild biomass inputs and density")
+    d = doc["density"]
     return {"low": sig3(d["q05"]), "value": sig3(d["median"]), "high": sig3(d["q95"]), "n": int(d["n"])}
 
 
@@ -56,17 +60,16 @@ def update_parameters() -> None:
             e["previous_range"] = {"dist": e["dist"], "low": e["low"], "value": e["value"], "high": e["high"],
                                    "status": e["status"]}
         e.update({"dist": "triangular", **v, "status": STATUS_TH})
-        e.setdefault("culture_context", CULTURE_CONTEXT)
+        e.pop("culture_context", None)
         e["source"] = {
-            "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; thermal companion study (in preparation)",
+            "authors": "This work (reproducibility/v09/thermal_prior.py); Hutchinson et al.; Dlakić and Inskeep (2026) architecture",
             "year": 2026,
             "title": "Inactivation temperature of uptake transferred from polar soils by the difference in genome-predicted "
                      "optimal growth temperature of the carriers",
             "doi_or_url": "data/external/thermal_prior/thermal_prior.json (th_prior); polar fits reviews/v09/thermal_fit.json "
                           "(Hutchinson et al. 2026, ISME J 20 wrag020)",
             "page_or_table": f"th_prior.{gas}: th_q05 {t['th_q05']:.2f}, th_median {t['th_median']:.2f}, th_q95 {t['th_q95']:.2f} C; "
-                             f"shift {t['shift_c']:.2f} C; nine polar soils, median T_h {t['polar_th_median']:.2f} C. "
-                             f"Context, not used for the range: {e['culture_context']}"}
+                             f"shift {t['shift_c']:.2f} C; nine polar soils, median T_h {t['polar_th_median']:.2f} C."}
         e["note"] = (f"Derived, not measured in a desert soil. T_h of {GAS_NAME[gas]} uptake = T_h of the nine polar soils "
                      "(Sharpe-Schoolfield fits to measured uptake) + difference between the genome-predicted optimal growth "
                      f"temperature of the Rub' al-Khali {GAS_NAME[gas]} carriers (mapped-read-weighted sample means) and of polar "
@@ -94,7 +97,7 @@ def update_energy() -> None:
                    "three significant digits",
          "note": "total cell density of the soil (one genome copy counted as one cell), multiplied by the carrier share "
                  "of the sample to give the carrier density. Loguniform over the 5 to 95 % range of the measured samples. "
-                 "Extraction losses make this a lower estimate of the cells present. The carbon ceiling of sample F14Dr1 "
+                 "Recovered genome copies include relic DNA and depend on extraction efficiency. The carbon ceiling of sample F14Dr1 "
                  "uses this sampled density, not the sample's own extract, which is near the detection range.",
          "previous": prev}
     start = text.index(' "reference_cell_density_cells_g":')

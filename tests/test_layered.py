@@ -79,6 +79,6 @@ def test_stage2_allocation_uses_evaporating_zone(monkeypatch):
         return original(water, demand, wc, residual)
     monkeypatch.setattr(layered, "_evaporate", capture)
     p = replace(P, depth_m=0.02, air_dry_water_mm=0., evaporable_water_stage2_mm=6., integration_steps_per_day=1)
-    layered.simulate(0., [{"evaporation_mm": 1., "temp_c": 25.}], p, dz=[0.01]*15, evaporation_depth_m=0.15)
+    layered.simulate(0., [{"evaporation_mm": 1., "temp_c": 25.}], p, dz=[0.01]*15, evaporation_depth_m=0.145)
     assert len(seen) == 15
     assert sum(seen) == pytest.approx(6.)

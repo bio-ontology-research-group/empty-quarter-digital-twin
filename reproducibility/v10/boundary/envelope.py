@@ -3,8 +3,9 @@
 
 For each contrast: 4,096 scrambled-Sobol' points over the other sampled inputs of its chain (literature constants of its
 upstream models and the twin parameters of the registry data/external/twin_parameter_ranges.json other than the
-retention exponent, with the v0.9 entries at their registry priors), plus layer depth (log-uniform 0.02 to 0.20 m) and an
-evaporation-demand factor (triangular 0.6, 1.0, 1.3 on the reference 1 mm/day). For every draw the sign changes of the
+retention exponent, with the v0.9 entries at their registry priors), plus layer depth (log-uniform 0.02 to 0.20 m) and a
+reference evaporation demand (uniform 4 to 11 mm/day), soil temperature (uniform 20 to 45 C), and
+an evaporation-demand factor (triangular 0.6, 1.0, 1.3). For every draw the sign changes of the
 percentage change of 14-day H2 uptake in b on [2, 6] are located (17-point grid, Brent to 1e-3). Event depth is 12 mm.
 Initial water is the reference volumetric content, whatever the depth (see common.py).
 
@@ -35,7 +36,9 @@ from eq_biodt.v03.process import Parameters
 from eq_biodt.v03.uq import _icdf
 from eq_biodt.v03.uq_inputs import Input, inputs_for, parameter_ranges_sha256
 
-EXTRA = [Input("depth_m", "parameter", "loguniform", 0.02, 0.10, 0.20, "modeller_assumption"),
+EXTRA = [Input("et0_mm", "scenario", "uniform", 4.0, 7.93, 11.0, "site_weather"),
+         Input("temp_c", "scenario", "uniform", 20.0, 32.5, 45.0, "site_weather"),
+         Input("depth_m", "parameter", "loguniform", 0.02, 0.10, 0.20, "modeller_assumption"),
          Input("evaporation_factor", "scenario", "triangular", 0.6, 1.0, 1.3, "modeller_assumption")]
 PARAM_FIELDS = {f.name for f in fields(Parameters)}
 
@@ -63,8 +66,9 @@ def one(args):
     key, names, kinds, row = args
     consts = {n: float(v) for n, k, v in zip(names, kinds, row) if k == "constant"}
     params = {n: float(v) for n, k, v in zip(names, kinds, row) if k == "parameter"}
-    evap = float(row[names.index("evaporation_factor")])
-    r = b_star(lambda b: change_pct(key, "0.9", {**params, "retention_b": b}, consts, evap_mm=evap))
+    evap = float(row[names.index("evaporation_factor")]) * float(row[names.index("et0_mm")])
+    temp = float(row[names.index("temp_c")])
+    r = b_star(lambda b: change_pct(key, "0.9", {**params, "retention_b": b}, consts, evap_mm=evap, temp_c=temp))
     r["p_negative"] = negative_prior_mass(r["roots"], r["sign_at_2"]) if r["status"] != "undefined" else None
     return r
 

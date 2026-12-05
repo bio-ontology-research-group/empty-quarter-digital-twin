@@ -123,6 +123,8 @@ def values() -> dict[str, str]:
                      ("held_study_threshold", "Held")):
         M[f"Rd{tag}Correct"], M[f"Rd{tag}Pct"] = n(P[key]["correct"]), pct(P[key]["accuracy"], 0)
         M[f"Rd{tag}Decreases"] = n(P[key]["decreases_correct"])
+        M[f"Rd{tag}Low"], M[f"Rd{tag}High"] = (pct(x, 0) for x in P[key]["soil_bootstrap_95"])
+        M[f"Rd{tag}Balanced"] = pct(P[key]["study_balanced_accuracy"], 1)
     for st, tag in (("temperate", "Temperate"), ("sonoran", "Sonoran"), ("namib", "Namib")):
         M[f"Rd{tag}Pairs"] = n(t["by_study"][st]["pairs"])
         M[f"Rd{tag}Increase"] = n(t["by_study"][st]["observed_increase"])

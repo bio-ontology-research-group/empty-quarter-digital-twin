@@ -31,6 +31,9 @@ def pct(x):
 
 c = B["counts"]
 M["BioNPositive"] = str(c["positive"] - (c["positive"] - B["density"]["all"]["genomes_g"]["n"]))
+M["BioNNegative"] = str(c["negative"])
+M["BioNConflicting"] = str(c["conflicting"])
+M["BioNRecordedPositive"] = str(c["positive"])
 M["BioNZero"] = str(c["zero"]); M["BioNAbsent"] = str(c["absent"])
 for cc, tag in (("all", "All"), ("Surface", "Surface"), ("Deep", "Bulk"), ("PlantRoot", "Root")):
     d = B["density"][cc]

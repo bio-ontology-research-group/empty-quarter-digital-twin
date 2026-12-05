@@ -3,17 +3,19 @@
   "sources": {
     "corrected_full_MAG_KOs": {
       "file": "rep_ko_v2.tsv.gz",
-      "sha256": "d96ea0a952666b79d455ed686f67f8c9aec1843a8d2c158b738c8cffa07e11cc",
-      "original_sha256": "af1b7761527691d587a49d005816d8c5eba44df2f28d154b10d3bcb130e721f8"
+      "sha256": "89b4d86d54b43591ff0813c5c49b4bf1b01fe6b1c25e8990d20f4fb06b1b9bc1",
+      "original_sha256": "af1b7761527691d587a49d005816d8c5eba44df2f28d154b10d3bcb130e721f8",
+      "provenance": "Canonical Bakta/eggNOG annotations of the data descriptor",
+      "archive_sha256": "6eaeefcd31a44101fbb8629c2d7232e01160fe5257fd606f9cb09ac2afee1518"
     },
     "MAG_quality": {
       "file": "refined_mag_manifest.tsv.gz",
-      "sha256": "55bf9fa02a52f70ebbe435765d86341064836373534a47aedeb71a15f57c090c",
+      "sha256": "c709ac31a0430fd906fe89be2064c4eb1e2525bea7c13b6a3c0741a84522c0fa",
       "original_sha256": "613e060a8c4cfe6e9add4168e9b9bc762262adf22b07210bc48454224213caad"
     },
     "read_mapping": {
       "file": "coverm_rep_abundance_long.tsv.gz",
-      "sha256": "2536800baa7479dea190acd4f903154c4481cb57a8c90af4dd816ba902925856",
+      "sha256": "ccd3877653d26f7f4e2ae35cd027b2c182e2bdc8b8ed032ec68941c0343c30a5",
       "original_sha256": "2536800baa7479dea190acd4f903154c4481cb57a8c90af4dd816ba902925856"
     },
     "gas_marker_classification": {

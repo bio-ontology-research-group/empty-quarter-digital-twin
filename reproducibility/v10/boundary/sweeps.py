@@ -25,7 +25,7 @@ A0_REF = reference_params("0.9")["dry_activity_floor"]
 A0 = {"zero": 0.0, "reference": A0_REF}
 K_VALUES = [float(x) for x in np.logspace(-4, -2, 9)]
 L_VALUES = [0.02, 0.03, 0.05, 0.07, 0.10, 0.15, 0.20]
-EVAP_VALUES = [0.5, 1.0, 2.0, 3.0, 5.0]
+EVAP_VALUES = [4.0, 6.0, 7.93, 9.0, 11.0]
 EVENT_VALUES = [3.0, 6.0, 12.0, 24.0]
 MAP_L = [float(x) for x in np.geomspace(0.02, 0.20, 19)]
 MAP_B = [round(float(x), 2) for x in np.arange(2.0, 6.0001, 0.1)]
@@ -33,7 +33,7 @@ MAP_B = [round(float(x), 2) for x in np.arange(2.0, 6.0001, 0.1)]
 
 def setting(varied, value):
     """(params, evap_mm, event_mm) of one sweep point."""
-    p, ev, en = {}, 1.0, 12.0
+    p, ev, en = {}, 7.93, 12.0
     if varied == "k_h2_s":
         p["k_h2_s"] = float(value)
     elif varied == "depth_m":

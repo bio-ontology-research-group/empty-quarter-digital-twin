@@ -4,7 +4,7 @@ difference in genome-predicted optimal growth temperature (OGT).
 T_h(desert) = T_h(polar soil, fitted to measured uptake) + [OGT(Rub' al-Khali carriers) - OGT(polar soil genomes)] + e
 
 - T_h(polar): the nine per-soil Sharpe-Schoolfield fits to Hutchinson et al. (reviews/v09/thermal_fit.json).
-- OGT: predictions of the thermal companion study (model M3, held out by genus: RMSE 4.08 C) for the 5,438
+- OGT: predictions of the bundled proteome model (model M3, held out by genus: RMSE 4.08 C) for the 5,438
   species representatives and for 889 polar soil genomes of the SPIRE catalogue.
 - Carrier OGT of a sample: mapped-read-weighted mean over the genomes the reasoner classes as H2 or CO carriers.
 - e: normal with the genus-held-out RMSE of the OGT model as standard deviation, a conservative allowance for a
@@ -83,7 +83,7 @@ def main() -> dict:
                 "q75": float(np.quantile(x, .75)), "q95": float(np.quantile(x, .95)), "min": float(x.min()), "max": float(x.max())}
     fit = json.loads((ROOT / "reviews/v09/thermal_fit.json").read_text())
     polar = np.array(uni["spire_cold_soil_polar"])
-    res = {"ogt_model": {"name": "M3 network, ProtT5 genome embedding (thermal companion)", "rmse_c_genus_held_out": RMSE_C},
+    res = {"ogt_model": {"name": "ProtT5 genome-embedding neural regression", "rmse_c_genus_held_out": RMSE_C},
            "mapped_weight_without_ogt": missing,
            "genomes": {k: s(np.array(v)) for k, v in uni.items()},
            "catalogue_carriers": {k: s(np.array([ogt[m] for m in ms if m in ogt])) for k, ms in sets.items() if ms},

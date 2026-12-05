@@ -79,7 +79,11 @@ def main() -> int:
                 b.plot(grid, model(grid, f["scale"], f["q10"], f["th_c"], f["dhd_kj_mol"]), color=GAS_COL[gas], lw=.6, alpha=.8)
         b.plot([], [], "o-", ms=2, lw=.6, color=GAS_COL[gas], label=f"{'H$_2$' if gas == 'h2' else 'CO'}: measured (points) and Sharpe-Schoolfield fit, 9 soils")
     b.set_xlim(0, 80)
-    b.set_ylim(0, 1.25)
+    b.set_ylim(bottom=0)
+    from eq_biodt.v03.weather import load_library
+    soil = load_library()["soil"]
+    b.axvspan(float(np.nanmin(soil)), float(np.nanmax(soil)), color="#D9A441", alpha=.07,
+              hatch="//", label="Hourly desert soil temperature range")
     b.set_xlabel("incubation temperature ($^\\circ$C)")
     b.set_ylabel("oxidation rate / soil maximum")
     b.legend(frameon=False, fontsize=5.0, loc="upper center", bbox_to_anchor=(.5, -.2), ncol=1)

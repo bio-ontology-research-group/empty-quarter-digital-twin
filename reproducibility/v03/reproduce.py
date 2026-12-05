@@ -225,10 +225,10 @@ def main():
             (dest / "figures" / filename).write_bytes((out / filename).read_bytes())
         body = [
             "% Generated from the executable v0.5 contract; do not edit by hand.",
-            r"\section{Complete axioms, observation rules and assumptions}",
-            "The following stable identifiers enumerate the implemented model contract. Ontological statements specify quantity types and constitutive relations. Causal statements specify conditional mechanisms; predictive and decision assumptions have separate roles.",
+            r"\section{Complete axioms, observation rules and assumptions}\label{sec:contract}",
+            "The following statements specify the implemented model contract. Ontological statements specify quantity types and constitutive relations. Causal statements specify conditional mechanisms; predictive and decision assumptions have separate roles.",
         ]
-        body += [r"\subsection*{" + tex(c["id"] + ": " + c["kind"]) + "}\n" + tex_statement(c["statement"]) for c in model["clauses"]]
+        body += [r"\subsection*{" + tex(c["kind"].capitalize()) + "}\n" + tex_statement(c["statement"]) for c in model["clauses"]]
         parameter_labels = {
             "integration_steps_per_day": "Subdaily integration steps per day",
             "k_h2_s": r"$\mathrm{H_2}$ reference reaction coefficient ($\mathrm{s}^{-1}$)",
@@ -269,19 +269,15 @@ def main():
         body += [parameter_labels[k] + " & " + tex_default(v) + r" \\" for k, v in model["parameter_defaults"].items()]
         body += [
             r"\bottomrule\end{longtable}",
-            "Required kinetic coefficients have no fitted default. The example workflows supply $0.001~\\mathrm{s}^{-1}$ for each gas. All remaining defaults are scenario assumptions or physical constants with the scope stated in C1--C12.",
+            "The reference scenarios supply $0.001~\\mathrm{s}^{-1}$ for each gas. All remaining defaults are scenario assumptions or physical constants with the scope stated in the causal assumptions.",
             r"\section{Carbon-fixation annotation rules}",
             r"\begin{longtable}{p{0.43\textwidth}p{0.49\textwidth}}\toprule Reaction step & Alternative KOs (logical OR) \\\midrule\endhead",
         ]
         body += [tex(k.replace("_", " ").capitalize()) + " & " + tex(", ".join(v)) + r" \\" for k, v in model["CBB_step_alternatives"].items()]
         body += [r"\bottomrule\end{longtable}"]
         body += [r"\section{Taxonomy snapshot}",
-                 "MAG taxonomy is the earlier analytical GTDB assignment of the companion data descriptor, "
-                 "not the canonical GTDB R232 table; the two differ on 1,898 of the 5,438 "
-                 "representatives. The legacy snapshot lists 52 phyla (44 bacterial, 8 archaeal) where R232 lists 51, "
-                 "because it splits Desulfobacterota into Desulfobacterota\\_B and Desulfobacterota\\_I; the other "
-                 "differences are renamed taxa. The phyla used by the twin (Actinomycetota, Thermoplasmatota, "
-                 "Halobacteriota and the remainder) are not affected."]
+                 "MAG taxonomy follows GTDB release R232 in the canonical metadata of the companion data descriptor. "
+                 "The model groups the catalogue into Actinomycetota, Thermoplasmatota, Halobacteriota and other phyla."]
         (dest / "assumptions.tex").write_text("\n\n".join(body) + "\n")
         rows = []
         for campaign, g in scores.groupby("campaign"):

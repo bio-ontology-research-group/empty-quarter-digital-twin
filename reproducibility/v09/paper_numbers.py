@@ -188,7 +188,7 @@ def collect_macros(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> list[tuple[st
         )
     )
     n_outputs = int(counts.get("outputs", 1383))
-    n_evaluations = int(counts.get("evaluations", 2285568))
+    n_evaluations = int(json.loads((ROOT / "reviews/v09/uq/run_record.json").read_text())["evaluations"])
     n_assum_ge_85 = sum(
         1
         for q in q_docs.values()
@@ -200,7 +200,7 @@ def collect_macros(questions_dir: Path = DEFAULT_QUESTIONS_DIR) -> list[tuple[st
             ("UQQuestions", _fmt_thousands_int(n_questions), "Total questions"),
             ("UQLevels", _fmt_thousands_int(n_levels), "Total scenario levels"),
             ("UQOutputs", _fmt_thousands_int(n_outputs), "Total evaluated outputs"),
-            ("UQEvaluations", _fmt_thousands_int(n_evaluations), "Total model evaluations (base N=1024)"),
+            ("UQEvaluations", _fmt_thousands_int(n_evaluations), "Total model evaluations across the four independent-settings designs"),
             ("UQHeadlinesAssumGeEightyFive", str(n_assum_ge_85), "Headline outputs with group ST(modeller_assumption) >= 0.85"),
         ]
     )

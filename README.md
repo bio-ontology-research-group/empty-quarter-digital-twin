@@ -131,7 +131,7 @@ question records for the public web pages.
 
 ```bash
 uv run python reproducibility/v08/reproduce.py              # rebuild question files, tables, figure and manifest
-uv run python reproducibility/v08/reproduce.py --local -j 4 # recompute UQ locally and compare with stored summaries
+# Historical v0.8 commands are outside the manuscript rebuild.
 ```
 
 Two runs of the default reproduction command give byte-identical outputs;
@@ -173,7 +173,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 ```bash
 git clone https://github.com/bio-ontology-research-group/empty-quarter-digital-twin.git
 cd empty-quarter-digital-twin
-git checkout v0.6.0
+git checkout revision-20261202
 uv sync --locked
 uv run eq-biodt serve --port 8000
 ```
@@ -183,11 +183,7 @@ Open <http://127.0.0.1:8000> for scenarios and evidence inspection, or
 to localhost. Python 3.13 is the tested reproduction environment; package
 metadata permits Python 3.10 or later.
 
-The [GitHub release](https://github.com/bio-ontology-research-group/empty-quarter-digital-twin/releases/tag/v0.6.0)
-also provides an installable wheel and manuscript PDFs. Install the downloaded
-wheel with `uv tool install path/to/eq_biodt-0.6.0-py3-none-any.whl`, then run
-`eq-biodt serve`. Normal tool use needs neither a separate ontology reasoner
-nor a sibling repository.
+The manuscript revision is on `revision-20261202`. Build from this checkout with the commands below; a public archival release remains an author action.
 
 ## Run calculations
 
@@ -299,13 +295,15 @@ primary annotation. On Linux x86_64, with `uv`, `make`, `pdflatex` and `bibtex`:
 
 ```bash
 make env       # locked Python environment and the checksum-pinned reasoner (Kobayashi-MaRust v1.5.3); under a minute with a warm cache
-make numbers   # every table, macro file and figure of the manuscript; 5 to 7 minutes on one Shaheen III node (JOBS=16)
+make numbers   # run inside a Slurm compute job; rebuild evidence, DNA inputs, summaries and exhibits
 make verify    # number checker: every number printed in the manuscript and every input macro against its source; under a minute
 make test      # test suite, one process; 2 to 4 minutes on a Shaheen III node, longer on a laptop
 make paper     # paper/main.pdf and paper/supplementary.pdf; about a minute
 ```
 
-`make all` runs `numbers`, `verify` and `paper`.
+`make all` runs `numbers`, `verify` and `paper`. Run analysis targets inside a compute allocation. `make paper` alone is suitable for a local LaTeX build. `make numbers` includes the biomass inputs, all specimen concentration states, thermal transfer, and density-to-energy comparisons. It reads immutable canonical sources and fails on stale source hashes or missing identifiers. The full specimen ledger and canonical annotation sensitivity are bundled.
+
+To retrain the proteome growth-temperature regression from the bundled embeddings and TEMPURA labels, run `uv run python reproducibility/v10/thermal/train.py --workers 18` in a compute job. It writes genus-held-out predictions, fitted weights and a comparison with the stored target predictions. Protein-sequence embedding inference is upstream of this rebuild.
 
 `make numbers` rebuilds from **stored summaries**: the gathered results of the
 uncertainty sweeps (`reviews/v09/uq/`), the outputs of the resampling analyses

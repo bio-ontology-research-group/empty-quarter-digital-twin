@@ -2461,6 +2461,20 @@ def derived_checks_v10(d, det):
                     if any(o.get("conditional_on_valid_runs") for o in l["outputs"].values()):
                         hits.add(doc["slug"])
     claim(hits == {"salty-water", "alfalfa-bacterium"}, f"indices conditional on a valid run occur only in the salinity and alfalfa questions ({sorted(hits)})")
+    # Recomputed biomass comparisons must use exactly the current DNA, evidence and weather.
+    import hashlib
+    biomass = jl("data/external/biomass/biomass_results.json")
+    required_sources = {"data/external/biomass/sample_dna.tsv", "data/v03/sample_evidence.tsv", "reviews/v09/weather.json"}
+    source_hashes = biomass.get("source_sha256", {})
+    claim(set(source_hashes) == required_sources, "biomass provenance records every required input")
+    for path in required_sources:
+        claim(source_hashes.get(path) == hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
+              f"biomass comparison matches current input {path}")
+    raw_audit = jl("reviews/v10/raw_audit/summary.json")
+    run_record = jl("reviews/v09/uq/run_record.json")
+    claim(run_record["tasks"] == raw_audit["saltelli"]["tasks"] and
+          run_record["evaluations"] == raw_audit["saltelli"]["evaluations"],
+          "sweep totals match the complete raw-file audit")
     # main text: at culture maintenance the median annual N* is below one percent of the hydrogenase copies in every compartment
     bc = jl("data/external/biomass/biomass_results.json")["nstar_comparison"]
     cul = [v["coverage_h2_carriers_median"] for k, v in bc.items() if k.startswith("annual/culture/")]
@@ -2473,9 +2487,10 @@ def derived_checks_v10(d, det):
     import csv
     ref = list(csv.DictReader(open(ROOT / "reviews/v10/boundary/boundary_reference.tsv"), delimiter="\t"))
     bstar = {(r["contrast"], r["a0"]): r["b_star"] for r in ref}
-    claim(all(round(float(bstar[(c, "zero")]), 1) == round(float(bstar[(c, "reference")]), 1) for c in ("four", "mulch", "panel")),
+    claim(all(round(float(bstar[(c, "zero")]), 1) == round(float(bstar[(c, "reference")]), 1) for c in ("four",)),
           "the reference boundaries are the same with a dry-state floor of zero")
     claim(all(r["status"] == "always_negative" for r in ref if r["contrast"] == "shade"), "the shade net lowers uptake at every exponent")
+    claim(all(r["status"] == "always_positive" for r in ref if r["contrast"] in ("mulch", "panel")), "mulch and panel cover raise uptake across the reference exponent range")
     return n, bad
 
 

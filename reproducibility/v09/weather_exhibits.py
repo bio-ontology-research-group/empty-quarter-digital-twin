@@ -330,7 +330,7 @@ def directions_figure(doc: dict) -> None:
             a = get(r, c)
             if a is None or a.get("direction") == "abstains":
                 t = "model abstains" if a is None else f"model abstains in {100 * a['abstain_share']:.1f}% of runs"
-                ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872")
+                ax.text(0, c_i, t, ha="center", va="center", fontsize=4.8, color="#5A6872", bbox=dict(fc="white", ec="none"), zorder=5)
         for x in (-95, 95):
             ax.axvline(x, color=INK, lw=.5, ls=":")
         ax.axvline(0, color=INK, lw=.4)
@@ -338,7 +338,7 @@ def directions_figure(doc: dict) -> None:
         ax.axhline(.5, color=INK, lw=.3)
         ax.set_yticks(y, [n for _, n in cols], fontsize=4.8)
         ax.set_xlim(-100, 100)
-        ax.set_title(f"{r['question']}\n{r['change']}" + (" †" if r["model_property"] else ""), fontsize=5.8, loc="left")
+        ax.set_title(f"{r['question']}\n{r['change']}".replace(" C", " °C").replace("H2", "H$_2$") + (" †" if r["model_property"] else ""), fontsize=5.8, loc="left")
     axes.ravel()[0].invert_yaxis()
     for ax in axes.ravel()[len(items):]:
         ax.axis("off")

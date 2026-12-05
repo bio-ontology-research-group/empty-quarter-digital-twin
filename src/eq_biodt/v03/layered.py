@@ -107,18 +107,19 @@ def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz
     cap = [1000.0 * h * p.porosity for h in dz]
     fc = [c * p.field_capacity_fraction for c in cap]
     w_res = [p.air_dry_water_mm * h / p.depth_m for h in dz]
-    w_c = [min(p.evaporable_water_stage2_mm * h / z_evap, max(0.0, c - r))
-           for h, c, r in zip(dz, cap, w_res)]
+    tops, z = [], 0.0
+    for h in dz:
+        tops.append(z)
+        z += h
+    active = [max(0.0, min(h, z_evap - top)) for h, top in zip(dz, tops)]
+    w_c = [min(p.evaporable_water_stage2_mm / z_evap, max(0.0, c - r) / h) * overlap
+           for h, c, r, overlap in zip(dz, cap, w_res, active)]
     th0 = [float(theta0)] * n if isinstance(theta0, (int, float)) else [float(v) for v in theta0]
     if len(th0) != n or any(not isfinite(v) or v < 0 for v in th0):
         raise ValueError("Invalid initial water content")
     w = [1000.0 * h * t for h, t in zip(dz, th0)]
     initial_outflow = _settle(w, cap)      # an arm with a lower porosity than the state it inherits passes the excess down
     # layers reached by evaporation: those whose top lies above the evaporation depth (at least the surface layer)
-    tops, z = [], 0.0
-    for h in dz:
-        tops.append(z)
-        z += h
     n_evap = max(1, sum(1 for t in tops if t < z_evap - 1e-12))
     steps = p.integration_steps_per_day
     # same drainage flux q(theta) as the bucket: the excess of a layer of thickness h decays L / h times faster
