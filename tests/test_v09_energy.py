@@ -113,3 +113,16 @@ def test_extended_energy_design_is_block_compatible():
     ext = extended_energy_rows(fake, n, d, groups)
     assert len(ext) == n * (d + len(energy_inputs()) + 2 + len(groups))
     assert [r["power_w_m2"] for r in ext[(d + 2) * n:(d + 3) * n]] == [float(k) for k in range(n)]
+
+
+def test_porosity_change_keeps_reference_mass_for_population_change():
+    from copy import deepcopy
+    baseline = _sim([25.] * 14)
+    intervened = deepcopy(baseline)
+    intervened["parameters"]["porosity"] = 0.5
+    # Identical areal flux and maintenance: only density per current gram changes.
+    out = E.energy_outputs({"baseline": baseline, "intervened": intervened},
+                           ea_kj_mol=89.5, rho_ref_cells_g=1e6, carrier_share=1.)
+    assert out["nstar_change_pct"] == pytest.approx(0., abs=1e-12)
+    assert out["nstar_density_change_pct"] == pytest.approx(20.)
+    assert out["nstar_basal_reference_cells_g"] < out["nstar_basal_cells_g"]

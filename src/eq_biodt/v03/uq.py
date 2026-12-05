@@ -133,7 +133,9 @@ def design(inputs: list[Input], n: int, seed: int) -> np.ndarray:
 ENERGY_RAW_KEYS = ("power_h2_w_m2", "power_co_w_m2", "power_w_m2", "power_fixed_yield_w_m2",
                    "nstar_culture_cells_g", "nstar_basal_cells_g", "coverage_culture", "coverage_basal",
                    "power_change_pct", "power_h2_change_pct", "power_co_change_pct", "nstar_change_pct",
-                   "maintenance_change_pct",
+                   "maintenance_change_pct", "nstar_density_change_pct",
+                   "nstar_culture_reference_cells_g", "nstar_basal_reference_cells_g",
+                   "nstar_culture_cells_m2", "nstar_basal_cells_m2",
                    "net_ceiling_culture_g_c_m2_yr", "net_ceiling_basal_g_c_m2_yr",
                    "maintenance_exceeds_power_culture", "maintenance_exceeds_power_basal")
 ENERGY_SETTING = {"maintenance_activation_energy_kj_mol": "ea_kj_mol", "reference_cell_density_cells_g": "rho_ref_cells_g"}

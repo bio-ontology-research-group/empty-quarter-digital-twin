@@ -232,7 +232,8 @@ def annual_draw(draw: dict, win: dict, levels: dict | None = None, release: str 
             "nstar_basal_cells_g": a["nstar_basal_cells_g"],
             "h2_change_pct": _pct(a["h2_umol_m2"], b["h2_umol_m2"]), "co_change_pct": _pct(a["co_umol_m2"], b["co_umol_m2"]),
             "power_change_pct": _pct(a["power_w_m2"], b["power_w_m2"]),
-            "nstar_change_pct": _pct(a["nstar_culture_cells_g"], b["nstar_culture_cells_g"]),
+            "nstar_change_pct": o["energy"].get("nstar_change_pct"),
+            "nstar_density_change_pct": _pct(a["nstar_culture_cells_g"], b["nstar_culture_cells_g"]),
             "maintenance_change_pct": _pct(a["maintenance_culture_w_cell"], b["maintenance_culture_w_cell"])}
     out["baseline_refused"] = None if base_done else next(iter(out["levels"].values()))["refused"]
     return out

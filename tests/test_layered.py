@@ -59,3 +59,26 @@ def test_small_shower_stays_near_the_surface():
 def test_salt_is_refused():
     with pytest.raises(ValueError):
         layered.simulate(0.01, [{"water_mm": 1.0, "nacl_mol_l": 0.1, "evaporation_mm": 1.0, "temp_c": 25.0}], P)
+
+
+def test_stage2_capacity_bound_and_one_layer_equivalence():
+    from eq_biodt.v03.process import evaporation_loss
+    p = replace(P, depth_m=0.02, porosity=0.4, air_dry_water_mm=1., evaporable_water_stage2_mm=10.)
+    bounded = replace(p, evaporable_water_stage2_mm=7.)
+    assert evaporation_loss(8., 2., p) == pytest.approx(evaporation_loss(8., 2., bounded))
+    b = simulate(State(1.), FORCING, p)
+    c = layered.simulate(0.05, FORCING, p, dz=[0.02])
+    assert c["summary"]["h2_uptake_mol_m2"] == pytest.approx(b["summary"]["h2_uptake_mol_m2"], rel=1e-10)
+
+
+def test_stage2_allocation_uses_evaporating_zone(monkeypatch):
+    seen = []
+    original = layered._evaporate
+    def capture(water, demand, wc, residual):
+        seen.append(wc)
+        return original(water, demand, wc, residual)
+    monkeypatch.setattr(layered, "_evaporate", capture)
+    p = replace(P, depth_m=0.02, air_dry_water_mm=0., evaporable_water_stage2_mm=6., integration_steps_per_day=1)
+    layered.simulate(0., [{"evaporation_mm": 1., "temp_c": 25.}], p, dz=[0.01]*15, evaporation_depth_m=0.15)
+    assert len(seen) == 15
+    assert sum(seen) == pytest.approx(6.)

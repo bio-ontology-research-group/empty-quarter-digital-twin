@@ -102,10 +102,13 @@ def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz
     dz = list(dz) if dz is not None else grid()
     n = len(dz)
     z_evap = p.depth_m if evaporation_depth_m is None else evaporation_depth_m
+    if not isfinite(z_evap) or z_evap <= 0 or z_evap > sum(dz) + 1e-12:
+        raise ValueError("Evaporation depth must lie within the soil column")
     cap = [1000.0 * h * p.porosity for h in dz]
     fc = [c * p.field_capacity_fraction for c in cap]
-    w_c = [p.evaporable_water_stage2_mm * h / p.depth_m for h in dz]
     w_res = [p.air_dry_water_mm * h / p.depth_m for h in dz]
+    w_c = [min(p.evaporable_water_stage2_mm * h / z_evap, max(0.0, c - r))
+           for h, c, r in zip(dz, cap, w_res)]
     th0 = [float(theta0)] * n if isinstance(theta0, (int, float)) else [float(v) for v in theta0]
     if len(th0) != n or any(not isfinite(v) or v < 0 for v in th0):
         raise ValueError("Invalid initial water content")

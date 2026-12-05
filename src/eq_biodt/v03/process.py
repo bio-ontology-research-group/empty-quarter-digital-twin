@@ -134,7 +134,8 @@ def evaporation_loss(water_mm: float, demand_mm: float, p: Parameters) -> float:
     w_e = water_mm - p.air_dry_water_mm
     if w_e <= 0. or demand_mm <= 0.:
         return 0.
-    w_c = p.evaporable_water_stage2_mm
+    w_c = min(p.evaporable_water_stage2_mm,
+              max(0.0, 1000.0 * p.depth_m * p.porosity - p.air_dry_water_mm))
     if w_c == 0.:
         return min(demand_mm, w_e)
     if w_e >= w_c:

@@ -101,7 +101,7 @@ def _atm(name: str) -> float:
     return registry()["atmosphere"][name]["value"]
 
 
-def arm_energy(sim: dict, *, ea_kj_mol: float, yields: str = "in_situ") -> dict | None:
+def arm_energy(sim: dict, *, ea_kj_mol: float, yields: str = "in_situ", reference_mass_g_m2: float | None = None) -> dict | None:
     """Energy budget of one simulated arm (process.simulate result). None when the run has no gas output (refused)."""
     rows = sim["trajectory"]
     if any(r["gas"] is None for r in rows):
@@ -136,13 +136,18 @@ def arm_energy(sim: dict, *, ea_kj_mol: float, yields: str = "in_situ") -> dict 
                 m_int[t] += sum(maintenance_power(float(v), t, ea_kj_mol) for v in prof) / len(prof) * SECONDS_PER_DAY
     dur = len(rows) * SECONDS_PER_DAY
     mass = layer_mass_g_m2(p["porosity"], p["depth_m"])
+    reference_mass = mass if reference_mass_g_m2 is None else reference_mass_g_m2
+    if reference_mass <= 0:
+        raise ValueError("Reference soil mass must be positive")
     total = e["h2"] + e["co"]
     return {"energy_h2_j_m2": e["h2"], "energy_co_j_m2": e["co"],
             "power_h2_w_m2": e["h2"] / dur, "power_co_w_m2": e["co"] / dur, "power_w_m2": total / dur,
             "power_fixed_yield_w_m2": e_fixed / dur,
             "dg_h2_mean_j_mol": sum(dg_used["h2"]) / len(rows), "dg_co_mean_j_mol": sum(dg_used["co"]) / len(rows),
             "maintenance_energy_j_cell": dict(m_int), "mean_maintenance_w_cell": {t: v / dur for t, v in m_int.items()},
-            "layer_mass_g_m2": mass,
+            "layer_mass_g_m2": mass, "reference_mass_g_m2": reference_mass,
+            "nstar_cells_m2": {t: total / v for t, v in m_int.items()},
+            "nstar_reference_cells_g": {t: total / v / reference_mass for t, v in m_int.items()},
             "nstar_cells_g": {t: total / v / mass for t, v in m_int.items()},
             "nstar_h2_cells_g": {t: e["h2"] / v / mass for t, v in m_int.items()},
             "mean_flux_mol_m2_s": {"h2": sum(r["gas"]["h2_mol_m2_s"] for r in rows) / len(rows),
@@ -163,8 +168,9 @@ def energy_outputs(res: dict, *, ea_kj_mol: float, rho_ref_cells_g: float, carri
                    ceiling: bool = False) -> dict:
     """Flat energy outputs of an intervention result (interventions.intervene): intervened arm, change against the
     baseline arm, coverage ratios per tier and, with `ceiling`, the carbon ceiling net of maintenance per tier."""
-    a_i = arm_energy(res["intervened"], ea_kj_mol=ea_kj_mol)
     a_b = arm_energy(res["baseline"], ea_kj_mol=ea_kj_mol)
+    a_i = arm_energy(res["intervened"], ea_kj_mol=ea_kj_mol,
+                     reference_mass_g_m2=a_b["layer_mass_g_m2"] if a_b is not None else None)
     out: dict = {}
     if a_i is None:
         return out
@@ -177,6 +183,8 @@ def energy_outputs(res: dict, *, ea_kj_mol: float, rho_ref_cells_g: float, carri
     carriers = rho_ref_cells_g * carrier_share
     for t in TIERS:
         out[f"nstar_{t}_cells_g"] = a_i["nstar_cells_g"][t]
+        out[f"nstar_{t}_reference_cells_g"] = a_i["nstar_reference_cells_g"][t]
+        out[f"nstar_{t}_cells_m2"] = a_i["nstar_cells_m2"][t]
         out[f"nstar_h2_{t}_cells_g"] = a_i["nstar_h2_cells_g"][t]
         out[f"coverage_{t}"] = a_i["nstar_cells_g"][t] / carriers if carriers > 0 else None
     if a_b is not None:
@@ -184,7 +192,8 @@ def energy_outputs(res: dict, *, ea_kj_mol: float, rho_ref_cells_g: float, carri
         out["power_h2_change_pct"] = _pct(a_i["power_h2_w_m2"], a_b["power_h2_w_m2"])
         out["power_co_change_pct"] = _pct(a_i["power_co_w_m2"], a_b["power_co_w_m2"])
         # N* changes by the same factor in both tiers (the per-cell power cancels); reported once
-        out["nstar_change_pct"] = _pct(a_i["nstar_cells_g"]["culture"], a_b["nstar_cells_g"]["culture"])
+        out["nstar_change_pct"] = _pct(a_i["nstar_reference_cells_g"]["culture"], a_b["nstar_cells_g"]["culture"])
+        out["nstar_density_change_pct"] = _pct(a_i["nstar_cells_g"]["culture"], a_b["nstar_cells_g"]["culture"])
         out["maintenance_change_pct"] = _pct(a_i["mean_maintenance_w_cell"]["culture"], a_b["mean_maintenance_w_cell"]["culture"])
     if ceiling:
         from .resources import resource_ceiling

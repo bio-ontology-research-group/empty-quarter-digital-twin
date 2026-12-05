@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from eq_biodt.v03.validation import storm_date_split
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "reviews/v10/layered/layered.json"
@@ -73,7 +74,9 @@ def level_summary(rows, name, with_rule=True):
         X = {k: np.array([r["inputs"][k] for r in ok]) for k in FEATURES}
         X["wetted_depth_m"] = np.array([x["wet_event_base_m"] for x in L])
         win = np.array([r["window_index"] for r in ok])
-        train, test = win % 2 == 0, win % 2 == 1
+        train, split = storm_date_split(win)
+        test = ~train
+        res["split"] = split
         up = sl > 0
         cand = []
         for k, x in X.items():
@@ -86,7 +89,7 @@ def level_summary(rows, name, with_rule=True):
                                "increase_share_above": float(up[x > q].mean()) if (x > q).any() else None,
                                "increase_share_at_or_below": float(up[x <= q].mean()) if (x <= q).any() else None,
                                "runs_above": int((x > q).sum()), "held_out_accuracy": held,
-                               "held_out_frequent_sign": float(max(up[test].mean(), 1 - up[test].mean()))}
+                               "held_out_frequent_sign": float((up[test] == (up[train].mean() >= 0.5)).mean())}
         ev = X["event_mm"]
         res["layered_increase_by_event_tercile"] = [float(up[(ev >= a) & (ev <= b)].mean()) for a, b in
                                                     zip(np.quantile(ev, [0, 1 / 3, 2 / 3]), np.quantile(ev, [1 / 3, 2 / 3, 1]))]

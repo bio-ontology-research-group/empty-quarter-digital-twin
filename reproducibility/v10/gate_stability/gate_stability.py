@@ -83,8 +83,11 @@ def main():
         if len(set(y[tr])) < 2:
             pred[te] = y[tr].mean()
             continue
-        m = LogisticRegression(C=1.0, max_iter=2000).fit(Z[tr], y[tr])
-        pred[te] = m.predict_proba(Z[te])[:, 1]
+        fold_mu, fold_sd = X[tr].mean(axis=0), X[tr].std(axis=0)
+        fold_sd[fold_sd == 0] = 1.
+        fold_z = (X - fold_mu) / fold_sd
+        m = LogisticRegression(C=1.0, max_iter=2000).fit(fold_z[tr], y[tr])
+        pred[te] = m.predict_proba(fold_z[te])[:, 1]
     full = LogisticRegression(C=1.0, max_iter=2000).fit(Z, y)
     brier, brier0 = float(np.mean((pred - y) ** 2)), float(np.mean((base - y) ** 2))
     rng = np.random.default_rng(SEED)

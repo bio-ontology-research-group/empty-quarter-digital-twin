@@ -20,6 +20,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+from eq_biodt.v03.validation import storm_date_split
 
 try:  # the macros can be rewritten from the stored JSON without pandas
     import pandas as pd
@@ -83,9 +84,7 @@ def analyse(d: pd.DataFrame, seed: int) -> dict:
     y = (d[OUTPUT] > 0).to_numpy()
     X = predictors(d)
     windows = np.sort(d.window_index.unique())
-    rng = np.random.default_rng(seed)
-    train_w = set(rng.permutation(windows)[: len(windows) // 2].tolist())
-    tr = d.window_index.isin(train_w).to_numpy()
+    tr, split = storm_date_split(d.window_index.to_numpy(), seed=seed)
     te = ~tr
     ranked = []
     for name, x in X.items():
@@ -97,9 +96,9 @@ def analyse(d: pd.DataFrame, seed: int) -> dict:
     x = X[best["predictor"]]
     above = x > best["threshold"]
     res = {
-        "n": int(len(d)), "windows": int(len(windows)), "share_increase": float(y.mean()),
+        "split": split, "n": int(len(d)), "windows": int(len(windows)), "share_increase": float(y.mean()),
         "median_change_pct": float(d[OUTPUT].median()),
-        "majority_accuracy_test": float(max(y[te].mean(), 1 - y[te].mean())),
+        "majority_accuracy_test": float((y[te] == (y[tr].mean() >= 0.5)).mean()),
         "ranking": ranked[:8], "first": best,
         "share_runs_above": float(above.mean()),
         "share_increase_above": float(y[above].mean()), "share_increase_below": float(y[~above].mean()),
