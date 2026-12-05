@@ -50,13 +50,12 @@
 \section{Model inputs, capacity gates and interventions}\label{sec:state_full}
 This section gives the inputs of the model by source, the capacity gates of the sampled communities and the graph on which interventions act.
 
-\begin{table}[!htbp]
-\centering\scriptsize
+{\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
 \caption{What the model takes from each companion study and what it assumes. Observed quantities are measured in the companion studies or at the sampled sites; derived quantities are computed from observations by a stated rule; assumed relations and parameter ranges come from the model design or from external literature. Reanalysis values are gridded estimates at the site coordinates.}
-\label{tab:inputs}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+\label{tab:inputs}\\
 \toprule
-Model input or mechanism & Source & Status & Where used\\\midrule
+Model input or mechanism & Source & Status & Where used\\\midrule\endhead
 \multicolumn{4}{@{}l}{\textit{Biological state}}\\
 Cohort (551 libraries), catalogue of \ReferenceMAGs{} species representatives and the mapping of all read pairs with the 10\% covered-fraction rule (\MappedSamples{} libraries) & Data descriptor \cite{rubalkhali_datapaper} & observed & carrier shares $q_s(C)$ of every sample\\
 Mapping of the first 10 million read pairs to the catalogues of campaigns 1--3, 1--4 and 1--5 (\StGateCoHoldoutLibraries{} libraries) & This study & observed & retrospective replay (Section~\ref{sec:replay_full})\\
@@ -83,8 +82,7 @@ High-temperature inactivation above $T_h$ & Form from \cite{schoolfield1981nonli
 In-situ Gibbs energy of H$_2$ and CO oxidation & Thermochemical tables \cite{chase1998janaf} & derived & chemical power\\
 Maintenance power per cell, culture and natural tiers, with Arrhenius temperature response & \cite{ji2017atmospheric,tijhuis1993maintenance,larowe2015power,price2004temperature} & assumed & supportable cells $N^\ast$; carbon ceiling net of maintenance\\
 \bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}}
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\textwidth]{figures/v06_primary_twin.pdf}
@@ -253,13 +251,13 @@ All \FbKnownCorrect{} of its numbers for which the request has a defined correct
 \centering\scriptsize
 \caption{Requests with one deliberate mistake, submitted to the model and to a flat implementation of the same equations. The model either rejects a request with a message that names the violated definition, refuses it with the reason, or returns the deduced value that the evidence licenses. The flat implementation either returns a number or stops with an error of the programming language.}
 \label{tab:benchmark}
-\input{tables/v10_flat_benchmark}
+\resizebox{\textwidth}{!}{\input{tables/v10_flat_benchmark}}
 \end{table}
 
 \subsection{Formal construction}
-An intervention $\mathrm{do}(X_I=x_I)$ replaces the mechanisms or input values of the targets $I$ and leaves every other mechanism, every constitutive map, $K$, $E$ and the initial state unchanged. It is admissible when every target is an exogenous input or a causal state with a physical handle (water or salt inventory at the start of a day) and some state satisfies all constitutive maps and unsevered mechanisms; for example, a reduced porosity that makes initial water exceed pore capacity is rejected. Deduced memberships and carrier shares cannot be clamped. An intervention reaches defined quantities and the within-step mechanisms, such as $A$, $D_g$, $k$ and $J$, only through their arguments and parameters.
+An intervention $\mathrm{do}(X_I=x_I)$ replaces the mechanisms or input values of the targets $I$ and leaves every other mechanism, every constitutive map, $K$, $E$ and the initial state unchanged. It is admissible when every target is an exogenous input or a causal state with a physical handle (water or salt inventory at the start of a day) and some state satisfies all constitutive maps and unsevered mechanisms; for example, a reduced porosity that makes initial water exceed pore capacity is rejected. Deduced memberships and carrier shares are fixed by their evidence. An intervention reaches defined quantities and the within-step mechanisms, such as $A$, $D_g$, $k$ and $J$, only through their arguments and parameters.
 
-Quantities related by definition cannot be set independently of one another \cite{woodward2016variable}, so a target in the invariant zone is translated through its constituents. Setting water content, $\mathrm{do}(\theta=\theta^*)$, translates uniquely to $\mathrm{do}(W=1000L\theta^*)$. Setting total water potential is an ambiguous manipulation \cite{spirtes2004ambiguous}: matric and osmotic versions reach the same $\psi$ by different water and salt inventories. Its effect on activation is version-independent because $A$ depends only on $\psi$, whereas its effect on uptake depends on the version through the path $W\to\theta\to D_g\to J_g$ that bypasses $\psi$. The implementation derives such version relevance from the graph and requires a version for ambiguous targets.
+Quantities related by definition must satisfy their constitutive relation \cite{woodward2016variable}, so a target in the invariant zone is translated through its constituents. Setting water content, $\mathrm{do}(\theta=\theta^*)$, translates uniquely to $\mathrm{do}(W=1000L\theta^*)$. Setting total water potential is an ambiguous manipulation \cite{spirtes2004ambiguous}: matric and osmotic versions reach the same $\psi$ by different water and salt inventories. Its effect on activation is version-independent because $A$ depends only on $\psi$, whereas its effect on uptake depends on the version through the path $W\to\theta\to D_g\to J_g$ that bypasses $\psi$. The implementation derives such version relevance from the graph and requires a version for ambiguous targets.
 
 Likewise, a fixed total water addition over a horizon is realized by several schedules, and its effect is defined only for a stated schedule or mixture of schedules \cite{vanderweele2013multiple}.
 
@@ -294,7 +292,7 @@ Coupling the mechanisms to sampled communities makes the scenarios site-specific
 
 The graph also identifies interventions that remain ambiguous until a version is specified. Setting water content translates uniquely to water storage; setting total water potential permits both water drainage and salt addition. After a 12~mm pulse, both versions of $\mathrm{do}(\psi=-0.4~\mathrm{MPa})$ give the same activation, which depends on potential alone. Three-day hydrogen uptake, however, is \PsiMildUptakeMatric{} for the matric and \PsiMildUptakeOsmotic{}~$\mu$mol~m$^{-2}$ for the osmotic version, because water content also controls gas diffusivity. The model detects this ambiguity before any simulation, from the path through water content and diffusivity that bypasses water potential, and requires a version. A management action such as adding 12~mm of water is ambiguous in the same way: across \VersionMembers{} parameter combinations, a single pulse exceeded four pulses in \VersionSingleFirst{} and four pulses exceeded a single pulse in \VersionFourFirst{} (Fig.~\ref{fig:scenarios}). Every management question therefore specifies its schedule.
 
-Deduced quantities depend solely on fixed evidence and remain identical in every regime. A closed capacity gate fixes the uptake of its gas at zero in every regime, so every intervention has zero effect on it. Every sampled community has an open or unresolved gate (Fig.~\ref{fig:gates}); in the communities whose CO capacity is detected only in reads, this deductive zero is the lower end of the CO interval. The zero effect also follows analytically, as a derivation in the $\mathrm{do}$-calculus. Ordinary $d$-separation cannot remove a water addition from CO uptake, because water content reaches CO uptake through gas diffusivity. Conditioning on the deductive closure of a closed CO gate fixes the kinetic coefficient and the uptake, and licenses the deletion of the intervention by Rule~3.
+Deduced quantities depend solely on fixed evidence and remain identical in every regime. A closed capacity gate fixes the uptake of its gas at zero in every regime, so every intervention has zero effect on it. Every sampled community has an open or unresolved gate (Fig.~\ref{fig:gates}); in the communities whose CO capacity is detected only in reads, this deductive zero is the lower end of the CO interval. The zero effect also follows analytically, as a derivation in the $\mathrm{do}$-calculus. Ordinary $d$-separation retains the path from water addition to CO uptake through gas diffusivity. Conditioning on the deductive closure of a closed CO gate fixes the kinetic coefficient and the uptake, and licenses the deletion of the intervention by Rule~3.
 
 Every sampled community contains mapped hydrogenase carriers, so the hydrogen gate is open everywhere. For field observations with a latent season, the effect of water storage on hydrogen uptake is identified by adjustment for the recorded water inputs, the previous water state, porosity and either temperature or evaporation demand; identification requires at least one of these two measurements (Table~\ref{tab:identification}).
 
@@ -314,7 +312,7 @@ These are properties of the implementation under its equations. The identificati
 \subsection{Admissibility of every node}
 Of the \GraphNodes{} represented quantities, \AdmissibleNodes{} are admissible intervention targets: \AdmissibleInputs{} exogenous inputs (water addition, salt in added water, evaporation demand, temperature, porosity, entry potential and retention exponent) and \AdmissibleStates{} states with a physical handle (the water and salt inventories). Table~\ref{tab:admissibility} lists the admissibility verdict for every node of the graph.
 
-{\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}lp{2.8cm}lp{1.3cm}p{6.2cm}@{}}
+{\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}lp{2.8cm}lp{1.65cm}p{5.85cm}@{}}
 \caption{Admissibility of every node in the causal--ontological graph. Zones: ontological, evidence, deduced, exogenous (manipulable or fixed), constitutive and causal.}\label{tab:admissibility}\\\toprule
 Node & Zone & Manipulable & Verdict & Reason\\\midrule\endfirsthead
 \toprule Node & Zone & Manipulable & Verdict & Reason\\\midrule\endhead
@@ -406,7 +404,7 @@ Endpoint & Contrast & Pairs & Mean difference & 95\% interval\\\midrule
 \end{table}
 
 \subsection{Hydrogenase families in other deserts}
-The descriptive external genomic comparison uses the same three screened hydrogenase families, groups 1h, 1l and 2a. Each family is divided by their summed gene-copy abundance within a sample, which removes the shared normalizer while preserving differences in library preparation and marker detection. External observations are the Australian dry control C1 and the Namib, Gobi and Mojave metagenomes in the supplementary profile table of Jordaan et al. (doi:10.1128/mSystems.01131-20). These are single study profiles, whereas the Rub' al-Khali entry summarizes 550 samples. The comparison characterizes relative marker composition and supplies neither genome-level carrier intersections nor a common activity scale. The medians of the three families are computed separately, so their sum is free to differ from 100\% in the multi-sample cohort (Table~\ref{tab:markers}).
+The descriptive external genomic comparison uses the same three screened hydrogenase families, groups 1h, 1l and 2a. Each family is divided by their summed gene-copy abundance within a sample, which removes the shared normalizer while preserving differences in library preparation and marker detection. External observations are the Australian dry control C1 and the Namib, Gobi and Mojave metagenomes in the supplementary profile table of Jordaan et al. (doi:10.1128/mSystems.01131-20). These are single study profiles, whereas the Rub' al-Khali entry summarizes 550 samples. The comparison characterizes relative marker composition within each study. The medians of the three families are computed separately, so their sum is free to differ from 100\% in the multi-sample cohort (Table~\ref{tab:markers}).
 \begin{table}[ht]\centering\small
 \caption{Median proportions of the three screened hydrogenase families (\%).}\label{tab:markers}\begin{tabular}{lrrrr}\toprule
 Environment & Profiles & Group 1h & Group 1l & Group 2a\\\midrule
@@ -664,7 +662,7 @@ The threshold on the wetted depth predicts the sign of the rain-splitting answer
 \centering\small
 \caption{Direction of the change in 14-day hydrogen uptake under two representations of the soil: one mixed layer and a layered column of 1~m. Share of runs with an increase under each, range of this share across the default column and its variants (column depth 0.5 and 2~m, upper layers of 5~mm, evaporation depth 10 and 15~cm), share of runs in which both representations give the same sign, and median change.}
 \label{tab:layered}
-\input{tables/v10_layered}
+\resizebox{\textwidth}{!}{\input{tables/v10_layered}}
 \end{table}
 
 \FloatBarrier
@@ -873,7 +871,7 @@ All 42 external constants used in the composition layer are recorded in a regist
 
 The modeller assumptions are the two crop water demands, the full-cover organic-mulch evaporation reduction, the biocrust carbon-fixation context value, the solar-panel soil cooling, evaporation reduction and washing interval, the cloud-seeding rainfall enhancement, the off-road compaction $e$-folding pass scale, and the soil-to-air warming pass-through. The constants with provisional source status are the NaCl molarity per unit conductivity, the shade-net soil cooling, the biochar porosity slope, the knallgas CBB stoichiometry, the carbon molar mass, the hydrogen-economy global hydrogen mixing ratio, the panel-washing water volume, the quartz particle density and the asymptotic off-road bulk-density increase.
 
-{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}rp{3.9cm}p{3.1cm}p{2.5cm}p{3.1cm}p{2.1cm}@{}}
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}rp{3.8cm}p{3.1cm}p{2.5cm}p{3.1cm}p{2.1cm}@{}}
 \caption{External constants of the composition layer. Columns give the readable name, the central value with its low and high bounds, the unit, the source and the verification status from the audit against the cited source.}\label{tab:constants}\\\toprule
 \# & Constant & Value [low, high] & Unit & Source & Status\\\midrule\endfirsthead
 \toprule \# & Constant & Value [low, high] & Unit & Source & Status\\\midrule\endhead
