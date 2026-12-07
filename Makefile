@@ -73,10 +73,13 @@ boundary:
 	$(PY) reproducibility/v10/boundary/numbers.py
 	$(PY) reproducibility/v10/boundary/figure.py
 
-# Carbon fixation under the marker definition, moisture optimum, layered column, direction test, flat benchmark and
-# gate stability: macros and tables from the stored summaries in reviews/v10/ (the analyses themselves: `make extensions-run`).
+# Carbon fixation under the marker definition, moisture optimum, layered column, direction test, flat benchmark,
+# gate stability, energy feasibility, depth-resolved heat, climate forcing sensitivity, active--dormant biomass
+# dynamics and whole-soil bottle holdout: macros and tables from the stored summaries in reviews/v10/
+# (local analyses: `make extensions-run`; cluster scripts live under reproducibility/v10/<analysis>/).
 extensions:
 	$(PY) reproducibility/v10/extensions/numbers.py
+	$(PY) reproducibility/v10/scope/scope_numbers.py
 
 # RAW_LAYERED is the folder with the per-run output of reproducibility/v10/layered/sweep.py (a cluster job).
 extensions-run: chain

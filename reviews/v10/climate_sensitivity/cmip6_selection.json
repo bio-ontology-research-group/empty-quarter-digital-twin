@@ -1,0 +1,21 @@
+{
+  "models": [
+    "ACCESS-CM2",
+    "CanESM5",
+    "IPSL-CM6A-LR",
+    "MPI-ESM1-2-HR",
+    "MRI-ESM2-0"
+  ],
+  "member": "r1i1p1f1",
+  "variables": [
+    "tas",
+    "pr"
+  ],
+  "frequency": "Amon",
+  "scenarios": [
+    "historical",
+    "ssp245",
+    "ssp585"
+  ],
+  "rule": "Prespecified preferred list then lexical fallback, complete six-store same-grid pairing; not selected on results."
+}

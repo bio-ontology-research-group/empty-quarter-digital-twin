@@ -1,0 +1,27 @@
+{
+  "no_ensemble_weights": true,
+  "full_olaitan_comparison": false,
+  "olaitan_reason": "Published implementation downloaded and inspected; requires Cs organic substrate, carbon decomposer Bc, HOB Bh and litter ADD. These are not measured in Empty Quarter or harmonized bottle panels. Archive omits Means.csv, sds.csv and dry+rewet.csv used by notebooks. Do not initialize from marker counts.",
+  "code_archive_members": [
+    "Dynamics-of-HOB-main/",
+    "Dynamics-of-HOB-main/Base model.ipynb",
+    "Dynamics-of-HOB-main/Dormancy long.ipynb",
+    "Dynamics-of-HOB-main/README.md",
+    "Dynamics-of-HOB-main/Vd validation.ipynb",
+    "Dynamics-of-HOB-main/dormancy threshold.ipynb",
+    "Dynamics-of-HOB-main/dry+rewet.ipynb",
+    "Dynamics-of-HOB-main/fixed points.ipynb"
+  ],
+  "sonoran_campaigns": 4,
+  "harvard_first": "2010-11-24 00:00:00",
+  "harvard_last": "2012-02-29 00:00:00",
+  "smap_start": "2015-03-31",
+  "assimilation_decision": "Harvard flux ends before SMAP. Sonoran 2018 DOES overlap SMAP and supplies 16 plot-campaign flux means; its four campaigns alone are not a temporal exclusion. However, exact private-residence plot coordinates, time-resolved managed-water inputs and a continuous independent state stream were not verified in the inspected source files. A joint satellite EnKF benchmark is therefore not initialized. The existing measured-state Sonoran benchmark is reused. No null assimilation effect is inferred.",
+  "regional_gate": "Arabian grid JSON is counts/bbox only, not a defensible Rub al-Khali mask; no area-weighted absolute regional sink can be computed without selecting/justifying that boundary and texture inputs.",
+  "metadata_correction": "Jordaan 2020 PRJNA647683 is a South Australian desert hydration/desiccation experiment, not the four-desert field panel claimed in AGY.",
+  "prior_overlap": "Reji constrains activation threshold; Namib constrains dry floor; Hutchinson constrains thermal curve. None is independent validation of its own prior.",
+  "compatible_study_specific_panels": 2,
+  "fully_initialized_three_structure_panels": 0,
+  "harvard_smap_flux_overlap": false,
+  "sonoran_smap_flux_overlap": true
+}

@@ -2213,7 +2213,7 @@ def v10_module_expectations(E):
     reviews/revision-20261124/{regime_summary,quality_sensitivity}.json and reviews/v10/state/genomic_ablation.json."""
     import importlib.util
     for rel in ("reproducibility/v10/state/state_numbers.py", "reproducibility/v10/boundary/numbers.py",
-                "reproducibility/v10/extensions/numbers.py"):
+                "reproducibility/v10/extensions/numbers.py", "reproducibility/v10/scope/scope_numbers.py"):
         path = ROOT / rel
         sys.path.insert(0, str(path.parent))            # the modules import their own `common`
         sys.modules.pop("common", None)
@@ -2528,6 +2528,22 @@ def derived_checks_v10(d, det):
           "the reference boundaries are the same with a dry-state floor of zero")
     claim(all(r["status"] == "always_negative" for r in ref if r["contrast"] == "shade"), "the shade net lowers uptake at every exponent")
     claim(all(r["status"] == "always_positive" for r in ref if r["contrast"] in ("mulch", "panel")), "mulch and panel cover raise uptake across the reference exponent range")
+    # scope analyses: generated tables and core derived assertions
+    import importlib.util
+    _sp = importlib.util.spec_from_file_location("_v10_scope_numbers_chk", ROOT / "reproducibility/v10/scope/scope_numbers.py")
+    _sm = importlib.util.module_from_spec(_sp)
+    _sp.loader.exec_module(_sm)
+    _sc = _sm.compute_all()
+    for _tf, _expected in _sc["tables"].items():
+        claim((PAPER / "tables" / _tf).is_file() and (PAPER / "tables" / _tf).read_text() == _expected,
+              f"generated table paper/tables/{_tf} matches stored outputs")
+    _hg = jl("reviews/v10/layered_heat/all_site_gate.json")
+    claim(_hg["pass_gate"] and _hg["n_sites"] == 66 and _hg["max_rmse_c"] < 1.5,
+          "all 66 sites pass the 1.5 C withheld-depth ERA5-Land heat gate")
+    _ef = _sc["macros"]
+    claim(_ef["EfBothSignsSites"] == "66" and _ef["LhPairRefugeGainPosPct"] == "100.0"
+          and _ef["LhHeatWarmSubNstarNegPct"] == "100.0" and _ef["DyContDynWarmPosPct"] == "100.0",
+          "energy-feasibility, depth-resolved heat and dynamic-biomass universal-direction claims match tables")
     return n, bad
 
 

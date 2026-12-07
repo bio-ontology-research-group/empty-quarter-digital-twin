@@ -39,3 +39,7 @@ tables of measured uptake of Ortiz et al. 2021, Ray et al. 2022 and Hutchinson e
 repository of Hutchinson et al. (github.com/micro-ry/Antarctic-soils-thermal-sensitivity,
 commit faade18, with its licence). The other publisher supplements of the three studies
 are not bundled.
+
+## Cluster-hosted reanalysis and climate archives
+
+Large multi-depth weather and global climate archives remain on the cluster and are listed in `cluster_inputs_manifest.json` with source URLs, versions and SHA-256 digests: explicit hourly ERA5-Land four-depth soil temperatures (0--7, 7--28, 28--100 and 100--255 cm; doi:10.5194/essd-13-4349-2021) and paired explicit ERA5 daily precipitation and reference evapotranspiration (doi:10.1002/qj.3803) retrieved via Open-Meteo for the 66 sites (152 paired site-years covering all 66 sites in 2022--2023 and 20 sites in 2024), together with 30 complete monthly CMIP6 Zarr archives (five prespecified GCMs, member `r1i1p1f1`, `tas` and `pr` for `historical`, `ssp245` and `ssp585`; 4.78 GB total; doi:10.5194/gmd-9-1937-2016, doi:10.5194/gmd-9-3461-2016). Derived per-site anomalies and scenario result tables are bundled under `reviews/v10/`.

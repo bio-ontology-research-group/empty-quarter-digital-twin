@@ -1,0 +1,24 @@
+{
+  "pass_gate": true,
+  "threshold_rmse_c": 1.5,
+  "numerical": {
+    "constant_error": 7.105427357601002e-15,
+    "analytic_heatwave_rmse_c": 0.03846580680285621
+  },
+  "seconds": 7.866484032943845,
+  "site_rmse": [
+    {
+      "site": "1",
+      "rmse_c": 1.2082943139634987
+    },
+    {
+      "site": "30",
+      "rmse_c": 1.020613923464031
+    },
+    {
+      "site": "60",
+      "rmse_c": 0.8173063834565345
+    }
+  ],
+  "interpretation": "ERA5 depth-average compatibility only; not independent field validation"
+}

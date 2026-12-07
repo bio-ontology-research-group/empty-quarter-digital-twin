@@ -1,0 +1,17 @@
+{
+  "n_specimens": 436,
+  "n_sites": 66,
+  "n_site_year_process_runs": 7128,
+  "sites_with_both_warming_signs": 66,
+  "reference_break_even_ea_median_kj_mol": 23.904976327194944,
+  "reference_break_even_site_bootstrap_ci95_kj_mol": [
+    23.19062316294191,
+    24.4673668717403
+  ],
+  "scenario_break_even_range_kj_mol": [
+    -18.420042529871612,
+    51.02887185491095
+  ],
+  "inference": "No finite living abundance is identified without bounds on recovery, DNA purity, genome copies/cell and living fraction. Scenario frequencies are not probabilities.",
+  "reference": "Basal 1.9e-17 W/cell at 10 C; chemical power multiplied by explicit capture fraction; mean 4-year forcing, fixed community. No in-situ flux validation."
+}

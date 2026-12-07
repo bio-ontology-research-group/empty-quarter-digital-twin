@@ -1,0 +1,11 @@
+{
+  "seconds": 0.5222935739438981,
+  "heldout_soils": 3,
+  "bottles": 77,
+  "activation_minus_empirical_rmse_ppmv": -0.014206276786912659,
+  "soil_bootstrap_ci95_ppmv": [
+    -0.0361708459263335,
+    0.00480245036547744
+  ],
+  "scope": "Whole-soil holdout within one study, equal bottle weighting; not independent-study evidence or model averaging."
+}
