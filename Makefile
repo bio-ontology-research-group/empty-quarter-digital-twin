@@ -80,6 +80,7 @@ boundary:
 extensions:
 	$(PY) reproducibility/v10/extensions/numbers.py
 	$(PY) reproducibility/v10/scope/scope_numbers.py
+	$(PY) reproducibility/v11/sign_calculus/sign_numbers.py
 
 # RAW_LAYERED is the folder with the per-run output of reproducibility/v10/layered/sweep.py (a cluster job).
 extensions-run: chain

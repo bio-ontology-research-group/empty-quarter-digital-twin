@@ -1,0 +1,1343 @@
+{
+ "judgments": [
+  {
+   "abstained_fraction": 0.0,
+   "action": "Four equal showers vs one event",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Rain pattern",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.580688,
+    "pos": 0.419312,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.580688,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Four equal showers vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Four equal showers vs one event",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Rain pattern",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.556763,
+    "pos": 0.443237,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.556763,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Four equal showers vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Four equal showers vs one event",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Rain pattern",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.556763,
+    "pos": 0.443237,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.556763,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Four equal showers vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Four equal showers vs one event",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Rain pattern",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Four equal showers vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Daily drizzle vs one event",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Rain pattern",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.650085,
+    "pos": 0.349915,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.650085,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Daily drizzle vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Daily drizzle vs one event",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Rain pattern",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.633179,
+    "pos": 0.366821,
+    "zero": -5.551115123125783e-17
+   },
+   "simulated_majority": 0.633179,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Daily drizzle vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Daily drizzle vs one event",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Rain pattern",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.633179,
+    "pos": 0.366821,
+    "zero": -5.551115123125783e-17
+   },
+   "simulated_majority": 0.633179,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Daily drizzle vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Daily drizzle vs one event",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Rain pattern",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "I": "?"
+   },
+   "tex": "Daily drizzle vs one event"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Irrigation every 10 d vs reference",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Drip or flood",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0148315,
+    "pos": 0.985168,
+    "zero": 4.999999999588667e-07
+   },
+   "simulated_majority": 0.985168,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "Irrigation every 10 d vs reference"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Irrigation every 10 d vs reference",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Drip or flood",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.015564,
+    "pos": 0.984436,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.984436,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "Irrigation every 10 d vs reference"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Irrigation every 10 d vs reference",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Drip or flood",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.015564,
+    "pos": 0.984436,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.984436,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "Irrigation every 10 d vs reference"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Irrigation every 10 d vs reference",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Drip or flood",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "Irrigation every 10 d vs reference"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+5 % rain",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Cloud seeding",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.129761,
+    "pos": 0.838501,
+    "zero": 0.03173799999999993
+   },
+   "simulated_majority": 0.838501,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "+5 % rain"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+5 % rain",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Cloud seeding",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.140625,
+    "pos": 0.82782,
+    "zero": 0.031555
+   },
+   "simulated_majority": 0.82782,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "+5 % rain"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+5 % rain",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Cloud seeding",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.140625,
+    "pos": 0.827759,
+    "zero": 0.03161599999999998
+   },
+   "simulated_majority": 0.827759,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "+5 % rain"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+5 % rain",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Cloud seeding",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "I": "+"
+   },
+   "tex": "+5 % rain"
+  },
+  {
+   "abstained_fraction": 0.999237,
+   "action": "Daily irrigation, 8 dS/m",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?",
+    "W:?",
+    "c:+"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Salty water",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 25,
+    "neg": 1.0,
+    "pos": 0.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "I": "+",
+    "c": "+"
+   },
+   "tex": "Daily irrigation, 8 dS/m"
+  },
+  {
+   "abstained_fraction": 0.999237,
+   "action": "Daily irrigation, 8 dS/m",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?",
+    "W:?",
+    "c:+"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Salty water",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 25,
+    "neg": 1.0,
+    "pos": 0.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "I": "+",
+    "c": "+"
+   },
+   "tex": "Daily irrigation, 8 dS/m"
+  },
+  {
+   "abstained_fraction": 0.999237,
+   "action": "Daily irrigation, 8 dS/m",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "I:?",
+    "W:?",
+    "c:+"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Salty water",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 25,
+    "neg": 1.0,
+    "pos": 0.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "I": "+",
+    "c": "+"
+   },
+   "tex": "Daily irrigation, 8 dS/m"
+  },
+  {
+   "abstained_fraction": 0.999237,
+   "action": "Daily irrigation, 8 dS/m",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Salty water",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 25,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "I": "+",
+    "c": "+"
+   },
+   "tex": "Daily irrigation, 8 dS/m"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+4 \u00b0C air with faster drying",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "A:-",
+    "T:?"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Hotter",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.350159,
+    "pos": 0.649841,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.649841,
+   "sources": {
+    "Evap": "+",
+    "T": "+"
+   },
+   "tex": "+4 $^\\circ$C air with faster drying"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+4 \u00b0C air with faster drying",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "A:-",
+    "T:?"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Hotter",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.379578,
+    "pos": 0.620422,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.620422,
+   "sources": {
+    "Evap": "+",
+    "T": "+"
+   },
+   "tex": "+4 $^\\circ$C air with faster drying"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+4 \u00b0C air with faster drying",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "A:-",
+    "T:?"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Hotter",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 1.0,
+    "pos": 0.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "Evap": "+",
+    "T": "+"
+   },
+   "tex": "+4 $^\\circ$C air with faster drying"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+4 \u00b0C air with faster drying",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Hotter",
+   "sign": "+",
+   "sign_without_context": "+",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 1.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "Evap": "+",
+    "T": "+"
+   },
+   "tex": "+4 $^\\circ$C air with faster drying"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+10 \u00b0C soil, fixed evaporation",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "T:?"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Hotter",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.248718,
+    "pos": 0.751282,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.751282,
+   "sources": {
+    "T": "+"
+   },
+   "tex": "+10 $^\\circ$C soil, fixed evaporation"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+10 \u00b0C soil, fixed evaporation",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "T:?"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Hotter",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.249939,
+    "pos": 0.750061,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.750061,
+   "sources": {
+    "T": "+"
+   },
+   "tex": "+10 $^\\circ$C soil, fixed evaporation"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+10 \u00b0C soil, fixed evaporation",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "T:?"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Hotter",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 1.0,
+    "pos": 0.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "T": "+"
+   },
+   "tex": "+10 $^\\circ$C soil, fixed evaporation"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "+10 \u00b0C soil, fixed evaporation",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Hotter",
+   "sign": "+",
+   "sign_without_context": "+",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 1.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "T": "+"
+   },
+   "tex": "+10 $^\\circ$C soil, fixed evaporation"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full mulch",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Mulch or shade",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.003479,
+    "pos": 0.996521,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.996521,
+   "sources": {
+    "Evap": "-"
+   },
+   "tex": "Full mulch"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full mulch",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Mulch or shade",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.00354004,
+    "pos": 0.99646,
+    "zero": -3.9999999978945766e-08
+   },
+   "simulated_majority": 0.99646,
+   "sources": {
+    "Evap": "-"
+   },
+   "tex": "Full mulch"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full mulch",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "D_h2:-",
+    "k_h2:+"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Mulch or shade",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.00354004,
+    "pos": 0.99646,
+    "zero": -3.9999999978945766e-08
+   },
+   "simulated_majority": 0.99646,
+   "sources": {
+    "Evap": "-"
+   },
+   "tex": "Full mulch"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full mulch",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Mulch or shade",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "Evap": "-"
+   },
+   "tex": "Full mulch"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full shade net",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "T:?"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Mulch or shade",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.964417,
+    "pos": 0.0355835,
+    "zero": -4.999999999658056e-07
+   },
+   "simulated_majority": 0.964417,
+   "sources": {
+    "T": "-"
+   },
+   "tex": "Full shade net"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full shade net",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "T:?"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Mulch or shade",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.970154,
+    "pos": 0.0298462,
+    "zero": -1.9999999996064832e-07
+   },
+   "simulated_majority": 0.970154,
+   "sources": {
+    "T": "-"
+   },
+   "tex": "Full shade net"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full shade net",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "T:?"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Mulch or shade",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 1.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "T": "-"
+   },
+   "tex": "Full shade net"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full shade net",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Mulch or shade",
+   "sign": "-",
+   "sign_without_context": "-",
+   "simulated": {
+    "n": 16384,
+    "neg": 1.0,
+    "pos": 0.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "T": "-"
+   },
+   "tex": "Full shade net"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full panel cover",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "A:+",
+    "T:?"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Solar park",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.12085,
+    "pos": 0.87915,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.87915,
+   "sources": {
+    "Evap": "-",
+    "I": "+",
+    "T": "-"
+   },
+   "tex": "Full panel cover"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full panel cover",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "A:+",
+    "T:?"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Solar park",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.109131,
+    "pos": 0.890869,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.890869,
+   "sources": {
+    "Evap": "-",
+    "I": "+",
+    "T": "-"
+   },
+   "tex": "Full panel cover"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full panel cover",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "A:+",
+    "T:?"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Solar park",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 1.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "Evap": "-",
+    "I": "+",
+    "T": "-"
+   },
+   "tex": "Full panel cover"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Full panel cover",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Solar park",
+   "sign": "-",
+   "sign_without_context": "-",
+   "simulated": {
+    "n": 16384,
+    "neg": 1.0,
+    "pos": 0.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "Evap": "-",
+    "I": "+",
+    "T": "-"
+   },
+   "tex": "Full panel cover"
+  },
+  {
+   "abstained_fraction": 0.00012207,
+   "action": "50 vehicle passes",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "phi:-",
+    "theta:+"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Compaction",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16382,
+    "neg": 0.198144,
+    "pos": 0.801856,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.801856,
+   "sources": {
+    "phi": "-"
+   },
+   "tex": "50 vehicle passes"
+  },
+  {
+   "abstained_fraction": 0.00012207,
+   "action": "50 vehicle passes",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "phi:-",
+    "theta:+"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Compaction",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16382,
+    "neg": 0.209071,
+    "pos": 0.790929,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.790929,
+   "sources": {
+    "phi": "-"
+   },
+   "tex": "50 vehicle passes"
+  },
+  {
+   "abstained_fraction": 0.00012207,
+   "action": "50 vehicle passes",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "phi:-",
+    "theta:+"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Compaction",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16382,
+    "neg": 0.209071,
+    "pos": 0.790929,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.790929,
+   "sources": {
+    "phi": "-"
+   },
+   "tex": "50 vehicle passes"
+  },
+  {
+   "abstained_fraction": 0.00012207,
+   "action": "50 vehicle passes",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Compaction",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16382,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "phi": "-"
+   },
+   "tex": "50 vehicle passes"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "5 % w/w",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "phi:+",
+    "theta:-"
+   ],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Biochar",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.724731,
+    "pos": 0.275269,
+    "zero": 0.0
+   },
+   "simulated_majority": 0.724731,
+   "sources": {
+    "phi": "+"
+   },
+   "tex": "5 % w/w"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "5 % w/w",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "phi:+",
+    "theta:-"
+   ],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Biochar",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.698547,
+    "pos": 0.301453,
+    "zero": -5.551115123125783e-17
+   },
+   "simulated_majority": 0.698547,
+   "sources": {
+    "phi": "+"
+   },
+   "tex": "5 % w/w"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "5 % w/w",
+   "agrees": null,
+   "determined": false,
+   "opposed": [
+    "phi:+",
+    "theta:-"
+   ],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Biochar",
+   "sign": "?",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.698547,
+    "pos": 0.301453,
+    "zero": -5.551115123125783e-17
+   },
+   "simulated_majority": 0.698547,
+   "sources": {
+    "phi": "+"
+   },
+   "tex": "5 % w/w"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "5 % w/w",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Biochar",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "phi": "+"
+   },
+   "tex": "5 % w/w"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Twice background H2",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "J_h2",
+   "output_label": "Hydrogen uptake",
+   "question": "Air hydrogen",
+   "sign": "+",
+   "sign_without_context": "+",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 1.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "C_h2": "+"
+   },
+   "tex": "Twice background H$_2$"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Twice background H2",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "P",
+   "output_label": "Chemical power",
+   "question": "Air hydrogen",
+   "sign": "+",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 1.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "C_h2": "+"
+   },
+   "tex": "Twice background H$_2$"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Twice background H2",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "N_star",
+   "output_label": "Supportable population",
+   "question": "Air hydrogen",
+   "sign": "+",
+   "sign_without_context": "?",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 1.0,
+    "zero": 0.0
+   },
+   "simulated_majority": 1.0,
+   "sources": {
+    "C_h2": "+"
+   },
+   "tex": "Twice background H$_2$"
+  },
+  {
+   "abstained_fraction": 0.0,
+   "action": "Twice background H2",
+   "agrees": true,
+   "determined": true,
+   "opposed": [],
+   "output": "m_cell",
+   "output_label": "Maintenance power per cell",
+   "question": "Air hydrogen",
+   "sign": "0",
+   "sign_without_context": "0",
+   "simulated": {
+    "n": 16384,
+    "neg": 0.0,
+    "pos": 0.0,
+    "zero": 1.0
+   },
+   "simulated_majority": 0.0,
+   "sources": {
+    "C_h2": "+"
+   },
+   "tex": "Twice background H$_2$"
+  }
+ ],
+ "summary": {
+  "abstained": 36,
+  "abstained_majority_max_pct": 100.0,
+  "abstained_majority_min_pct": 55.6763,
+  "abstained_simulated_determined": 12,
+  "abstained_simulated_open": 21,
+  "actions": 13,
+  "determined": 16,
+  "determined_agree": 16,
+  "determined_nonzero": 7,
+  "determined_without_context": 14,
+  "determined_zero": 9,
+  "edges_unsigned": 16,
+  "graph_edges": 77,
+  "graph_nodes": 44,
+  "judgments": 52,
+  "outputs": 4,
+  "runs_per_action": 16384,
+  "wet_signs": {
+   "A": "+",
+   "D_h2": "-",
+   "J_h2": "?",
+   "W": "+",
+   "k_h2": "+",
+   "psi": "+",
+   "theta": "+"
+  }
+ }
+}

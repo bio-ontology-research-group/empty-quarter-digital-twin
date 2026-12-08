@@ -2213,7 +2213,8 @@ def v10_module_expectations(E):
     reviews/revision-20261124/{regime_summary,quality_sensitivity}.json and reviews/v10/state/genomic_ablation.json."""
     import importlib.util
     for rel in ("reproducibility/v10/state/state_numbers.py", "reproducibility/v10/boundary/numbers.py",
-                "reproducibility/v10/extensions/numbers.py", "reproducibility/v10/scope/scope_numbers.py"):
+                "reproducibility/v10/extensions/numbers.py", "reproducibility/v10/scope/scope_numbers.py",
+                "reproducibility/v11/sign_calculus/sign_numbers.py"):
         path = ROOT / rel
         sys.path.insert(0, str(path.parent))            # the modules import their own `common`
         sys.modules.pop("common", None)
