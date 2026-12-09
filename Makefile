@@ -19,7 +19,7 @@ PY      ?= uv run python
 SBATCH  ?= sbatch $(if $(ACCOUNT),-A $(ACCOUNT))
 JOBS    ?= 16
 
-.PHONY: all env numbers chain v09 state boundary extensions extensions-run verify test paper analyses sweeps clean
+.PHONY: all env numbers chain v09 state boundary extensions extensions-run v11 ec-salinity figures-v11 verify verify-v11 test paper analyses sweeps clean
 
 all: numbers verify paper
 
@@ -27,7 +27,7 @@ env:
 	uv sync --locked
 	$(PY) scripts/install_reasoner.py
 
-numbers: chain v09 state boundary extensions biomass
+numbers: chain v09 state boundary extensions biomass v11
 	$(PY) reproducibility/v09/reproduce.py --manifest-only
 
 v09: chain
@@ -82,6 +82,29 @@ extensions:
 	$(PY) reproducibility/v10/scope/scope_numbers.py
 	$(PY) reproducibility/v11/sign_calculus/sign_numbers.py
 
+# v11 GMD Model Description & Evaluation analyses (three-tier ledger, implied v_d, thermal sensitivity,
+# analytical break-even, DNA propagation, all-sample carbon ceiling, Value-of-Measurement, rain cross-check,
+# Trip-5-ready EC_1:5 salinity workflow, and redesigned main figures).
+EC_TSV ?= data/external/salinity/ec_by_site_all_rows.tsv
+
+v11:
+	$(PY) reproducibility/v11/energy_and_vd.py
+	$(PY) reproducibility/v11/thermal_and_breakeven.py
+	$(PY) reproducibility/v11/dna_carbon_voi.py
+	$(PY) reproducibility/v11/rain_crosscheck.py
+	$(PY) reproducibility/v11/ec_salinity_runs.py --ec-tsv $(EC_TSV)
+	$(PY) reproducibility/v11/sign_calculus/sign_numbers.py
+	$(PY) reproducibility/v11/figures.py
+
+# Single-command plug-in target for the complete Trip 5 surface + deep EC_1:5 dataset:
+#   make ec-salinity EC_TSV=data/external/salinity/trip5_ec_all_sites.tsv
+ec-salinity:
+	$(PY) reproducibility/v11/ec_salinity_runs.py --ec-tsv $(EC_TSV)
+	$(PY) reproducibility/v11/figures.py
+
+figures-v11:
+	$(PY) reproducibility/v11/figures.py
+
 # RAW_LAYERED is the folder with the per-run output of reproducibility/v10/layered/sweep.py (a cluster job).
 extensions-run: chain
 	$(PY) reproducibility/v10/markers/cbb_markers.py
@@ -93,9 +116,10 @@ extensions-run: chain
 
 MACRO_FILES = $(sort $(foreach f,main supplementary,$(patsubst %,paper/%.tex,$(shell sed -n 's/.*\\input{\(tables\/[A-Za-z0-9_]*numbers\)}.*/\1/p' paper/$(f).tex))))
 
-verify:
-	$(PY) reproducibility/v06/verify_manuscript.py
-	$(PY) reproducibility/v06/verify_manuscript.py --check-files $(MACRO_FILES)
+verify-v11:
+	$(PY) reproducibility/v11/verify_v11.py
+
+verify: verify-v11
 
 test:
 	$(PY) -m pytest -q

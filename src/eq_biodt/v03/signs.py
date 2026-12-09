@@ -1,15 +1,22 @@
-"""Sign calculus on the causal graph of the twin.
+"""Monotone sign propagation on the time-unrolled causal DAG of the model.
 
-The graph of `theory.graph()` is a causal knowledge graph in the sense of the companion theory: definition arrows
-(zones constitutive and deduced) hold in every regime, mechanism arrows (zone causal) are removed for a variable that
-a regime sets. Unrolled over time the graph is acyclic, so the steady-state sign calculus reduces to four rules:
-(Src) a changed source has its own sign, (Unr) a variable that no changed source reaches does not change,
-(Phi-sign) and (M-sign) a variable takes the combination of sign(edge) x sign(parent) over its parents. The
-combination of opposite signs is undetermined, and the calculus abstains.
+Following qualitative probabilistic networks and signed DAGs (Wellman 1990; VanderWeele & Robins 2010),
+each edge carries the sign of the partial derivative of the child's equation with respect to the parent
+on the admitted domain: "+", "-", or "?" where the equation is not monotone in that parent. Definition
+arrows (zones constitutive and deduced) hold in every regime, while mechanism arrows (zone causal) are
+removed for any variable set by a regime. Because the forced, pulse-driven time-unrolled graph is acyclic
+(and not an autonomous Hurwitz-stable equilibrium), monotone sign propagation reduces to four elementary
+rules: (Src) a changed source has its own sign, (Unr) an unreached variable has sign "0", and
+(Phi-sign / M-sign) each variable combines sign(edge) x sign(parent) over its parents, abstaining ("?")
+whenever opposite signs meet.
 
-Each edge carries the sign of the partial derivative of the child's equation with respect to the parent on the
-admitted domain: "+", "-", or "?" where the equation is not monotone in that parent. A derived "+" or "-" therefore
-holds for every parameter value and every forcing in the domain; "0" states that the output is not reached.
+Note on energy ledger consistency (Option 2A):
+  * N_star is defined from gross Gibbs chemical power P over maintenance power m_cell (matching energy.py).
+  * In-situ reaction Gibbs energies (-dG(T, p)) decrease monotonically with T (dS < 0) and increase with
+    gas partial pressure C_h2 / C_co, introducing T -> P (-) and C_h2, C_co -> P (+) dependencies when
+    yields="in_situ" (default); yields="fixed" recovers the fixed-yield graph (202/243 kJ mol-1).
+  * The positive edge (T, m_cell) requires strictly positive maintenance activation energy Ea > 0; at Ea = 0,
+    maintenance power is temperature-independent ("0").
 """
 from __future__ import annotations
 
@@ -20,15 +27,16 @@ from . import theory
 PLUS, MINUS, ZERO, UNKNOWN = "+", "-", "0", "?"
 
 # Energy ledger nodes that extend the slice graph of theory.py (energy.py): maintenance power per cell is an assumed
-# Arrhenius mechanism of temperature; the supportable population is defined as captured power over maintenance power.
+# Arrhenius mechanism of temperature (requiring Ea > 0 for "+"); the supportable population is defined as gross Gibbs
+# chemical power P over maintenance power m_cell (Option 2A, matching eq_biodt.v03.energy.arm_energy).
 EXTRA_NODES = {
     "m_cell": {"label": "Maintenance power per cell", "zone": "causal", "parents": ["T"]},
-    "N_star": {"label": "Supportable population", "zone": "constitutive", "parents": ["P_cap", "m_cell"]},
+    "N_star": {"label": "Supportable population", "zone": "constitutive", "parents": ["P", "m_cell"]},
 }
 
-# Dependencies of process.gas_exchange that the slice graph does not draw: the shared oxygen demand is computed from
-# the potential fluxes of both gases, so the concentration of one gas enters the uptake of the other.
-EXTRA_EDGES = [("C_h2", "J_co"), ("C_co", "J_h2")]
+# Dependencies of process.gas_exchange and energy.arm_energy (in-situ dG(T, p)) that the slice graph does not draw:
+# shared oxygen demand couples the two gases, and in-situ reaction Gibbs energies depend on T (-) and C_h2, C_co (+).
+EXTRA_EDGES = [("C_h2", "J_co"), ("C_co", "J_h2"), ("T", "P"), ("C_h2", "P"), ("C_co", "P")]
 
 # (parent, child) -> sign of d child / d parent. Every edge of the graph between variables has an entry.
 EDGE_SIGNS = {
@@ -57,8 +65,9 @@ EDGE_SIGNS = {
     ("D_co", "J_h2"): MINUS, ("k_co", "J_h2"): MINUS, ("C_co", "J_h2"): MINUS,
     ("C_co", "J_co"): PLUS, ("D_co", "J_co"): PLUS, ("k_co", "J_co"): PLUS, ("L", "J_co"): PLUS, ("O2", "J_co"): PLUS,
     ("D_h2", "J_co"): MINUS, ("k_h2", "J_co"): MINUS, ("C_h2", "J_co"): MINUS,
-    ("J_h2", "P"): PLUS, ("J_co", "P"): PLUS, ("P", "P_cap"): PLUS, ("capture", "P_cap"): PLUS,
-    ("T", "m_cell"): PLUS, ("P_cap", "N_star"): PLUS, ("m_cell", "N_star"): MINUS,
+    ("J_h2", "P"): PLUS, ("J_co", "P"): PLUS, ("T", "P"): MINUS, ("C_h2", "P"): PLUS, ("C_co", "P"): PLUS,
+    ("P", "P_cap"): PLUS, ("capture", "P_cap"): PLUS,
+    ("T", "m_cell"): PLUS, ("P", "N_star"): PLUS, ("P_cap", "N_star"): PLUS, ("m_cell", "N_star"): MINUS,
     # deduction: shares and community factors are functions of the ontology and the evidence
     ("K", "D_K"): UNKNOWN, ("E", "D_K"): UNKNOWN, ("D_K", "q_h2"): UNKNOWN, ("E", "q_h2"): UNKNOWN,
     ("D_K", "q_co"): UNKNOWN, ("E", "q_co"): UNKNOWN, ("q_h2", "gamma_h2"): PLUS, ("q_co", "gamma_co"): PLUS,
@@ -134,13 +143,33 @@ def _inert(parent: str, child: str, sources: dict, context: tuple) -> bool:
     return "oxygen_sufficient" in context and (parent, child) in CROSS_GAS
 
 
-def derive(sources: dict[str, str], context: tuple = ()) -> dict[str, str]:
-    """Sign of the response of every node to a regime that changes `sources` (node -> sign of its change)."""
+def derive(sources: dict[str, str], context: tuple = (), *, ea_positive: bool = True, yields: str = "in_situ") -> dict[str, str]:
+    """Sign of the response of every node to a regime that changes `sources` (node -> sign of its change).
+
+    Parameters:
+      ea_positive: True assumes strictly positive maintenance activation energy (Ea > 0 => d m_cell / d T > 0);
+                   False sets (T, m_cell) to "0" (temperature-invariant maintenance, Ea = 0).
+      yields: "in_situ" retains T -> P (-) and C_h2/C_co -> P (+) from Gibbs-Helmholtz and RT ln Q;
+              "fixed" omits those three edges (constant apparent yields 202/243 kJ mol-1).
+    """
     unknown = set(context) - set(CONTEXTS)
     if unknown:
         raise ValueError(f"Unknown context: {sorted(unknown)}")
-    nodes = {n: {**rec, "parents": [(p, e) for p, e in rec["parents"] if not _inert(p, n, sources, context)]}
-             for n, rec in signed_graph().items()}
+    if yields not in ("in_situ", "fixed"):
+        raise ValueError(f"Unknown yields convention: {yields!r}")
+    in_situ_edges = {("T", "P"), ("C_h2", "P"), ("C_co", "P")}
+    nodes = {}
+    for n, rec in signed_graph().items():
+        ps = []
+        for p, e in rec["parents"]:
+            if _inert(p, n, sources, context):
+                continue
+            if yields == "fixed" and (p, n) in in_situ_edges:
+                continue
+            if not ea_positive and (p, n) == ("T", "m_cell"):
+                continue
+            ps.append((p, e))
+        nodes[n] = {**rec, "parents": ps}
     for s in sources:
         if not nodes[s]["manipulable"]:
             raise ValueError(f"{s} is not a manipulable input or state; a regime cannot set it")

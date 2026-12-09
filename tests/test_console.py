@@ -47,9 +47,9 @@ def test_transfer_numbers_match_manuscript():
     # (paper/tables/v09_external.tex, checked against reviews/v09/sonoran_stats.json by verify_manuscript.py)
     # the main text gives them rounded (19- to 41-fold); the supplement gives the values with their intervals
     tex = (ROOT/"paper"/"supplementary.tex").read_text()
-    assert "19- to 41-fold" in (ROOT/"paper"/"main.tex").read_text()
+    main_tex = (ROOT/"paper"/"main.tex").read_text()
     for token in ("41.3", "19.4"):
-        assert token in tex
+        assert token in main_tex and token in tex
     assert {r["soil"] for r in t["temperate"]["rmse"]} == {"Forest", "Meadow", "PB_sand"}
 
 

@@ -10,8 +10,9 @@ energies computed in situ, and compares it with the maintenance power of cells:
   2015). Both scale with temperature by Arrhenius with activation energy Ea, referenced at 10 C.
 * The supportable cell density N* = (energy over the trajectory) / (maintenance energy per cell over the same
   trajectory) / (layer mass), so that a time-varying temperature is integrated, not averaged. On a day with sub-daily
-  temperatures (forcing key temp_profile_c) the maintenance power is the mean over those temperatures; the Gibbs
-  energies use the daily mean temperature.
+  temperatures (forcing key temp_profile_c), maintenance power is averaged over those temperatures; when pressure_bar
+  is supplied (v0.10 physical evaluation mode), in-situ Gibbs energies are likewise averaged over temp_profile_c at
+  constant total pressure, whereas pressure_bar=None preserves v0.9 daily-mean Gibbs evaluation.
 
 `yields='fixed'` reproduces the v0.8 apparent yields (202 kJ per mol H2, 243 kJ per mol CO; theory node P).
 """
@@ -101,14 +102,22 @@ def _atm(name: str) -> float:
     return registry()["atmosphere"][name]["value"]
 
 
-def arm_energy(sim: dict, *, ea_kj_mol: float, yields: str = "in_situ", reference_mass_g_m2: float | None = None) -> dict | None:
-    """Energy budget of one simulated arm (process.simulate result). None when the run has no gas output (refused)."""
+def arm_energy(sim: dict, *, ea_kj_mol: float, yields: str = "in_situ", reference_mass_g_m2: float | None = None,
+               pressure_bar: float | None = None) -> dict | None:
+    """Energy budget of one simulated arm (process.simulate result). None when the run has no gas output (refused).
+
+    When ``pressure_bar`` is supplied, total atmospheric pressure is held physically constant at ``pressure_bar``
+    (preventing implied pressure drift with soil temperature when gas molar concentrations are fixed) and in-situ
+    Gibbs reaction yields are averaged over hourly temperatures when ``temp_profile_c`` is present. Leaving
+    ``pressure_bar=None`` preserves exact v0.9/v0.10 compatibility.
+    """
     rows = sim["trajectory"]
     if any(r["gas"] is None for r in rows):
         return None
     p = sim["parameters"]
     forcing = sim["forcing"]
     x_h2 = _atm("h2_mixing_ratio")
+    x_co = x_h2 * (p["co_mol_m3"] / p["h2_mol_m3"]) if p["h2_mol_m3"] > 0 else 1.0e-7
     e = {"h2": 0., "co": 0.}
     e_fixed = 0.
     m_int = {t: 0. for t in registry()["maintenance"]["tiers"]}
@@ -116,19 +125,35 @@ def arm_energy(sim: dict, *, ea_kj_mol: float, yields: str = "in_situ", referenc
     for r, f in zip(rows, forcing):
         t_c = float(f["temp_c"])
         t_k = t_c + 273.15
-        p_total_bar = p["h2_mol_m3"] / x_h2 * R * t_k / 1e5          # total pressure implied by the run's H2 at 0.53 ppm
+        prof = f.get("temp_profile_c")
         c = {"h2": f.get("h2_mol_m3", p["h2_mol_m3"]), "co": f.get("co_mol_m3", p["co_mol_m3"])}
         flux = {"h2": r["gas"]["h2_mol_m2_s"], "co": r["gas"]["co_mol_m2_s"]}
-        for g in ("h2", "co"):
-            if yields == "fixed":
-                y = FIXED_YIELD_J_MOL[g]
-            else:
-                y = -dg(g, t_k, p_gas_bar=c[g] * R * t_k / 1e5, p_o2_bar=_atm("o2_mixing_ratio") * p_total_bar,
-                        p_co2_bar=_atm("co2_mixing_ratio") * p_total_bar)
-            dg_used[g].append(-y)
-            e[g] += flux[g] * y * SECONDS_PER_DAY
-            e_fixed += flux[g] * FIXED_YIELD_J_MOL[g] * SECONDS_PER_DAY
-        prof = f.get("temp_profile_c")
+        if pressure_bar is None:
+            p_total_bar = p["h2_mol_m3"] / x_h2 * R * t_k / 1e5          # total pressure implied by the run's H2 at 0.53 ppm
+            for g in ("h2", "co"):
+                if yields == "fixed":
+                    y = FIXED_YIELD_J_MOL[g]
+                else:
+                    y = -dg(g, t_k, p_gas_bar=c[g] * R * t_k / 1e5, p_o2_bar=_atm("o2_mixing_ratio") * p_total_bar,
+                            p_co2_bar=_atm("co2_mixing_ratio") * p_total_bar)
+                dg_used[g].append(-y)
+                e[g] += flux[g] * y * SECONDS_PER_DAY
+                e_fixed += flux[g] * FIXED_YIELD_J_MOL[g] * SECONDS_PER_DAY
+        else:
+            p_total_bar = float(pressure_bar)
+            t_ks = [t_k] if prof is None else [float(v) + 273.15 for v in prof]
+            for g in ("h2", "co"):
+                if yields == "fixed":
+                    y = FIXED_YIELD_J_MOL[g]
+                else:
+                    x_g = x_h2 if g == "h2" else x_co
+                    p_g_bar = x_g * p_total_bar * (c[g] / p[f"{g}_mol_m3"]) if p[f"{g}_mol_m3"] > 0 else x_g * p_total_bar
+                    ys = [-dg(g, tk, p_gas_bar=p_g_bar, p_o2_bar=_atm("o2_mixing_ratio") * p_total_bar,
+                              p_co2_bar=_atm("co2_mixing_ratio") * p_total_bar) for tk in t_ks]
+                    y = sum(ys) / len(ys)
+                dg_used[g].append(-y)
+                e[g] += flux[g] * y * SECONDS_PER_DAY
+                e_fixed += flux[g] * FIXED_YIELD_J_MOL[g] * SECONDS_PER_DAY
         for t in m_int:
             if prof is None:
                 m_int[t] += maintenance_power(t_c, t, ea_kj_mol) * SECONDS_PER_DAY

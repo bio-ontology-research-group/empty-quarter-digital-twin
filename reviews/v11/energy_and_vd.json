@@ -1,0 +1,260 @@
+{
+  "psi_air_dry_mpa": -227.29137965860076,
+  "tier_ratio_low_over_lit": 63.333333333333336,
+  "annual_nstar": {
+    "culture": {
+      "median": 891.918,
+      "q05": 85.6225,
+      "q95": 8546.79
+    },
+    "culture_small_cell_20fg": {
+      "median": 3826.32822,
+      "q05": 367.32052500000003,
+      "q95": 36665.729100000004
+    },
+    "lowest_lit": {
+      "median": 156477.0,
+      "q05": 15021.5,
+      "q95": 1499440.0
+    },
+    "natural_low": {
+      "median": 9910210.0,
+      "q05": 951361.6666666667,
+      "q95": 94964533.33333334
+    }
+  },
+  "event_14d_nstar": {
+    "culture": {
+      "median": 7980.11,
+      "q05": 655.749,
+      "q95": 74903.3
+    },
+    "lowest_lit": {
+      "median": 1400020.0,
+      "q05": 115044.0,
+      "q95": 13140900.0
+    },
+    "natural_low": {
+      "median": 88667933.33333334,
+      "q05": 7286120.0,
+      "q95": 832257000.0
+    }
+  },
+  "dry_14d_nstar": {
+    "culture": {
+      "median": 534.648,
+      "q05": 24.3632,
+      "q95": 10349.9
+    },
+    "lowest_lit": {
+      "median": 93797.9,
+      "q05": 4274.24,
+      "q95": 1815770.0
+    },
+    "natural_low": {
+      "median": 5940533.666666667,
+      "q05": 270701.86666666664,
+      "q95": 114998766.66666667
+    }
+  },
+  "coverage_natural_low": {
+    "deep_ratio_med": 7.480013121357673,
+    "surf_ratio_med": 19.34975855817478,
+    "root_ratio_med": 6.181254009520828,
+    "deep_pct_covered_at_med": 86.4,
+    "surf_pct_covered_at_med": 96.51162790697676,
+    "root_pct_covered_at_med": 84.0,
+    "deep_pct_covered_at_q95": 99.2,
+    "deep_lit_pct_covered_at_med": 9.6,
+    "deep_cult_pct_covered_at_med": 0.0,
+    "h2_power_share_pct": 66.8184102784264,
+    "deep_h2_only_natlow_ratio_med": 4.998025856308899,
+    "deep_h2_only_natlow_pct_covered": 76.8,
+    "deep_h2_only_lit_pct_covered": 4.8
+  },
+  "vd_model_cm_s": {
+    "annual": {
+      "median": 0.00012128414770826394,
+      "q05": 8.402222938700302e-06,
+      "q95": 0.0013745459379679945
+    },
+    "rain_14d": {
+      "median": 0.00078195639888715,
+      "q05": 5.903942171547805e-05,
+      "q95": 0.006367875462652458
+    },
+    "dry_14d": {
+      "median": 4.8523781578359035e-05,
+      "q05": 1.9972186514146604e-06,
+      "q95": 0.0011568368544600939
+    }
+  },
+  "bay2021_negev": {
+    "hyperarid_soil": {
+      "n_wet": 6,
+      "n_dry": 6,
+      "k_wet_med_s": 0.0010364497909363755,
+      "k_wet_min_s": 0.00022703198040781804,
+      "k_wet_max_s": 0.001499320278597177,
+      "k_dry_med_s": 5.43736121858452e-05,
+      "a0_med": 0.052461404943428686,
+      "vd_semiinf_wet_cm_s": 0.009494999144183412,
+      "vd_semiinf_dry_cm_s": 0.003367599804433147
+    },
+    "arid_soil": {
+      "n_wet": 6,
+      "n_dry": 6,
+      "k_wet_med_s": 0.0009804126551591808,
+      "k_wet_min_s": 0.00018918061892835575,
+      "k_wet_max_s": 0.0014906735749497528,
+      "k_dry_med_s": 5.575433842879545e-05,
+      "a0_med": 0.056868236181369075,
+      "vd_semiinf_wet_cm_s": 0.009234752278856256,
+      "vd_semiinf_dry_cm_s": 0.0034100890206179304
+    }
+  },
+  "buzzard2022_sonoran": {
+    "n_means": 16,
+    "flux_med_nmol_m2_s": 3.0700000000000003,
+    "flux_q10_nmol_m2_s": 1.6099999999999999,
+    "flux_q90_nmol_m2_s": 3.2675,
+    "vd_med_cm_s": 0.014413145539906105,
+    "vd_min_cm_s": 0.006349765258215962,
+    "vd_max_cm_s": 0.015539906103286387
+  },
+  "sonoran_1d_layered_ablation": {
+    "n_means": 16,
+    "attenuation_depth_m": 0.25,
+    "frozen_1d_layered": {
+      "rmse": 1.5773827265164224,
+      "mae": 1.43030164984504,
+      "r2_oof": -5.188036275212385
+    },
+    "calibrated_1d_layered": {
+      "rmse": 0.5748907682284705,
+      "mae": 0.4607973539663061,
+      "r2_oof": 0.17804250689385792
+    }
+  },
+  "desert_kinetic_bracket_264sy": {
+    "ref_mixed_5cm": {
+      "label": "Reference mixed 5 cm ($a_0 = 0.0071$, $T_h = 44.7\\,^\\circ$C)",
+      "n_site_years": 264,
+      "n_primary_site_years": 240,
+      "h2_mmol_m2_yr_med": 0.9272677746755974,
+      "h2_mmol_m2_yr_med_primary60": 0.9320868753831708,
+      "h2_mmol_m2_yr_q05": 0.32008772395699925,
+      "h2_mmol_m2_yr_q95": 1.5004215565217778,
+      "vd_cm_s_med": 0.00013794996559173494,
+      "vd_cm_s_q05": 4.761956762883592e-05,
+      "vd_cm_s_q95": 0.00022321826310386906,
+      "gross_c_g_m2_yr_med": 0.001856235540271433,
+      "gross_c_g_m2_yr_q05": 0.0006407622754079196,
+      "gross_c_g_m2_yr_q95": 0.0030035938858971787,
+      "nstar_lowest_lit_med": 407280.62814602954,
+      "nstar_natural_low_med": 25794439.782581873
+    },
+    "negev_mixed_5cm": {
+      "label": "Negev hyperarid $k_{\\mathrm{ref}}$, $a_0$; mixed 5 cm ($T_h = 44.7\\,^\\circ$C)",
+      "n_site_years": 264,
+      "n_primary_site_years": 240,
+      "h2_mmol_m2_yr_med": 2.909214916962071,
+      "h2_mmol_m2_yr_med_primary60": 2.9221553991029885,
+      "h2_mmol_m2_yr_q05": 2.282390256365081,
+      "h2_mmol_m2_yr_q95": 3.503560645982488,
+      "vd_cm_s_med": 0.0004328049660027092,
+      "vd_cm_s_q05": 0.0003395520322515528,
+      "vd_cm_s_q95": 0.0005212259972378831,
+      "gross_c_g_m2_yr_med": 0.00582376339460524,
+      "gross_c_g_m2_yr_q05": 0.004568964894866832,
+      "gross_c_g_m2_yr_q95": 0.007013544486482611,
+      "nstar_lowest_lit_med": 1283882.8776475168,
+      "nstar_natural_low_med": 81312582.25100945
+    },
+    "negev_mixed_noTh": {
+      "label": "Negev hyperarid $k_{\\mathrm{ref}}$, $a_0$; mixed 5 cm ($T_h$ absent)",
+      "n_site_years": 264,
+      "n_primary_site_years": 240,
+      "h2_mmol_m2_yr_med": 3.7024797652366273,
+      "h2_mmol_m2_yr_med_primary60": 3.7161773119803563,
+      "h2_mmol_m2_yr_q05": 2.950206001215271,
+      "h2_mmol_m2_yr_q95": 4.672928757613031,
+      "vd_cm_s_med": 0.0005508192672792655,
+      "vd_cm_s_q05": 0.00043890322458208777,
+      "vd_cm_s_q95": 0.000695193318403488,
+      "gross_c_g_m2_yr_med": 0.007411747410042854,
+      "gross_c_g_m2_yr_q05": 0.005905820713432769,
+      "gross_c_g_m2_yr_q95": 0.009354424551281685,
+      "nstar_lowest_lit_med": 1674762.1365329814,
+      "nstar_natural_low_med": 106068268.64708878
+    },
+    "negev_col_1m_heat_att": {
+      "label": "Negev $k(z)=k_0 e^{-z/0.25\\,\\mathrm{m}}$, $a_0$; 1 m heat-coupled ($T_h = 44.7\\,^\\circ$C)",
+      "n_site_years": 264,
+      "n_primary_site_years": 240,
+      "h2_mmol_m2_yr_med": 12.021848204670382,
+      "h2_mmol_m2_yr_med_primary60": 12.021848204670382,
+      "h2_mmol_m2_yr_q05": 10.773765295247182,
+      "h2_mmol_m2_yr_q95": 23.92723144983734,
+      "vd_cm_s_med": 0.001788494749279443,
+      "vd_cm_s_q05": 0.0016028169988898135,
+      "vd_cm_s_q95": 0.0035596629639861074,
+      "gross_c_g_m2_yr_med": 0.024065736464382655,
+      "gross_c_g_m2_yr_q05": 0.02156728249353565,
+      "gross_c_g_m2_yr_q95": 0.04789832949066604,
+      "nstar_lowest_lit_med": 362064.0233159445,
+      "nstar_natural_low_med": 22930721.47667648
+    },
+    "negev_col_1m": {
+      "label": "Negev uniform $k_{\\mathrm{ref}}$, $a_0$; 1 m isothermal ($T_h = 44.7\\,^\\circ$C)",
+      "n_site_years": 264,
+      "n_primary_site_years": 240,
+      "h2_mmol_m2_yr_med": 22.727359309324918,
+      "h2_mmol_m2_yr_med_primary60": 22.68750319285531,
+      "h2_mmol_m2_yr_q05": 21.73459368346276,
+      "h2_mmol_m2_yr_q95": 29.137364461368353,
+      "vd_cm_s_med": 0.0033811575472998895,
+      "vd_cm_s_q05": 0.003233463442459187,
+      "vd_cm_s_q95": 0.004334776355498624,
+      "gross_c_g_m2_yr_med": 0.04549638544405026,
+      "gross_c_g_m2_yr_q05": 0.04350903412201186,
+      "gross_c_g_m2_yr_q95": 0.05832814742424921,
+      "nstar_lowest_lit_med": 504229.10519919056,
+      "nstar_natural_low_med": 31934509.995948732
+    },
+    "negev_col_1m_noTh": {
+      "label": "Negev uniform $k_{\\mathrm{ref}}$, $a_0$; 1 m isothermal ($T_h$ absent)",
+      "n_site_years": 264,
+      "n_primary_site_years": 240,
+      "h2_mmol_m2_yr_med": 27.198135533016337,
+      "h2_mmol_m2_yr_med_primary60": 27.198135533016337,
+      "h2_mmol_m2_yr_q05": 24.476278480123863,
+      "h2_mmol_m2_yr_q95": 35.77384520394446,
+      "vd_cm_s_med": 0.00404627655938067,
+      "vd_cm_s_q05": 0.0036413448912619344,
+      "vd_cm_s_q95": 0.005322088020037891,
+      "gross_c_g_m2_yr_med": 0.05444613431450987,
+      "gross_c_g_m2_yr_q05": 0.04899743013746128,
+      "gross_c_g_m2_yr_q95": 0.0716132757907628,
+      "nstar_lowest_lit_med": 591265.4209275374,
+      "nstar_natural_low_med": 37446809.992077366
+    },
+    "jordaan_col_1m_noTh": {
+      "label": "Jordaan upper $k_{\\mathrm{ref}}$ ($1.1\\times 10^{-2}$ s$^{-1}$), $a_0 = 0.0525$, 1 m ($T_h$ absent)",
+      "n_site_years": 264,
+      "n_primary_site_years": 240,
+      "h2_mmol_m2_yr_med": 91.56582686494801,
+      "h2_mmol_m2_yr_med_primary60": 91.59035781276481,
+      "h2_mmol_m2_yr_q05": 84.12909557334356,
+      "h2_mmol_m2_yr_q95": 111.35020277748798,
+      "vd_cm_s_med": 0.013622281513899735,
+      "vd_cm_s_q05": 0.01251591628283073,
+      "vd_cm_s_q95": 0.016565610346117227,
+      "gross_c_g_m2_yr_med": 0.1832995244124817,
+      "gross_c_g_m2_yr_q05": 0.1684124278219049,
+      "gross_c_g_m2_yr_q95": 0.22290454759340134,
+      "nstar_lowest_lit_med": 1970186.9676075887,
+      "nstar_natural_low_med": 124778507.9484806
+    }
+  }
+}

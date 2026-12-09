@@ -58,7 +58,7 @@ TABLE_STRATA = ("hot", "mild", "small_event", "large_event", "soil_above_50")
 ENERGY_KEYS = ("power_change_pct", "nstar_change_pct", "maintenance_change_pct")
 BUDGET_KEYS = ("power_h2_w_m2", "power_co_w_m2", "power_w_m2", "nstar_culture_cells_g", "nstar_basal_cells_g",
                "coverage_culture", "coverage_basal", "h2_uptake_umol_m2", "co_uptake_umol_m2")
-TIER_LABEL = {"culture": "culture maintenance", "basal": "natural basal power"}
+TIER_LABEL = {"culture": "culture maintenance", "basal": "lowest lit. maintenance"}
 ANNUAL_LABEL = {"cloud_seeding_low": "Cloud seeding, low efficacy", "cloud_seeding_central": "Cloud seeding, central efficacy",
                 "cloud_seeding_high": "Cloud seeding, high efficacy", "irrigation_10d": "Irrigation every 10 d",
                 "mulch_full": "Full mulch", "shade_full": "Full shade net", "panel_full": "Full panel cover",
@@ -261,17 +261,17 @@ def write_tables(doc: dict) -> None:
              f"Chemical power from H$_2$ (W m$^{{-2}}$) & {q(b, 'power_h2_w_m2')} & {q(f, 'power_h2_w_m2')} \\\\",
              f"Chemical power from CO (W m$^{{-2}}$) & {q(b, 'power_co_w_m2')} & {q(f, 'power_co_w_m2')} \\\\",
              f"$N^\\ast$, culture maintenance (cells g$^{{-1}}$) & {q(b, 'nstar_culture_cells_g')} & {q(f, 'nstar_culture_cells_g')} \\\\",
-             f"$N^\\ast$, natural basal power (cells g$^{{-1}}$) & {q(b, 'nstar_basal_cells_g')} & {q(f, 'nstar_basal_cells_g')} \\\\",
+             f"$N^\\ast$, lowest lit.\\ maintenance (cells g$^{{-1}}$) & {q(b, 'nstar_basal_cells_g')} & {q(f, 'nstar_basal_cells_g')} \\\\",
              f"Coverage of carriers, culture maintenance & {q(b, 'coverage_culture')} & {q(f, 'coverage_culture')} \\\\",
-             f"Coverage of carriers, natural basal power & {q(b, 'coverage_basal')} & {q(f, 'coverage_basal')} \\\\"]
+             f"Coverage of carriers, lowest lit.\\ maintenance & {q(b, 'coverage_basal')} & {q(f, 'coverage_basal')} \\\\"]
     cf = bud.get("carbon_fixation_F14Dr1")
     if cf:
         for t in E.TIERS:
             inf = cf["infeasible_share"][t]
             net = cf["net_ceiling_g_c_m2_yr"][t] or {}
-            lines.append(f"Maintenance exceeds power, {t} (\\%) & "
+            lines.append(f"Maintenance exceeds power, {TIER_LABEL[t]} (\\%) & "
                          f"{energy_fmt(100 * inf) if inf is not None else '--'} & -- \\\\")
-            lines.append(f"Net carbon ceiling, {t} (g C m$^{{-2}}$ yr$^{{-1}}$) & "
+            lines.append(f"Net carbon ceiling, {TIER_LABEL[t]} (g C m$^{{-2}}$ yr$^{{-1}}$) & "
                          f"{energy_fmt(net.get('median')) if net.get('median') is not None else '--'} [{energy_fmt(net.get('q05'))}, {energy_fmt(net.get('q95'))}] & -- \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     (TAB / "v09_energy_budget.tex").write_text("\n".join(lines))
@@ -290,7 +290,7 @@ def write_tables(doc: dict) -> None:
                  f"Annual CO uptake (mmol m$^{{-2}}$ yr$^{{-1}}$) & {qa('co_mmol_m2_yr')} & \\\\",
                  f"Annual mean chemical power (W m$^{{-2}}$) & {qa('power_w_m2')} & \\\\",
                  f"$N^\\ast$, culture maintenance (cells g$^{{-1}}$) & {qa('nstar_culture_cells_g')} & \\\\",
-                 f"$N^\\ast$, natural basal power (cells g$^{{-1}}$) & {qa('nstar_basal_cells_g')} & \\\\",
+                 f"$N^\\ast$, lowest lit.\\ maintenance (cells g$^{{-1}}$) & {qa('nstar_basal_cells_g')} & \\\\",
                  f"Share of H$_2$ uptake within 14 days after an event (\\%) & {qa('event_share_h2', 100.)} & \\\\",
                  f"Days per year with soil maximum above $T_h$ of H$_2$ & {qa('days_max_above_th_h2')} & \\\\",
                  r"\midrule", r"Intervention & Change of annual H$_2$ uptake & Change of $N^\ast$ \\", r"\midrule"]

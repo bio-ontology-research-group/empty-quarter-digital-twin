@@ -31,10 +31,10 @@
     "molar_mass_c_g_mol": {
       "high": 12.02,
       "low": 12.0,
-      "status": "source_not_checked",
+      "status": "verified_in_source",
       "unit": "g/mol",
       "value": 12.011,
-      "verified": false
+      "verified": true
     }
   },
   "deduced_nulls": [
@@ -1084,5 +1084,5 @@
   "plain_language": "If the soil's hydrogen eaters used all of that hydrogen to build biomass, the most carbon they could fix is about 0.0576 grams per square metre per year, in a typical sample (the twin supplies the hydrogen uptake; the carbon yield is another model's number). In a sample where the ontology finds no such organism (14PRr2) the answer is exactly zero by deduction. For scale, desert biological soil crusts are reported to fix roughly 10 g C per square metre per year (context only), and CO oxidation just turns CO into CO2 without changing the atmosphere's carbon.",
   "question": "How much CO2 could the H2 oxidisers fix?",
   "refusals": [],
-  "registry_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350"
+  "registry_sha256": "5eaaf713c364da352ca523e6a828a9b3a3be3fe738a4f28e95812dd243f6fe9c"
 }

@@ -1,15 +1,25 @@
-# EQ-BioDT v0.10.0
+# EQ-BioDT
 
-EQ-BioDT is a causal model of the trace-gas energy and carbon economy of soil
-communities in the Rub’ al-Khali, the world’s largest continuous sand desert.
-It takes the capacities of 550 genome-resolved communities from the companion
-survey, applies stated mechanisms of soil water, gas diffusion and temperature
-response to the weather of the sampled sites, and converts atmospheric hydrogen
-and carbon monoxide uptake into the number of cells that its power can maintain.
-It provides an interactive console, an HTTP API and a command-line interface.
+EQ-BioDT is an ontology-typed structural causal model of the trace-gas energy and
+carbon economy of soil communities in the Rub' al-Khali, the world's largest
+continuous sand sea. It ingests genomic capacities and DNA-derived densities from
+the companion metagenomic survey, trains its own ProtT5 optimal growth temperature
+predictor, and incorporates staged soil electrical conductivity ($EC_{1:5}$)
+measurements alongside four years of hourly desert weather (264 site-years) to
+apply soil-water, gas-diffusion, enzyme-kinetics, and gross in-situ Gibbs energetics
+equations, quantifying supportable microbial populations, carbon-fixation upper
+bounds, thermal decoupling, and value-of-measurement identifiability.
 
-The manuscript is **A causal model of the trace-gas energy and carbon economy of
-Rub’ al-Khali soil communities** (`paper/main.tex`, `paper/supplementary.tex`).
+The manuscript is **`eq-biodt` v0.10: an ontology-typed structural causal model and multi-dataset evaluation of atmospheric trace-gas energetics in hyperarid desert soils** (`paper/main.tex`, `paper/supplementary.tex`), prepared as a *Geoscientific Model Development* (GMD) Model Description and Evaluation paper.
+
+Reproducing the `v11` GMD evaluation analyses and figures (including the tracked Bay et al. 2021 Negev Table S8 extract under `data/external/trace_gas_external/bay2021_negev_table_s8.tsv`):
+
+```bash
+make v11                                       # three-tier ledger, v_d bracket, thermal/break-even, DNA/carbon/VoI, rain check, EC salinity, 4 main figures
+make ec-salinity EC_TSV=path/to/trip5_ec.tsv   # drop-in regeneration from full Trip 5 surface + deep EC_1:5 dataset
+make verify-v11                                # verify all v11 + legacy macros, tables, word counts, monotonicity, and PDF logs
+make paper                                     # build paper/supplementary.pdf and paper/main.pdf
+```
 
 What the model is and is not:
 
@@ -76,7 +86,7 @@ endpoint such as crop relative yield or an upper bound on carbon fixed.
   compaction, warming, SA187 inoculation benefit).
 - `data/external/composition_constants.json` is the only place literature
   constants live. Each has a value, range, source and a status:
-  `verified_in_source` (23), `modeller_assumption` (10) or `source_not_checked` (9).
+  `verified_in_source` (25), `modeller_assumption` (9), `literature_bounded_assumption` (1), or `source_not_checked` (7).
 - Two twin extensions: atmospheric H₂/CO are exogenous intervention targets,
   and inoculation is a constitutive intervention (ontology and evidence fixed,
   deduction recomputed for a hypothetical community; `community.inoculate`).

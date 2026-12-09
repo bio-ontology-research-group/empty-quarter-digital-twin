@@ -30,6 +30,7 @@ from __future__ import annotations
 from math import exp, isfinite, sqrt, tanh
 
 from eq_biodt.v03.process import Parameters, activation, inactivation, temperature_domain, water_potential
+from eq_biodt.v03 import energy as E_MOD
 
 import numpy as np
 from heat_physics import step as heat_step, local_uptake
@@ -99,7 +100,8 @@ def _settle(w: list[float], cap: list[float]) -> float:
 
 
 def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz: list[float] | None = None,
-             evaporation_depth_m: float | None = None, depth_heat=True, initial_heat=None, conductivity_scale=1.) -> dict:
+             evaporation_depth_m: float | None = None, depth_heat=True, initial_heat=None, conductivity_scale=1.,
+             k_scale_per_layer: list[float] | None = None) -> dict:
     """Layered column under daily forcing (water_mm, evaporation_mm, temp_c, temp_profile_c, h2_mol_m3, co_mol_m3).
 
     theta0 is the initial volumetric water content of every layer, or one value per layer. Returns the daily
@@ -123,6 +125,9 @@ def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz
             break
         top += h
     n = len(dz)
+    k_scales = [1.0] * n if k_scale_per_layer is None else [float(v) for v in k_scale_per_layer]
+    if len(k_scales) != n:
+        raise ValueError(f"k_scale_per_layer length {len(k_scales)} != n layers {n}")
     cap = [1000.0 * h * p.porosity for h in dz]
     fc = [c * p.field_capacity_fraction for c in cap]
     w_res = [p.air_dry_water_mm * h / p.depth_m for h in dz]
@@ -196,8 +201,8 @@ def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz
                 mq = (p.porosity - theta) ** (10 / 3) / p.porosity ** 2
                 d_h2.append(p.d_h2_m2_s * mq)
                 d_co.append(p.d_co_m2_s * mq)
-                k_h2.append(p.k_h2_s * p.gamma_h2 * a * th_h2)
-                k_co.append(p.k_co_s * p.gamma_co * a * th_co)
+                k_h2.append(p.k_h2_s * p.gamma_h2 * k_scales[j] * a * th_h2)
+                k_co.append(p.k_co_s * p.gamma_co * k_scales[j] * a * th_co)
             j_h2, j_co = stack_flux(c_h2, d_h2, k_h2, dz), stack_flux(c_co, d_co, k_co, dz)
             oxygen = 0.5 * (j_h2 + j_co)
             frac = min(1.0, p.oxygen_supply_mol_m2_s / oxygen) if oxygen else 1.0
@@ -205,7 +210,16 @@ def simulate(theta0: float | list[float], forcing: list[dict], p: Parameters, dz
             local_co=local_uptake(c_co,d_co,k_co,dz)*frac
             assert abs(sum(local_h2)-j_h2*frac)<max(1e-18,j_h2*1e-8)
             h2_layers+=local_h2*86400/steps
-            e_layers+=(local_h2*202000+local_co*243000)*.25*86400/steps
+            # Unified Option 2A convention: in-situ reaction Gibbs energy at daily mean temperature and gross Gibbs dissipation (capture_fraction=1.0), matching eq_biodt.v03.energy.arm_energy
+            t_k_day = float(f["temp_c"]) + 273.15
+            x_h2 = E_MOD._atm("h2_mixing_ratio")
+            p_tot_bar = p.h2_mol_m3 / x_h2 * E_MOD.R * t_k_day / 1e5
+            y_h2_insitu = -E_MOD.dg("h2", t_k_day, p_gas_bar=c_h2 * E_MOD.R * t_k_day / 1e5,
+                                    p_o2_bar=E_MOD._atm("o2_mixing_ratio") * p_tot_bar)
+            y_co_insitu = -E_MOD.dg("co", t_k_day, p_gas_bar=c_co * E_MOD.R * t_k_day / 1e5,
+                                    p_o2_bar=E_MOD._atm("o2_mixing_ratio") * p_tot_bar,
+                                    p_co2_bar=E_MOD._atm("co2_mixing_ratio") * p_tot_bar)
+            e_layers+=(local_h2*y_h2_insitu+local_co*y_co_insitu)*86400/steps
             m_layers+=1.9e-17*np.exp(69000/8.314462618*(1/283.15-1/(heat+273.15)))*86400/steps
             h2 += j_h2 * frac / steps
             co += j_co * frac / steps

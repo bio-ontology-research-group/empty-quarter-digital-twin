@@ -277,17 +277,17 @@ def main():
             "gamma_co": r"Community factor $\gamma_{\mathrm{CO}}$ for CO (1 = reference community)",
         }
         assert parameter_labels.keys() == model["parameter_defaults"].keys()
-        body += [r"\section{Process parameters}", r"\begin{longtable}{p{0.63\textwidth}p{0.27\textwidth}}\toprule Parameter & Default \\\midrule\endhead"]
+        body += [r"\subsection{Process parameters}", r"\begin{longtable}{p{0.63\textwidth}p{0.27\textwidth}}\toprule Parameter & Default \\\midrule\endhead"]
         body += [parameter_labels[k] + " & " + tex_default(v) + r" \\" for k, v in model["parameter_defaults"].items()]
         body += [
             r"\bottomrule\end{longtable}",
             "The reference scenarios supply $0.001~\\mathrm{s}^{-1}$ for each gas. All remaining defaults are scenario assumptions or physical constants with the scope stated in the causal assumptions.",
-            r"\section{Carbon-fixation annotation rules}",
+            r"\subsection{Carbon-fixation annotation rules}",
             r"\begin{longtable}{p{0.43\textwidth}p{0.49\textwidth}}\toprule Reaction step & Alternative KOs (logical OR) \\\midrule\endhead",
         ]
         body += [tex(k.replace("_", " ").capitalize()) + " & " + tex(", ".join(v)) + r" \\" for k, v in model["CBB_step_alternatives"].items()]
         body += [r"\bottomrule\end{longtable}"]
-        body += [r"\section{Taxonomy snapshot}",
+        body += [r"\subsection{Taxonomy snapshot}",
                  "MAG taxonomy follows GTDB release R232 in the canonical metadata of the companion data descriptor. "
                  "The model groups the catalogue into Actinomycetota, Thermoplasmatota, Halobacteriota and other phyla."]
         (dest / "assumptions.tex").write_text("\n\n".join(body) + "\n")

@@ -108,10 +108,10 @@
     "nacl_mol_l_per_dS_m": {
       "high": 0.011,
       "low": 0.0085,
-      "status": "source_not_checked",
+      "status": "verified_in_source",
       "unit": "mol/L per dS/m",
       "value": 0.01,
-      "verified": false
+      "verified": true
     }
   },
   "deduced_nulls": [],
@@ -1524,5 +1524,5 @@
   "plain_language": "We irrigated a sandy desert soil every day with water of increasing saltiness. The twin shows how much salt builds up in the soil (mean 71.1 mmol/L at 8 dS/m) and that the soil microbes' hydrogen uptake falls 43.9 % compared with the unirrigated dry soil, mostly because the soil stays wet. How much a crop would suffer (e.g. alfalfa relative yield 0.887 at 8 dS/m; none of the crops loses yield below 4 dS/m here, because the twin's bucket leaches most of the salt) comes from published crop-salinity curves, not from the twin; the twin does not model plants.",
   "question": "What if we irrigate with brackish groundwater or treated wastewater?",
   "refusals": [],
-  "registry_sha256": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350"
+  "registry_sha256": "5eaaf713c364da352ca523e6a828a9b3a3be3fe738a4f28e95812dd243f6fe9c"
 }

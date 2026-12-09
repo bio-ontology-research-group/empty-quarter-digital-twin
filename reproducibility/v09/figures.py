@@ -57,7 +57,7 @@ STATUS_LABELS = {
     "source_not_checked": "source not checked",
     "derived_from_measurement": "derived from measurement",
     "literature_bounded_assumption": "bounded by literature",
-    "derived_from_companion_predictions": "derived from companion predictions",
+    "derived_from_companion_predictions": "derived from ProtT5 OGT model",
 }
 
 PARAM_UNITS = {

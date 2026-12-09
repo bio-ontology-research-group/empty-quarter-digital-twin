@@ -152,12 +152,29 @@ def compute_all() -> dict:
     M["EfRootN"] = n((uniq_spec.compartment == "PlantRoot").sum())
 
     ef_regimes = [
-        ("Active", "All active, $E_a=69$, capture 0.25", 69, 1.0, 0.01, 0.25),
-        ("ActiveFull", "All active, $E_a=69$, capture 1.00", 69, 1.0, 0.01, 1.0),
-        ("Dorm", "10\\% active, 1\\% dormant basal, $E_a=69$, capture 0.25", 69, 0.1, 0.01, 0.25),
-        ("DeepDorm", "1\\% active, 0.1\\% dormant basal, $E_a=69$, capture 0.25", 69, 0.01, 0.001, 0.25),
-        ("LowEa", "All active, $E_a=20$, capture 0.25", 20, 1.0, 0.01, 0.25),
+        ("ActiveFull", "All active, $E_a=69$, gross Gibbs ($\\eta=1.0$)", 69, 1.0, 0.01, 1.0),
+        ("Active", "All active, $E_a=69$, capture $\\eta=0.25$ (sensitivity)", 69, 1.0, 0.01, 0.25),
+        ("DormFull", "10\\% active, 1\\% dormant basal, $E_a=69$, $\\eta=1.0$", 69, 0.1, 0.01, 1.0),
+        ("DeepDormFull", "1\\% active, 0.1\\% dormant basal, $E_a=69$, $\\eta=1.0$", 69, 0.01, 0.001, 1.0),
+        ("LowEaFull", "All active, $E_a=20$, $\\eta=1.0$", 20, 1.0, 0.01, 1.0),
     ]
+    # Preserve legacy capture=0.25 macros (Dorm, DeepDorm, LowEa) for backward verification compatibility
+    for rtag, ea, act, dorm, cap in [
+        ("Dorm", 69, 0.1, 0.01, 0.25),
+        ("DeepDorm", 69, 0.01, 0.001, 0.25),
+        ("LowEa", 20, 1.0, 0.01, 0.25),
+    ]:
+        sub = spec[(spec.ea_kj_mol == ea) & (spec.active_fraction == act) & (spec.dormant_basal_ratio == dorm) & (spec.capture_fraction == cap)]
+        M[f"EfAll{rtag}PctGeOne"] = pct((sub.max_living_fraction_upper_envelope >= 1.0).mean())
+        for comp, ctag in [("Deep", "Deep"), ("Surface", "Surf"), ("PlantRoot", "Root")]:
+            cs = sub[sub.compartment == comp]
+            lo_m = float(cs.max_living_fraction_lower_envelope.median())
+            hi_m = float(cs.max_living_fraction_upper_envelope.median())
+            p_ge1 = float((cs.max_living_fraction_upper_envelope >= 1.0).mean())
+            if rtag == "Dorm":
+                M[f"Ef{ctag}{rtag}LoMed"] = sci(lo_m, 2)
+                M[f"Ef{ctag}{rtag}HiMed"] = f(hi_m, 2) if hi_m < 10 else f(hi_m, 1)
+                M[f"Ef{ctag}{rtag}PctGeOne"] = pct(p_ge1)
     ef_table_rows = []
     for rtag, rlabel, ea, act, dorm, cap in ef_regimes:
         sub = spec[(spec.ea_kj_mol == ea) & (spec.active_fraction == act) & (spec.dormant_basal_ratio == dorm) & (spec.capture_fraction == cap)]
@@ -167,7 +184,7 @@ def compute_all() -> dict:
             lo_m = float(cs.max_living_fraction_lower_envelope.median())
             hi_m = float(cs.max_living_fraction_upper_envelope.median())
             p_ge1 = float((cs.max_living_fraction_upper_envelope >= 1.0).mean())
-            if rtag in ("Active", "Dorm"):
+            if rtag in ("Active", "ActiveFull", "DormFull", "DeepDormFull"):
                 M[f"Ef{ctag}{rtag}LoMed"] = sci(lo_m, 2)
                 M[f"Ef{ctag}{rtag}HiMed"] = f(hi_m, 2) if hi_m < 10 else f(hi_m, 1)
                 M[f"Ef{ctag}{rtag}PctGeOne"] = pct(p_ge1)

@@ -44,7 +44,7 @@ TAB, FIG = ROOT / "paper/tables", ROOT / "paper/figures"
 MEMO = ROOT / "reviews/review-2026-11-10/v09_energy_results.md"
 MM = 1 / 25.4
 INK = "#26323A"
-TIER_LABEL = {"culture": "culture maintenance", "basal": "natural basal power"}
+TIER_LABEL = {"culture": "culture maintenance", "basal": "lowest lit. maintenance"}
 STRATUM_LABEL = {"joint": "all runs", "hot_fast": "hot", "mild_slow": "mild", "dry_start": "dry start", "wet_start": "wetter start",
                  "small_event": "small event", "large_event": "large event"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.4, "axes.spines.top": False, "axes.spines.right": False,
@@ -193,9 +193,9 @@ def write_tables(rows: list[dict], bud: dict) -> None:
              f"Chemical power from H$_2$ (W m$^{{-2}}$) & {q(b, 'power_h2_w_m2')} & {q(f, 'power_h2_w_m2')} \\\\",
              f"Chemical power from CO (W m$^{{-2}}$) & {q(b, 'power_co_w_m2')} & {q(f, 'power_co_w_m2')} \\\\",
              f"$N^\\ast$, culture maintenance (cells g$^{{-1}}$) & {q(b, 'nstar_culture_cells_g')} & {q(f, 'nstar_culture_cells_g')} \\\\",
-             f"$N^\\ast$, natural basal power (cells g$^{{-1}}$) & {q(b, 'nstar_basal_cells_g')} & {q(f, 'nstar_basal_cells_g')} \\\\",
+             f"$N^\\ast$, lowest lit.\\ maintenance (cells g$^{{-1}}$) & {q(b, 'nstar_basal_cells_g')} & {q(f, 'nstar_basal_cells_g')} \\\\",
              f"Coverage of carriers, culture maintenance & {q(b, 'coverage_culture')} & {q(f, 'coverage_culture')} \\\\",
-             f"Coverage of carriers, natural basal power & {q(b, 'coverage_basal')} & {q(f, 'coverage_basal')} \\\\"]
+             f"Coverage of carriers, lowest lit.\\ maintenance & {q(b, 'coverage_basal')} & {q(f, 'coverage_basal')} \\\\"]
     if cf:
         for t in E.TIERS:
             inf = cf["infeasible_share"][t]
@@ -294,7 +294,7 @@ def memo(th: dict, rows: list[dict], bud: dict) -> str:
          "output `power_fixed_yield_w_m2`) and reproduce the v0.8 chemical power exactly (test).", "",
          "## 2. Maintenance tiers", "",
          f"- Culture maintenance: {th['p_culture_10c_w_cell']:.3e} W per cell at 10 C, derived from Ji et al. 2017 (1.68 kJ per C-mol per h, 1.4e14 cells per C-mol).",
-         f"- Natural basal power: {th['p_basal_10c_w_cell']:.2e} W per cell (LaRowe & Amend 2015, citing Marschall et al. 2010); sensitivity 3e-19 W "
+         f"- Lowest literature maintenance power: {th['p_basal_10c_w_cell']:.2e} W per cell (LaRowe & Amend 2015, citing Marschall et al. 2010); natural low-energy basal sensitivity 3e-19 W "
          "(LaRowe & Amend 2015: most U1370 values under ~300 zW). N* scales as 1/power, so the sensitivity multiplies the basal N* by 63.3.",
          f"- Arrhenius, Ea uniform on [69, 110] kJ/mol, referenced at 10 C. +4 C raises p_m by "
          f"{100 * (th['maintenance_ratio_plus4c_from_10c']['ea_69'] - 1):.0f} to {100 * (th['maintenance_ratio_plus4c_from_10c']['ea_110'] - 1):.0f} % from 10 C and by "
@@ -302,7 +302,7 @@ def memo(th: dict, rows: list[dict], bud: dict) -> str:
          "The brief's 40 to 60 % holds for Ea near 69 kJ/mol; at 110 kJ/mol it is larger.", "",
          "## 3. Baseline budget (one rain event, 14 days, joint design)", ""]
     for k, lab in (("power_h2_w_m2", "chemical power from H2 (W m-2)"), ("power_co_w_m2", "chemical power from CO (W m-2)"),
-                   ("nstar_culture_cells_g", "N*, culture maintenance (cells/g)"), ("nstar_basal_cells_g", "N*, natural basal power (cells/g)"),
+                   ("nstar_culture_cells_g", "N*, culture maintenance (cells/g)"), ("nstar_basal_cells_g", "N*, lowest lit. maintenance (cells/g)"),
                    ("coverage_culture", "coverage of carriers, culture"), ("coverage_basal", "coverage of carriers, basal")):
         L.append(f"- {lab}: {_q((b.get('joint') or {}).get(k))}; dry soil without rain: {_q((f.get('joint') or {}).get(k))}")
     ls = b.get("basal_low_sensitivity_nstar") or {}
@@ -435,7 +435,7 @@ def temperature_figure(dd: dict) -> None:
     x = [np.mean(r["temp_c"]) for r in rows]
     for ax, k, lab, pl in ((axes[0], "h2_uptake_umol_m2", "14-day H$_2$ uptake ($\\mu$mol m$^{-2}$)", "a"),
                            (axes[1], "nstar_culture_cells_g", "$N^\\ast$, culture maintenance (cells g$^{-1}$)", "b"),
-                           (axes[2], "nstar_basal_cells_g", "$N^\\ast$, natural basal power (cells g$^{-1}$)", "c")):
+                           (axes[2], "nstar_basal_cells_g", "$N^\\ast$, lowest lit. maintenance (cells g$^{-1}$)", "c")):
         med = [(r.get(k) or {}).get("median") for r in rows]
         lo = [(r.get(k) or {}).get("q25") for r in rows]
         hi = [(r.get(k) or {}).get("q75") for r in rows]

@@ -86,26 +86,28 @@
       "basal": {
         "power_w_cell": 1.9e-17,
         "status": "verified_in_source",
+        "label": "lowest literature maintenance power",
         "source": {
-          "authors": "LaRowe DE, Amend JP",
+          "authors": "LaRowe DE, Amend JP (citing Marschall E et al. 2010)",
           "year": 2015,
           "title": "Power limits for microbial life",
           "doi_or_url": "https://doi.org/10.3389/fmicb.2015.00718",
-          "page_or_table": "Fig. 3 caption and text: lowest literature maintenance power 19 aW per cell (1.9e-17 W, Marschall et al. 2010)"
+          "page_or_table": "Text and Fig. 2: overall lowest cell-specific maintenance power reported in the literature, 19 aW per cell (1.9e-17 W, Marschall et al. 2010, Environ Microbiol 12:1348-1362, Black Sea green sulfur bacterium Chlorobium BS-1); referenced to 10 C by modelling assumption"
         },
-        "checked": "LaRowe & Amend 2015 PDF checked"
+        "checked": "LaRowe & Amend 2015 XML (PMC4502533) opened and checked (2026-12-08)"
       },
       "basal_low_sensitivity": {
         "power_w_cell": 3e-19,
         "status": "verified_in_source",
+        "label": "natural low-energy basal power",
         "source": {
-          "authors": "LaRowe DE, Amend JP",
+          "authors": "LaRowe DE, Amend JP (corroborated by Bradley JA et al. 2020)",
           "year": 2015,
           "title": "Power limits for microbial life",
           "doi_or_url": "https://doi.org/10.3389/fmicb.2015.00718",
-          "page_or_table": "Abstract: U1370 cells require 50-3500 zW per cell, with most values under ~300 zW"
+          "page_or_table": "Abstract & text: South Pacific Gyre Site U1370 requires 50-3,500 zW per cell (most <300 zW, best fit 190 zW); Bradley et al. 2020 (Sci Adv 6:eaba0697) reports 2.23e-18 W/cell (oxic) to 1.08e-19 W/cell (sulfate-reducing) in global sediments"
         },
-        "checked": "LaRowe & Amend 2015 PDF checked; used only as a deterministic sensitivity (N* scales as 1/power)"
+        "checked": "LaRowe & Amend 2015 XML (PMC4502533) and Bradley et al. 2020 XML (PMC7406382) opened and checked (2026-12-08)"
       }
     },
     "activation_energy_kj_mol": {

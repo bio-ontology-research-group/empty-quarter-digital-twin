@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "data/external/composition_constants.json": "e9c6f17d56dd4eef1bddaf4eb28e07f58fefa2f0cd4105b7088bb647db0d2350",
+    "data/external/composition_constants.json": "5eaaf713c364da352ca523e6a828a9b3a3be3fe738a4f28e95812dd243f6fe9c",
     "data/external/de_zelicourt_2018/fig1.png": "2ec2c32c63f7cdafea3c43916138593af5d571989ee13269cd2e0227a35eb839",
     "data/external/de_zelicourt_2018/fig1_digitised.json": "bf4573360f45b29febce9ba3043e06795f66d340fe8335f9e7e3cc29626b08a9",
     "data/ontology/eq_biodt_v03.ofn": "2e9db206ce2f2472493aa6d9a3998645c063ff9adc09897aa971d1fa4a6bda48",
@@ -20,24 +20,24 @@
     "paper/figures/v07_composition.pdf": "200f853492a33172a84ec30af9dfc4dc2c25052e275894dad33e236da45eadf5",
     "paper/figures/v07_composition.png": "63eff3b03c29fbaa22a74482775debf9cbfa94b3adf9ec147f322b26fecc2f30",
     "paper/tables/v07_composition.tex": "aac8844f0c020fcfc5602ba964c2d659a14a23e553d98acb90bac51d4c57608d",
-    "reviews/v07/composition/biochar.json": "60576ca5e8e48e61295527d361a15609e88c81979b928b1a4754c3d8b7c72ecd",
-    "reviews/v07/composition/brackish_irrigation.json": "63f36b10e66572858da90d0d86a0f9dc3bbd85514c166725c4b71875aba6a325",
-    "reviews/v07/composition/carbon_fixation_bound.json": "0ca02297742c8c83c9ea715e7742252309baf74e54356cd86b69abaa90fb5d20",
-    "reviews/v07/composition/cloud_seeding.json": "e18365d8edb60e5ee4b29b900e37052375e1bab771b9cf1037e7386f415f60f6",
-    "reviews/v07/composition/compaction.json": "8c95199ce9f7756eb00833445fd38ebf3f25592814ba91343b4909503a30cb27",
-    "reviews/v07/composition/drip_vs_flood.json": "bcacea8d3ba620d646d55d849509faf4c1e4bd63217829eb8f9690cc0f307450",
-    "reviews/v07/composition/h2_leakage.json": "01a55bf8680963b157aa23beeae3f10383be037f0c82db038efcf6f7ee4ba7b9",
-    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "168c591e763252e193edf7c1d98e16dae2f028abefcef424b5f08307692db1a7",
-    "reviews/v07/composition/inoculation.json": "d90bc21ec597d6215f49a8008ef25b90299e38aa209385d2451780c914c836fa",
-    "reviews/v07/composition/mulch_shade.json": "4171b3d4e02dfa3727dea3fc05551cdc5b2df4bd5b4e799d847f265699e6cf12",
-    "reviews/v07/composition/solar_park.json": "fc1f8d1ed04290b3bf17fb5b893a3439590fd30c815aa765df01a7a7eb769c40",
-    "reviews/v07/composition/summary.json": "6015756cb4cf4443c3de74eb7bae1549edad0bd6e4d1a96a5b20a835e77ca114",
-    "reviews/v07/composition/warming.json": "b85e9e42c8d40cb0fd5fe5c83a955002c1a5e1df464d13bbb21ba306c1d7621d"
+    "reviews/v07/composition/biochar.json": "ad7dd50b3e317876d42ae2ec1c4e5e6194be61bc8be9d19fb070fc7fc6f5c5e6",
+    "reviews/v07/composition/brackish_irrigation.json": "fba1972bbdf666eea5ed2989241c0804e8a7916d414118ac797935f96215014f",
+    "reviews/v07/composition/carbon_fixation_bound.json": "b96d5a117454a3e2ce96c2d5142d56c8c02527384a13bacabd3cad8e166a5ff6",
+    "reviews/v07/composition/cloud_seeding.json": "0a0240af69822f887edfa76df16aa7b25dad3f18ab0468c2b18ab8b358e7cf13",
+    "reviews/v07/composition/compaction.json": "fa051f65664c4ad53c1cec8f071d774053861d4f71f52a149975f37a0ef2d755",
+    "reviews/v07/composition/drip_vs_flood.json": "380ad89c78ba8600d030556ce9acc97d70f963d259c219ed03b491dd63e6a172",
+    "reviews/v07/composition/h2_leakage.json": "1e63e03ae063bb7b798f2e313739f4f84f4577cbb3d3cc37f96827ca5fe32daa",
+    "reviews/v07/composition/inoculated_alfalfa_salinity.json": "3fde226e56024e924c87facda6592ffcb49a489752e93baa909118dff69a3b44",
+    "reviews/v07/composition/inoculation.json": "ffa6091dc284f1cdaafbfa5b1d83d0e02f265d75de04179bf94af5ef5c4a9931",
+    "reviews/v07/composition/mulch_shade.json": "e10d5eb30c97c1eeb5e09760602b7bc39553ecdbe45035103d21cd5e03c9b8d6",
+    "reviews/v07/composition/solar_park.json": "48576292000b876e4cb1abec9bc4b7f346c786bd11400b11f308628f76fccdfa",
+    "reviews/v07/composition/summary.json": "8ad99cb8d137310521eb54c1ff39e691f57a8165491cf9359aa94211960432b9",
+    "reviews/v07/composition/warming.json": "63927e8ef5958ddb3be3ff9ce7d904c350195fe0844848123c4415a61b48f45a"
   },
   "release": "0.7.0-dev",
   "timings_seconds": {
-    "composition": 8.5,
-    "digitise_fig1": 0.5,
-    "figures": 3.1
+    "composition": 5.0,
+    "digitise_fig1": 0.2,
+    "figures": 1.4
   }
 }

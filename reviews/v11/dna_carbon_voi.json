@@ -1,0 +1,522 @@
+{
+  "dna_propagation": {
+    "prokaryotic_dna_medians": {
+      "Deep": 0.9936889357967001,
+      "Surface": 0.9948766940281695,
+      "PlantRoot": 0.9918548541037545
+    },
+    "plant_reads_median_pct": 0.02036,
+    "plant_reads_max_pct": 1.88304,
+    "conversion_assumptions": {
+      "r_ext": [
+        0.1,
+        1.0
+      ],
+      "f_living": [
+        0.2,
+        1.0
+      ],
+      "n_g": [
+        1.0,
+        4.0
+      ]
+    },
+    "compartments": {
+      "Deep": {
+        "n_samples": 125,
+        "prok_median": 0.9936889357967001,
+        "prok_p05": 0.9757510254622648,
+        "recovered_h2_copies_med": 1324895.3,
+        "dna_multiplier_q05": 0.17249512173277237,
+        "dna_multiplier_med": 0.7402775301628284,
+        "dna_multiplier_q95": 3.125380496728275,
+        "living_h2_cells_q05": 228537.976056678,
+        "living_h2_cells_med": 980790.2204083395,
+        "living_h2_cells_q95": 4140801.930826957,
+        "tiers": {
+          "culture": {
+            "cov_q05": 5.669484737317848e-05,
+            "cov_med": 0.0008832096653423126,
+            "cov_q95": 0.013478064250602328,
+            "share_ge_one_pct": 0.0,
+            "span_orders": 2.3760839318652143,
+            "spatial_share_ge_one_pct": 0.41000000000000003,
+            "spatial_span_orders": 3.5812545068035924
+          },
+          "lowest_lit": {
+            "cov_q05": 0.010606759836344242,
+            "cov_med": 0.15490017470778777,
+            "cov_q95": 2.368460145227172,
+            "share_ge_one_pct": 12.93,
+            "span_orders": 2.3488833456787095,
+            "spatial_share_ge_one_pct": 21.240000000000002,
+            "spatial_span_orders": 3.592878511995211
+          },
+          "natural_low": {
+            "cov_q05": 0.6508252549146187,
+            "cov_med": 10.070967898282468,
+            "cov_q95": 151.3756712688293,
+            "share_ge_one_pct": 91.675,
+            "span_orders": 2.3665916848660156,
+            "spatial_share_ge_one_pct": 81.12,
+            "spatial_span_orders": 3.6226895099320813
+          }
+        }
+      },
+      "Surface": {
+        "n_samples": 86,
+        "prok_median": 0.9948766940281695,
+        "prok_p05": 0.9822943151146915,
+        "recovered_h2_copies_med": 512161.61,
+        "dna_multiplier_q05": 0.1731853452909415,
+        "dna_multiplier_med": 0.7425787366691619,
+        "dna_multiplier_q95": 3.136776361960257,
+        "living_h2_cells_q05": 88698.88527261453,
+        "living_h2_cells_med": 380320.3213242439,
+        "living_h2_cells_q95": 1606536.431751508,
+        "tiers": {
+          "culture": {
+            "cov_q05": 0.00014612661631359177,
+            "cov_med": 0.0022772774100698985,
+            "cov_q95": 0.03489960625259686,
+            "share_ge_one_pct": 0.01,
+            "span_orders": 2.3780911992026734,
+            "spatial_share_ge_one_pct": 0.745,
+            "spatial_span_orders": 3.242592248192395
+          },
+          "lowest_lit": {
+            "cov_q05": 0.02739086137710466,
+            "cov_med": 0.400120406752453,
+            "cov_q95": 6.090907219466116,
+            "share_ge_one_pct": 28.935,
+            "span_orders": 2.3470762941129406,
+            "spatial_share_ge_one_pct": 35.285,
+            "spatial_span_orders": 3.2276127835317707
+          },
+          "natural_low": {
+            "cov_q05": 1.6814232754417455,
+            "cov_med": 25.93053505884425,
+            "cov_q95": 391.27738484529254,
+            "share_ge_one_pct": 97.56,
+            "span_orders": 2.366807692225747,
+            "spatial_share_ge_one_pct": 93.155,
+            "spatial_span_orders": 3.245067768916754
+          }
+        }
+      },
+      "PlantRoot": {
+        "n_samples": 225,
+        "prok_median": 0.9918548541037545,
+        "prok_p05": 0.8496181161545743,
+        "recovered_h2_copies_med": 1603268.0,
+        "dna_multiplier_q05": 0.1652046063195283,
+        "dna_multiplier_med": 0.7090801066960842,
+        "dna_multiplier_q95": 3.0013922493051,
+        "living_h2_cells_q05": 264867.2587646975,
+        "living_h2_cells_med": 1136845.4445024175,
+        "living_h2_cells_q95": 4812036.14875889,
+        "tiers": {
+          "culture": {
+            "cov_q05": 4.936287549698874e-05,
+            "cov_med": 0.0007617750877599242,
+            "cov_q95": 0.011699773501164948,
+            "share_ge_one_pct": 0.0,
+            "span_orders": 2.374777003833347,
+            "spatial_share_ge_one_pct": 0.075,
+            "spatial_span_orders": 3.378920188870161
+          },
+          "lowest_lit": {
+            "cov_q05": 0.009192935939308724,
+            "cov_med": 0.13441114158684053,
+            "cov_q95": 2.0428253678102584,
+            "share_ge_one_pct": 11.129999999999999,
+            "span_orders": 2.346777008527378,
+            "spatial_share_ge_one_pct": 18.495,
+            "spatial_span_orders": 3.354829436151079
+          },
+          "natural_low": {
+            "cov_q05": 0.5632950766976857,
+            "cov_med": 8.68007621267298,
+            "cov_q95": 132.30955477911698,
+            "share_ge_one_pct": 90.295,
+            "span_orders": 2.3708552526039677,
+            "spatial_share_ge_one_pct": 81.085,
+            "spatial_span_orders": 3.3740875466922873
+          }
+        }
+      }
+    }
+  },
+  "all_sample_carbon": {
+    "gross_all_h2_g_c_m2_yr": {
+      "median": 0.0016319826139999999,
+      "q05": 0.00011305914263333332,
+      "q95": 0.01849569886333333,
+      "pct_of_biocrust_med": 0.01631982614,
+      "pct_of_biocrust_q95": 0.1849569886333333
+    },
+    "f14dr1_context": {
+      "cand_share_pct": 2.642630522911151,
+      "percentile_among_550": 50.0
+    },
+    "compartments": {
+      "Deep": {
+        "n_mapped": 165,
+        "n_cand_open": 162,
+        "n_cand_unresolved": 3,
+        "cand_share_med_pct": 6.526319348523919,
+        "cand_share_q95_pct": 20.567739017274565,
+        "cand_frac_of_h2_med": 0.18569769878229303,
+        "alloc_gross_c_med": 0.00030305541587251117,
+        "alloc_gross_c_max": 0.0011530156959735226,
+        "alloc_gross_c_q95_max": 0.01306743767640589
+      },
+      "Surface": {
+        "n_mapped": 117,
+        "n_cand_open": 111,
+        "n_cand_unresolved": 6,
+        "cand_share_med_pct": 2.5930532157461004,
+        "cand_share_q95_pct": 16.67299858031275,
+        "cand_frac_of_h2_med": 0.12369118777765761,
+        "alloc_gross_c_med": 0.0002018618679581465,
+        "alloc_gross_c_max": 0.0007880691574574444,
+        "alloc_gross_c_q95_max": 0.008931400184520415
+      },
+      "PlantRoot": {
+        "n_mapped": 268,
+        "n_cand_open": 256,
+        "n_cand_unresolved": 12,
+        "cand_share_med_pct": 1.3768390101715846,
+        "cand_share_q95_pct": 12.665726714175657,
+        "cand_frac_of_h2_med": 0.10357743712611892,
+        "alloc_gross_c_med": 0.00016903657659250417,
+        "alloc_gross_c_max": 0.0010775868483134247,
+        "alloc_gross_c_q95_max": 0.012212582214122506
+      },
+      "All": {
+        "n_mapped": 550,
+        "n_cand_open": 529,
+        "n_cand_unresolved": 21,
+        "cand_share_med_pct": 2.6437888804016665,
+        "cand_share_q95_pct": 17.510089543828972,
+        "cand_frac_of_h2_med": 0.13262427174017752,
+        "alloc_gross_c_med": 0.0002164405056743812,
+        "alloc_gross_c_max": 0.0011530156959735226,
+        "alloc_gross_c_q95_max": 0.01306743767640589
+      }
+    }
+  },
+  "voi_and_cooling": {
+    "design": {
+      "n_draws": 512,
+      "n_site_years": 24,
+      "single_quantiles": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9
+      ],
+      "joint_grid_n": 9,
+      "ea_range_kj_mol": [
+        69.0,
+        110.0
+      ],
+      "pet_scale_4c": 1.16,
+      "psi_air_dry_mpa": -227.29137965860076,
+      "mulch_evap_reduction": 0.5,
+      "irrig_10d_mm": 60.0,
+      "cooling_mode": "active_evaporation_days_gt_0.05mm",
+      "canonical_th_prior": "triangular[30.8, 44.7, 55.3]",
+      "canonical_b_prior": "triangular[2.0, 4.0, 6.0]"
+    },
+    "baseline_ensemble": {
+      "var_log_h2": 0.4287339358244441,
+      "width_log_h2_90": 2.0586736694034684,
+      "var_log_nstar": 1.7907616221185252,
+      "width_log_nstar_90": 4.29592824759861,
+      "warm_h2_pos_pct": 71.2890625,
+      "warm_h2_sign_unc": 0.8187103271484375,
+      "warm_nstar_neg_pct": 100.0
+    },
+    "voi_rows": [
+      {
+        "id": "k_ref",
+        "label": "Reference uptake rate constant $k_{\\mathrm{ref}}$ (wetted assay)",
+        "n_strata": 5,
+        "var_red_log_h2_pct": 67.04246699185884,
+        "var_red_log_nstar_pct": 15.492657686871736,
+        "log_width_ratio_h2": 1.6400569582871352,
+        "log_width_ratio_nstar": 1.0964487341337759,
+        "width_ratio_h2": 6.359580105699317,
+        "width_ratio_nstar": 2.387205708331091,
+        "warm_sign_unc_red_pct": 2.32969900288883
+      },
+      {
+        "id": "a0",
+        "label": "Dry-state activity floor $a_0$ (air-dry vs wetted assay)",
+        "n_strata": 5,
+        "var_red_log_h2_pct": 10.854838287268064,
+        "var_red_log_nstar_pct": 2.0213310070952617,
+        "log_width_ratio_h2": 1.0411018086333166,
+        "log_width_ratio_nstar": 1.0387220536293227,
+        "width_ratio_h2": 1.2057983217105723,
+        "width_ratio_nstar": 1.4459257189272035,
+        "warm_sign_unc_red_pct": 1.5957506290187218
+      },
+      {
+        "id": "T_h",
+        "label": "Thermal inactivation threshold $T_h$ (20--60\\,$^\\circ$C curve)",
+        "n_strata": 5,
+        "var_red_log_h2_pct": 1.0528104129699845,
+        "var_red_log_nstar_pct": 0.17583513561874042,
+        "log_width_ratio_h2": 1.0077779879983089,
+        "log_width_ratio_nstar": 0.998542469875709,
+        "width_ratio_h2": 1.0372626894972756,
+        "width_ratio_nstar": 0.9856651818968013,
+        "warm_sign_unc_red_pct": 66.60628086851179
+      },
+      {
+        "id": "L_depth",
+        "label": "Active wetting / reaction layer depth $L$",
+        "n_strata": 5,
+        "var_red_log_h2_pct": 8.913576812243484,
+        "var_red_log_nstar_pct": 0.9443421697097776,
+        "log_width_ratio_h2": 1.0665201695543893,
+        "log_width_ratio_nstar": 0.999445703368844,
+        "width_ratio_h2": 1.3440084487842316,
+        "width_ratio_nstar": 0.9945290213939203,
+        "warm_sign_unc_red_pct": 2.1190942130276724
+      },
+      {
+        "id": "retention_b",
+        "label": "Soil water-retention exponent $b$",
+        "n_strata": 5,
+        "var_red_log_h2_pct": 1.5104210646366911,
+        "var_red_log_nstar_pct": 0.2782600257128287,
+        "log_width_ratio_h2": 0.9865605991854771,
+        "log_width_ratio_nstar": 1.01395201574743,
+        "width_ratio_h2": 0.9374665093205519,
+        "width_ratio_nstar": 1.1458087258062255,
+        "warm_sign_unc_red_pct": 1.3381791072593407
+      },
+      {
+        "id": "maint_power",
+        "label": "Per-cell maintenance power $P_m$ (activity assay)",
+        "n_strata": 5,
+        "var_red_log_h2_pct": 0.0,
+        "var_red_log_nstar_pct": 75.68223142325112,
+        "log_width_ratio_h2": 1.0,
+        "log_width_ratio_nstar": 2.0692436457598076,
+        "width_ratio_h2": 1.0,
+        "width_ratio_nstar": 165.89832977539467,
+        "warm_sign_unc_red_pct": 0.0
+      },
+      {
+        "id": "ea_maint",
+        "label": "Maintenance activation energy $E_a$ (thermal respiration)",
+        "n_strata": 5,
+        "var_red_log_h2_pct": 0.0,
+        "var_red_log_nstar_pct": 2.5905701895545086,
+        "log_width_ratio_h2": 1.0,
+        "log_width_ratio_nstar": 0.9987684884076061,
+        "width_ratio_h2": 1.0,
+        "width_ratio_nstar": 0.9878772662253104,
+        "warm_sign_unc_red_pct": 0.0
+      },
+      {
+        "id": "k_and_a0",
+        "label": "Joint uptake assay ($k_{\\mathrm{ref}} + a_0$, $3\\times 3$ grid)",
+        "n_strata": 9,
+        "var_red_log_h2_pct": 79.26398904186948,
+        "var_red_log_nstar_pct": 17.887494062648212,
+        "log_width_ratio_h2": 2.159743132625921,
+        "log_width_ratio_nstar": 1.1247094435641007,
+        "width_ratio_h2": 12.748839470808216,
+        "width_ratio_nstar": 2.994600318052891,
+        "warm_sign_unc_red_pct": 3.0849356485364243
+      }
+    ],
+    "prior_sensitivity_ensemble": {
+      "description": "Wide T_h ~ U[30.8, 65.0] C and narrower 2-order P_m ~ LogU[1e-18, 1e-16] W",
+      "baseline_ensemble": {
+        "var_log_h2": 0.4387215337372916,
+        "width_log_h2_90": 2.1042208860278944,
+        "var_log_nstar": 0.7723324202230266,
+        "width_log_nstar_90": 2.901885788699275,
+        "warm_h2_pos_pct": 72.0703125,
+        "warm_h2_sign_unc": 0.8051605224609375,
+        "warm_nstar_neg_pct": 100.0
+      },
+      "voi_rows": [
+        {
+          "id": "k_ref",
+          "label": "Reference uptake rate constant $k_{\\mathrm{ref}}$ (wetted assay)",
+          "n_strata": 5,
+          "var_red_log_h2_pct": 65.83679648336505,
+          "var_red_log_nstar_pct": 36.10768101690428,
+          "log_width_ratio_h2": 1.6130997761224672,
+          "log_width_ratio_nstar": 1.2545678269923901,
+          "width_ratio_h2": 6.306129710693755,
+          "width_ratio_nstar": 3.879981634225571,
+          "warm_sign_unc_red_pct": 0.5336668751302898
+        },
+        {
+          "id": "a0",
+          "label": "Dry-state activity floor $a_0$ (air-dry vs wetted assay)",
+          "n_strata": 5,
+          "var_red_log_h2_pct": 11.389515575036569,
+          "var_red_log_nstar_pct": 5.970518924374179,
+          "log_width_ratio_h2": 1.0616857654179244,
+          "log_width_ratio_nstar": 1.0621380791261612,
+          "width_ratio_h2": 1.3251310962809726,
+          "width_ratio_nstar": 1.4783202267885254,
+          "warm_sign_unc_red_pct": 0.0
+        },
+        {
+          "id": "T_h",
+          "label": "Thermal inactivation threshold $T_h$ (20--60\\,$^\\circ$C curve)",
+          "n_strata": 5,
+          "var_red_log_h2_pct": 2.4020054408756986,
+          "var_red_log_nstar_pct": 1.1727172070513547,
+          "log_width_ratio_h2": 1.0177936725920853,
+          "log_width_ratio_nstar": 1.0241586459585692,
+          "width_ratio_h2": 1.0883967529101666,
+          "width_ratio_nstar": 1.1707170020211246,
+          "warm_sign_unc_red_pct": 75.99598233744575
+        },
+        {
+          "id": "L_depth",
+          "label": "Active wetting / reaction layer depth $L$",
+          "n_strata": 5,
+          "var_red_log_h2_pct": 8.832216784278513,
+          "var_red_log_nstar_pct": 1.6578630001362615,
+          "log_width_ratio_h2": 1.066187883229889,
+          "log_width_ratio_nstar": 1.0221627371342734,
+          "width_ratio_h2": 1.350914737321469,
+          "width_ratio_nstar": 1.1558973517067823,
+          "warm_sign_unc_red_pct": 0.0
+        },
+        {
+          "id": "retention_b",
+          "label": "Soil water-retention exponent $b$",
+          "n_strata": 5,
+          "var_red_log_h2_pct": 1.440828105637082,
+          "var_red_log_nstar_pct": 0.6063763213015161,
+          "log_width_ratio_h2": 0.9981935509759957,
+          "log_width_ratio_nstar": 1.0135958584388418,
+          "width_ratio_h2": 0.9912699780707814,
+          "width_ratio_nstar": 1.0937659960376505,
+          "warm_sign_unc_red_pct": 0.3638637784979304
+        },
+        {
+          "id": "maint_power",
+          "label": "Per-cell maintenance power $P_m$ (activity assay)",
+          "n_strata": 5,
+          "var_red_log_h2_pct": 0.0,
+          "var_red_log_nstar_pct": 42.564414088016036,
+          "log_width_ratio_h2": 1.0,
+          "log_width_ratio_nstar": 1.3651608275521752,
+          "width_ratio_h2": 1.0,
+          "width_ratio_nstar": 5.973276051176701,
+          "warm_sign_unc_red_pct": 0.0
+        },
+        {
+          "id": "ea_maint",
+          "label": "Maintenance activation energy $E_a$ (thermal respiration)",
+          "n_strata": 5,
+          "var_red_log_h2_pct": 0.0,
+          "var_red_log_nstar_pct": 6.055896029726437,
+          "log_width_ratio_h2": 1.0,
+          "log_width_ratio_nstar": 1.029675740431027,
+          "width_ratio_h2": 1.0,
+          "width_ratio_nstar": 1.212365912301602,
+          "warm_sign_unc_red_pct": 0.0
+        },
+        {
+          "id": "k_and_a0",
+          "label": "Joint uptake assay ($k_{\\mathrm{ref}} + a_0$, $3\\times 3$ grid)",
+          "n_strata": 9,
+          "var_red_log_h2_pct": 78.5184428507649,
+          "var_red_log_nstar_pct": 42.93673180488905,
+          "log_width_ratio_h2": 2.129770299966845,
+          "log_width_ratio_nstar": 1.338865669762155,
+          "width_ratio_h2": 13.068243249219604,
+          "width_ratio_nstar": 5.425810535010902,
+          "warm_sign_unc_red_pct": 0.6487640633982106
+        }
+      ]
+    },
+    "evaporative_cooling": {
+      "mulch": {
+        "dT_0C": {
+          "h2_change_med_pct": 45.2937928631168,
+          "h2_pos_pct": 95.83333333333334,
+          "nstar_change_med_pct": 45.02731660704238,
+          "nstar_pos_pct": 95.83333333333334,
+          "cooled_days_med": 37.0
+        },
+        "dT_-2C": {
+          "h2_change_med_pct": 35.54007461302526,
+          "h2_pos_pct": 95.83333333333334,
+          "nstar_change_med_pct": 36.64314609162839,
+          "nstar_pos_pct": 95.83333333333334,
+          "cooled_days_med": 37.0
+        },
+        "dT_-5C": {
+          "h2_change_med_pct": 20.506639381783774,
+          "h2_pos_pct": 95.83333333333334,
+          "nstar_change_med_pct": 23.604540666661833,
+          "nstar_pos_pct": 95.83333333333334,
+          "cooled_days_med": 37.0
+        }
+      },
+      "irrigation_12mm": {
+        "dT_0C": {
+          "h2_change_med_pct": 827.7269929661561,
+          "h2_pos_pct": 100.0,
+          "nstar_change_med_pct": 806.07497521679,
+          "nstar_pos_pct": 100.0,
+          "cooled_days_med": 231.5
+        },
+        "dT_-2C": {
+          "h2_change_med_pct": 788.1286521469382,
+          "h2_pos_pct": 100.0,
+          "nstar_change_med_pct": 853.4629590470362,
+          "nstar_pos_pct": 100.0,
+          "cooled_days_med": 231.5
+        },
+        "dT_-5C": {
+          "h2_change_med_pct": 723.4536695398995,
+          "h2_pos_pct": 100.0,
+          "nstar_change_med_pct": 907.2327689114652,
+          "nstar_pos_pct": 100.0,
+          "cooled_days_med": 231.5
+        }
+      },
+      "irrigation": {
+        "dT_0C": {
+          "h2_change_med_pct": 871.5063916882098,
+          "h2_pos_pct": 100.0,
+          "nstar_change_med_pct": 845.9960281964238,
+          "nstar_pos_pct": 100.0,
+          "cooled_days_med": 250.5
+        },
+        "dT_-2C": {
+          "h2_change_med_pct": 832.382366577604,
+          "h2_pos_pct": 100.0,
+          "nstar_change_med_pct": 906.7148182918663,
+          "nstar_pos_pct": 100.0,
+          "cooled_days_med": 250.5
+        },
+        "dT_-5C": {
+          "h2_change_med_pct": 768.3974287261781,
+          "h2_pos_pct": 100.0,
+          "nstar_change_med_pct": 983.1997303842215,
+          "nstar_pos_pct": 100.0,
+          "cooled_days_med": 250.5
+        }
+      }
+    }
+  }
+}
