@@ -47,19 +47,22 @@ Primary shotgun reads are deposited under
 
 ## Use it online
 
-The twin runs in the browser at <https://rubalkhali.science/model>, with no
-installation. The released `process.py` and `theory.py` run there through
-self-hosted Pyodide, and the page checks them against the release manifest.
+The twin runs in the browser at <https://rubalkhali.science/model> (also linked
+from the version banner at <https://rubalkhali.science>), with no installation.
+The released `process.py` and `theory.py` run there through self-hosted Pyodide,
+and the page verifies each file against `manifest.json` (version `0.10.1`,
+commit `b7e2aed5`).
 
-- **What if…?** (default) shows interventions in plain terms: one heavy rain
-  versus drizzle with the same total, salty water, heat, compacted sand, and
-  places where the genes for carbon-monoxide uptake were not found.
-- **Research view** (`/model?view=research`) shows the sampling footprint, the
-  causal–ontological graph, live paired `do()` regimes, treatment versions,
-  community coupling, reasoner justifications, identification with deductive
-  closure, transfer tests and ontology mappings.
-- **How to read the twin** (`/model/guide`) explains every term, with an A–Z
-  glossary. The same definitions appear in the info buttons of the research view.
+- **Catalogue** (`/model`) organizes the 14 audited questions into five themes,
+  with plain-language (`/model/q/<slug>`) and scientific
+  (`/model/q/<slug>/science`) views of every question.
+- **Method pages** (`/model/how/<topic>` and `/model/how/<topic>/science`)
+  document the mechanisms, genome gates, transfer benchmarks, and parameter
+  bounds.
+- **Try it yourself** (`/model/try`) runs live paired `do()` regimes directly in
+  the browser via Pyodide.
+- **Guide & glossary** (`/model/guide`) documents model scope, citation, and
+  terminology.
 
 The page data are exported by `scripts/web/export_web_bundle.py`, which records
 the source commit; `tests/test_web_bundle.py` checks the export against the
