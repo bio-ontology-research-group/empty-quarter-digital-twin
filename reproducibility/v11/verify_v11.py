@@ -61,7 +61,9 @@ def verify_v11_macros() -> tuple[int, list[str]]:
     errors: list[str] = []
     evd = json.loads((ROOT / "reviews/v11/energy_and_vd.json").read_text())
     th = json.loads((ROOT / "reviews/v11/thermal_and_breakeven.json").read_text())
-    ec = json.loads((ROOT / "reviews/v11/ec_salinity.json").read_text())["primary"]
+    ec_doc = json.loads((ROOT / "reviews/v11/ec_salinity.json").read_text())
+    ec = ec_doc["primary"]
+    ec_sens = ec_doc["qa_sensitivities"]
     rc = json.loads((ROOT / "reviews/v11/rain_crosscheck.json").read_text())
     dcv = json.loads((ROOT / "reviews/v11/dna_carbon_voi.json").read_text())
     sg = json.loads((ROOT / "reviews/v11/sign_calculus.json").read_text())
@@ -84,9 +86,14 @@ def verify_v11_macros() -> tuple[int, list[str]]:
     q24 = th["q10_no_th_sensitivity"]["q10_2.4"]
 
     ns = ec["by_ec_regime"]["non_saline_lt500"]
+    md = ec["by_ec_regime"]["moderate_500_5000"]
     hs = ec["by_ec_regime"]["hypersaline_ge5000"]
     dg = ec["by_landform_group"]["dune_gravel"]
-    po = ec["by_landform_group"]["pan_oasis"]
+    po = ec["by_landform_group"]["pan_oasis_lake"]
+    lf_dune = ec["by_landform"]["sand dune"]
+    lf_pan = ec["by_landform"]["saline pan"]
+    nccv = ec_sens["excl_after_ccv"]
+    sqc = ec_sens["strict_qc"]
 
     dna = dcv["dna_propagation"]
     carb = dcv["all_sample_carbon"]
@@ -186,19 +193,36 @@ def verify_v11_macros() -> tuple[int, list[str]]:
         "EcSitesN": str(ec["n_sites"]),
         "EcSiteLayersN": str(ec["n_site_layers"]),
         "EcNonSalN": str(ns["n_site_layers"]),
+        "EcNonSalSitesN": str(ns["n_sites"]),
         "EcNonSalMed": f"{ns['ec_med_uS_cm']:.0f}",
+        "EcNonSalPulseDiluteN": str(ns["n_dilute_at_12mm"]),
         "EcNonSalDilutePulsePct": f"{ns['pct_dilute_at_12mm']:.0f}",
         "EcNonSalHtwoRatioMed": f"{ns['pulse12_day0_h2_ratio_med']:.2f}",
         "EcNonSalHtwoRatioMin": f"{ns['pulse12_day0_h2_ratio_min']:.2f}",
         "EcNonSalHtwoPctMed": f"{100.0 * ns['pulse12_day0_h2_ratio_med']:.0f}",
         "EcNonSalHtwoPctMin": f"{100.0 * ns['pulse12_day0_h2_ratio_min']:.0f}",
+        "EcModN": str(md["n_site_layers"]),
+        "EcModSitesN": str(md["n_sites"]),
+        "EcModMed": f"{md['ec_med_uS_cm']:,.0f}",
         "EcHyperN": str(hs["n_site_layers"]),
+        "EcHyperSitesN": str(hs["n_sites"]),
         "EcHyperMed": f"{hs['ec_med_uS_cm']/1000:.1f}",
         "EcHyperCsatMed": f"{min(hs['c_sat_med_M'], 6.15):.1f}",
         "EcHyperExceedHaliteN": str(sum(1 for r in ec["rows"] if r["exceeds_halite_sat"])),
         "EcHyperDiluteSatPct": f"{hs['pct_dilute_at_sat']:.0f}",
         "EcDuneDilutePulsePct": f"{dg['pct_dilute_at_12mm']:.0f}",
+        "EcDuneDiluteSatPct": f"{dg['pct_dilute_at_sat']:.0f}",
         "EcPanDiluteSatPct": f"{po['pct_dilute_at_sat']:.0f}",
+        "EcDuneN": str(lf_dune["n_site_layers"]),
+        "EcDuneNonSalN": str(lf_dune["non_saline"]),
+        "EcDuneSalineN": str(lf_dune["moderate"] + lf_dune["hypersaline"]),
+        "EcDuneHyperN": str(lf_dune["hypersaline"]),
+        "EcPanN": str(lf_pan["n_site_layers"]),
+        "EcPanNonSalN": str(lf_pan["non_saline"]),
+        "EcNoAfterCcvSitesN": str(nccv["n_sites"]),
+        "EcNoAfterCcvLayersN": str(nccv["n_site_layers"]),
+        "EcStrictSitesN": str(sqc["n_sites"]),
+        "EcStrictLayersN": str(sqc["n_site_layers"]),
         # v11_rain_numbers.tex
         "RainCheckSitesN": str(rc["n_primary_sites_covered"]),
         "RainCheckCoveredN": str(rc["n_primary_covered_windows"]),
@@ -355,12 +379,12 @@ def verify_structure_and_style() -> list[str]:
     main_tex = (PAPER / "main.tex").read_text()
     supp_tex = (PAPER / "supplementary.tex").read_text()
 
-    # GMD Copernicus class, title (eq-biodt v0.10), and Abstract <= 300 words
+    # GMD Copernicus class, title (eq-biodt v0.11), and Abstract <= 300 words
     if r"\documentclass[gmd" not in main_tex or "{copernicus}" not in main_tex:
         errors.append("GMD requirement failed: paper/main.tex must use \\documentclass[gmd, ...]{copernicus}")
     m_hdr = re.search(r"\\title\{([^\n]+)\}", main_tex)
-    if not m_hdr or "eq-biodt" not in m_hdr.group(1) or "v0.10" not in m_hdr.group(1):
-        errors.append("GMD requirement failed: \\title{} must include model name eq-biodt and version v0.10")
+    if not m_hdr or "eq-biodt" not in m_hdr.group(1) or "v0.11" not in m_hdr.group(1):
+        errors.append("GMD requirement failed: \\title{} must include model name eq-biodt and version v0.11")
 
     m_abs = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main_tex, re.S)
     if not m_abs:

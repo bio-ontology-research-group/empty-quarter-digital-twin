@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "eq-biodt"
-version = "0.10.1"
+version = "0.11.0"
 description = "Evidence-aware conditional soil scenarios and metagenomic capacity forecasts for the Rub' al-Khali"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -52,6 +52,7 @@ packages = ["src/eq_biodt"]
 "data/v03" = "eq_biodt/v03/data"
 "data/sources" = "eq_biodt/v03/sources"
 "data/ontology" = "eq_biodt/v03/ontology"
+"data/external/salinity" = "eq_biodt/v03/salinity_data"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

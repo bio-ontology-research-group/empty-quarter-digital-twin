@@ -121,21 +121,27 @@ def test_ec_salinity_plugin_and_synthetic_trip5(tmp_path):
     mod = _load("reproducibility/v11/ec_salinity_runs.py", "_test_ec_v11")
     doc = json.loads((ROOT / "reviews/v11/ec_salinity.json").read_text())
     ns = doc["primary"]["by_ec_regime"]["non_saline_lt500"]
+    md = doc["primary"]["by_ec_regime"]["moderate_500_5000"]
     hs = doc["primary"]["by_ec_regime"]["hypersaline_ge5000"]
+    assert doc["primary"]["n_sites"] == 59 and doc["primary"]["n_site_layers"] == 118
+    assert ns["n_site_layers"] == 95 and md["n_site_layers"] == 12 and hs["n_site_layers"] == 11
     assert ns["pct_dilute_at_sat"] == 100.0
     assert 0.88 <= ns["pulse12_day0_h2_ratio_med"] <= 1.0
     assert hs["pct_dilute_at_sat"] == 0.0
     assert hs["pulse12_day0_h2_ratio_med"] is None
     assert sum(1 for r in doc["primary"]["rows"] if r["exceeds_halite_sat"]) == 3
-    assert set(doc["qa_sensitivities"].keys()) == {"without_6dec", "without_unverified_range"}
+    assert set(doc["qa_sensitivities"].keys()) == {
+        "all_rows_incl_b11", "prefer_dried_r2", "excl_after_ccv",
+        "strict_qc", "r2_low_range_plus15pct", "r2_low_range_minus15pct",
+    }
     assert (ROOT / "paper/tables/v11_ec_qa_table.tex").exists()
 
     # Verify relative Path works identically to Makefile's --ec-tsv data/external/salinity/...
-    res_rel = mod.evaluate_ec_table(Path("data/external/salinity/ec_by_site_all_rows.tsv"))
-    assert res_rel["source_tsv"] == "data/external/salinity/ec_by_site_all_rows.tsv"
-    assert res_rel["n_sites"] == 21 and res_rel["n_site_layers"] == 42
+    res_rel = mod.evaluate_ec_table(Path("data/external/salinity/ec_by_site_primary.tsv"))
+    assert res_rel["source_tsv"] == "data/external/salinity/ec_by_site_primary.tsv"
+    assert res_rel["n_sites"] == 59 and res_rel["n_site_layers"] == 118
 
-    # Verify Trip-5 full-transect plug-in schema works cleanly on a synthetic multi-site TSV
+    # Verify drop-in plug-in schema works cleanly on a synthetic multi-site TSV
     syn = tmp_path / "trip5_synthetic.tsv"
     syn.write_text(
         "site\tfield\tlandform\tec_uS_cm\tdeep\tsurface_0_5cm\n"
@@ -147,6 +153,54 @@ def test_ec_salinity_plugin_and_synthetic_trip5(tmp_path):
     assert res["n_sites"] == 3 and res["n_site_layers"] == 6
     assert res["by_ec_regime"]["non_saline_lt500"]["n_site_layers"] == 4
     assert res["by_ec_regime"]["hypersaline_ge5000"]["n_site_layers"] == 2
+
+
+def test_runtime_site_salinity_module_and_api():
+    from fastapi.testclient import TestClient
+    from eq_biodt.v03 import api, salinity
+    from eq_biodt.v03.process import Parameters, simulate
+
+    desc = salinity.describe_all()
+    assert desc["n_sites"] == 59 and desc["n_site_layers"] == 118
+    assert desc["core_sites_missing"] == [17]
+    assert desc["regime_counts"] == {"non_saline": 95, "moderate": 12, "hypersaline": 11}
+    assert desc["exceeds_halite_sat_layers"] == 3
+
+    p5 = Parameters(k_h2_s=1e-3, k_co_s=1e-3, porosity=0.40, depth_m=0.05)
+    st1, info1 = salinity.initial_state_for_site(1, "Surface", water_mm=12.0, params=p5)
+    assert info1 is not None and info1["regime"] == "non_saline" and info1["dilute_at_sat"]
+    assert st1.salt_mol_m2 > 0.0 and st1.salt_mol_m2 / 20.0 < 0.02
+
+    st45d, info45d = salinity.initial_state_for_site(45, "Deep", water_mm=12.0, params=p5)
+    assert info45d is not None and info45d["regime"] == "hypersaline" and not info45d["dilute_at_sat"]
+    sim45 = simulate(st45d, [{"water_mm": 0.0, "evaporation_mm": 1.0, "temp_c": 25.0}], p5)
+    assert sim45["trajectory"][0]["gas"] is None  # abstains > 0.1 M
+
+    st17, info17 = salinity.initial_state_for_site(17, "Surface", water_mm=1.8, params=p5)
+    assert info17 is None and st17.salt_mol_m2 == 0.0
+
+    client = TestClient(api.app)
+    r_all = client.get("/v3/salinity")
+    assert r_all.status_code == 200 and r_all.json()["n_sites"] == 59
+    r_52 = client.get("/v3/salinity/52?compartment=Surface")
+    assert r_52.status_code == 200 and r_52.json()["exceeds_halite_sat"] is True
+    r_17 = client.get("/v3/salinity/17")
+    assert r_17.status_code == 404
+
+    req = {
+        "parameters": {"k_h2_s": 0.001, "k_co_s": 0.001, "porosity": 0.4, "depth_m": 0.05},
+        "initial": {"water_mm": 12.0, "salt_mol_m2": 0.0},
+        "forcing": [{"water_mm": 0.0, "evaporation_mm": 1.0, "temp_c": 25.0}],
+        "intervention": {"forcing": {"0": {"water_mm": 4.0}}},
+        "community": {"sample": "S52PRr1"},
+        "coupling": "reference",
+        "use_site_salinity": True,
+    }
+    r_iv = client.post("/v3/intervene", json=req)
+    assert r_iv.status_code == 200
+    body = r_iv.json()
+    assert body["site_salinity"]["regime"] == "hypersaline"
+    assert body["gas_uptake"]["h2_mol_m2"]["baseline"] is None
 
 
 def test_thermal_breakeven_rain_voi_and_table_hygiene():

@@ -1,31 +1,32 @@
-"""v11 Task 3.9: Trip-5-ready soil salinity (EC_1:5) initialization workflow.
+"""v11 soil salinity (EC_1:5) initialization workflow (59/60 core Rub' al-Khali sites, 118 site-layers).
 
 Ingests any standardized site-by-depth EC_1:5 TSV with columns:
   site, field, landform, ec_uS_cm, deep, surface_0_5cm (optional: x_km)
-Validates immediately on the 21-site dataset (all 3 QA subsets staged in
-data/external/salinity/ from ecology-update-20261208/ec/) and regenerates all
-salinity results, macros and tables in a single command when the complete
-Trip 5 surface + deep EC_1:5 table arrives:
 
+Default input (data/external/salinity/ec_by_site_primary.tsv, generated from Marwa's 10 Dec 2026
+laboratory workbook via reproducibility/v11/build_ec_tables.py): 59 of 60 core sites (sites 1-60
+except unmeasured site 17; 118 confirmed 0-5 cm surface and 5-10 cm deeper site-layers), routine
+r1 as-is readings (plus 40 C dried 48D as its sole reading; Batch B11 drying experiment held in QA
+sensitivities).
+
+Single-command drop-in regeneration:
   uv run python reproducibility/v11/ec_salinity_runs.py [--ec-tsv PATH]
 
-Conversion from EC_1:5 (uS/cm -> dS/m) to NaCl-equivalent salt inventory N_0 (mol m-2):
-  Richards (1954) USDA Handbook 60 Figs. 2 & 4: c_ext = k_ec * EC_1:5 (dS/m),
-  with k_ec = 0.010 mol L-1 (dS m-1)-1 [0.0085, 0.011] at 25 C.
-  In a 1:5 soil:water extract (5 L water per kg dry soil), soluble salt per kg dry soil is
-  5 * c_ext (mol kg-1). Multiplying by dry soil mass of the active layer
-  m_layer = (1 - porosity) * rho_s * depth_m (kg m-2) gives N_0 (mol m-2).
+Conversion from EC_1:5 (uS/cm -> dS/m) to NaCl-equivalent salt inventory N_0 (mol m-2) is imported
+directly from eq_biodt.v03.salinity (Richards 1954, USDA Handbook 60 Figs. 2 & 4).
 
 Writes:
   reviews/v11/ec_salinity.json
   paper/tables/v11_ec_numbers.tex
   paper/tables/v11_ec_table.tex
+  paper/tables/v11_ec_qa_table.tex
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -34,23 +35,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from dataclasses import replace
-
 from eq_biodt.v03 import energy, scenario, weather
 from eq_biodt.v03.process import Parameters, State, simulate
+from eq_biodt.v03.salinity import (
+    EXTRACT_L_PER_KG,
+    HALITE_SAT_M,
+    K_EC_MOL_L_PER_DS_M,
+    ec_to_salt_mol_m2,
+)
 
-K_EC_MOL_L_PER_DS_M = 0.010  # Richards (1954) Handbook 60 Figs. 2 & 4
-EXTRACT_L_PER_KG = 5.0        # 1:5 soil:water extract
-HALITE_SAT_M = 6.15           # NaCl saturation limit in pure water at 25 C (mol L-1)
 PSI_AIR_DRY_REF = float(scenario.load_scenario_ranges()["psi_air_dry_mpa"]["value"])  # -227.29 MPa median Kelvin equilibrium
-
-
-def ec_to_salt_mol_m2(ec_uS_cm: float, *, porosity: float = 0.40, depth_m: float = 0.05,
-                      rho_s_kg_m3: float = 2650.0, k_ec: float = K_EC_MOL_L_PER_DS_M) -> float:
-    ec_dS_m = ec_uS_cm / 1000.0
-    mol_per_kg = EXTRACT_L_PER_KG * k_ec * ec_dS_m
-    layer_mass_kg_m2 = (1.0 - porosity) * rho_s_kg_m3 * depth_m
-    return mol_per_kg * layer_mass_kg_m2
 
 
 def _ref_params(depth_m: float = 0.05) -> Parameters:
@@ -68,11 +62,11 @@ def _ref_params(depth_m: float = 0.05) -> Parameters:
     return replace(base, air_dry_water_mm=scenario.equilibrium_water_mm(PSI_AIR_DRY_REF, base))
 
 
-def evaluate_ec_table(tsv_path: Path) -> dict:
-    df = pd.read_csv(tsv_path, sep="\t")
+def evaluate_ec_frame(df: pd.DataFrame, source_label: str, *, r2_scale: float = 1.0) -> dict:
+    df = df.copy()
     df["site_str"] = df["site"].astype(str)
 
-    # Index archived event windows and site-years by site
+    # Index archived event windows by site
     ev_by_site: dict[str, list[dict]] = {}
     for i in range(weather.count("event")):
         w = weather.window("event", i)
@@ -80,14 +74,12 @@ def evaluate_ec_table(tsv_path: Path) -> dict:
 
     p = _ref_params(depth_m=0.05)
     w_max_mm = 1000.0 * p.depth_m * p.porosity  # 20.0 mm at 5 cm, phi=0.40
-    # Standard 12 mm rain pulse test (same reference pulse as v0.6/Suppl. S2.3, 14-day window at 30 C, 5 mm/d evap)
     pulse_12mm = [
         {"water_mm": 12.0 if d == 0 else 0.0, "evaporation_mm": 5.0,
          "temp_c": 30.0, "temp_profile_c": [22.0 + 16.0 * np.sin(np.pi * h / 24.0) for h in range(24)]}
         for d in range(14)
     ]
     base_pulse = simulate(State(p.air_dry_water_mm, 0.0), pulse_12mm, p)
-    base_pulse_h2 = base_pulse["summary"]["h2_uptake_mol_m2"]
     base_pulse_day0_h2 = base_pulse["trajectory"][0]["gas"]["h2_mol_m2_s"]
 
     site_rows = []
@@ -99,23 +91,22 @@ def evaluate_ec_table(tsv_path: Path) -> dict:
             if depth_col not in df.columns or pd.isna(row[depth_col]):
                 continue
             ec_val = float(row[depth_col])
+            if r2_scale != 1.0 and ec_val < 200.0:
+                ec_val = ec_val * r2_scale
             n0 = ec_to_salt_mol_m2(ec_val, porosity=p.porosity, depth_m=p.depth_m)
-            c_sat_M = n0 / w_max_mm          # molarity at full pore saturation (20 mm)
-            c_pulse12_M = n0 / (12.0 + p.air_dry_water_mm)  # molarity immediately after 12 mm pulse
+            c_sat_M = n0 / w_max_mm
+            c_pulse12_M = n0 / (12.0 + p.air_dry_water_mm)
             c_dry_M = n0 / p.air_dry_water_mm
 
-            # Run 12 mm pulse with initial salt inventory n0
             sim_p = simulate(State(p.air_dry_water_mm, n0), pulse_12mm, p)
             valid_days = [r for r in sim_p["trajectory"] if r["gas"] is not None]
             day0_valid = sim_p["trajectory"][0]["gas"] is not None
             day0_ratio = (sim_p["trajectory"][0]["gas"]["h2_mol_m2_s"] / base_pulse_day0_h2) if day0_valid else None
-            # Peak osmotic potential on day 0 (if valid)
             day0_psi_o = (
                 -2.0 * p.osmotic_coefficient * c_pulse12_M * 1000.0 * energy.R * (30.0 + 273.15) / 1e6
                 if c_pulse12_M <= p.osmotic_domain_mol_l else None
             )
 
-            # Evaluate actual archived site event windows (if site is in weather archive)
             ws = ev_by_site.get(s_id, [])
             ev_day0_valid = 0
             ev_full_valid = 0
@@ -153,20 +144,18 @@ def evaluate_ec_table(tsv_path: Path) -> dict:
 
     rdf = pd.DataFrame(site_rows)
     rdf["group"] = np.where(
-        rdf["landform"].str.contains("pan|oasis", case=False, na=False),
-        "pan_oasis",
+        rdf["landform"].str.contains("pan|oasis|lake", case=False, na=False),
+        "pan_oasis_lake",
         "dune_gravel",
     )
-    # Note: site 6 is mapped as saline pan in field ledger but measured 44-57 uS/cm (non-saline);
-    # summarize both by landform class and by EC threshold (<500 uS/cm vs >=500 uS/cm)
-    resolved_tsv = tsv_path.resolve()
-    resolved_root = ROOT.resolve()
+
     summary = {
-        "source_tsv": str(resolved_tsv.relative_to(resolved_root)) if resolved_tsv.is_relative_to(resolved_root) else str(tsv_path),
+        "source_tsv": source_label,
         "n_sites": int(rdf["site"].nunique()),
         "n_site_layers": int(len(rdf)),
         "by_ec_regime": {},
         "by_landform_group": {},
+        "by_landform": {},
     }
     for name, mask in [
         ("non_saline_lt500", rdf["ec_uS_cm"] < 500.0),
@@ -185,13 +174,16 @@ def evaluate_ec_table(tsv_path: Path) -> dict:
             "ec_max_uS_cm": float(sub["ec_uS_cm"].max()),
             "c_sat_med_M": float(sub["c_sat_M"].median()),
             "c_pulse12_med_M": float(sub["c_pulse12_M"].median()),
+            "n_dilute_at_12mm": int(sub["dilute_at_12mm"].sum()),
             "pct_dilute_at_12mm": float(100.0 * sub["dilute_at_12mm"].mean()),
             "pct_dilute_at_sat": float(100.0 * sub["dilute_at_sat"].mean()),
             "pulse12_day0_h2_ratio_med": float(ratios.median()) if len(ratios) else None,
             "pulse12_day0_h2_ratio_min": float(ratios.min()) if len(ratios) else None,
         }
-    for grp in ("dune_gravel", "pan_oasis"):
+    for grp in ("dune_gravel", "pan_oasis_lake"):
         sub = rdf[rdf["group"] == grp]
+        if len(sub) == 0:
+            continue
         ratios = sub["pulse12_day0_h2_ratio"].dropna()
         summary["by_landform_group"][grp] = {
             "n_site_layers": int(len(sub)),
@@ -201,24 +193,44 @@ def evaluate_ec_table(tsv_path: Path) -> dict:
             "pct_dilute_at_sat": float(100.0 * sub["dilute_at_sat"].mean()),
             "pulse12_day0_h2_ratio_med": float(ratios.median()) if len(ratios) else None,
         }
+    for lf, sub in rdf.groupby("landform"):
+        summary["by_landform"][str(lf)] = {
+            "n_site_layers": int(len(sub)),
+            "n_sites": int(sub["site"].nunique()),
+            "non_saline": int((sub["ec_uS_cm"] < 500.0).sum()),
+            "moderate": int(((sub["ec_uS_cm"] >= 500.0) & (sub["ec_uS_cm"] < 5000.0)).sum()),
+            "hypersaline": int((sub["ec_uS_cm"] >= 5000.0).sum()),
+        }
     summary["rows"] = site_rows
     return summary
 
 
+def evaluate_ec_table(tsv_path: Path, *, r2_scale: float = 1.0) -> dict:
+    resolved_tsv = tsv_path.resolve()
+    resolved_root = ROOT.resolve()
+    label = str(resolved_tsv.relative_to(resolved_root)) if resolved_tsv.is_relative_to(resolved_root) else str(tsv_path)
+    return evaluate_ec_frame(pd.read_csv(tsv_path, sep="\t"), label, r2_scale=r2_scale)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ec-tsv", type=Path, default=ROOT / "data/external/salinity/ec_by_site_all_rows.tsv")
+    ap.add_argument("--ec-tsv", type=Path, default=ROOT / "data/external/salinity/ec_by_site_primary.tsv")
     args = ap.parse_args()
 
     primary = evaluate_ec_table(args.ec_tsv)
     sens = {}
     for label, fname in [
-        ("without_6dec", "ec_by_site_without_6dec_rows.tsv"),
-        ("without_unverified_range", "ec_by_site_without_unverified_range.tsv"),
+        ("all_rows_incl_b11", "ec_by_site_all_rows.tsv"),
+        ("prefer_dried_r2", "ec_by_site_prefer_dried.tsv"),
+        ("excl_after_ccv", "ec_by_site_excl_after_ccv.tsv"),
+        ("strict_qc", "ec_by_site_strict_qc.tsv"),
     ]:
         p = ROOT / "data/external/salinity" / fname
         if p.exists():
             sens[label] = {k: v for k, v in evaluate_ec_table(p).items() if k != "rows"}
+    # Low-range r2 (<200 uS/cm) +-15% calibration-bias stress tests (pending 0.001 M KCl gravimetric remake)
+    sens["r2_low_range_plus15pct"] = {k: v for k, v in evaluate_ec_table(args.ec_tsv, r2_scale=1.15).items() if k != "rows"}
+    sens["r2_low_range_minus15pct"] = {k: v for k, v in evaluate_ec_table(args.ec_tsv, r2_scale=0.85).items() if k != "rows"}
 
     doc = {"primary": primary, "qa_sensitivities": sens}
     out_dir = ROOT / "reviews/v11"
@@ -226,34 +238,56 @@ def main() -> None:
     (out_dir / "ec_salinity.json").write_text(json.dumps(doc, indent=2) + "\n")
 
     ns = primary["by_ec_regime"].get("non_saline_lt500", {})
+    md = primary["by_ec_regime"].get("moderate_500_5000", {})
     hs = primary["by_ec_regime"].get("hypersaline_ge5000", {})
     dg = primary["by_landform_group"].get("dune_gravel", {})
-    po = primary["by_landform_group"].get("pan_oasis", {})
+    po = primary["by_landform_group"].get("pan_oasis_lake", {})
+    lf_dune = primary["by_landform"].get("sand dune", {})
+    lf_pan = primary["by_landform"].get("saline pan", {})
+    sqc = sens.get("strict_qc", {})
+    nccv = sens.get("excl_after_ccv", {})
 
     M = {
         "EcSitesN": str(primary["n_sites"]),
         "EcSiteLayersN": str(primary["n_site_layers"]),
         "EcNonSalN": str(ns.get("n_site_layers", 0)),
+        "EcNonSalSitesN": str(ns.get("n_sites", 0)),
         "EcNonSalMed": f"{ns.get('ec_med_uS_cm', 0):.0f}",
+        "EcNonSalPulseDiluteN": str(ns.get("n_dilute_at_12mm", 0)),
         "EcNonSalDilutePulsePct": f"{ns.get('pct_dilute_at_12mm', 0):.0f}",
         "EcNonSalHtwoRatioMed": f"{ns.get('pulse12_day0_h2_ratio_med', 1.0):.2f}",
         "EcNonSalHtwoRatioMin": f"{ns.get('pulse12_day0_h2_ratio_min', 1.0):.2f}",
         "EcNonSalHtwoPctMed": f"{100.0 * ns.get('pulse12_day0_h2_ratio_med', 1.0):.0f}",
         "EcNonSalHtwoPctMin": f"{100.0 * ns.get('pulse12_day0_h2_ratio_min', 1.0):.0f}",
+        "EcModN": str(md.get("n_site_layers", 0)),
+        "EcModSitesN": str(md.get("n_sites", 0)),
+        "EcModMed": f"{md.get('ec_med_uS_cm', 0):,.0f}",
         "EcHyperN": str(hs.get("n_site_layers", 0)),
+        "EcHyperSitesN": str(hs.get("n_sites", 0)),
         "EcHyperMed": f"{hs.get('ec_med_uS_cm', 0)/1000:.1f}",
         "EcHyperCsatMed": f"{min(hs.get('c_sat_med_M', 0), HALITE_SAT_M):.1f}",
         "EcHyperExceedHaliteN": str(sum(1 for r in primary["rows"] if r["exceeds_halite_sat"])),
         "EcHyperDiluteSatPct": f"{hs.get('pct_dilute_at_sat', 0):.0f}",
         "EcDuneDilutePulsePct": f"{dg.get('pct_dilute_at_12mm', 0):.0f}",
+        "EcDuneDiluteSatPct": f"{dg.get('pct_dilute_at_sat', 0):.0f}",
         "EcPanDiluteSatPct": f"{po.get('pct_dilute_at_sat', 0):.0f}",
+        "EcDuneN": str(lf_dune.get("n_site_layers", 0)),
+        "EcDuneNonSalN": str(lf_dune.get("non_saline", 0)),
+        "EcDuneSalineN": str(lf_dune.get("moderate", 0) + lf_dune.get("hypersaline", 0)),
+        "EcDuneHyperN": str(lf_dune.get("hypersaline", 0)),
+        "EcPanN": str(lf_pan.get("n_site_layers", 0)),
+        "EcPanNonSalN": str(lf_pan.get("non_saline", 0)),
+        "EcNoAfterCcvSitesN": str(nccv.get("n_sites", 0)),
+        "EcNoAfterCcvLayersN": str(nccv.get("n_site_layers", 0)),
+        "EcStrictSitesN": str(sqc.get("n_sites", 0)),
+        "EcStrictLayersN": str(sqc.get("n_site_layers", 0)),
     }
     lines = ["% Generated by reproducibility/v11/ec_salinity_runs.py; do not edit.\n"]
     for k in sorted(M):
         lines.append(f"\\newcommand{{\\{k}}}{{{M[k]}}}\n")
     (ROOT / "paper/tables/v11_ec_numbers.tex").write_text("".join(lines))
 
-    # Compact salinity table (using apparent dilute-equivalent c_sat capped at halite solubility 6.15 M)
+    # Compact primary salinity table
     tlines = [
         "% Generated by reproducibility/v11/ec_salinity_runs.py; do not edit.",
         r"\begin{tabular}{lrrrrr}",
@@ -279,18 +313,21 @@ def main() -> None:
     tlines += [r"\bottomrule", r"\end{tabular}", ""]
     (ROOT / "paper/tables/v11_ec_table.tex").write_text("\n".join(tlines))
 
-    # Dedicated QA sensitivity table for Supplement S1 Text (all rows vs excl. 6 Dec batch vs excl. >20 mS/cm)
+    # Dedicated QA sensitivity table for Supplement S1 Text
     qalines = [
         "% Generated by reproducibility/v11/ec_salinity_runs.py; do not edit.",
         r"\begin{tabular}{lrrrrrr}",
         r"\toprule",
-        r"QA subset & Sites / layers & Hypersaline layers (\%) & Pan/oasis median $EC_{1:5}$ ($\mu$S cm$^{-1}$) & Dune/gravel dilute at sat.\ (\%) & Pan/oasis dilute at sat.\ (\%) & Non-saline day-0 H$_2$ ratio \\",
+        r"QA subset & Sites / layers & Hypersaline layers (\%) & Pan/oasis/lake med.\ $EC_{1:5}$ ($\mu$S cm$^{-1}$) & Dune/gravel dilute at sat.\ (\%) & Pan/oasis/lake dilute at sat.\ (\%) & Non-saline day-0 H$_2$ ratio \\",
         r"\midrule",
     ]
     qa_entries = [
-        ("All measured rows", primary),
-        ("Excl.\\ 6 Dec batch", sens.get("without_6dec")),
-        ("Excl.\\ $>20$ mS cm$^{-1}$", sens.get("without_unverified_range")),
+        ("Primary ($r_1$ as-is + dried 48D)", primary),
+        ("All rows (incl.\\ B11 drying)", sens.get("all_rows_incl_b11")),
+        ("Prefer 40\\,$^\\circ$C dried $r_2$", sens.get("prefer_dried_r2")),
+        ("Excl.\\ after-CCV rows", sens.get("excl_after_ccv")),
+        ("Strict QC (excl.\\ B01, after-CCV, $T<20\\,^\\circ$C)", sens.get("strict_qc")),
+        ("Low-range $r_2$ $+15\\%$ bias stress", sens.get("r2_low_range_plus15pct")),
     ]
     for qlabel, qobj in qa_entries:
         if not qobj:
@@ -298,7 +335,7 @@ def main() -> None:
         n_lay = qobj["n_site_layers"]
         n_hyp = qobj["by_ec_regime"].get("hypersaline_ge5000", {}).get("n_site_layers", 0)
         pct_hyp = 100.0 * n_hyp / n_lay if n_lay else 0.0
-        po_q = qobj["by_landform_group"].get("pan_oasis", {})
+        po_q = qobj["by_landform_group"].get("pan_oasis_lake", {})
         dg_q = qobj["by_landform_group"].get("dune_gravel", {})
         ns_q = qobj["by_ec_regime"].get("non_saline_lt500", {})
         qalines.append(

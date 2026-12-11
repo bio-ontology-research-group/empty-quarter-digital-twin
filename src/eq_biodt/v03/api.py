@@ -10,6 +10,7 @@ import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import community as comm
+from . import salinity
 from . import theory
 from . import identification
 from .contract import contract
@@ -38,6 +39,7 @@ class InterventionRequest(ScenarioRequest):
     community: dict | None = None            # {"sample": id} or {"site", "compartment", "trip"}
     coupling: str | None = None              # reference | gate | proportional
     state: dict | None = None                # {"<day>": {"water_mm"|"theta"|"psi_mpa"|"nacl_mol_m2": v, "version": ...}}
+    use_site_salinity: bool = False          # initialize N_0 from measured site EC_1:5 when community resolves a site
 
 
 class VersionRelevanceRequest(BaseModel):
@@ -257,6 +259,12 @@ def scenario(request: ScenarioRequest):
     return simulate(initial, request.forcing, parameters(request.parameters))
 
 
+@lru_cache(maxsize=1)
+def _sample_site_map() -> dict[str, tuple[int, str]]:
+    panel = pd.read_csv(DATA / "sample_evidence.tsv", sep="\t", usecols=["sample", "site", "compartment"])
+    return {str(r.sample): (int(r.site), str(r.compartment)) for r in panel.itertuples(index=False)}
+
+
 @app.post("/v3/intervene")
 def intervention(request: InterventionRequest):
     try:
@@ -269,7 +277,41 @@ def intervention(request: InterventionRequest):
             if key in spec:
                 raise ValueError(f"{key} given both in the request and in the intervention")
             spec[key] = getattr(request, key)
-    return intervene(initial, request.forcing, parameters(request.parameters), spec, DATA)
+    p = parameters(request.parameters)
+    site_salinity_info = None
+    if request.use_site_salinity:
+        c = spec.get("community")
+        if not c:
+            raise ValueError("use_site_salinity requires a community (sample or site/compartment)")
+        if "site" in c:
+            site_id, comp = c["site"], c.get("compartment", "Surface")
+        elif "sample" in c:
+            hit = _sample_site_map().get(str(c["sample"]))
+            if hit is None:
+                raise ValueError(f"Unknown sample {c['sample']!r}")
+            site_id, comp = hit
+        else:
+            raise ValueError("community must contain 'site' or 'sample'")
+        initial, site_salinity_info = salinity.initial_state_for_site(
+            site_id, comp, water_mm=initial.water_mm, params=p,
+        )
+    res = intervene(initial, request.forcing, p, spec, DATA)
+    if request.use_site_salinity:
+        res["site_salinity"] = site_salinity_info
+    return res
+
+
+@app.get("/v3/salinity")
+def site_salinity_list():
+    return salinity.describe_all()
+
+
+@app.get("/v3/salinity/{site}")
+def site_salinity_detail(site: int, compartment: str = Query(default="Surface")):
+    info = salinity.site_layer_salinity(site, compartment)
+    if info is None:
+        raise HTTPException(status_code=404, detail=f"No measured EC_1:5 for site {site}")
+    return info
 
 
 @app.get("/v3/graph")

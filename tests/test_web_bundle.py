@@ -38,7 +38,7 @@ def live():
 
 
 def test_python_files_are_verbatim_copies(out):
-    for rel in ("v03/process.py", "v03/theory.py"):
+    for rel in ("v03/process.py", "v03/theory.py", "v03/salinity.py"):
         assert (out / "py" / "eq_biodt" / rel).read_bytes() == (ROOT / "src" / "eq_biodt" / rel).read_bytes()
     assert (out / "py" / "eq_biodt" / "live.py").read_bytes() == LIVE.read_bytes()
     init = (out / "py" / "eq_biodt" / "v03" / "__init__.py").read_text()
@@ -47,7 +47,7 @@ def test_python_files_are_verbatim_copies(out):
 
 def test_manifest_digests(out):
     manifest = json.loads((out / "manifest.json").read_text())
-    assert {"py/eq_biodt/__init__.py", "py/eq_biodt/v03/process.py", "py/eq_biodt/v03/theory.py", "bundle.json"} <= set(manifest["files"])
+    assert {"py/eq_biodt/__init__.py", "py/eq_biodt/v03/process.py", "py/eq_biodt/v03/theory.py", "py/eq_biodt/v03/salinity.py", "bundle.json"} <= set(manifest["files"])
     for rel, meta in manifest["files"].items():
         data = (out / rel).read_bytes()
         assert hashlib.sha256(data).hexdigest() == meta["sha256"] and len(data) == meta["bytes"]
@@ -55,9 +55,11 @@ def test_manifest_digests(out):
 
 
 def test_schema_and_size(out, bundle):
-    for key in ("version", "provenance", "notice", "key_numbers", "graph", "samples", "sites", "campaigns", "medians", "scenarios",
+    for key in ("version", "provenance", "notice", "key_numbers", "graph", "samples", "sites", "site_salinity", "campaigns", "medians", "scenarios",
                 "candidates", "ontology", "transfer", "reference_schedule"):
         assert key in bundle
+    assert bundle["site_salinity"]["n_sites"] == 59 and bundle["site_salinity"]["n_site_layers"] == 118
+    assert bundle["key_numbers"]["ec_sites"] == 59 and bundle["key_numbers"]["ec_site_layers"] == 118
     assert (out / "bundle.json").stat().st_size < 3_000_000
     assert {"nodes", "edges", "zones", "admissibility"} <= set(bundle["graph"])
     assert set(bundle["scenarios"]) >= {"paired_summary", "treatment_versions", "version_relevance"}
@@ -192,6 +194,31 @@ def test_live_reference_daily_matches_paper(live):
     r = json.loads(live.run(json.dumps({"mode": "reference", "members": False,
                                         "intervention": {"water": {"total_mm": 12, "version": "daily_pulses"}}})))
     assert round(r["effect"]["h2_umol_m2"], 2) == 2.87
+
+
+def test_live_site_salinity_initialization(live, bundle):
+    # Non-saline dune (Site 1 surface ~56.4 uS/cm): dilute at 12 mm pulse, ~96-99% of zero-salt day-1 uptake
+    s1 = next(s for s in bundle["site_salinity"]["sites"] if s["site"] == 1)
+    ec1 = s1["layers"]["surface_0_5cm"]["ec_uS_cm"]
+    r1 = json.loads(live.run(json.dumps({
+        "mode": "reference", "members": False,
+        "baseline": {"water_mm": 12, "version": "single_pulse", "site_ec_uS_cm": ec1},
+        "intervention": {"temperature": 30},
+    })))
+    assert r1["parameters"]["site_ec_uS_cm"] == pytest.approx(ec1)
+    assert r1["parameters"]["initial_salt_mol_m2"] > 0
+    assert r1["baseline"]["h2_umol_m2_day"][0] is not None and r1["baseline"]["h2_umol_m2_day"][0] > 0
+
+    # Hypersaline pan (Site 52 surface 33,100 uS/cm): abstains on every day (> 0.1 mol/L)
+    s52 = next(s for s in bundle["site_salinity"]["sites"] if s["site"] == 52)
+    ec52 = s52["layers"]["surface_0_5cm"]["ec_uS_cm"]
+    r52 = json.loads(live.run(json.dumps({
+        "mode": "reference", "members": False,
+        "baseline": {"water_mm": 12, "version": "single_pulse", "site_ec_uS_cm": ec52},
+        "intervention": {"temperature": 30},
+    })))
+    assert len(r52["baseline"]["abstained_days"]) == 14
+    assert r52["baseline"]["h2_total_umol_m2"] is None
 
 
 def test_live_closed_gate_is_zero_by_deduction(live, bundle):

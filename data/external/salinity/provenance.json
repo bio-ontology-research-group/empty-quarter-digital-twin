@@ -1,0 +1,60 @@
+{
+  "source_workbook": "soil_ec_marwa_20261210_1413.xlsx",
+  "source_workbook_sha256": "70c9ef7bff99bd045907ae41d7c4abd258ea446ef8fe1011fc94c19f4942656a",
+  "procedure_document": "Soil_EC_Procedure_as_performed.pdf",
+  "procedure_document_sha256": "0e3baaad3ecd31b919a6847e825c89aaaabffd7b9d7709ac8374fd277d7d918a",
+  "measured_dates": "2026-12-06 to 2026-12-10",
+  "instrument": "Oakton PC 700 (cell constant k = 1.0, ATC to 25 C, daily 1413 uS/cm calibration)",
+  "extraction_protocol": "1:5 w/v (4.00 g soil + 20.0 mL Milli-Q, 30 min end-over-end, 10 min @ 3000 x g)",
+  "depths_confirmed_cm": {
+    "surface_0_5cm": "0-5",
+    "deep": "5-10"
+  },
+  "core_sites_total": 60,
+  "core_sites_measured": 59,
+  "core_sites_missing": [
+    17
+  ],
+  "total_sample_dup_rows": 138,
+  "primary_rule": "Routine primary r1 as-is readings (using r2 for EQ-012-D and r3 for site 52 where no r1 tube existed, and 40 C dried EQ-048-D in B12 as its sole reading), excluding Batch B11 drying-experiment rows; routine r1 duplicates averaged per (site, layer).",
+  "meter_range_verification": {
+    "r2_20_200_uS_cm": "daily reference soil 82.2-85.4 uS/cm (RSD 2.0%) passed; 0.001 M KCl (147 uS/cm) volumetric check +11% pending gravimetric remake",
+    "r3_0p2_2_mS_cm": "verified (0.01 M KCl / commercial 1413 uS/cm: 99.6-101.6%)",
+    "r4_2_20_mS_cm": "verified 9 Dec 2026 (fresh 0.1 M KCl 12.89 mS/cm: 101.7-101.9%)",
+    "r5_gt20_mS_cm": "verified (commercial 50 mS/cm: 100.6-101.0%)"
+  },
+  "site_landforms_sha256": "a7176c26659ce972c28929b338d29d892cc771774ef4262eb735fe44e96f0815",
+  "ec_observations_tidy_sha256": "0cc0c9b68fb91e7c954238bbe1b03cf3a097ce859c879384864cf97758921b48",
+  "tables": {
+    "ec_by_site_primary.tsv": {
+      "n_observations": 126,
+      "n_sites": 59,
+      "n_site_layers": 118,
+      "sha256": "744d506005b0b74118f58f48efa8b775bafadec0e6a79964db4424e732a4f129"
+    },
+    "ec_by_site_all_rows.tsv": {
+      "n_observations": 138,
+      "n_sites": 59,
+      "n_site_layers": 118,
+      "sha256": "c4c66ac6e33df8e321607b05f73bf70c43f86490a38e67a5fb2afa646d61a6b1"
+    },
+    "ec_by_site_prefer_dried.tsv": {
+      "n_observations": 129,
+      "n_sites": 59,
+      "n_site_layers": 118,
+      "sha256": "c4ef85405a7bdeebb59fe1cfd1b229ad26ecf48ef9ca14cb2795d34385f0b208"
+    },
+    "ec_by_site_excl_after_ccv.tsv": {
+      "n_observations": 116,
+      "n_sites": 56,
+      "n_site_layers": 109,
+      "sha256": "c66e5d9fea0f89de1d0094cbbbec8363a7050bdb2e39028d645ae8fb19b16d01"
+    },
+    "ec_by_site_strict_qc.tsv": {
+      "n_observations": 98,
+      "n_sites": 49,
+      "n_site_layers": 92,
+      "sha256": "889c7c9555718ed3191797281224e9c71839a2ec20771c2cb1129a0d6c309fba"
+    }
+  }
+}

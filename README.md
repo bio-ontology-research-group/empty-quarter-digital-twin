@@ -10,13 +10,13 @@ apply soil-water, gas-diffusion, enzyme-kinetics, and gross in-situ Gibbs energe
 equations, quantifying supportable microbial populations, carbon-fixation upper
 bounds, thermal decoupling, and value-of-measurement identifiability.
 
-The manuscript is **`eq-biodt` v0.10: an ontology-typed structural causal model and multi-dataset evaluation of atmospheric trace-gas energetics in hyperarid desert soils** (`paper/main.tex`, `paper/supplementary.tex`), prepared as a *Geoscientific Model Development* (GMD) Model Description and Evaluation paper.
+The manuscript is **`eq-biodt` v0.11: an ontology-typed structural causal model and multi-dataset evaluation of atmospheric trace-gas energetics in hyperarid desert soils** (`paper/main.tex`, `paper/supplementary.tex`), prepared as a *Geoscientific Model Development* (GMD) Model Description and Evaluation paper.
 
-Reproducing the `v11` GMD evaluation analyses and figures (including the tracked Bay et al. 2021 Negev Table S8 extract under `data/external/trace_gas_external/bay2021_negev_table_s8.tsv`):
+Reproducing the `v11` GMD evaluation analyses and figures (including the 59-site / 118-layer measured soil $EC_{1:5}$ dataset under `data/external/salinity/` and the tracked Bay et al. 2021 Negev Table S8 extract under `data/external/trace_gas_external/bay2021_negev_table_s8.tsv`):
 
 ```bash
-make v11                                       # three-tier ledger, v_d bracket, thermal/break-even, DNA/carbon/VoI, rain check, EC salinity, 4 main figures
-make ec-salinity EC_TSV=path/to/trip5_ec.tsv   # drop-in regeneration from full Trip 5 surface + deep EC_1:5 dataset
+make v11                                       # three-tier ledger, v_d bracket, thermal/break-even, DNA/carbon/VoI, rain check, 59-site EC salinity, 4 main figures
+make ec-salinity EC_TSV=path/to/ec_table.tsv   # drop-in regeneration from any standardized site-by-layer EC_1:5 table
 make verify-v11                                # verify all v11 + legacy macros, tables, word counts, monotonicity, and PDF logs
 make paper                                     # build paper/supplementary.pdf and paper/main.pdf
 ```
@@ -49,9 +49,10 @@ Primary shotgun reads are deposited under
 
 The twin runs in the browser at <https://rubalkhali.science/model> (also linked
 from the version banner at <https://rubalkhali.science>), with no installation.
-The released `process.py` and `theory.py` run there through self-hosted Pyodide,
-and the page verifies each file against `manifest.json` (version `0.10.1`,
-commit `b7e2aed5`).
+The released `process.py`, `theory.py`, and `salinity.py` run there through
+self-hosted Pyodide, and the page verifies each file against `manifest.json`
+(version `0.11.0`, with optional site-measured $EC_{1:5}$ initialization across
+59 of 60 core sites).
 
 - **Catalogue** (`/model`) organizes the 14 audited questions into five themes,
   with plain-language (`/model/q/<slug>`) and scientific

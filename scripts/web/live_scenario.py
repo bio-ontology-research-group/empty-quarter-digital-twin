@@ -13,7 +13,7 @@ import json
 from dataclasses import replace
 from itertools import product
 
-from eq_biodt.v03 import theory
+from eq_biodt.v03 import salinity, theory
 from eq_biodt.v03.process import Parameters, State, simulate
 
 HORIZON_DAYS = 14
@@ -145,8 +145,9 @@ def _state_override(spec: dict, temp_c: float, params: Parameters):
 
 
 def _simulate_pair(params: Parameters, base_forcing: list[dict], int_forcing: list[dict],
-                   int_params: Parameters, state_spec: dict | None) -> tuple[dict, dict, dict | None]:
-    base = simulate(State(INITIAL_WATER_MM), base_forcing, params)
+                   int_params: Parameters, state_spec: dict | None,
+                   initial_salt_mol_m2: float = 0.0) -> tuple[dict, dict, dict | None]:
+    base = simulate(State(INITIAL_WATER_MM, initial_salt_mol_m2), base_forcing, params)
     override = None
     overrides = None
     if state_spec:
@@ -155,7 +156,7 @@ def _simulate_pair(params: Parameters, base_forcing: list[dict], int_forcing: li
             raise ValueError(f"state intervention day must be in [0, {HORIZON_DAYS - 1}]")
         override = _state_override(state_spec, int_forcing[day]["temp_c"], int_params)
         overrides = {day: override}
-    inter = simulate(State(INITIAL_WATER_MM), int_forcing, int_params, overrides)
+    inter = simulate(State(INITIAL_WATER_MM, initial_salt_mol_m2), int_forcing, int_params, overrides)
     return base, inter, (override.record if override else None)
 
 
@@ -200,6 +201,13 @@ def run(payload: str) -> str:
                               float(b.get("nacl_mol_l", 0.)))
     if "porosity" in b:
         base = replace(base, porosity=float(b["porosity"]))
+    site_ec = b.get("site_ec_uS_cm")
+    if site_ec is not None:
+        init_salt = salinity.ec_to_salt_mol_m2(float(site_ec), porosity=base.porosity, depth_m=base.depth_m)
+    else:
+        init_salt = float(b.get("initial_salt_mol_m2", 0.0))
+        if init_salt < 0:
+            raise ValueError("initial_salt_mol_m2 must be non-negative")
     base_forcing = make_forcing(float(b.get("water_mm", 0.)), b.get("version", "none"), int(b.get("custom_day", 0)),
                                 b_nacl, b_temp, b_evap)
 
@@ -245,7 +253,7 @@ def run(payload: str) -> str:
     if not targets_applied:
         raise ValueError("choose at least one do() target")
 
-    b_res, i_res, state_record = _simulate_pair(base, base_forcing, int_forcing, int_params, state_spec)
+    b_res, i_res, state_record = _simulate_pair(base, base_forcing, int_forcing, int_params, state_spec, init_salt)
     baseline, intervened = _summarise(b_res), _summarise(i_res)
 
     def diff(key):
@@ -281,7 +289,7 @@ def run(payload: str) -> str:
         for i, m in enumerate(parameter_members(base)):
             m_int = replace(m, porosity=int_params.porosity)
             try:
-                mb, mi, _ = _simulate_pair(m, base_forcing, int_forcing, m_int, state_spec)
+                mb, mi, _ = _simulate_pair(m, base_forcing, int_forcing, m_int, state_spec, init_salt)
                 sb, si = _summarise(mb), _summarise(mi)
                 members.append({"member": i, "retention_b": m.retention_b, "dry_threshold_mpa": m.dry_threshold_mpa,
                                 "activation_shape": m.activation_shape, "rate_multiplier": m.k_h2_s / base_parameters().k_h2_s,
@@ -296,7 +304,7 @@ def run(payload: str) -> str:
         for ver in ("matric", "osmotic"):
             spec = dict(state_spec, version=ver)
             try:
-                _, ir, rec = _simulate_pair(base, base_forcing, int_forcing, int_params, spec)
+                _, ir, rec = _simulate_pair(base, base_forcing, int_forcing, int_params, spec, init_salt)
                 s = _summarise(ir)
                 psi_versions[ver] = {"handle": rec["handle"], "state_after": rec["state_after"],
                                      "h2_total_umol_m2": s["h2_total_umol_m2"], "co_total_umol_m2": s["co_total_umol_m2"],
@@ -309,7 +317,8 @@ def run(payload: str) -> str:
     return json.dumps({
         "mode": mode, "gamma": g, "parameters": {"k_h2_s": base.k_h2_s, "k_co_s": base.k_co_s, "porosity_baseline": base.porosity,
                                                  "porosity_intervened": int_params.porosity, "horizon_days": HORIZON_DAYS,
-                                                 "initial_water_mm": INITIAL_WATER_MM},
+                                                 "initial_water_mm": INITIAL_WATER_MM, "initial_salt_mol_m2": init_salt,
+                                                 "site_ec_uS_cm": float(site_ec) if site_ec is not None else None},
         "targets": targets_applied, "verdicts": verdicts, "baseline": baseline, "intervened": intervened,
         "effect": effect, "nulls": nulls, "state_record": state_record, "relevance": relevance,
         "psi_versions": psi_versions, "members": members, "model_version": __import__("eq_biodt.v03", fromlist=["VERSION"]).VERSION,

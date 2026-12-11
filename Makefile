@@ -85,7 +85,7 @@ extensions:
 # v11 GMD Model Description & Evaluation analyses (three-tier ledger, implied v_d, thermal sensitivity,
 # analytical break-even, DNA propagation, all-sample carbon ceiling, Value-of-Measurement, rain cross-check,
 # Trip-5-ready EC_1:5 salinity workflow, and redesigned main figures).
-EC_TSV ?= data/external/salinity/ec_by_site_all_rows.tsv
+EC_TSV ?= data/external/salinity/ec_by_site_primary.tsv
 
 v11:
 	$(PY) reproducibility/v11/energy_and_vd.py

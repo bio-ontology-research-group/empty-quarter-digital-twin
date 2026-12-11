@@ -34,10 +34,10 @@ REGISTRY = ROOT / "data" / "external" / "composition_constants.json"
 PAPER_TABLES = ROOT / "paper" / "tables"
 sys.path.insert(0, str(SRC))
 
-from eq_biodt.v03 import community as comm, theory  # noqa: E402
+from eq_biodt.v03 import community as comm, salinity, theory  # noqa: E402
 
 DEFAULT_OUT = ROOT.parent / "empty-quarter" / "website" / "frontend" / "public" / "twin-data" / "eq_biodt_v06"
-VERBATIM = ("v03/process.py", "v03/theory.py")
+VERBATIM = ("v03/process.py", "v03/theory.py", "v03/salinity.py")
 SCHEDULES = ("intact", "single_pulse", "four_pulses", "daily_pulses")
 MODES = ("gate", "proportional")
 CBB_STEPS = {  # eq_biodt.v03.evidence.CBB_STEPS (evidence.py imports pandas, so it is read by value and tested)
@@ -446,8 +446,10 @@ def main():
     mags = build_mags()
     ontology = build_ontology()
     scenarios = build_scenarios()
+    site_salinity = salinity.describe_all()
     commit = git("rev-parse", "HEAD")
     dirty = bool(git("status", "--porcelain", "--untracked-files=no", "--", "src", "data/v03", "data/external", "reviews", "paper/tables"))
+    ec_primary = ROOT / "data" / "external" / "salinity" / "ec_by_site_primary.tsv"
     bundle = {
         "schema": 1, "version": version, "title": "EQ-BioDT v" + ".".join(version.split(".")[:2]),
         "provenance": {"source_repository": "https://github.com/bio-ontology-research-group/empty-quarter-digital-twin",
@@ -456,13 +458,15 @@ def main():
                        "ontology_sha256": ontology["ontology_sha256"],
                        "inputs_sha256": {str(p.relative_to(ROOT)): sha256(p) for p in sorted(
                            [*DATA.glob("*.tsv"), *DATA.glob("*.json"), V06 / "paired_regimes_by_sample.tsv", V06 / "treatment_versions.json",
-                            V05 / "external_transfer.json", REGISTRY, *V07.glob("*.json")])}},
+                            V05 / "external_transfer.json", REGISTRY, *V07.glob("*.json"), *([ec_primary] if ec_primary.exists() else [])])}},
         "notice": ("Conditional process model. It reports what follows from the evidence, the ontology and stated mechanisms; "
                    "reaction rate coefficients are supplied scenario parameters, not fitted to Rub' al-Khali flux data, and no net carbon removal is estimated."),
-        "key_numbers": build_key_numbers(paper, mags, sites["primary_connection"], scenarios["paired_summary"]["reference_uptake_mol_m2"]),
+        "key_numbers": {**build_key_numbers(paper, mags, sites["primary_connection"], scenarios["paired_summary"]["reference_uptake_mol_m2"]),
+                        "ec_sites": site_salinity["n_sites"], "ec_site_layers": site_salinity["n_site_layers"]},
         "paper_numbers": paper,
         "graph": build_graph(), "identification": build_identification(),
         "medians": medians, "sample_columns": columns, "samples": samples, **{k: sites[k] for k in ("sites", "campaigns")},
+        "site_salinity": site_salinity,
         "primary_connection": sites["primary_connection"],
         "scenarios": scenarios, "whatifs": build_whatifs(), "candidates": mags, "ontology": ontology, "transfer": build_transfer(),
         "reference_schedule": {"horizon_days": 14, "total_water_mm": 12, "initial_water_mm": 1.8, "evaporation_mm": 1.0,

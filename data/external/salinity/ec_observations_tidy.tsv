@@ -1,0 +1,139 @@
+workbook_row	batch	date	sample_id	type	site	depth_cm	layer	prep	temp_c	ec_uS_cm	ec_dS_m	meter_range	qc_result	temp_flag	after_ccv	is_b11_drying	note
+7	B01	2026-12-06	EQ-001-S	S	1	0-5	surface_0_5cm	As is	20.9	58.3	0.0583	r2		0	0	0	
+8	B01	2026-12-06	EQ-001-D	S	1	5-10	deep	As is	20.9	51.7	0.0517	r2		0	0	0	
+9	B01	2026-12-06	EQ-010-S	S	10	0-5	surface_0_5cm	As is	20.9	44.4	0.0444	r2		0	0	0	
+10	B01	2026-12-06	EQ-010-D	S	10	5-10	deep	As is	20.9	49.9	0.0499	r2		0	0	0	
+11	B01	2026-12-06	EQ-030-S	S	30	0-5	surface_0_5cm	As is	20.9	53.2	0.0532	r2		0	0	0	
+12	B01	2026-12-06	EQ-030-D	S	30	5-10	deep	As is	20.9	63.3	0.0633	r2		0	0	0	
+15	B02	2026-12-07	EQ-021-S	S	21	0-5	surface_0_5cm	As is	20.7	52.9	0.0529	r2		0	0	0	
+16	B02	2026-12-07	EQ-021-D	S	21	5-10	deep	As is	20.6	38.3	0.0383	r2		0	0	0	
+17	B02	2026-12-07	EQ-040-S	S	40	0-5	surface_0_5cm	As is	20.8	59.4	0.0594	r2		0	0	0	
+18	B02	2026-12-07	EQ-040-D	S	40	5-10	deep	As is	20.6	49.5	0.0495	r2		0	0	0	
+19	B02	2026-12-07	EQ-060-S	S	60	0-5	surface_0_5cm	As is	20.7	595.0	0.595	r3		0	0	0	
+20	B02	2026-12-07	EQ-060-D	S	60	5-10	deep	As is	20.6	585.0	0.585	r3		0	0	0	
+24	B02	2026-12-07	EQ-001-S-dup	DUP	1	0-5	surface_0_5cm	As is	22.5	54.5	0.0545	r2	PASS	0	0	0	
+25	B02	2026-12-07	EQ-003-S	S	3	0-5	surface_0_5cm	As is	22.5	438.0	0.438	r3		0	0	0	
+26	B02	2026-12-07	EQ-003-D	S	3	5-10	deep	As is	22.4	961.0	0.961	r3		0	0	0	
+27	B02	2026-12-07	EQ-006-S	S	6	0-5	surface_0_5cm	As is	20.2	56.7	0.0567	r2		0	0	0	
+28	B02	2026-12-07	EQ-006-D	S	6	5-10	deep	As is	20.2	44.2	0.0442	r2		0	0	0	
+29	B02	2026-12-07	EQ-008-S	S	8	0-5	surface_0_5cm	As is	20.2	48.2	0.0482	r2		0	0	0	
+30	B02	2026-12-07	EQ-008-D	S	8	5-10	deep	As is	20.3	44.0	0.044	r2		0	0	0	
+31	B02	2026-12-07	EQ-012-S	S	12	0-5	surface_0_5cm	As is	20.2	40.4	0.0404	r2		0	0	0	
+32	B02	2026-12-07	EQ-012-D	S	12	5-10	deep	As is	20.3	39.2	0.0392	r2		0	0	0	Measured from r2 tube (no r1 tube found)
+33	B02	2026-12-07	EQ-015-S	S	15	0-5	surface_0_5cm	As is	20.3	54.4	0.0544	r2		0	0	0	
+34	B02	2026-12-07	EQ-015-D	S	15	5-10	deep	As is	20.4	69.2	0.0692	r2		0	0	0	
+38	B03	2026-12-07	EQ-019-S	S	19	0-5	surface_0_5cm	As is	21.2	69.7	0.0697	r2		0	0	0	
+39	B03	2026-12-07	EQ-019-D	S	19	5-10	deep	As is	21.3	55.5	0.0555	r2		0	0	0	Re-read at 21.7 °C
+41	B03	2026-12-07	EQ-002-S	S	2	0-5	surface_0_5cm	As is	19.7	57.2	0.0572	r2		1	0	0	
+42	B03	2026-12-07	EQ-002-D	S	2	5-10	deep	As is	19.6	63.3	0.0633	r2		1	0	0	
+43	B03	2026-12-07	EQ-052-S	S	52	0-5	surface_0_5cm	As is	19.8	33100.0	33.1	r5		1	0	0	Range r5: verified by commercial 50 mS standard. Measured from r3 tube (only clearly labelled tube; site without plants)
+44	B03	2026-12-07	EQ-052-D	S	52	5-10	deep	As is	19.8	26500.0	26.5	r5		1	0	0	Range r5: verified by commercial 50 mS standard. Measured from r3 tube (only clearly labelled tube; site without plants)
+45	B03	2026-12-07	EQ-055-S	S	55	0-5	surface_0_5cm	As is	19.6	13310.0	13.31	r4		1	0	0	Range r4 confirmed 9 Dec (fresh 0.1 M KCl 101.8 %).
+46	B03	2026-12-07	EQ-055-D	S	55	5-10	deep	As is	19.9	60300.0	60.3	r5		1	0	0	Range r5: verified by commercial 50 mS standard
+47	B03	2026-12-07	EQ-059-S	S	59	0-5	surface_0_5cm	As is	21.0	35900.0	35.9	r5		0	0	0	Re-read at 21.4 °C. Range r5: verified by commercial 50 mS standard
+48	B03	2026-12-07	EQ-059-D	S	59	5-10	deep	As is	21.4	5960.0	5.96	r4		0	0	0	Range r4 confirmed 9 Dec (fresh 0.1 M KCl 101.8 %). CHECK: written 5696, corrected to 5.96 mS; temp overwritten
+51	B04	2026-12-07	EQ-039-S	S	39	0-5	surface_0_5cm	As is	20.5	54.3	0.0543	r2		0	0	0	
+52	B04	2026-12-07	EQ-039-D	S	39	5-10	deep	As is	20.6	73.7	0.0737	r2		0	0	0	
+53	B04	2026-12-07	EQ-041-S	S	41	0-5	surface_0_5cm	As is	20.5	1108.0	1.108	r3		0	0	0	
+54	B04	2026-12-07	EQ-041-D	S	41	5-10	deep	As is	20.4	11820.0	11.82	r4		0	0	0	Range r4 confirmed 9 Dec (fresh 0.1 M KCl 101.8 %). CHECK: reading and temp overwritten
+55	B04	2026-12-07	EQ-044-S	S	44	0-5	surface_0_5cm	As is	20.6	75.1	0.0751	r2		0	0	0	
+56	B04	2026-12-07	EQ-044-D	S	44	5-10	deep	As is	20.8	77.9	0.0779	r2		0	0	0	
+57	B04	2026-12-07	EQ-046-S	S	46	0-5	surface_0_5cm	As is	21.4	73.9	0.0739	r2		0	0	0	
+58	B04	2026-12-07	EQ-046-D	S	46	5-10	deep	As is	21.4	76.7	0.0767	r2		0	0	0	
+59	B04	2026-12-07	EQ-049-S	S	49	0-5	surface_0_5cm	As is	20.7	118.2	0.1182	r2		0	0	0	Re-read at 21.8 °C
+60	B04	2026-12-07	EQ-049-D	S	49	5-10	deep	As is	20.6	72.7	0.0727	r2		0	0	0	Re-read at 20.8 °C
+62	B04	2026-12-07	EQ-003-S-dup	DUP	3	0-5	surface_0_5cm	As is	21.3	482.0	0.482	r3	FAIL	0	1	0	Duplicate of EQ-003-S (438 µS/cm)
+66	B05	2026-12-08	EQ-020-S	S	20	0-5	surface_0_5cm	As is	19.7	53.5	0.0535	r2		1	0	0	
+67	B05	2026-12-08	EQ-020-D	S	20	5-10	deep	As is	19.7	45.2	0.0452	r2		1	0	0	
+68	B05	2026-12-08	EQ-022-S	S	22	0-5	surface_0_5cm	As is	21.0	88.7	0.0887	r2		0	0	0	
+69	B05	2026-12-08	EQ-022-D	S	22	5-10	deep	As is	19.8	47.2	0.0472	r2		1	0	0	
+70	B05	2026-12-08	EQ-027-S	S	27	0-5	surface_0_5cm	As is	19.9	50.1	0.0501	r2		1	0	0	
+71	B05	2026-12-08	EQ-027-D	S	27	5-10	deep	As is	19.8	47.6	0.0476	r2		1	0	0	
+72	B05	2026-12-08	EQ-057-S	S	57	0-5	surface_0_5cm	As is	20.8	1015.0	1.015	r3		0	0	0	
+73	B05	2026-12-08	EQ-057-D	S	57	5-10	deep	As is	20.0	2380.0	2.38	r4		0	0	0	Range r4 confirmed 9 Dec (fresh 0.1 M KCl 101.8 %).
+74	B05	2026-12-08	EQ-050-S	S	50	0-5	surface_0_5cm	As is	20.1	60.2	0.0602	r2		0	0	0	
+75	B05	2026-12-08	EQ-050-D	S	50	5-10	deep	As is	20.2	21.1	0.0211	r2		0	0	0	
+78	B06	2026-12-08	EQ-005-S	S	5	0-5	surface_0_5cm	As is	19.8	85.8	0.0858	r2		1	0	0	
+79	B06	2026-12-08	EQ-005-D	S	5	5-10	deep	As is	20.0	50.5	0.0505	r2		0	0	0	
+80	B06	2026-12-08	EQ-007-S	S	7	0-5	surface_0_5cm	As is	20.0	50.0	0.05	r2		0	0	0	
+81	B06	2026-12-08	EQ-007-D	S	7	5-10	deep	As is	20.1	43.7	0.0437	r2		0	0	0	
+82	B06	2026-12-08	EQ-032-S	S	32	0-5	surface_0_5cm	As is	20.0	61.9	0.0619	r2		0	0	0	
+83	B06	2026-12-08	EQ-032-D	S	32	5-10	deep	As is	20.1	58.7	0.0587	r2		0	0	0	
+84	B06	2026-12-08	EQ-042-S	S	42	0-5	surface_0_5cm	As is	20.2	62.3	0.0623	r2		0	0	0	
+85	B06	2026-12-08	EQ-042-D	S	42	5-10	deep	As is	21.3	61.7	0.0617	r2		0	0	0	CHECK: a line runs through this row; confirm it is not crossed out
+86	B06	2026-12-08	EQ-045-S	S	45	0-5	surface_0_5cm	As is	21.3	458.0	0.458	r3		0	0	0	
+87	B06	2026-12-08	EQ-045-D	S	45	5-10	deep	As is	21.3	8030.0	8.03	r4		0	0	0	Range r4 confirmed 9 Dec (fresh 0.1 M KCl 101.8 %).
+88	B06	2026-12-08	EQ-051-S	S	51	0-5	surface_0_5cm	As is	21.2	1495.0	1.495	r3		0	0	0	
+91	B07	2026-12-08	EQ-051-D	S	51	5-10	deep	As is	21.5	13260.0	13.26	r4		0	0	0	Range r4 confirmed 9 Dec (fresh 0.1 M KCl 101.8 %).
+92	B07	2026-12-08	EQ-025-S	S	25	0-5	surface_0_5cm	As is	20.4	60.0	0.06	r2		0	0	0	
+93	B07	2026-12-08	EQ-025-D	S	25	5-10	deep	As is	20.2	52.3	0.0523	r2		0	0	0	
+94	B07	2026-12-08	EQ-026-S	S	26	0-5	surface_0_5cm	As is	20.3	54.5	0.0545	r2		0	0	0	
+95	B07	2026-12-08	EQ-026-D	S	26	5-10	deep	As is	20.5	47.5	0.0475	r2		0	0	0	
+96	B07	2026-12-08	EQ-018-S	S	18	0-5	surface_0_5cm	As is	20.3	47.0	0.047	r2		0	0	0	
+97	B07	2026-12-08	EQ-018-D	S	18	5-10	deep	As is	20.3	46.8	0.0468	r2		0	0	0	
+98	B07	2026-12-08	EQ-043-S	S	43	0-5	surface_0_5cm	As is	20.4	67.4	0.0674	r2		0	0	0	
+99	B07	2026-12-08	EQ-043-D	S	43	5-10	deep	As is	21.5	62.2	0.0622	r2		0	0	0	
+100	B07	2026-12-08	EQ-056-S	S	56	0-5	surface_0_5cm	As is	21.8	311.0	0.311	r3		0	0	0	
+101	B07	2026-12-08	EQ-056-D	S	56	5-10	deep	As is	21.7	625.0	0.625	r3		0	0	0	
+104	B08	2026-12-08	EQ-038-S	S	38	0-5	surface_0_5cm	As is	21.3	78.1	0.0781	r2		0	0	0	Re-read at 21.4 °C
+105	B08	2026-12-08	EQ-004-S	S	4	0-5	surface_0_5cm	As is	20.1	48.8	0.0488	r2		0	0	0	
+106	B08	2026-12-08	EQ-004-D	S	4	5-10	deep	As is	20.3	35.3	0.0353	r2		0	0	0	
+107	B08	2026-12-08	EQ-009-S	S	9	0-5	surface_0_5cm	As is	20.2	43.3	0.0433	r2		0	0	0	
+108	B08	2026-12-08	EQ-009-D	S	9	5-10	deep	As is	20.2	37.4	0.0374	r2		0	0	0	
+109	B08	2026-12-08	EQ-014-S	S	14	0-5	surface_0_5cm	As is	20.2	50.7	0.0507	r2		0	0	0	Re-read at 20.6 °C
+110	B08	2026-12-08	EQ-014-D	S	14	5-10	deep	As is	20.3	48.9	0.0489	r2		0	0	0	
+111	B08	2026-12-08	EQ-024-S	S	24	0-5	surface_0_5cm	As is	21.3	30.0	0.03	r2		0	0	0	
+112	B08	2026-12-08	EQ-024-D	S	24	5-10	deep	As is	21.4	44.8	0.0448	r2		0	0	0	Re-read at 21.5 °C
+113	B08	2026-12-08	EQ-033-S	S	33	0-5	surface_0_5cm	As is	20.3	52.0	0.052	r2		0	0	0	
+114	B08	2026-12-08	EQ-033-D	S	33	5-10	deep	As is	20.3	49.5	0.0495	r2		0	0	0	
+118	B09	2026-12-09	EQ-041-S-dup	DUP	41	0-5	surface_0_5cm	As is	20.1	1029.0	1.029	r3	FAIL	0	0	0	Loose, dry sand
+119	B09	2026-12-09	EQ-041-D-dup	DUP	41	5-10	deep	As is	20.1	9510.0	9.51	r4	FAIL	0	0	0	Damp, pasty clumps; weighed with spatula. Not air-dried
+120	B09	2026-12-09	EQ-045-S-dup	DUP	45	0-5	surface_0_5cm	As is	20.1	417.0	0.417	r3	FAIL	0	0	0	Loose, dry sand
+121	B09	2026-12-09	EQ-045-D-dup	DUP	45	5-10	deep	As is	20.1	6210.0	6.21	r4	FAIL	0	0	0	Dry but finer, powdery material
+122	B09	2026-12-09	EQ-053-S	S	53	0-5	surface_0_5cm	As is	20.2	130.4	0.1304	r2		0	0	0	
+123	B09	2026-12-09	EQ-053-D	S	53	5-10	deep	As is	21.1	67.1	0.0671	r2		0	0	0	
+124	B09	2026-12-09	EQ-054-S	S	54	0-5	surface_0_5cm	As is	21.0	1633.0	1.633	r3		0	0	0	Lake site
+125	B09	2026-12-09	EQ-054-D	S	54	5-10	deep	As is	20.4	1950.0	1.95	r3		0	0	0	Lake site. Re-read at 20.4 °C
+126	B09	2026-12-09	EQ-059-S-dup	DUP	59	0-5	surface_0_5cm	Sieved 2 mm	21.1	35500.0	35.5	r5	PASS	0	0	0	Re-read at 21.3 °C. Loose, a few small clumps. Sieved (2 mm) before weighing; originals were not sieved
+127	B09	2026-12-09	EQ-059-D-dup	DUP	59	5-10	deep	As is	20.6	12060.0	12.06	r4	FAIL	0	0	0	Damp, sticky clumps; weighed with spatula. Not air-dried. Sieved (2 mm) before weighing; originals were not sieved
+129	B09	2026-12-09	EQ-058-S	S	58	0-5	surface_0_5cm	As is	21.2	1937.0	1.937	r3		0	1	0	
+130	B09	2026-12-09	EQ-058-D	S	58	5-10	deep	As is	21.3	2380.0	2.38	r4		0	1	0	
+133	B10	2026-12-10	EQ-016-S	S	16	0-5	surface_0_5cm	As is	21.1	46.7	0.0467	r2		0	0	0	
+134	B10	2026-12-10	EQ-016-D	S	16	5-10	deep	As is	21.2	39.0	0.039	r2		0	0	0	
+135	B10	2026-12-10	EQ-028-S	S	28	0-5	surface_0_5cm	As is	21.2	58.5	0.0585	r2		0	0	0	
+136	B10	2026-12-10	EQ-028-D	S	28	5-10	deep	As is	21.6	56.2	0.0562	r2		0	0	0	
+137	B10	2026-12-10	EQ-029-S	S	29	0-5	surface_0_5cm	As is	21.1	59.3	0.0593	r2		0	0	0	
+138	B10	2026-12-10	EQ-029-D	S	29	5-10	deep	As is	20.8	61.1	0.0611	r2		0	0	0	
+139	B10	2026-12-10	EQ-037-S	S	37	0-5	surface_0_5cm	As is	20.6	73.5	0.0735	r2		0	0	0	Temp corrected to 20.6; reading 73.5
+140	B10	2026-12-10	EQ-037-D	S	37	5-10	deep	As is	21.1	53.6	0.0536	r2		0	0	0	
+141	B10	2026-12-10	EQ-047-S	S	47	0-5	surface_0_5cm	As is	20.7	79.4	0.0794	r2		0	0	0	
+143	B10	2026-12-10	EQ-047-D	S	47	5-10	deep	As is	20.8	71.1	0.0711	r2		0	1	0	
+144	B10	2026-12-10	EQ-048-S	S	48	0-5	surface_0_5cm	As is	20.8	10090.0	10.09	r4		0	1	0	Range r4 (confirmed 9 Dec). Measured after the last CCV
+145	B10	2026-12-10	EQ-038-D	S	38	5-10	deep	As is	20.8	74.8	0.0748	r2		0	1	0	
+147	B11	2026-12-10	EQ-012-S-r1-dried-a	S	12	0-5	surface_0_5cm	Dried 40 °C, crushed and mixed	19.5	37.5	0.0375	r2		1	0	1	Dune control, dried. Original (undried, same tube) 40.4 µS. Re-read at 19.8 °C
+148	B11	2026-12-10	EQ-012-S-r1-dried-b	DUP	12	0-5	surface_0_5cm	Dried 40 °C, crushed and mixed	19.6	48.5	0.0485	r2	FAIL	1	0	1	Dune control, dried
+149	B11	2026-12-10	EQ-012-D-r2-dried-a	S	12	5-10	deep	Dried 40 °C, crushed and mixed	21.5	42.1	0.0421	r2		0	0	1	Dune control, dried. Original (undried, same r2 tube) 39.2 µS
+150	B11	2026-12-10	EQ-012-D-r2-dried-b	DUP	12	5-10	deep	Dried 40 °C, crushed and mixed	20.0	41.5	0.0415	r2	PASS	0	0	1	Dune control, dried
+151	B11	2026-12-10	EQ-006-D-r1-dried-a	S	6	5-10	deep	Dried 40 °C, crushed and mixed	21.4	40.7	0.0407	r2		0	0	1	Dune control, dried. Original (undried, same tube) 44.2 µS
+152	B11	2026-12-10	EQ-006-D-r1-dried-b	DUP	6	5-10	deep	Dried 40 °C, crushed and mixed	20.0	41.6	0.0416	r2	PASS	0	0	1	Dune control, dried
+153	B11	2026-12-10	EQ-041-D-r2-a	S	41	5-10	deep	Dried 40 °C, crushed, sieved and mixed	21.4	6380.0	6.38	r4		0	0	1	Second field replicate (r2), dried
+154	B11	2026-12-10	EQ-041-D-r2-b	DUP	41	5-10	deep	Dried 40 °C, crushed, sieved and mixed	20.7	6420.0	6.42	r4	PASS	0	0	1	
+155	B11	2026-12-10	EQ-045-D-r2-a	S	45	5-10	deep	Dried 40 °C, crushed and mixed	19.6	11840.0	11.84	r4		1	0	1	Second field replicate (r2), dried
+156	B11	2026-12-10	EQ-045-D-r2-b	DUP	45	5-10	deep	Dried 40 °C, crushed and mixed	20.1	10910.0	10.91	r4	FAIL	0	0	1	
+157	B11	2026-12-10	EQ-059-D-r2-a	S	59	5-10	deep	Dried 40 °C, crushed and mixed	20.3	8330.0	8.33	r4		0	0	1	Second field replicate (r2), dried
+158	B11	2026-12-10	EQ-059-D-r2-b	DUP	59	5-10	deep	Dried 40 °C, crushed and mixed	21.3	8970.0	8.97	r4	FAIL	0	0	1	
+161	B12	2026-12-10	EQ-011-S	S	11	0-5	surface_0_5cm	As is	20.8	53.7	0.0537	r2		0	0	0	
+162	B12	2026-12-10	EQ-011-D	S	11	5-10	deep	As is	20.7	53.6	0.0536	r2		0	0	0	
+163	B12	2026-12-10	EQ-013-S	S	13	0-5	surface_0_5cm	As is	20.8	52.2	0.0522	r2		0	0	0	
+164	B12	2026-12-10	EQ-013-D	S	13	5-10	deep	As is	20.7	54.5	0.0545	r2		0	0	0	Re-read at 20.9 °C. Sample label overwritten on sheet
+165	B12	2026-12-10	EQ-023-S	S	23	0-5	surface_0_5cm	As is	20.8	41.8	0.0418	r2		0	0	0	
+166	B12	2026-12-10	EQ-023-D	S	23	5-10	deep	As is	21.4	59.9	0.0599	r2		0	0	0	
+167	B12	2026-12-10	EQ-031-S	S	31	0-5	surface_0_5cm	As is	20.9	56.6	0.0566	r2		0	0	0	
+168	B12	2026-12-10	EQ-031-D	S	31	5-10	deep	As is	21.4	58.1	0.0581	r2		0	0	0	
+169	B12	2026-12-10	EQ-034-S	S	34	0-5	surface_0_5cm	As is	20.8	55.4	0.0554	r2		0	0	0	
+170	B12	2026-12-10	EQ-034-D	S	34	5-10	deep	As is	21.4	60.2	0.0602	r2		0	0	0	
+171	B12	2026-12-10	EQ-035-S	S	35	0-5	surface_0_5cm	As is	21.4	46.9	0.0469	r2		0	0	0	
+173	B12	2026-12-10	EQ-035-D	S	35	5-10	deep	As is	21.1	52.0	0.052	r2		0	1	0	
+174	B12	2026-12-10	EQ-036-S	S	36	0-5	surface_0_5cm	As is	21.4	68.4	0.0684	r2		0	1	0	
+175	B12	2026-12-10	EQ-036-D	S	36	5-10	deep	As is	21.5	79.3	0.0793	r2		0	1	0	
+176	B12	2026-12-10	EQ-048-D	S	48	5-10	deep	Dried 40 °C, crushed and mixed	21.5	12550.0	12.55	r4		0	1	0	Whole remaining sample dried first (6.0 % moisture; see Drying sheet).

@@ -439,27 +439,28 @@ def make_fig4():
     ax = axes[1]
     erows = pd.DataFrame(ec["rows"])
     rng = np.random.default_rng(7)
-    groups = [("dune_gravel", "Dune &\ngravel", TEAL), ("pan_oasis", "Pan &\noasis", RED)]
+    groups = [("dune_gravel", "Dune &\ngravel", TEAL), ("pan_oasis_lake", "Pan, oasis\n& lake", RED)]
     ax.axhline(0.1, color=RED, ls="--", lw=1.1, label="Dilute limit (0.1 M)")
     ax.axhline(6.15, color=SLATE, ls=":", lw=1.0, label="Halite sat. (6.15 M)")
     for xi, (gk, glab, col) in enumerate(groups):
-        sub = erows[erows["landform"].str.contains("pan|oasis", case=False, na=False) == (gk == "pan_oasis")]
+        sub = erows[erows["landform"].str.contains("pan|oasis|lake", case=False, na=False) == (gk == "pan_oasis_lake")]
         for lay, mk in [("surface", "o"), ("deep", "^")]:
             s2 = sub[sub["layer"] == lay]
-            j2 = xi + rng.uniform(-0.18, 0.18, size=len(s2))
+            j2 = xi + rng.uniform(-0.22, 0.22, size=len(s2))
             vals = np.minimum(s2["c_sat_M"].to_numpy(), 6.15)
             exc = s2["c_sat_M"].to_numpy() > 6.15
-            ax.scatter(j2[~exc], vals[~exc], marker=mk, s=22, color=col, alpha=0.75,
+            ax.scatter(j2[~exc], vals[~exc], marker=mk, s=16, color=col, alpha=0.68,
                        label=f"{lay.title()} layer" if xi == 0 else None)
             if np.any(exc):
-                ax.scatter(j2[exc], vals[exc], marker=mk, s=28, facecolors="none", edgecolors=col, lw=1.1, zorder=4)
+                ax.scatter(j2[exc], vals[exc], marker=mk, s=26, facecolors="none", edgecolors=col, lw=1.1, zorder=4)
     ax.set_yscale("log")
-    ax.set_ylim(2e-3, 25.0)
+    ax.set_ylim(1.3e-3, 25.0)
     ax.set_xlim(-0.5, 1.5)
     ax.set_xticks([0, 1])
     ax.set_xticklabels([g[1] for g in groups])
     ax.set_ylabel("Apparent NaCl equiv. at saturation (M)")
-    ax.text(0.05, 0.04, "Dilute at sat. & day 0\n(97% of 0-salt H$_2$)", transform=ax.transAxes, fontsize=6.0, color=TEAL, va="bottom")
+    h2_pct = round(100.0 * ec["by_ec_regime"]["non_saline_lt500"]["pulse12_day0_h2_ratio_med"])
+    ax.text(0.03, 0.025, f"Non-saline (<500 µS/cm)\n({h2_pct}% of 0-salt H$_2$)", transform=ax.transAxes, fontsize=5.8, color=TEAL, va="bottom")
     ax.text(0.96, 0.96, "Abstains >0.1 M\n(open: >halite sat.)", transform=ax.transAxes, fontsize=5.8, color=RED, va="top", ha="right")
     ax.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor=LIGHT,
               loc="upper left", bbox_to_anchor=(0.02, 0.97), fontsize=5.6)

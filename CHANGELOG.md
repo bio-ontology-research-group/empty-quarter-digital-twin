@@ -1,3 +1,21 @@
+# v0.11.0 — 59-site measured soil EC_1:5 salinity integration and runtime initialization — 11 December 2026
+
+- Staged 59 of 60 core Rub' al-Khali sites (118 confirmed 0–5 cm surface and 5–10 cm subsurface site-layers; core site 17
+  unmeasured) from `soil_ec_marwa_20261210_1413.xlsx` (Oakton PC 700, 1:5 w/v extracts at 25 °C; meter ranges 0.2–60 mS/cm
+  independently verified) via `reproducibility/v11/build_ec_tables.py` with SHA-256 provenance under `data/external/salinity/`.
+- Primary dataset (`ec_by_site_primary.tsv`, routine `r1` as-is readings plus 40 °C dried `48D` as its sole reading):
+  95 non-saline layers across 49 sites (<500 µS/cm, median 54 µS/cm; 100% dilute at saturation, 98% dilute on day 0 after
+  a 12 mm pulse, median day-0 H₂ uptake 97% of zero-salt), 12 moderately saline layers (500–5,000 µS/cm), and 11 hypersaline
+  layers (≥5,000 µS/cm, 3 exceeding 6.15 M halite solubility at sites 52, 55, and 59). Shows that landform labels alone do
+  not predict dilute admissibility (9/18 mapped saline-pan layers in the western/central transect are non-saline, while 6/86
+  sand-dune layers including deep seif dune 45D and eastern megabarchans 57–58 exceed 0.1 M and trigger abstention).
+- Updated Supplement Table S7 with six QA sensitivities (primary `r1` as-is, all rows incl. Batch B11 40 °C drying,
+  prefer dried homogenized `r2`, excl. post-CCV rows [56/109], strict QC [49/92], and +15% low-range `r2` bias stress) and
+  grouped `aeolian lake` (site 54) with pans and oases (`pan_oasis_lake`).
+- Added pure-stdlib runtime module `src/eq_biodt/v03/salinity.py` (bundled in the wheel and copied verbatim into the Pyodide
+  web runtime), FastAPI endpoints `GET /v3/salinity` and `GET /v3/salinity/{site}`, optional `use_site_salinity` flag on
+  `POST /v3/intervene`, `site_salinity` export in `bundle.json`, and `site_ec_uS_cm` initialization in `live_scenario.py`.
+
 # v0.10.1 — layered soil column, external direction and optimum tests, benchmark of the formal layer, gate stability — 3 December 2026
 
 - Layered soil column (`src/eq_biodt/v03/layered.py`, `tests/test_layered.py`): a stack of layers with the mechanisms and
